@@ -345,6 +345,8 @@ html:not([data-motion-ready]) .client-ribbon {
   h3,
   h4 {
     @apply font-display;
+    /* Serif Medium (2026-11-30): Newsreader is drawn for 400-500; at Bold it turns heavy. */
+    font-weight: 500;
     text-wrap: balance;
   }
 
@@ -387,18 +389,14 @@ html:not([data-motion-ready]) .client-ribbon {
      over any `color` set here, so an `<Accent>` word takes the gradient's gold tail as its accent
      rather than a second colour of its own. That is the intended reading, not a defect. */
   .accent {
-    /* Brand book v2.0: one accent phrase per title, Newsreader ITALIC, Steel Blue on light and
-       Muted Sand on navy. This rule previously forced `not-italic`, which removed the italic half
-       of the only distinctive typographic device the brand has — and it had to, because Newsreader
-       was never loading and an italic Plex accent reads as an error rather than a device. With the
-       display face loading, the rule can do what the brand book asks. */
-    @apply font-display italic;
-    color: oklch(var(--color-gold));
-    font-weight: 600;
-  }
-
-  .theme-on-brand .accent {
-    color: oklch(var(--color-gold-on-brand));
+    /* Owner's ruling of 2026-11-30 (heading review, option 1 "Serif Medium"): a heading reads in ONE
+       style, so the accent phrase no longer switches to italic, a heavier weight or a second colour.
+       It takes the heading's own face, weight and colour. The <Accent> markup stays in place, so
+       the brand-book treatment (Newsreader italic in Steel Blue / Muted Sand) can come back by
+       restoring this rule alone. */
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
   }
 
   /* Inverse surfaces keep their foreground contract in every root theme. */

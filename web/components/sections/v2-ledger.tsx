@@ -63,7 +63,7 @@ export function V2Ledger({ entries }: { entries: LedgerEntry[] }) {
               ) : null}
             </div>
             <div className="md:col-span-9">
-              <h3 className="max-w-[48ch] font-display text-[clamp(1.25rem,2vw,1.6rem)] font-semibold leading-[1.25] tracking-[-0.02em] text-foreground">
+              <h3 className="max-w-[48ch] font-display text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-[1.25] tracking-[-0.01em] text-foreground">
                 {entry.title}
               </h3>
               <dl className="mt-6 space-y-4">
@@ -117,7 +117,7 @@ export function V2Blueprint({ steps }: { steps: BlueprintStep[] }) {
               </span>
             </div>
             <div className="md:pt-3">
-              <h3 className="max-w-[40ch] font-display text-[clamp(1.35rem,2.2vw,1.85rem)] font-semibold leading-[1.2] tracking-[-0.02em] text-foreground">
+              <h3 className="max-w-[40ch] font-display text-[clamp(1.35rem,2.2vw,1.85rem)] font-medium leading-[1.2] tracking-[-0.01em] text-foreground">
                 {step.title}
               </h3>
               {step.body ? (

@@ -24,7 +24,7 @@ function OfficeCard({ office }: { office: Office }) {
   return (
     <Card tone="white" className="flex h-full flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <h3 className="text-xl font-bold leading-snug text-foreground">{office.name}</h3>
+        <h3 className="text-xl font-medium leading-snug text-foreground">{office.name}</h3>
         <p className="text-xs font-semibold text-foreground-muted">{office.legalEntity}</p>
       </div>
       <p className="text-sm leading-relaxed text-foreground-muted">{office.address}</p>

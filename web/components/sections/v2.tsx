@@ -77,7 +77,7 @@ export async function V2Hero({
                 </div>
               ) : null}
             </div>
-            <h1 className="text-[clamp(2.6rem,5.6vw,5rem)] font-bold leading-[0.98] tracking-[-0.045em]">
+            <h1 className="text-display font-medium">
               <MaskedLines text={title} />
             </h1>
             {lead ? (
@@ -171,7 +171,7 @@ export function V2Overview({
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
             <span className="label-caps text-gold">{eyebrow}</span>
-            <h2 className="mt-5 text-h2 font-bold">
+            <h2 className="mt-5 text-h2 font-medium">
               <Words variant="bloom">{heading}</Words>
             </h2>
             {link ? (
@@ -273,7 +273,7 @@ export function V2Section({
         <Reveal className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="label-caps text-gold">{eyebrow}</span>
-            <h2 className="mt-5 max-w-3xl text-h2 font-bold">
+            <h2 className="mt-5 max-w-3xl text-h2 font-medium">
               <Words variant="bloom">{heading}</Words>
             </h2>
           </div>
@@ -302,7 +302,7 @@ export function V2Rail({
       <Container>
         <Reveal className="mb-8">
           <span className="label-caps text-gold">{eyebrow}</span>
-          <h2 className="mt-4 text-h2 font-bold">
+          <h2 className="mt-4 text-h2 font-medium">
             <Words variant="bloom">{heading}</Words>
           </h2>
         </Reveal>
@@ -376,7 +376,7 @@ export function V2Closing({
         <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <span className="label-caps text-gold-on-brand">{eyebrow}</span>
-            <h2 className="heading-plain mt-6 text-[clamp(2.6rem,5vw,4.8rem)] font-bold leading-[0.98] tracking-[-0.045em]">
+            <h2 className="heading-plain mt-6 text-band font-medium">
               <Words variant="rise">{heading}</Words>
             </h2>
           </div>

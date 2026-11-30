@@ -45,7 +45,7 @@ export function PillarsSection({ tone = "white" as "white" | "light" }) {
                 <span className="icon-tile h-12 w-12 rounded-surface">
                   <Icon size={22} strokeWidth={1.25} />
                 </span>
-                <h3 className="text-h3 font-bold text-foreground">{name}</h3>
+                <h3 className="text-h3 font-medium text-foreground">{name}</h3>
                 <p className="text-[0.95rem] leading-relaxed text-foreground-muted">{body}</p>
                 {name === "Platforms" && (
                   <ul className="flex flex-wrap gap-x-4 gap-y-1">

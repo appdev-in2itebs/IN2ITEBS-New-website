@@ -38,7 +38,7 @@ export function HomePartners() {
             <p className="text-sm font-semibold text-gold">Our ecosystem</p>
           </StaggerItem>
           <StaggerItem>
-            <h2 id="home-partners-title" className="heading-plain mx-auto mt-3 max-w-4xl text-h2 font-semibold">
+            <h2 id="home-partners-title" className="heading-plain mx-auto mt-3 max-w-4xl text-h2 font-medium">
               <Words variant="bloom">Our partners &amp; technology ecosystem.</Words>
             </h2>
           </StaggerItem>

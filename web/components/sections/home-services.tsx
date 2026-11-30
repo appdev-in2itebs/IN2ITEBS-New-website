@@ -105,10 +105,7 @@ export function HomeServices() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">What we deliver</p>
           </StaggerItem>
           <StaggerItem>
-            <h2
-              id="home-services-title"
-              className="mx-auto mt-5 max-w-[16ch] text-[clamp(2.65rem,5vw,5rem)] font-semibold leading-[0.97] tracking-[-0.05em]"
-            >
+            <h2 id="home-services-title" className="mx-auto mt-5 max-w-[16ch] text-band font-medium">
               <Words>Services we offer.</Words>
             </h2>
           </StaggerItem>
@@ -169,7 +166,7 @@ export function HomeServices() {
                   <span className="flex flex-1 flex-col p-5">
                     {/* A fixed line budget for the name: the longest one (ADMS) must not push its own
                         blurb below every neighbour's. */}
-                    <h3 className="line-clamp-2 min-h-[2.75rem] text-lg font-semibold leading-tight tracking-[-0.02em] text-foreground transition-colors duration-200 group-hover:text-action">
+                    <h3 className="line-clamp-2 min-h-[2.75rem] text-lg font-medium leading-tight tracking-[-0.01em] text-foreground transition-colors duration-200 group-hover:text-action">
                       {service.name}
                     </h3>
                     <p className="mt-3 line-clamp-4 flex-1 text-sm leading-relaxed text-foreground-muted">

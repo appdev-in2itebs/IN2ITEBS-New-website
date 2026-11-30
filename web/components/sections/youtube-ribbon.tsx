@@ -153,7 +153,7 @@ export function YoutubeRibbon() {
               <div className="flex items-center justify-between border-b border-border-subtle px-5 py-3.5 md:px-6 md:py-4">
                 <h3
                   id="video-modal-title"
-                  className="text-sm md:text-base font-semibold text-foreground line-clamp-1 pr-4"
+                  className="text-sm md:text-base font-medium text-foreground line-clamp-1 pr-4"
                 >
                   {activeVideo.title}
                 </h3>

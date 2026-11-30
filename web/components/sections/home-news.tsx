@@ -116,10 +116,7 @@ export function HomeNews({ insights = shippedInsights }: { insights?: Insight[] 
         {/* Centred like the rest of the closing run. */}
         <Stagger className="mb-10 text-center">
           <StaggerItem>
-            <h2
-              id="home-news-title"
-              className="mx-auto max-w-[16ch] text-[clamp(2.4rem,4.4vw,4rem)] font-semibold leading-[0.98] tracking-[-0.05em]"
-            >
+            <h2 id="home-news-title" className="mx-auto max-w-[16ch] text-band font-medium">
               <Words variant="bloom">News &amp; articles.</Words>
             </h2>
           </StaggerItem>

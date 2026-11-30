@@ -66,7 +66,7 @@ export async function PageHero({
                 </div>
               ) : null}
             </div>
-            <h1 className="text-display font-display font-bold">
+            <h1 className="text-display font-display font-medium">
               <MaskedLines text={headline} accent={accentWord} />
             </h1>
             {subhead ? (

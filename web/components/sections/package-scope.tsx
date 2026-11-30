@@ -31,7 +31,7 @@ export function PackageScope({ packageName, heading }: { packageName: string; he
 
   return (
     <section aria-labelledby={`scope-${pkg.short}`} className="not-prose">
-      <h2 id={`scope-${pkg.short}`} className="heading-plain text-h3 font-semibold text-foreground">
+      <h2 id={`scope-${pkg.short}`} className="heading-plain text-h3 font-medium text-foreground">
         {heading ?? `What ${pkg.short} contains`}
       </h2>
       <p className="mt-3 max-w-measure text-base text-foreground-muted">

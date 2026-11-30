@@ -66,7 +66,7 @@ function DiagramFigure({ diagram }: { diagram: AdvisoryPage["diagram"] }) {
       <Container>
         <Reveal className="max-w-[70ch]">
           <span className="label-caps text-gold">Diagram</span>
-          <h2 className="mt-5 text-h2 font-bold">{diagram.title}</h2>
+          <h2 className="mt-5 text-h2 font-medium">{diagram.title}</h2>
           <p className="mt-5 text-lg leading-relaxed text-foreground-muted">{diagram.intro}</p>
         </Reveal>
         <div className="mt-10">
@@ -100,7 +100,7 @@ function NumberedCards({ items, columns = 2 }: { items: { title: string; body: s
         <StaggerItem key={item.title} className="h-full">
           <article className="flex h-full flex-col rounded-feature border border-border-subtle bg-surface p-7">
             <span className="font-display text-sm font-semibold text-gold">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="mt-3 font-display text-h3 font-semibold leading-snug text-foreground">{item.title}</h3>
+            <h3 className="mt-3 font-display text-h3 font-medium leading-snug text-foreground">{item.title}</h3>
             <p className="mt-3 leading-relaxed text-foreground-muted">{item.body}</p>
           </article>
         </StaggerItem>
@@ -169,7 +169,7 @@ function Steps({ steps }: { steps: { title: string; body: string }[] }) {
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand font-display text-sm font-semibold text-on-brand">
               {i + 1}
             </span>
-            <h3 className="mt-4 font-display text-lg font-semibold text-foreground">{step.title}</h3>
+            <h3 className="mt-4 font-display text-lg font-medium text-foreground">{step.title}</h3>
             <p className="mt-2 text-[0.95rem] leading-relaxed text-foreground-muted">{step.body}</p>
           </div>
         </StaggerItem>
@@ -185,12 +185,12 @@ function CaseStudy({ study }: { study: AdvisoryPage["caseStudy"] }) {
       <Container>
         <Reveal>
           <span className="label-caps text-gold">Case study</span>
-          <h2 className="mt-5 max-w-[30ch] text-h2 font-bold">{study.heading}</h2>
+          <h2 className="mt-5 max-w-[30ch] text-h2 font-medium">{study.heading}</h2>
         </Reveal>
         <div className="mt-12 grid gap-10 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-8">
             <Reveal>
-              <h3 className="font-display text-h3 font-semibold text-foreground">The situation</h3>
+              <h3 className="font-display text-h3 font-medium text-foreground">The situation</h3>
               <div className="mt-4 space-y-4 text-lg leading-relaxed text-foreground-muted">
                 {study.situation.map((p) => (
                   <p key={p.slice(0, 40)}>{p}</p>
@@ -198,7 +198,7 @@ function CaseStudy({ study }: { study: AdvisoryPage["caseStudy"] }) {
               </div>
             </Reveal>
             <Reveal>
-              <h3 className="font-display text-h3 font-semibold text-foreground">What we did</h3>
+              <h3 className="font-display text-h3 font-medium text-foreground">What we did</h3>
               <ol className="mt-5 space-y-5">
                 {study.whatWeDid.map((step, i) => (
                   <li key={step.title} className="flex gap-4">
@@ -230,7 +230,7 @@ function CaseStudy({ study }: { study: AdvisoryPage["caseStudy"] }) {
           </Reveal>
         </div>
         <Reveal className="mt-14">
-          <h3 className="font-display text-h3 font-semibold text-foreground">What changed</h3>
+          <h3 className="font-display text-h3 font-medium text-foreground">What changed</h3>
         </Reveal>
         <Stagger className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {outcomes.map((o) => (
@@ -333,7 +333,7 @@ export function AdvisoryServicePage({ page }: { page: AdvisoryPage }) {
             {page.problem.items.map((item) => (
               <StaggerItem key={item.title} className="h-full">
                 <article className="h-full rounded-feature border-l-2 border-gold bg-surface-subtle p-7">
-                  <h3 className="font-display text-lg font-semibold text-foreground">{item.title}</h3>
+                  <h3 className="font-display text-lg font-medium text-foreground">{item.title}</h3>
                   <p className="mt-2 leading-relaxed text-foreground-muted">{item.body}</p>
                 </article>
               </StaggerItem>
@@ -396,7 +396,7 @@ function Lifecycle() {
       <Container>
         <Reveal className="max-w-[70ch]">
           <span className="label-caps text-gold">Where each one starts</span>
-          <h2 className="mt-5 text-h2 font-bold">{lifecycle.heading}</h2>
+          <h2 className="mt-5 text-h2 font-medium">{lifecycle.heading}</h2>
           <p className="mt-5 text-lg leading-relaxed text-foreground-muted">{lifecycle.intro}</p>
         </Reveal>
         <Reveal className="mt-10">
@@ -515,9 +515,7 @@ export function AdvisoryHubPage({ heroImage }: { heroImage?: string }) {
         <Container className="relative">
           <Reveal>
             <span className="label-caps text-gold-on-brand">How we advise</span>
-            <h2 className="heading-plain mt-6 font-display text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.05] tracking-[-0.035em]">
-              {hub.rules.heading}
-            </h2>
+            <h2 className="heading-plain mt-6 font-display text-band font-medium">{hub.rules.heading}</h2>
           </Reveal>
           <Stagger className="mt-12 grid gap-px overflow-hidden rounded-feature bg-on-brand/15 md:grid-cols-3">
             {hub.rules.items.map((rule, i) => (
@@ -526,7 +524,7 @@ export function AdvisoryHubPage({ heroImage }: { heroImage?: string }) {
                   <span aria-hidden className="font-display text-sm font-semibold text-gold-on-brand">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-5 font-display text-[clamp(1.3rem,2vw,1.7rem)] font-semibold leading-[1.2] text-on-brand">
+                  <h3 className="mt-5 font-display text-[clamp(1.3rem,2vw,1.7rem)] font-medium leading-[1.2] text-on-brand">
                     {rule.title}
                   </h3>
                   <p className="mt-4 text-base leading-relaxed text-on-brand/75">{rule.body}</p>

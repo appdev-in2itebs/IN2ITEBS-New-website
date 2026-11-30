@@ -208,7 +208,7 @@ export default async function AboutPage() {
                   )}
                   <div className="flex flex-col gap-2.5">
                     <div>
-                      <h3 className="text-h3 font-bold leading-tight text-foreground">{leader.name}</h3>
+                      <h3 className="text-h3 font-medium leading-tight text-foreground">{leader.name}</h3>
                       <span className="label-caps text-gold">{leader.title}</span>
                     </div>
                     {/* A bio may run to several paragraphs, separated by blank lines. */}

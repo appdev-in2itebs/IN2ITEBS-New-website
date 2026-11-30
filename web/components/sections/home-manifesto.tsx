@@ -89,10 +89,7 @@ export function HomeManifesto() {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <Reveal className="max-w-[46ch] lg:col-span-7">
             <span className="label-caps text-gold-on-brand">What only we can say</span>
-            <h2
-              id="manifesto-heading"
-              className="heading-plain mt-6 font-display text-[clamp(2rem,4vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.035em]"
-            >
+            <h2 id="manifesto-heading" className="heading-plain mt-6 font-display text-band font-medium">
               Three claims you can check without asking us.
             </h2>
             <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-on-brand/75">
@@ -124,7 +121,7 @@ export function HomeManifesto() {
                 <span aria-hidden className="font-display text-sm font-semibold text-gold-on-brand">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-5 font-display text-[clamp(1.35rem,2.2vw,1.9rem)] font-semibold leading-[1.2] tracking-[-0.02em] text-on-brand">
+                <h3 className="mt-5 font-display text-[clamp(1.35rem,2.2vw,1.9rem)] font-medium leading-[1.2] tracking-[-0.01em] text-on-brand">
                   {c.claim}
                 </h3>
                 <p className="mt-5 flex-1 text-base leading-relaxed text-on-brand/75">{c.body}</p>

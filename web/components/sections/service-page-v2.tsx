@@ -253,7 +253,7 @@ export function ServicePageV2({ page }: { page: ServicePage & { heroImage?: stri
                 className="flex h-full flex-col rounded-feature border border-border-subtle bg-surface p-7"
               >
                 <span className="label-caps text-gold">SAP qualified</span>
-                <h3 className="mt-3 font-display text-h3 font-semibold leading-snug text-foreground">{pkg.short}</h3>
+                <h3 className="mt-3 font-display text-h3 font-medium leading-snug text-foreground">{pkg.short}</h3>
                 <p className="mt-1 text-sm text-foreground-muted">{pkg.name}</p>
                 <p className="mt-4 text-sm font-semibold text-action">{pkg.forWhom}</p>
                 <p className="mt-3 text-foreground-muted">{pkg.sapSummary}</p>

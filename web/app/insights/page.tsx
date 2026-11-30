@@ -79,7 +79,7 @@ export default async function InsightsPage() {
                   </span>
                   <span className="flex flex-1 flex-col gap-3 p-6">
                     <span className="label-caps text-gold">{a.category}</span>
-                    <h2 className="text-lg font-semibold leading-snug tracking-[-0.02em] transition-colors group-hover:text-action">
+                    <h2 className="text-lg font-medium leading-snug tracking-[-0.01em] transition-colors group-hover:text-action">
                       {a.title}
                     </h2>
                     <p className="line-clamp-3 text-sm leading-relaxed text-foreground-muted">{a.excerpt}</p>

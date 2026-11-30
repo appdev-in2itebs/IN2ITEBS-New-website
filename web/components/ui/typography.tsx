@@ -38,7 +38,7 @@ export function Headline({
   const sizes = { 1: "text-display", 2: "text-h2", 3: "text-h3" } as const;
   const Tag = `h${level}` as unknown as "h1";
   return (
-    <Tag className={cn("font-display font-bold", sizes[level], plain && "heading-plain", className)}>{children}</Tag>
+    <Tag className={cn("font-display font-medium", sizes[level], plain && "heading-plain", className)}>{children}</Tag>
   );
 }
 

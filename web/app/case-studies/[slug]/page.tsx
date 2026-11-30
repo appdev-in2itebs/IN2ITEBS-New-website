@@ -181,7 +181,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <Container>
           <Reveal className="mb-10 max-w-2xl">
             <Eyebrow onDark>The difference</Eyebrow>
-            <h2 className="mt-5 text-h2 font-bold">
+            <h2 className="mt-5 text-h2 font-medium">
               Why it <Accent>mattered</Accent>.
             </h2>
           </Reveal>

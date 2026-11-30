@@ -153,9 +153,19 @@ test("headings are solid colour, so an accent phrase can take its own", () => {
   // mode and printed unpredictably. The gradient survives as an opt-IN class.
   assert.doesNotMatch(source, /main h1,\s*main h2\s*\{[^}]*background-image:\s*var\(--gradient-heading\)/);
   assert.match(source, /\.text-gradient-heading\s*\{[^}]*background-image:\s*var\(--gradient-heading\)/);
-  // The accent is the brand's one typographic device: Newsreader italic, in the accent colour.
-  assert.match(source, /\.accent\s*\{[^}]*italic/);
-  assert.match(source, /\.accent\s*\{[^}]*oklch\(var\(--color-gold\)\)/);
+  // Owner's ruling of 2026-11-30 (heading review, "Serif Medium"): a heading reads in one style, so
+  // the accent phrase takes the heading's own face, weight and colour, with no italic.
+  assert.match(source, /\.accent\s*\{[^}]*font:\s*inherit/);
+  assert.match(source, /\.accent\s*\{[^}]*color:\s*inherit/);
+  assert.doesNotMatch(source, /\.accent\s*\{[^}]*(font-style:\s*italic|@apply[^;]*\bitalic)/);
+});
+
+test("headings are Serif Medium: Newsreader at weight 500 at a business-page size", () => {
+  const source = css();
+  assert.match(source, /h1,\s*h2,\s*h3,\s*h4\s*\{[^}]*font-weight:\s*500/);
+  const config = readFileSync(path.join(process.cwd(), "tailwind.config.ts"), "utf8");
+  assert.match(config, /display: \["clamp\(2\.25rem, 3\.8vw, 3\.5rem\)"/);
+  assert.match(config, /band: \["clamp\(2rem, 3\.2vw, 3rem\)"/);
 });
 
 test("reveals hide content only after hydration and never while paused or reduced", () => {

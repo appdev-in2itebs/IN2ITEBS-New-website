@@ -42,7 +42,7 @@ export function ApplyForm({ openingId, title }: { openingId: string; title: stri
   if (state === "done")
     return (
       <div role="status" className="rounded-feature border border-border-subtle bg-surface p-8">
-        <h3 className="text-h3 font-semibold text-foreground">Thank you for applying.</h3>
+        <h3 className="text-h3 font-medium text-foreground">Thank you for applying.</h3>
         <p className="mt-3 text-foreground-muted">
           Your application for {title} has reached our HR team. We will contact you if your profile matches the role.
         </p>

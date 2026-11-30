@@ -69,7 +69,7 @@ export default async function CareersPage() {
 
           <Reveal delay={0.1} className="mb-12 max-w-3xl">
             <Card tone="white" bezel>
-              <h3 className="text-h3 font-bold text-foreground">Diversely united</h3>
+              <h3 className="text-h3 font-medium text-foreground">Diversely united</h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-foreground-muted">
                 Our team comes from many walks of life. In2IT EBS is committed to equality of opportunity, fairness,
                 mutual respect and dignity at work for all — valuing differences across disability, sexual orientation,

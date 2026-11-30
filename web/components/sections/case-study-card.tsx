@@ -37,7 +37,7 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
           {study.named ? null : <span className="glass-pill text-foreground-muted">Client not named</span>}
         </div>
 
-        <h3 className="mt-4 text-h3 font-bold text-foreground transition-colors group-hover:text-action">
+        <h3 className="mt-4 text-h3 font-medium text-foreground transition-colors group-hover:text-action">
           {clientName}
         </h3>
         <p className="mt-1.5 text-sm font-semibold text-gold">{study.featuredSolution}</p>

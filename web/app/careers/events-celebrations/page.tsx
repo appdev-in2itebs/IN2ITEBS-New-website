@@ -154,7 +154,7 @@ export default function EventsCelebrationsPage() {
             <Reveal className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
               <div>
                 <span className="label-caps text-gold">Gallery</span>
-                <h2 className="mt-3 text-h2 font-bold">
+                <h2 className="mt-3 text-h2 font-medium">
                   <Words variant="bloom">{gallery.title}</Words>
                 </h2>
               </div>

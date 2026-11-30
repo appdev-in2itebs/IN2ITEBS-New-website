@@ -86,7 +86,7 @@ export default function ServicesIndexPage() {
                 <div className="flex items-start gap-4">
                   <ServiceIconTile icon={group.icon} />
                   <div>
-                    <h2 className="heading-plain text-h3 font-bold text-foreground">
+                    <h2 className="heading-plain text-h3 font-medium text-foreground">
                       <Link href={group.href} className="hover:text-action">
                         {group.name}
                       </Link>

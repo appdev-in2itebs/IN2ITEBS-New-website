@@ -76,9 +76,7 @@ export default async function JobPage({ params }: Props) {
         <div aria-hidden className="pointer-events-none absolute inset-0 hero-ambient" />
         <Container className="relative">
           <Breadcrumb items={jobTrail(o.title)} />
-          <h1 className="mt-6 max-w-4xl text-[clamp(2.2rem,4.6vw,3.8rem)] font-bold leading-[1.02] tracking-[-0.04em]">
-            {o.title}
-          </h1>
+          <h1 className="mt-6 max-w-4xl text-h1 font-medium">{o.title}</h1>
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[0.98rem] text-foreground-muted">
             {facts.slice(0, 4).map(({ icon: Icon, label, value }) => (
               <li key={label} className="inline-flex items-center gap-2">
@@ -211,7 +209,7 @@ export default async function JobPage({ params }: Props) {
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <span className="label-caps text-gold">Apply</span>
-              <h2 className="mt-4 text-h2 font-bold">Apply for this job</h2>
+              <h2 className="mt-4 text-h2 font-medium">Apply for this job</h2>
               <p className="mt-4 leading-relaxed text-foreground-muted">
                 {kekaApply ? (
                   <>
@@ -229,7 +227,7 @@ export default async function JobPage({ params }: Props) {
             <div className="lg:col-span-8">
               {kekaApply ? (
                 <div className="rounded-feature border border-border-subtle bg-surface p-7 shadow-glass">
-                  <h3 className="text-lg font-semibold text-foreground">Apply on our Keka careers page</h3>
+                  <h3 className="text-lg font-medium text-foreground">Apply on our Keka careers page</h3>
                   <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-foreground-muted">
                     <li>Select the button below. Keka&apos;s application form for this role opens in a new tab.</li>
                     <li>Fill in your details and upload your CV (PDF or Word).</li>
@@ -278,9 +276,7 @@ async function ClosedJob({ opening }: { opening: OpeningRow }) {
         <div aria-hidden className="pointer-events-none absolute inset-0 hero-ambient" />
         <Container className="relative">
           <Breadcrumb items={jobTrail(opening.title)} />
-          <h1 className="mt-6 max-w-4xl text-[clamp(2.2rem,4.6vw,3.8rem)] font-bold leading-[1.02] tracking-[-0.04em]">
-            {opening.title}
-          </h1>
+          <h1 className="mt-6 max-w-4xl text-h1 font-medium">{opening.title}</h1>
           <p className="mt-4 inline-flex items-center gap-2 text-[0.98rem] text-foreground-muted">
             <MapPin size={17} aria-hidden className="text-gold" />
             {opening.location}
@@ -305,7 +301,7 @@ async function ClosedJob({ opening }: { opening: OpeningRow }) {
       {others.length ? (
         <section className="bg-surface-subtle py-16">
           <Container>
-            <h2 className="text-h3 font-bold">Open now</h2>
+            <h2 className="text-h3 font-medium">Open now</h2>
             <ul className="mt-6 grid gap-4 md:grid-cols-2">
               {others.map((r) => (
                 <li key={r.id}>
@@ -338,7 +334,7 @@ const jobTrail = (title: string) => [
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="text-h3 font-bold text-foreground">{title}</h2>
+      <h2 className="text-h3 font-medium text-foreground">{title}</h2>
       <div className="mt-4 space-y-4 text-foreground-muted">{children}</div>
     </section>
   );

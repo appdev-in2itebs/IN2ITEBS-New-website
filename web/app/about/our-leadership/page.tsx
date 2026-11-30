@@ -58,7 +58,7 @@ export default async function OurLeadershipPage() {
               ) : null}
               <div className="relative flex flex-col gap-3">
                 <div>
-                  <h3 className="text-[clamp(1.6rem,2.4vw,2.2rem)] font-bold leading-tight tracking-[-0.03em]">
+                  <h3 className="text-[clamp(1.6rem,2.4vw,2.2rem)] font-medium leading-tight tracking-[-0.01em]">
                     {rudra.name}
                   </h3>
                   <span className="label-caps text-gold-on-brand">{rudra.title}</span>

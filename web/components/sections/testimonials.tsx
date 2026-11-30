@@ -137,7 +137,7 @@ export function Testimonials({ testimonials = shippedTestimonials }: { testimoni
               id="testimonials-title"
               /* `heading-plain` is required by the `type` variant: the clip only bites if a single
                  element paints the glyphs, and that element is the span, not this h2. */
-              className="heading-plain mx-auto mt-5 max-w-[18ch] text-[clamp(2.4rem,4.4vw,4rem)] font-semibold leading-[0.98] tracking-[-0.05em]"
+              className="heading-plain mx-auto mt-5 max-w-[18ch] text-band font-medium"
             >
               <Words variant="type">What people say.</Words>
             </h2>

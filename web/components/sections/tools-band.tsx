@@ -47,7 +47,7 @@ export function ToolsBand({
       <Container>
         <Reveal className="max-w-measure">
           <span className="label-caps text-gold">{eyebrow}</span>
-          <h2 id="tools-band-heading" className="mt-4 font-display text-h2 font-bold text-foreground">
+          <h2 id="tools-band-heading" className="mt-4 font-display text-h2 font-medium text-foreground">
             {heading}
           </h2>
           <p className="mt-4 text-foreground-muted">

@@ -117,7 +117,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
                     </Link>
                   </p>
                 ) : block.type === "heading" ? (
-                  <h2 key={index} className="heading-plain mt-4 text-h3 font-semibold text-foreground first:mt-0">
+                  <h2 key={index} className="heading-plain mt-4 text-h3 font-medium text-foreground first:mt-0">
                     {block.text}
                   </h2>
                 ) : block.type === "listItem" ? (

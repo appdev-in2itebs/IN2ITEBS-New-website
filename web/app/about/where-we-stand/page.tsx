@@ -280,7 +280,7 @@ export default function WhereWeStandPage() {
               <span className="label-caps text-gold-on-brand">Upkeep</span>
               <h2
                 id="upkeep-heading"
-                className="heading-plain mt-6 font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.035em]"
+                className="heading-plain mt-6 font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-medium leading-[1.08] tracking-[-0.01em]"
               >
                 This page has an expiry date.
               </h2>

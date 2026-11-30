@@ -341,7 +341,7 @@ export function Header() {
         className="fixed inset-0 m-0 h-dvh max-h-dvh w-screen max-w-none overflow-y-auto bg-canvas p-5 text-foreground backdrop:bg-brand/60"
       >
         <div className="mb-5 flex items-center justify-between border-b border-border-subtle pb-4">
-          <h2 id="mobile-menu-title" className="heading-plain text-xl font-semibold">
+          <h2 id="mobile-menu-title" className="heading-plain text-xl font-medium">
             Explore In2IT EBS
           </h2>
           <button
