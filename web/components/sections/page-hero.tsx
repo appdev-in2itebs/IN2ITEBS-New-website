@@ -7,6 +7,7 @@ import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { heroOverride, overrideMedia } from "./hero-override";
 import type { ReactNode } from "react";
+import { Breadcrumb, type Crumb } from "@/components/ui/breadcrumb";
 
 /** Inner-page hero: eyebrow + large display headline (with accent word) + subhead + CTA.
  *  Optional `media` renders a right-hand visual panel (e.g. <HeroMotif/> or a photo). */
@@ -20,7 +21,10 @@ export async function PageHero({
   animate = false,
   frame: pageFrame = true,
   route,
+  path,
 }: {
+  /** The breadcrumb after "Home", e.g. [{ label: "About" }]. */
+  path?: Crumb[];
   eyebrow?: string;
   headline: string;
   accentWord?: string;
@@ -50,6 +54,7 @@ export async function PageHero({
       <Container className="relative w-full">
         <div className={cn(media && "grid items-center gap-10 lg:grid-cols-2 lg:gap-16")}>
           <Reveal className="flex max-w-4xl flex-col gap-6">
+            {path?.length ? <Breadcrumb items={path} /> : null}
             {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
             <h1 className="text-display font-display font-bold">
               {animate ? <Words variant="rise">{headline}</Words> : headline}{" "}

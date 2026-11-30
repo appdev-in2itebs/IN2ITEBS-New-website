@@ -6,6 +6,7 @@ import { z } from "zod";
 import { supabaseAdmin } from "@/lib/supabase";
 import { audit, requireAdmin } from "@/lib/admin/session";
 import { isUuid } from "@/lib/admin/query";
+import { runKekaSync } from "@/lib/keka/sync";
 
 const text = (max: number) => z.string().trim().max(max).optional().default("");
 
@@ -101,4 +102,13 @@ export async function bulkOpenings(form: FormData) {
   }
   refresh();
   redirect(`/admin/openings/?saved=${ids.length}`);
+}
+
+/** "Sync now": pull Keka Hire jobs straight away instead of waiting for the 15-minute run. */
+export async function syncKekaNow() {
+  const admin = await requireAdmin("openings");
+  const result = await runKekaSync({ db: supabaseAdmin(), trigger: "admin" });
+  await audit(admin, "sync", "keka", undefined, { ok: result.ok, listed: result.listed, closed: result.closed });
+  refresh();
+  redirect(`/admin/openings/?synced=${result.ok ? "1" : "0"}`);
 }

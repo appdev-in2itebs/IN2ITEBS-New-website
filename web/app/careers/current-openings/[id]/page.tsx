@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Briefcase, Building2, CalendarDays, Clock, MapPin } from "lucide-react";
+import { Briefcase, Building2, CalendarDays, Clock, MapPin } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { ApplyForm } from "@/components/forms/apply-form";
+import { applyOnKeka } from "@/lib/keka/apply";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ShareJob } from "@/components/sections/share-job";
-import { getOpening, type OpeningRow } from "@/lib/cms/store";
+import { closedRecently, getOpeningAnyStatus, getOpenOpenings, type OpeningRow } from "@/lib/cms/store";
 import { daysSince, lines, paragraphs, places, postedLabel, skillList } from "@/lib/careers";
 import { SITE_URL } from "@/lib/utils";
 
@@ -18,7 +20,14 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
-  const o = await getOpening(id);
+  const found = await getOpeningAnyStatus(id);
+  if (found && found.status !== "open" && closedRecently(found))
+    return pageMetadata(`/careers/current-openings/${id}/`, {
+      title: `${found.title} (closed) · Careers`,
+      description: `This role at In2IT EBS has closed. See the current openings.`,
+      robots: { index: false, follow: true },
+    });
+  const o = found?.status === "open" ? found : null;
   return pageMetadata(`/careers/current-openings/${id}/`, {
     title: o ? `${o.title} · Careers` : "Job opening",
     description: o
@@ -38,12 +47,19 @@ export async function generateMetadata({ params }: Props) {
  */
 export default async function JobPage({ params }: Props) {
   const { id } = await params;
-  const o = await getOpening(id);
+  const found = await getOpeningAnyStatus(id);
+  // A role closed recently (it has a closing date, e.g. synced from Keka) keeps its address and says
+  // so; anything else that is not open is gone, as before.
+  if (found && found.status !== "open" && closedRecently(found)) return <ClosedJob opening={found} />;
+  const o = found?.status === "open" ? found : null;
   if (!o) notFound();
   const days = daysSince(o.posted_at);
   const responsibilities = lines(o.responsibilities);
   const qualifications = lines(o.requirements);
   const skills = skillList(o.skills);
+  // A role from Keka: the candidate applies on Keka's own form, so the CV goes straight to HR in Keka.
+  const kekaApply = applyOnKeka(o);
+  const applyHref = kekaApply ?? "#apply";
   const facts = [
     { icon: MapPin, label: "Location", value: o.location },
     { icon: Briefcase, label: "Experience", value: o.experience },
@@ -59,12 +75,7 @@ export default async function JobPage({ params }: Props) {
       <section className="relative isolate overflow-hidden bg-canvas pb-16 pt-36 md:pt-44">
         <div aria-hidden className="pointer-events-none absolute inset-0 hero-ambient" />
         <Container className="relative">
-          <Link
-            href="/careers/current-openings/"
-            className="inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-foreground-muted transition-colors hover:text-action"
-          >
-            <ArrowLeft size={16} aria-hidden /> All current openings
-          </Link>
+          <Breadcrumb items={jobTrail(o.title)} />
           <h1 className="mt-6 max-w-4xl text-[clamp(2.2rem,4.6vw,3.8rem)] font-bold leading-[1.02] tracking-[-0.04em]">
             {o.title}
           </h1>
@@ -79,7 +90,7 @@ export default async function JobPage({ params }: Props) {
           </ul>
           <p className="mt-3 text-sm text-foreground-muted">{postedLabel(days)}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button href="#apply" variant="primary" withArrow>
+            <Button href={applyHref} external={Boolean(kekaApply)} variant="primary" withArrow>
               Apply for this job
             </Button>
             <ShareJob
@@ -136,7 +147,22 @@ export default async function JobPage({ params }: Props) {
                   </ul>
                 </Block>
               ) : null}
-              {!o.overview && !o.description && !responsibilities.length && !qualifications.length ? (
+              {o.keka_url && !o.description ? (
+                <Block title="Full job description">
+                  <p className="leading-relaxed">The complete description for this role is on our Keka careers page.</p>
+                  <p className="mt-3">
+                    <a
+                      href={o.keka_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-action underline-offset-4 hover:underline"
+                    >
+                      Read the full job description ↗
+                    </a>
+                  </p>
+                </Block>
+              ) : null}
+              {!o.keka_url && !o.overview && !o.description && !responsibilities.length && !qualifications.length ? (
                 <p className="leading-relaxed text-foreground-muted">
                   Tell us about yourself and attach your CV. Our HR team reads every application and will contact you if
                   your profile fits the role.
@@ -159,7 +185,13 @@ export default async function JobPage({ params }: Props) {
                     </div>
                   ))}
                 </dl>
-                <Button href="#apply" variant="primary" withArrow className="mt-6 w-full">
+                <Button
+                  href={applyHref}
+                  external={Boolean(kekaApply)}
+                  variant="primary"
+                  withArrow
+                  className="mt-6 w-full"
+                >
                   Apply for this job
                 </Button>
                 <Link
@@ -181,12 +213,47 @@ export default async function JobPage({ params }: Props) {
               <span className="label-caps text-gold">Apply</span>
               <h2 className="mt-4 text-h2 font-bold">Apply for this job</h2>
               <p className="mt-4 leading-relaxed text-foreground-muted">
-                Send your details and CV for <strong className="text-foreground">{o.title}</strong>. Our HR team reads
-                every application and will contact you if your profile fits.
+                {kekaApply ? (
+                  <>
+                    Applications for <strong className="text-foreground">{o.title}</strong> go straight to our HR team
+                    in Keka, our recruitment system.
+                  </>
+                ) : (
+                  <>
+                    Send your details and CV for <strong className="text-foreground">{o.title}</strong>. Our HR team
+                    reads every application and will contact you if your profile fits.
+                  </>
+                )}
               </p>
             </div>
             <div className="lg:col-span-8">
-              <ApplyForm openingId={o.id} title={o.title} />
+              {kekaApply ? (
+                <div className="rounded-feature border border-border-subtle bg-surface p-7 shadow-glass">
+                  <h3 className="text-lg font-semibold text-foreground">Apply on our Keka careers page</h3>
+                  <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-foreground-muted">
+                    <li>Select the button below. Keka&apos;s application form for this role opens in a new tab.</li>
+                    <li>Fill in your details and upload your CV (PDF or Word).</li>
+                    <li>
+                      Submit. Your application reaches our HR team in Keka, and they will contact you if your profile
+                      fits.
+                    </li>
+                  </ol>
+                  <div className="mt-6">
+                    <Button href={kekaApply} external variant="primary" withArrow>
+                      Apply on Keka
+                    </Button>
+                  </div>
+                  <p className="mt-4 text-sm text-foreground-muted">
+                    Keka is the recruitment system our HR team uses. Your details are handled under our{" "}
+                    <Link href="/legal/privacy-notice/" className="font-semibold text-action hover:underline">
+                      privacy notice
+                    </Link>
+                    .
+                  </p>
+                </div>
+              ) : (
+                <ApplyForm openingId={o.id} title={o.title} />
+              )}
             </div>
           </div>
         </Container>
@@ -194,6 +261,79 @@ export default async function JobPage({ params }: Props) {
     </>
   );
 }
+
+/** A role that has closed: no apply form, no job-posting markup, and a way on to open roles. */
+async function ClosedJob({ opening }: { opening: OpeningRow }) {
+  const others = (await getOpenOpenings().catch(() => [])).slice(0, 4);
+  const closedOn = new Date(opening.closed_at ?? Date.now()).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  });
+  return (
+    <>
+      <BreadcrumbJsonLd path={`/careers/current-openings/${opening.id}/`} name={opening.title} />
+      <section className="relative isolate overflow-hidden bg-canvas pb-16 pt-36 md:pt-44">
+        <div aria-hidden className="pointer-events-none absolute inset-0 hero-ambient" />
+        <Container className="relative">
+          <Breadcrumb items={jobTrail(opening.title)} />
+          <h1 className="mt-6 max-w-4xl text-[clamp(2.2rem,4.6vw,3.8rem)] font-bold leading-[1.02] tracking-[-0.04em]">
+            {opening.title}
+          </h1>
+          <p className="mt-4 inline-flex items-center gap-2 text-[0.98rem] text-foreground-muted">
+            <MapPin size={17} aria-hidden className="text-gold" />
+            {opening.location}
+          </p>
+          <div
+            role="status"
+            className="mt-8 max-w-2xl rounded-feature border border-border-subtle bg-surface p-6 shadow-glass"
+          >
+            <p className="text-lg font-semibold text-foreground">This role closed on {closedOn}.</p>
+            <p className="mt-2 leading-relaxed text-foreground-muted">
+              It is no longer taking applications. Have a look at our current openings, or ask the assistant to find a
+              role that fits your experience.
+            </p>
+            <div className="mt-5">
+              <Button href="/careers/current-openings/" variant="primary" withArrow>
+                See current openings
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </section>
+      {others.length ? (
+        <section className="bg-surface-subtle py-16">
+          <Container>
+            <h2 className="text-h3 font-bold">Open now</h2>
+            <ul className="mt-6 grid gap-4 md:grid-cols-2">
+              {others.map((r) => (
+                <li key={r.id}>
+                  <Link
+                    href={`/careers/current-openings/${r.id}/`}
+                    className="block rounded-feature border border-border-subtle bg-surface p-5 transition-colors hover:border-action"
+                  >
+                    <span className="block font-semibold text-foreground">{r.title}</span>
+                    <span className="mt-1 block text-sm text-foreground-muted">
+                      {[r.location, r.experience, r.employment_type].filter(Boolean).join(" · ")}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      ) : null}
+    </>
+  );
+}
+
+/** Home › Careers › Current openings › <role> (on phones: Home › Current openings). */
+const jobTrail = (title: string) => [
+  { label: "Careers", href: "/careers/" },
+  { label: "Current openings", href: "/careers/current-openings/" },
+  { label: title },
+];
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (

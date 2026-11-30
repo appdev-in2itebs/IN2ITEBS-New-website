@@ -54,6 +54,7 @@ export default async function AboutPage() {
     <>
       <BreadcrumbJsonLd path="/about/" />
       <PageHero
+        path={[{ label: "About" }]}
         route="/about/"
         eyebrow="Who we are"
         headline="Three pillars."

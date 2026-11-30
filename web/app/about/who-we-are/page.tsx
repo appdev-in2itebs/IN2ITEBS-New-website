@@ -56,7 +56,7 @@ export default function WhoWeArePage() {
         eyebrow="About"
         heading="More about us."
         items={[
-          { label: "Our Leadership", href: "/about/our-leadership/" },
+          { label: "Our leadership", href: "/about/our-leadership/" },
           { label: "Credentials", href: "/about/credentials/" },
           { label: "Client work", href: "/case-studies/" },
           { label: "Blogs & Articles", href: "/insights/" },

@@ -38,6 +38,7 @@ export default function CareersPage() {
     <>
       <BreadcrumbJsonLd path="/careers/" />
       <PageHero
+        path={[{ label: "Careers" }]}
         route="/careers/"
         eyebrow="Careers"
         headline="Build a career with endless"

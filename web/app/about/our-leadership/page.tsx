@@ -26,7 +26,7 @@ export default async function OurLeadershipPage() {
       <BreadcrumbJsonLd path="/about/our-leadership/" name="Our Leadership" />
       <V2Hero
         route="/about/our-leadership/"
-        path={[{ label: "About", href: "/about/" }, { label: "Our Leadership" }]}
+        path={[{ label: "About", href: "/about/" }, { label: "Our leadership" }]}
         title="Our Leadership"
         lead="Meet Our Leaders"
         media={heroPicture(

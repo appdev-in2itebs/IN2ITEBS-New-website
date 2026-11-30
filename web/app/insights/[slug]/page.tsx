@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import Link from "next/link";
 import { PackageScope } from "@/components/sections/package-scope";
 import { notFound } from "next/navigation";
@@ -61,6 +62,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
       <section className="bg-surface-subtle pt-36 pb-16 md:pt-44 md:pb-20">
         <Container>
           <Reveal className="mx-auto flex max-w-3xl flex-col gap-6">
+            <Breadcrumb items={[{ label: "Insights", href: "/insights/" }, { label: article.title }]} />
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Eyebrow>{article.category}</Eyebrow>
               {article.date ? (

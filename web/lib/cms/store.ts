@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { supabaseAdmin, supabaseConfigured } from "@/lib/supabase";
 import { defaultSettings, readSetting, type SettingKey, type Settings } from "./settings";
 import type { Faq, Opening } from "@/lib/chatbot/engine";
+import { kekaSamplesOn, sampleClosedKekaOpening, sampleClosedList, sampleKekaOpenings } from "@/lib/keka/sample";
 
 /**
  * Server-only reads and writes for the public site: settings, FAQs, openings, chat turns, leads and
@@ -56,30 +57,83 @@ export type OpeningRow = Opening & {
   responsibilities: string;
   skills: string;
   posted_at: string;
+  /** "admin" (typed in /admin) or "keka" (synced from Keka Hire). Absent before migration 0007. */
+  source?: string;
+  status?: string;
+  closed_at?: string | null;
+  /** The job on Keka's careers site; in the no-key mode its full description is only there. */
+  keka_url?: string | null;
 };
 
-const OPENING_COLUMNS =
-  "id, title, location, employment_type, description, requirements, department, overview, experience, responsibilities, skills, posted_at";
+/** A role that closed recently: its page says so, and the assistant can tell candidates. */
+export type ClosedOpening = { id: string; title: string; location: string; closed_at: string };
 
 export async function getOpenOpenings(): Promise<OpeningRow[]> {
-  if (!supabaseConfigured()) return [];
+  const samples = kekaSamplesOn() ? sampleKekaOpenings() : [];
+  if (!supabaseConfigured()) return samples;
+  // "*" so the Keka columns (source) come through once migration 0007 has run, without breaking the
+  // read on a database that does not have them yet.
   const { data } = await supabaseAdmin()
     .from("job_openings")
-    .select(OPENING_COLUMNS)
+    .select("*")
     .eq("status", "open")
     .order("sort_order")
     .order("created_at", { ascending: false });
-  return data ?? [];
+  return [...samples, ...((data as OpeningRow[] | null) ?? [])];
 }
 
 export async function getOpening(id: string): Promise<OpeningRow | null> {
+  const row = await getOpeningAnyStatus(id);
+  return row && row.status === "open" ? row : null;
+}
+
+/**
+ * One opening whether open or closed. "*" rather than a column list, so the read works the same on a
+ * database with or without the Keka columns (source, closed_at) from migration 0007.
+ */
+export async function getOpeningAnyStatus(id: string): Promise<OpeningRow | null> {
+  if (kekaSamplesOn()) {
+    const sample = [...sampleKekaOpenings(), sampleClosedKekaOpening()].find((o) => o.id === id);
+    if (sample) return sample;
+  }
   if (!supabaseConfigured() || !/^[0-9a-f-]{36}$/i.test(id)) return null;
-  const { data } = await supabaseAdmin()
+  const { data } = await supabaseAdmin().from("job_openings").select("*").eq("id", id).maybeSingle();
+  return (data as OpeningRow | null) ?? null;
+}
+
+/** True while a closed role should still show "This role closed on …" instead of disappearing. */
+export function closedRecently(
+  o: Pick<OpeningRow, "status" | "closed_at">,
+  days = closedRetentionDays(),
+  now = Date.now(),
+) {
+  if (o.status !== "closed" || !o.closed_at) return false;
+  const t = Date.parse(o.closed_at);
+  return Number.isFinite(t) && now - t <= days * 86_400_000;
+}
+
+export function closedRetentionDays(env: Record<string, string | undefined> = process.env) {
+  const days = Number(env.KEKA_CLOSED_RETENTION_DAYS ?? 60);
+  return Number.isFinite(days) && days >= 0 && days <= 365 ? Math.round(days) : 60;
+}
+
+/**
+ * Roles closed in the last N days that have a closing date (Keka roles; /admin roles closed before
+ * the integration have none). Empty when the database has no closed_at column yet.
+ */
+export async function getRecentlyClosedOpenings(days = closedRetentionDays()): Promise<ClosedOpening[]> {
+  const samples = kekaSamplesOn() ? sampleClosedList() : [];
+  if (!supabaseConfigured()) return samples;
+  const since = new Date(Date.now() - days * 86_400_000).toISOString();
+  const { data, error } = await supabaseAdmin()
     .from("job_openings")
-    .select(`${OPENING_COLUMNS}, status`)
-    .eq("id", id)
-    .maybeSingle();
-  return data && data.status === "open" ? data : null;
+    .select("id, title, location, closed_at")
+    .eq("status", "closed")
+    .gte("closed_at", since)
+    .order("closed_at", { ascending: false })
+    .limit(30);
+  if (error || !data) return samples;
+  return [...samples, ...(data as ClosedOpening[])];
 }
 
 /** Store one visitor message and the assistant's reply; starts the conversation on the first turn. */

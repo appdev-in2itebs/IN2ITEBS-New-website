@@ -66,6 +66,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         components/sections/legacy-industry-page.tsx.
       */}
       <PageHero
+        path={[{ label: "Industries", href: "/industries/" }, { label: ind.name }]}
         route={`/industries/${ind.slug}/`}
         eyebrow="Industries"
         headline={ind.headline}

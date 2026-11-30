@@ -111,7 +111,7 @@ export default async function CurrentOpeningsPage() {
       <BreadcrumbJsonLd path="/careers/current-openings/" name="Current Openings" />
       <V2Hero
         route="/careers/current-openings/"
-        path={[{ label: "Career", href: "/careers/" }, { label: "Current Openings" }]}
+        path={[{ label: "Careers", href: "/careers/" }, { label: "Current openings" }]}
         title="Build a career with endless opportunities"
         lead="Are you prepared to excel in a welcoming, diverse, and open environment where you can continuously learn, develop, and make a lasting impact?"
         media={heroPicture(
@@ -125,7 +125,7 @@ export default async function CurrentOpeningsPage() {
       <V2StickyNav
         anchors={[
           { id: "overview", label: "Join Our Team" },
-          { id: "openings", label: "Current Openings" },
+          { id: "openings", label: "Current openings" },
           { id: "related", label: "Career" },
           { id: "talk", label: "Talk to us" },
         ]}
@@ -145,8 +145,8 @@ export default async function CurrentOpeningsPage() {
         eyebrow="Career"
         heading="Life at In2IT EBS."
         items={[
-          { label: "Our Culture", href: "/careers/our-culture/" },
-          { label: "Events & Celebrations", href: "/careers/events-celebrations/" },
+          { label: "Our culture", href: "/careers/our-culture/" },
+          { label: "Events and celebrations", href: "/careers/events-celebrations/" },
           { label: "Careers at In2IT EBS", href: "/careers/" },
         ]}
       />

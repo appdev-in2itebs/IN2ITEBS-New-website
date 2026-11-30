@@ -48,6 +48,7 @@ export default async function ContactPage() {
     <>
       <BreadcrumbJsonLd path="/contact/" />
       <PageHero
+        path={[{ label: "Contact" }]}
         route="/contact/"
         eyebrow="Contact"
         headline="Let's talk about your"

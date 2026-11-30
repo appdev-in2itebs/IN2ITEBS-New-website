@@ -77,6 +77,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     <>
       <BreadcrumbJsonLd path={`/case-studies/${study.slug}/`} name={study.client} />
       <PageHero
+        path={[{ label: "Client work", href: "/case-studies/" }, { label: study.client }]}
         route={`/case-studies/${study.slug}/`}
         eyebrow={study.industry}
         headline={study.client}

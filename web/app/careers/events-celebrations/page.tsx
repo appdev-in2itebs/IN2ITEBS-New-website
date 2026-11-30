@@ -119,7 +119,7 @@ export default function EventsCelebrationsPage() {
       <BreadcrumbJsonLd path="/careers/events-celebrations/" name="Events & Celebrations" />
       <V2Hero
         route="/careers/events-celebrations/"
-        path={[{ label: "Career", href: "/careers/" }, { label: "Events & Celebrations" }]}
+        path={[{ label: "Careers", href: "/careers/" }, { label: "Events and celebrations" }]}
         title="Events & Celebrations"
         lead="Our offices reflect our brand that we live every day. Our employees are provided with a relaxing and creative workspace to help them get the job done!"
         media={heroPicture(
@@ -184,8 +184,8 @@ export default function EventsCelebrationsPage() {
         eyebrow="Career"
         heading="Life at In2IT EBS."
         items={[
-          { label: "Our Culture", href: "/careers/our-culture/" },
-          { label: "Current Openings", href: "/careers/current-openings/" },
+          { label: "Our culture", href: "/careers/our-culture/" },
+          { label: "Current openings", href: "/careers/current-openings/" },
           { label: "Careers at In2IT EBS", href: "/careers/" },
         ]}
       />

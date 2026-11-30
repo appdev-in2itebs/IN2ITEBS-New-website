@@ -3,11 +3,12 @@ import { site } from "@/content/site";
 import { tokens, type Faq, type SiteEntry } from "@/lib/chatbot/engine";
 import { ASSISTANT_LANGUAGES, type Settings } from "@/lib/cms/settings";
 import type { Cms } from "@/lib/cms/content";
-import type { OpeningRow } from "@/lib/cms/store";
+import type { ClosedOpening, OpeningRow } from "@/lib/cms/store";
 import { leaderUrl } from "@/lib/chatbot/site-index";
 import { publicCaseStudies } from "@/content/case-studies";
 import { clients } from "@/content/clients";
 import { clientIdentityApproved, clientTestimonialsApproved } from "@/content/compliance";
+import { applyOnKeka } from "@/lib/keka/apply";
 
 /**
  * What the assistant knows and how it behaves: the system prompt, built on every turn from the
@@ -52,6 +53,8 @@ export function systemPrompt(input: {
   cms: Cms;
   faqs: Faq[];
   openings: OpeningRow[];
+  /** Roles closed recently: the assistant says they have closed and never takes applications for them. */
+  closedOpenings?: ClosedOpening[];
   language: string;
   state: AgentState;
   pageUrl?: string;
@@ -139,11 +142,21 @@ export function systemPrompt(input: {
     .slice(0, 30)
     .map((f) => `Q: ${f.question}\nA: ${f.answer}${f.link_url ? ` [${f.link_url}]` : ""}`)
     .join("\n");
+  const closed = input.closedOpenings ?? [];
+  const closedRoles = closed.length
+    ? [
+        "",
+        "",
+        "# Recently closed roles (no longer taking applications)",
+        ...closed.map((c) => `- ${c.title} · ${c.location} · closed on ${closedDate(c.closed_at)}`),
+        `If a candidate asks about one of these, say plainly that it closed on that date and is not taking applications, then suggest the closest open role above, or sending their CV to ${settings.contact.hrEmail} for future roles. Never start an application for a closed role.`,
+      ].join("\n")
+    : "";
   const roles = openings.length
     ? openings
         .map(
           (o) =>
-            `- ${o.title} · ${o.location}${o.experience ? ` · ${o.experience}` : ""} · ${o.employment_type} · job post: /careers/current-openings/${o.id}/ (opening_id: ${o.id})`,
+            `- ${o.title} · ${o.location}${o.experience ? ` · ${o.experience}` : ""} · ${o.employment_type} · job post: /careers/current-openings/${o.id}/${applyOnKeka(o) ? ` · apply on Keka: ${applyOnKeka(o)}` : ""} (opening_id: ${o.id})`,
         )
         .join("\n")
     : "- No open roles right now. Invite candidates to email " + settings.contact.hrEmail + ".";
@@ -199,14 +212,14 @@ ${services}
 ${faqText || "(none)"}
 
 # Open roles
-${roles}
+${roles}${closedRoles}
 
 # How to help
 ${howToHelp}
 2. Everything the visitor tells you is noted automatically; the notes are below. Use them: never ask for something already noted.
 3. A business enquiry (they need a service, a quote, a demo or a call): act as a professional pre-sales consultant. First acknowledge the need and say in a sentence how In2IT EBS helps, then ask for the missing checklist items one at a time. Name, email and the need are required; others may be skipped. When nothing is left to ask (or they want to stop), summarise what you noted in two or three lines and ask them to confirm it should be sent to the team. Once they confirm, it is sent automatically: thank them and say a consultant will contact them.
    Checklist: ${a.leadQuestions.join(" · ")}
-4. A job seeker: act as a friendly recruiter. Help them choose the open role that fits their experience (list_job_openings, then get_job_details for that role). Ask for the missing checklist items one at a time, then ${a.screeningQuestions} short screening question(s) from the job description (or the core skills its title implies), one at a time. Then ask them to upload their CV with the button (call request_cv_upload). When the CV has arrived (or they cannot upload one), summarise in two lines and ask: shall I submit your application? Once they confirm, it is submitted automatically: tell them HR will review it. Never promise a job, an interview or a salary.
+4. A job seeker: act as a friendly recruiter. Help them choose the open role that fits their experience (list_job_openings, then get_job_details for that role). Ask for the missing checklist items one at a time, then ${a.screeningQuestions} short screening question(s) from the job description (or the core skills its title implies), one at a time. Then ask them to upload their CV with the button (call request_cv_upload). When the CV has arrived (or they cannot upload one), summarise in two lines and ask: shall I submit your application? Once they confirm, it is submitted automatically: tell them HR will review it. Never promise a job, an interview or a salary. If a role has an apply_on_keka link, applications for it go to HR in Keka: do not collect details or a CV in the chat, give the candidate that link (they upload their CV on Keka's form) and offer to help with anything else.
    Checklist: ${a.candidateQuestions.join(" · ")}
 5. If they want to talk to a person, treat it as point 3.
 ${progress(input)}
@@ -341,4 +354,16 @@ function nextStep(state: AgentState, settings: Settings): string {
     return "summarise what you noted in two or three lines and ask them to confirm it should be sent to the team.";
   }
   return "";
+}
+
+/** "20 Nov 2026" in India time, for telling a candidate when a role closed. */
+export function closedDate(iso: string): string {
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return "recently";
+  return new Date(t).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  });
 }

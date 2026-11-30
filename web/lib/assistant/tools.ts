@@ -1,5 +1,10 @@
 import { z } from "zod";
+import { after } from "next/server";
 import { supabaseAdmin, supabaseConfigured } from "@/lib/supabase";
+import { kekaEnabled } from "@/lib/keka/config";
+import { forwardApplicationById } from "@/lib/keka/forward";
+import { sendApplicationAlert } from "@/lib/mail/application-alert";
+import { applyOnKeka } from "@/lib/keka/apply";
 import type { Faq, SiteEntry } from "@/lib/chatbot/engine";
 import type { OpeningRow } from "@/lib/cms/store";
 import type { ToolSpec } from "./llm";
@@ -109,6 +114,7 @@ export async function runTool(
           location: o.location,
           type: o.employment_type,
           department: o.department,
+          ...(applyOnKeka(o) ? { apply_on_keka: applyOnKeka(o) } : {}),
         })),
       };
 
@@ -130,13 +136,32 @@ export async function runTool(
           qualifications: o.requirements.slice(0, 3000),
           key_skills: o.skills.slice(0, 1500),
           page: `/careers/current-openings/${o.id}/`,
+          // Jobs read from Keka's public careers feed carry no description: point to Keka's page.
+          ...(o.keka_url && !o.description ? { full_description: o.keka_url } : {}),
+          ...(applyOnKeka(o)
+            ? {
+                apply_on_keka: applyOnKeka(o),
+                how_to_apply:
+                  "Applications for this role go to HR in Keka. Do not collect details or a CV in the chat: give the candidate the apply_on_keka link, and tell them they upload their CV on that Keka form.",
+              }
+            : {}),
         },
       };
     }
 
     case "request_cv_upload": {
       st.purpose = "job";
-      const title = ctx.openings.find((o) => o.id === st.openingId)?.title;
+      const role = ctx.openings.find((o) => o.id === st.openingId);
+      const keka = role ? applyOnKeka(role) : null;
+      if (keka)
+        return {
+          result: {
+            shown: false,
+            apply_on_keka: keka,
+            note: "This role is applied for on Keka: give the link instead.",
+          },
+        };
+      const title = role?.title;
       return {
         result: {
           shown: true,
@@ -245,6 +270,9 @@ export async function submitApplication(
     !phoneOk(c.phone) && "a valid phone number",
   ].filter(Boolean);
   if (gaps.length || !o) return { ok: false, missing: gaps as string[] };
+  // Keka roles without the Keka API are applied for on Keka's form, so the CV reaches HR in Keka.
+  const keka = applyOnKeka(o);
+  if (keka) return { ok: false, missing: [], error: `apply_on_keka: ${keka}` };
   if (!supabaseConfigured()) return { ok: false, missing: [], error: "unavailable" };
   const linkedin = /^https?:\/\/([a-z0-9-]+\.)*linkedin\.com\//i.test(c.linkedin) ? c.linkedin : null;
   const fit = Number(args.fit_score);
@@ -272,14 +300,27 @@ export async function submitApplication(
     source: "chatbot",
     updated_at: new Date().toISOString(),
   };
+  // A role synced from Keka: the application is also sent to that job in Keka (after this reply).
+  const fromKeka = o.source === "keka" && kekaEnabled();
   const db = supabaseAdmin();
   if (st.applicationId) {
     const { error } = await db.from("job_applications").update(row).eq("id", st.applicationId);
     if (error) return { ok: false, missing: [], error: error.message };
   } else {
-    const { data, error } = await db.from("job_applications").insert(row).select("id").single();
+    const { data, error } = await db
+      .from("job_applications")
+      .insert({ ...row, ...(fromKeka ? { keka_sync_status: "pending" } : {}) })
+      .select("id")
+      .single();
     if (error || !data) return { ok: false, missing: [], error: error?.message ?? "not saved" };
     st.applicationId = data.id as string;
+    const id = data.id as string;
+    try {
+      if (fromKeka) after(() => forwardApplicationById(db, id));
+      after(() => sendApplicationAlert(db, id));
+    } catch {
+      // Outside a request (tests, scripts): the next sync sends it to Keka; no email.
+    }
     if (ctx.conversationId)
       await db
         .from("chat_conversations")

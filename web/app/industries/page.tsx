@@ -87,6 +87,7 @@ export default function IndustriesPage() {
     <>
       <BreadcrumbJsonLd path="/industries/" />
       <PageHero
+        path={[{ label: "Industries" }]}
         route="/industries/"
         eyebrow="Industries"
         headline="150+ global enterprises. Across regulated, complex"

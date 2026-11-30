@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Breadcrumb, type Crumb } from "@/components/ui/breadcrumb";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Container } from "@/components/ui/container";
@@ -22,7 +23,7 @@ export { V2Card, V2Bento, type BentoItem } from "./v2-cards";
  * one site with the landing page. No boxes, grids or shapes behind anything: colour only.
  */
 
-export type Crumb = { label: string; href?: string };
+export type { Crumb } from "@/components/ui/breadcrumb";
 
 export async function V2Hero({
   path,
@@ -65,31 +66,7 @@ export async function V2Hero({
       <Container className="relative">
         <div className={cn("grid items-center gap-12 pb-20 lg:gap-10 lg:pb-28", media && "lg:grid-cols-12")}>
           <Reveal className={cn("flex flex-col gap-7", media ? "lg:col-span-6" : "max-w-4xl")}>
-            {path.length ? (
-              <nav
-                aria-label="Breadcrumb"
-                className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-foreground-muted"
-              >
-                {path.map((crumb, index) => {
-                  const last = index === path.length - 1;
-                  return (
-                    <span key={`${crumb.label}-${index}`} className="inline-flex items-center gap-2">
-                      {index > 0 ? <span aria-hidden>/</span> : null}
-                      {crumb.href && !last ? (
-                        <Link
-                          href={crumb.href}
-                          className="inline-flex min-h-6 items-center transition-colors hover:text-action"
-                        >
-                          {crumb.label}
-                        </Link>
-                      ) : (
-                        <span className={cn(last && "text-gold")}>{crumb.label}</span>
-                      )}
-                    </span>
-                  );
-                })}
-              </nav>
-            ) : null}
+            {path.length ? <Breadcrumb items={path} /> : null}
             <h1 className="text-[clamp(2.6rem,5.6vw,5rem)] font-bold leading-[0.98] tracking-[-0.045em]">
               <Words variant="rise">{title}</Words>
             </h1>

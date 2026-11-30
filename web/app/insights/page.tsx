@@ -24,6 +24,7 @@ export default async function InsightsPage() {
     <>
       <BreadcrumbJsonLd path="/insights/" />
       <PageHero
+        path={[{ label: "Insights" }]}
         route="/insights/"
         eyebrow="Insights"
         headline="Perspectives on enterprise"

@@ -16,6 +16,7 @@ export default function DisclaimerPage() {
     <>
       <BreadcrumbJsonLd path="/legal/disclaimer/" />
       <PageHero
+        path={[{ label: "Disclaimer" }]}
         route="/legal/disclaimer/"
         eyebrow="Legal"
         headline="Website"

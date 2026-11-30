@@ -32,7 +32,7 @@ export default function OurCulturePage() {
       <BreadcrumbJsonLd path="/careers/our-culture/" name="Our Culture" />
       <V2Hero
         route="/careers/our-culture/"
-        path={[{ label: "Career", href: "/careers/" }, { label: "Our Culture" }]}
+        path={[{ label: "Careers", href: "/careers/" }, { label: "Our culture" }]}
         title="Our Culture"
         lead="At In2IT EBS, our performance-oriented culture and responsible approach are the foundations of our success. We strive to maintain a fun and positive work environment, encouraging our employees to enjoy themselves at work and think outside the box."
         media={heroPicture(
@@ -75,8 +75,8 @@ export default function OurCulturePage() {
         eyebrow="Career"
         heading="Join our team."
         items={[
-          { label: "Events & Celebrations", href: "/careers/events-celebrations/" },
-          { label: "Current Openings", href: "/careers/current-openings/" },
+          { label: "Events and celebrations", href: "/careers/events-celebrations/" },
+          { label: "Current openings", href: "/careers/current-openings/" },
           { label: "Careers at In2IT EBS", href: "/careers/" },
         ]}
       />

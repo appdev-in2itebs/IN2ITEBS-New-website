@@ -4,6 +4,23 @@ import { requireAdmin } from "@/lib/admin/session";
 import { APPLICATION_STATUSES } from "@/lib/admin/permissions";
 import { PAGE_SIZE, isUuid, listUrl, pageOf, searchTerm } from "@/lib/admin/query";
 import { Badge, Notice, PageTitle, Pager, Table, input, secondaryBtn, td, when } from "@/components/admin/ui";
+import { kekaEnabled } from "@/lib/keka/config";
+
+type Row = {
+  id: string;
+  created_at: string;
+  name: string;
+  email: string;
+  role_applied: string;
+  location: string | null;
+  notice_period: string | null;
+  status: string;
+  source: string | null;
+  keka_sync_status?: string | null;
+  keka_error?: string | null;
+};
+
+const KEKA_LABEL: Record<string, string> = { sent: "Sent to Keka", pending: "Pending", failed: "Failed" };
 
 type Search = { q?: string; status?: string; opening?: string; page?: string; deleted?: string };
 
@@ -15,10 +32,14 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
   const status = APPLICATION_STATUSES.includes(sp.status as never) ? sp.status : undefined;
   const opening = sp.opening && isUuid(sp.opening) ? sp.opening : undefined;
   const db = supabaseAdmin();
+  // The Keka columns exist only once migration 0007 has run, which switching Keka on requires.
+  const keka = kekaEnabled();
 
   let query = db
     .from("job_applications")
-    .select("id, created_at, name, email, phone, role_applied, location, notice_period, status, source")
+    .select(
+      `id, created_at, name, email, phone, role_applied, location, notice_period, status, source${keka ? ", keka_sync_status, keka_error" : ""}`,
+    )
     .order("created_at", { ascending: false })
     .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   if (status) query = query.eq("status", status);
@@ -28,7 +49,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
     query,
     db.from("job_openings").select("id, title, status").order("sort_order"),
   ]);
-  const rows = (data ?? []).slice(0, PAGE_SIZE);
+  const rows = ((data ?? []) as unknown as Row[]).slice(0, PAGE_SIZE);
 
   return (
     <>
@@ -61,7 +82,10 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
         </button>
       </form>
       {error ? <p className="mb-4 text-sm">Could not load applications: {error.message}</p> : null}
-      <Table head={["Received", "Candidate", "Role", "Location", "Notice", "Status"]} empty={!rows.length}>
+      <Table
+        head={["Received", "Candidate", "Role", "From", "Location", "Notice", "Status", ...(keka ? ["Keka"] : [])]}
+        empty={!rows.length}
+      >
         {rows.map((a) => (
           <tr key={a.id}>
             <td className={`${td} whitespace-nowrap`}>{when(a.created_at)}</td>
@@ -72,11 +96,18 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
               <span className="block text-xs text-foreground-muted">{a.email}</span>
             </td>
             <td className={td}>{a.role_applied}</td>
+            <td className={td}>{a.source === "chatbot" ? "Assistant" : "Form"}</td>
             <td className={td}>{a.location ?? "—"}</td>
             <td className={td}>{a.notice_period ?? "—"}</td>
             <td className={td}>
               <Badge>{a.status}</Badge>
             </td>
+            {keka ? (
+              <td className={td} title={a.keka_error ?? undefined}>
+                {a.keka_sync_status ? (KEKA_LABEL[a.keka_sync_status] ?? a.keka_sync_status) : "—"}
+                {a.keka_error ? <span className="block text-xs text-foreground-muted">{a.keka_error}</span> : null}
+              </td>
+            ) : null}
           </tr>
         ))}
       </Table>

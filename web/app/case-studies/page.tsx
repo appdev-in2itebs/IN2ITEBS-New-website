@@ -25,6 +25,7 @@ export default function CaseStudiesPage() {
     <>
       <BreadcrumbJsonLd path="/case-studies/" />
       <PageHero
+        path={[{ label: "Client work" }]}
         route="/case-studies/"
         eyebrow="Clients & Case Studies"
         headline="Enterprise delivery,"
