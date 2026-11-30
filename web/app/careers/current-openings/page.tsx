@@ -6,6 +6,7 @@ import { V2Hero, V2StickyNav, V2Overview, V2Section, V2Rail, V2Closing } from "@
 import { getOpenOpenings } from "@/lib/cms/store";
 import { OpeningsBrowser, type JobCard } from "@/components/sections/openings-browser";
 import { daysSince } from "@/lib/careers";
+import { getKekaJobs, kekaExperience, kekaJobType, kekaJobUrl, kekaLocations, kekaPortalUrl } from "@/lib/keka";
 
 /** Openings come from /admin (HR edits them there), so the list is read on every visit. */
 export const dynamic = "force-dynamic";
@@ -82,30 +83,44 @@ const fallbackOpenings: Job[] = [
 ];
 
 export default async function CurrentOpeningsPage() {
-  const live = await getOpenOpenings().catch(() => []);
+  // Keka Hire is the source of truth when it is configured and reachable; /admin openings otherwise.
+  const keka = await getKekaJobs();
+  const live = keka.ok ? [] : await getOpenOpenings().catch(() => []);
   const now = Date.now();
-  const jobs: JobCard[] = live.length
-    ? live.map((o) => ({
-        id: o.id,
-        title: o.title,
-        department: o.department,
-        location: o.location,
-        experience: o.experience,
-        type: o.employment_type,
-        days: daysSince(o.posted_at, now),
-        skills: o.skills,
-      }))
-    : fallbackOpenings.map((j) => ({
-        id: j.href + j.title,
+  const jobs: JobCard[] = keka.ok
+    ? keka.jobs.map((j) => ({
+        id: j.id,
         title: j.title,
-        department: null,
-        location: j.location,
-        experience: "",
-        type: j.type,
-        days: 0,
+        department: j.departmentName || null,
+        location: kekaLocations(j),
+        experience: kekaExperience(j),
+        type: kekaJobType(j),
+        days: Math.max(0, Number(j.publishedSinceDays) || 0),
         skills: "",
-        href: j.href,
-      }));
+        href: kekaJobUrl(j.id) ?? undefined,
+      }))
+    : live.length
+      ? live.map((o) => ({
+          id: o.id,
+          title: o.title,
+          department: o.department,
+          location: o.location,
+          experience: o.experience,
+          type: o.employment_type,
+          days: daysSince(o.posted_at, now),
+          skills: o.skills,
+        }))
+      : fallbackOpenings.map((j) => ({
+          id: j.href + j.title,
+          title: j.title,
+          department: null,
+          location: j.location,
+          experience: "",
+          type: j.type,
+          days: 0,
+          skills: "",
+          href: j.href,
+        }));
   return (
     <>
       <BreadcrumbJsonLd path="/careers/current-openings/" name="Current Openings" />
@@ -139,7 +154,32 @@ export default async function CurrentOpeningsPage() {
         ]}
       />
       <V2Section id="openings" eyebrow="Current Openings" heading="Open roles.">
-        <OpeningsBrowser jobs={jobs} />
+        {keka.ok && jobs.length === 0 ? (
+          <div className="max-w-2xl rounded-feature border border-border-subtle bg-surface p-8">
+            <p className="text-lg font-semibold text-foreground">No open roles right now.</p>
+            <p className="mt-3 leading-relaxed text-foreground-muted">
+              This list is read live from our Keka careers portal, so new roles appear here as soon as HR publishes
+              them.
+            </p>
+            {kekaPortalUrl() ? (
+              <a
+                href={kekaPortalUrl()!}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-6 items-center gap-2 font-semibold text-action hover:underline"
+              >
+                Visit our careers portal on Keka
+              </a>
+            ) : null}
+          </div>
+        ) : (
+          <OpeningsBrowser jobs={jobs} />
+        )}
+        {keka.ok && jobs.length > 0 ? (
+          <p className="mt-6 text-sm text-foreground-muted">
+            Live from Keka Hire. Selecting a role opens its post on our Keka careers portal, where you apply.
+          </p>
+        ) : null}
       </V2Section>
       <V2Rail
         eyebrow="Career"
