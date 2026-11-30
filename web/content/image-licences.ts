@@ -266,6 +266,28 @@ export const imageLicences: ImageLicence[] = [
     approvedBy: "Rudra Shatapathy",
   },
   {
+    file: "public/hero/pages-industries-team.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-11-30-industries-3",
+    acquired: "2026-11-30",
+    depicts:
+      "Illustrated consultants beside a round navy platform where a globe links to miniature industry models: pylon and wind turbines, steel plant, factory, lab flask, government building, shopping cart, warehouse boxes",
+    aiGenerated: true,
+    approvedBy: "Rudra Shatapathy",
+  },
+  {
+    file: "public/hero/pages-services-team.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-11-30-services-1",
+    acquired: "2026-11-30",
+    depicts:
+      "Illustrated consultants around one large navy screen linked to floating tiles for cloud, security, ERP gears, analytics, AI and mobile apps",
+    aiGenerated: true,
+    approvedBy: "Rudra Shatapathy",
+  },
+  {
     file: "public/hero/about-our-leadership-team.webp",
     source: "licensed-generative",
     provider: "Adobe Firefly",

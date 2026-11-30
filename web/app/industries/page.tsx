@@ -94,9 +94,9 @@ export default function IndustriesPage() {
         accentWord="industries"
         subhead="Selected clients across the sectors where we've delivered SAP, Salesforce, Workday and application transformation programmes."
         media={heroPicture(
-          "/hero/pages-industries.webp",
+          "/hero/pages-industries-team.webp",
           <HeroFigure figureKey="pages/industries" />,
-          "Industries served",
+          "Illustration of two consultants presenting a platform of industry models linked to a globe: power, steel, manufacturing, government, pharma, consumer goods and banking",
         )}
         frame={false}
       />
