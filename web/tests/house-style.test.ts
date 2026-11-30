@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { writeFileSync, unlinkSync, mkdirSync, rmSync, readFileSync } from "node:fs";
+import { writeFileSync, unlinkSync, mkdtempSync, rmSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { BANNED, EXEMPT, houseStyleOffenders } from "../scripts/house-style.mjs";
 import {
   capabilities,
@@ -34,19 +36,20 @@ test("no unfalsifiable adjectives in shipped copy", () => {
 test("the adjective gate actually fires, and ignores comments", () => {
   // Proving the gate works matters more than the list being empty: an empty result from a broken
   // scanner looks exactly like an empty result from clean copy.
-  const dir = "content/__house_style_probe__";
-  mkdirSync(dir, { recursive: true });
+  // The probe lives in its own temporary folder, never under content/: test files run in parallel,
+  // and a probe inside content/ was once caught mid-run by the "every content module is imported"
+  // check in foundations.test.ts (CI, 2026-11-30).
+  const dir = mkdtempSync(path.join(tmpdir(), "house-style-probe-")).replace(/\\/g, "/");
   const file = `${dir}/probe.ts`;
   writeFileSync(
     file,
     ["// a comment saying world-class must not trip it", 'export const a = "our world-class delivery";'].join("\n"),
   );
   try {
-    const hits = houseStyleOffenders("content");
+    const hits = houseStyleOffenders(dir);
     assert.equal(hits.length, 1, `expected exactly one hit, got ${JSON.stringify(hits)}`);
     assert.match(hits[0], /probe\.ts:2 "world-class"/);
   } finally {
-    unlinkSync(file);
     rmSync(dir, { recursive: true, force: true });
   }
 });

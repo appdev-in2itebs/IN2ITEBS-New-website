@@ -14,8 +14,7 @@ import { FeatureGrid } from "@/components/sections/feature-grid";
 import { CtaSection } from "@/components/sections/cta-section";
 import { PillarsSection } from "@/components/sections/pillars";
 import { footerCertifications } from "@/content/site";
-import { LinkedInMark } from "@/components/ui/linkedin-mark";
-import { leaderInitials } from "@/content/leadership";
+import { LeadershipSelector } from "@/components/sections/leadership-selector";
 import { getCms } from "@/lib/cms/content";
 
 export const metadata = pageMetadata("/about/", {
@@ -186,60 +185,10 @@ export default async function AboutPage() {
               Led by people who have done it <Accent>before</Accent>.
             </SectionHeading>
           </Reveal>
-          <Stagger className="grid gap-6 md:grid-cols-2">
-            {leadership.map((leader) => (
-              <StaggerItem key={leader.slug} className="h-full">
-                <Card tone="white" className="flex h-full flex-col gap-5 sm:flex-row sm:gap-6">
-                  {leader.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={leader.photo}
-                      alt={leader.name}
-                      className="h-28 w-28 shrink-0 rounded-surface bg-logo-surface object-cover object-top ring-1 ring-border-subtle"
-                    />
-                  ) : (
-                    // No cleared photograph yet — a monogram rather than a stand-in portrait.
-                    <span
-                      aria-hidden
-                      className="flex h-28 w-28 shrink-0 items-center justify-center rounded-surface bg-gold/10 text-2xl font-semibold tracking-[-0.02em] text-gold ring-1 ring-gold/25"
-                    >
-                      {leaderInitials(leader.name)}
-                    </span>
-                  )}
-                  <div className="flex flex-col gap-2.5">
-                    <div>
-                      <h3 className="text-h3 font-medium leading-tight text-foreground">{leader.name}</h3>
-                      <span className="label-caps text-gold">{leader.title}</span>
-                    </div>
-                    {/* A bio may run to several paragraphs, separated by blank lines. */}
-                    {leader.bio
-                      .split(/\n\s*\n/)
-                      .filter(Boolean)
-                      .map((para, i) => (
-                        <p key={i} className="text-[0.92rem] leading-relaxed text-foreground-muted">
-                          {para}
-                        </p>
-                      ))}
-                    {/* The homepage ribbon sends people here for the full profile, so the link it
-                        shows has to be here too. */}
-                    {leader.linkedin ? (
-                      <a
-                        href={leader.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold hover:underline"
-                      >
-                        <LinkedInMark />
-                        <span>
-                          LinkedIn<span className="sr-only"> profile for {leader.name}</span>
-                        </span>
-                      </a>
-                    ) : null}
-                  </div>
-                </Card>
-              </StaggerItem>
-            ))}
-          </Stagger>
+          {/* Layout D of the owner's leadership review (2026-11-30): portraits, then one full profile. */}
+          <Reveal>
+            <LeadershipSelector leaders={leadership} />
+          </Reveal>
         </Container>
       </Section>
 
