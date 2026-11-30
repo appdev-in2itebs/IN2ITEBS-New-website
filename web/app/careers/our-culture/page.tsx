@@ -36,9 +36,9 @@ export default function OurCulturePage() {
         title="Our Culture"
         lead="At In2IT EBS, our performance-oriented culture and responsible approach are the foundations of our success. We strive to maintain a fun and positive work environment, encouraging our employees to enjoy themselves at work and think outside the box."
         media={heroPicture(
-          "/hero/careers-our-culture.webp",
+          "/hero/careers-our-culture-team.webp",
           <HeroFigure figureKey="careers/our-culture" />,
-          "Our Culture — Technology innovation and collaborative culture",
+          "Illustration of colleagues sharing a high five beside a board of sticky notes and a new idea",
         )}
       />
       <V2StickyNav

@@ -55,7 +55,11 @@ export default async function ContactPage() {
         accentWord="transformation"
         subhead="Start your transformation, or reach the office nearest you."
         cta={false}
-        media={heroPicture("/hero/contact-hero.webp", <HeroFigure figureKey="pages/contact" />, "Contact")}
+        media={heroPicture(
+          "/hero/contact-hero-team.webp",
+          <HeroFigure figureKey="pages/contact" />,
+          "Illustration of an In2IT EBS consultant with a headset waving hello at a desk, in front of a world map of connected offices",
+        )}
         frame={false}
       />
 

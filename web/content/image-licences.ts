@@ -222,6 +222,61 @@ export const imageLicences: ImageLicence[] = [
     approvedBy: "Rudra Shatapathy",
   },
   {
+    file: "public/hero/contact-hero-team.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-11-30-contact-v2-1",
+    acquired: "2026-11-30",
+    depicts:
+      "Illustrated consultant with a headset waving at a navy desk, in front of a steel-blue panel showing a world map with connected office pins, a chat bubble and an envelope",
+    aiGenerated: true,
+    approvedBy: "Rudra Shatapathy",
+  },
+  {
+    file: "public/hero/careers-our-culture-team.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-11-30-culture-opt-1",
+    acquired: "2026-11-30",
+    depicts:
+      "Illustrated team of four colleagues, two sharing a high five, one adding sticky notes to a board, with a lightbulb idea and a potted plant",
+    aiGenerated: true,
+    approvedBy: "Rudra Shatapathy",
+  },
+  {
+    file: "public/hero/careers-events-celebrations-team.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-11-30-events-opt-2",
+    acquired: "2026-11-30",
+    depicts:
+      "Illustrated colleagues cheering around a cake on a round table, with balloons, confetti and a raised trophy",
+    aiGenerated: true,
+    approvedBy: "Rudra Shatapathy",
+  },
+  {
+    file: "public/hero/careers-current-openings-team.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-11-30-openings-opt-2",
+    acquired: "2026-11-30",
+    depicts:
+      "Illustrated candidate and recruiter shaking hands beside a desk, with a board of blank job cards and a rising staircase with an upward arrow",
+    aiGenerated: true,
+    approvedBy: "Rudra Shatapathy",
+  },
+  {
+    file: "public/hero/about-our-leadership-team.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-11-30-leaders-table-1 (stray accent line removed)",
+    acquired: "2026-11-30",
+    depicts:
+      "Illustrated leadership team of stylised, faceless men and women around a round navy table: one standing and presenting a glowing chart, the others discussing, pointing at a tablet and taking notes",
+    aiGenerated: true,
+    approvedBy: "Rudra Shatapathy",
+  },
+  {
     file: "public/hero/about-partnerships.webp",
     source: "licensed-generative",
     provider: "Adobe Firefly",

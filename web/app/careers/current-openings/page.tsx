@@ -130,9 +130,9 @@ export default async function CurrentOpeningsPage() {
         title="Build a career with endless opportunities"
         lead="Are you prepared to excel in a welcoming, diverse, and open environment where you can continuously learn, develop, and make a lasting impact?"
         media={heroPicture(
-          "/hero/careers-current-openings.webp",
+          "/hero/careers-current-openings-team.webp",
           <HeroFigure figureKey="careers/current-openings" />,
-          "Current Openings at In2IT EBS",
+          "Illustration of a candidate and a recruiter shaking hands beside a job board and a rising career staircase",
         )}
         cta={false}
         exploreId="openings"
