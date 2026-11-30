@@ -30,9 +30,9 @@ export default async function OurLeadershipPage() {
         title="Our Leadership"
         lead="Meet Our Leaders"
         media={heroPicture(
-          "/hero/about-our-leadership-team.webp",
+          "/hero/about-our-leadership-illus.webp",
           <HeroFigure figureKey="about/our-leadership" />,
-          "Illustration of the leadership team around a round table, one leader presenting a chart while the others discuss and take notes",
+          "Illustration of the leadership team around a round boardroom table, one leader presenting a rising chart and world map",
         )}
         exploreId="leaders"
       />

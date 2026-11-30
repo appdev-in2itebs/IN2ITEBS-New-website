@@ -119,16 +119,13 @@ export default function EventsCelebrationsPage() {
       <BreadcrumbJsonLd path="/careers/events-celebrations/" name="Events & Celebrations" />
       <V2Hero
         route="/careers/events-celebrations/"
-        path={[
-          { label: "Careers", href: "/careers/" },
-          { label: "Illustration of colleagues cheering around a cake with balloons, confetti and a trophy" },
-        ]}
+        path={[{ label: "Careers", href: "/careers/" }, { label: "Events & Celebrations" }]}
         title="Events & Celebrations"
         lead="Our offices reflect our brand that we live every day. Our employees are provided with a relaxing and creative workspace to help them get the job done!"
         media={heroPicture(
-          "/hero/careers-events-celebrations-team.webp",
+          "/hero/careers-events-celebrations-illus.webp",
           <HeroFigure figureKey="careers/events-celebrations" />,
-          "Events and celebrations",
+          "Illustration of colleagues celebrating under bunting with a cake, balloons, a raised trophy and a toast",
         )}
       />
       <V2StickyNav
