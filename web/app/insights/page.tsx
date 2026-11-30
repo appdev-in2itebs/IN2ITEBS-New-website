@@ -31,9 +31,9 @@ export default async function InsightsPage() {
         accentWord="transformation"
         subhead="Points of view from our practices on SAP, SuccessFactors, AI and the technologies reshaping the enterprise."
         media={heroPicture(
-          "/hero/pages-insights.webp",
+          "/hero/pages-insights-flat.webp",
           <HeroFigure figureKey="about/blogs-articles" />,
-          "Perspectives on enterprise transformation — In2IT EBS Insights",
+          "Illustration of colleagues reading and writing articles, surrounded by charts and an idea lightbulb",
         )}
         frame={false}
       />

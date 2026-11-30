@@ -59,7 +59,11 @@ export default async function AboutPage() {
         eyebrow="Who we are"
         headline="Three pillars."
         accentWord="One converged enterprise."
-        media={heroPicture("/hero/pages-about.webp", <HeroFigure figureKey="pages/about" />, "About In2IT EBS")}
+        media={heroPicture(
+          "/hero/pages-about-flat.webp",
+          <HeroFigure figureKey="pages/about" />,
+          "Illustration of three pillars holding up one platform, with the team standing on it together",
+        )}
         frame={false}
         subhead="We are structured for Platforms, Advisory and Digital Engineering under shared delivery, governance and account ownership — so you get one accountable partner for the whole transformation, not a patchwork of vendors."
       />

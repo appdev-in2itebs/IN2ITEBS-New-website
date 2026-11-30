@@ -258,7 +258,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "enterprise-platforms",
     toolsBand: true,
-    heroImage: "/hero/service-enterprise-platforms.webp",
+    heroImage: "/hero/service-enterprise-platforms-team.webp",
     name: "Enterprise Platforms",
     title: "The platforms your business runs on",
     group: "enterprise-platforms",
@@ -303,7 +303,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "advisory",
-    heroImage: "/hero/pages-advisory.webp",
+    heroImage: "/hero/pages-advisory-flat.webp",
     name: "Advisory",
     title: "Advisory",
     group: "advisory",
@@ -345,7 +345,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "digital-data-ai",
-    heroImage: "/hero/service-digital-data-ai.webp",
+    heroImage: "/hero/service-digital-data-ai-team.webp",
     toolsBand: true,
     diagram: EXPLAINERS["d1-where-it-sits"],
     name: "Digital, Data & AI",

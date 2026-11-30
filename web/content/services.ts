@@ -88,7 +88,7 @@ export const services: ServiceCard[] = [
   },
   {
     slug: "other-enterprise-solutions",
-    heroImage: "/hero/service-enterprise-platforms.webp",
+    heroImage: "/hero/service-enterprise-platforms-team.webp",
     name: "Other Enterprise Solutions",
     // "Oracle, Microsoft and SAP" removed 19 November 2026 — see content/home-hero.ts. We hold no
     // designation from Oracle or Microsoft Dynamics and do not implement them; naming them beside
@@ -101,7 +101,7 @@ export const services: ServiceCard[] = [
   },
   {
     slug: "data-analytics-ai",
-    heroImage: "/hero/service-digital-data-ai.webp",
+    heroImage: "/hero/service-digital-data-ai-team.webp",
     name: "Data Analytics & AI",
     blurb:
       "Structured, unstructured and semi-structured data is rising in volume faster than anyone can read it. Business analytics and intelligence turn that variety into answers you can act on.",

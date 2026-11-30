@@ -75,9 +75,9 @@ export default function MarketsPage() {
         title="Registered, staffed and delivering"
         lead="A delivery centre is somewhere you can visit. Every city on this page has people in it. An entity without a staffed office is listed as an entity, not as a delivery centre."
         media={heroPicture(
-          "/hero/about-markets.webp",
+          "/hero/about-markets-flat.webp",
           <HeroFigure figureKey="about/markets" />,
-          "Global operating entities and delivery centres — In2IT EBS",
+          "Illustration of colleagues around a globe with offices on several continents, linked by arcs",
         )}
       />
       <V2StickyNav

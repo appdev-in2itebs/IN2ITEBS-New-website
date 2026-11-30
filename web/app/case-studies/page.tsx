@@ -15,7 +15,7 @@ import { publicCaseStudies } from "@/content/case-studies";
 import { clientIdentityApproved } from "@/content/compliance";
 
 export const metadata = pageMetadata("/case-studies/", {
-  title: "Clients & Case Studies",
+  title: "Illustration of a consultant presenting a board of delivered projects, each marked with its industry",
   description:
     "Anonymised SAP case studies across industries and delivery paths, published while named-client permissions are verified.",
 });
@@ -32,7 +32,7 @@ export default function CaseStudiesPage() {
         accentWord="shown by sector."
         subhead="Anonymised engagements are published while named-client permissions and supporting evidence are verified."
         media={heroPicture(
-          "/hero/pages-case-studies.webp",
+          "/hero/pages-case-studies-flat.webp",
           <HeroFigure figureKey="pages/case-studies" />,
           "Clients & Case Studies",
         )}
