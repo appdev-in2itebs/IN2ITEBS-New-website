@@ -10,6 +10,7 @@ import { kekaPublicConfig } from "../lib/keka/config";
 import { fromPublic, listPublicJobs } from "../lib/keka/public-feed";
 import { applicationAlertTo, applicationRows } from "../lib/mail/application-alert";
 import { applyOnKeka, kekaApplyUrl } from "../lib/keka/apply";
+import { kekaExperience } from "../lib/keka";
 
 const PUBLIC_ENV = {
   KEKA_PUBLIC_FEED: "true",
@@ -304,4 +305,13 @@ test("Keka roles are applied for on Keka's own form until the API is connected",
   // Roles typed in /admin: always our form.
   assert.equal(applyOnKeka({ source: "admin", keka_url: null }, false), null);
   assert.equal(applyOnKeka({}, false), null);
+});
+
+test("the careers feed's experience reads as years, whether a number or a range", () => {
+  const exp = (experience: string) => kekaExperience({ id: "1", title: "t", experience });
+  assert.equal(exp("3"), "3 years");
+  assert.equal(exp("5-8"), "5–8 years");
+  assert.equal(exp("5 - 8"), "5–8 years");
+  assert.equal(exp("2-5 years"), "2-5 years");
+  assert.equal(exp(""), "");
 });

@@ -8,8 +8,9 @@
  * Keka page, so candidates land in Keka Hire rather than in a second inbox on this site.
  *
  * Off unless both variables are set, so other environments keep the /admin openings unchanged.
- * Reads are cached for five minutes in the server process: fresh enough to be "live", and well
- * inside Keka's documented 50 requests/minute.
+ * Reads are cached for one minute in the server process, so a job HR publishes shows here within a
+ * minute (it was five until 2026-11-30, when a new posting was missed while the old list was cached),
+ * and that is still one request a minute, well inside Keka's documented 50 requests/minute.
  */
 
 export type KekaLocation = {
@@ -31,7 +32,9 @@ export type KekaJob = {
 
 export type KekaJobs = { ok: true; jobs: KekaJob[] } | { ok: false };
 
-const TTL_MS = 5 * 60 * 1000;
+const TTL_MS = 60 * 1000;
+/** After a failed read, keep showing the last good list for this long rather than the fallback. */
+const STALE_MS = 30 * 60 * 1000;
 let cache: { at: number; value: KekaJobs } | null = null;
 
 function config() {
@@ -67,7 +70,10 @@ export function kekaLocations(job: KekaJob): string {
 export function kekaExperience(job: KekaJob): string {
   const e = (job.experience ?? "").toString().trim();
   if (!e) return "";
-  return /^\d+(\.\d+)?\s*\+?$/.test(e) ? `${e.replace(/\s+/g, "")} years` : e;
+  if (/^\d+(\.\d+)?\s*\+?$/.test(e)) return `${e.replace(/\s+/g, "")} years`;
+  // A bare range ("5-8") is years too.
+  const range = e.match(/^(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)$/);
+  return range ? `${range[1]}–${range[2]} years` : e;
 }
 
 /** Shown only when Keka sends a readable label; a bare numeric code is undocumented, so it is left out. */
@@ -103,7 +109,7 @@ export async function getKekaJobs(): Promise<KekaJobs> {
   } catch (e) {
     console.error(JSON.stringify({ event: "keka_jobs_failed", message: e instanceof Error ? e.message : "unknown" }));
     // Serve the last good list for a while rather than flapping to the fallback.
-    if (cache && Date.now() - cache.at < 6 * TTL_MS) return cache.value;
+    if (cache && Date.now() - cache.at < STALE_MS) return cache.value;
     return { ok: false };
   }
 }
