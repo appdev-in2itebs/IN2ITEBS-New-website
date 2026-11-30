@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Breadcrumb, type Crumb } from "@/components/ui/breadcrumb";
+import { MaskedLines } from "@/components/motion/masked-lines";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Container } from "@/components/ui/container";
@@ -66,15 +67,32 @@ export async function V2Hero({
       <Container className="relative">
         <div className={cn("grid items-center gap-12 pb-20 lg:gap-10 lg:pb-28", media && "lg:grid-cols-12")}>
           <Reveal className={cn("flex flex-col gap-7", media ? "lg:col-span-6" : "max-w-4xl")}>
-            {path.length ? <Breadcrumb items={path} /> : null}
+            {/* Option 2 hero choreography: a rule draws, the breadcrumb fades, the headline lines
+                rise from their masks, the lead and buttons fade last (globals.css, `.hero-lines`). */}
+            <div className="flex flex-col gap-4">
+              <span aria-hidden className="hero-rule" />
+              {path.length ? (
+                <div className="hero-fade" style={{ "--hero-fade-delay": "60ms" } as CSSProperties}>
+                  <Breadcrumb items={path} />
+                </div>
+              ) : null}
+            </div>
             <h1 className="text-[clamp(2.6rem,5.6vw,5rem)] font-bold leading-[0.98] tracking-[-0.045em]">
-              <Words variant="rise">{title}</Words>
+              <MaskedLines text={title} />
             </h1>
             {lead ? (
-              <p className="max-w-[62ch] text-lg leading-relaxed text-foreground-muted md:text-xl">{lead}</p>
+              <p
+                className="hero-fade max-w-[62ch] text-lg leading-relaxed text-foreground-muted md:text-xl"
+                style={{ "--hero-fade-delay": "650ms" } as CSSProperties}
+              >
+                {lead}
+              </p>
             ) : null}
             {cta || exploreId ? (
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div
+                className="hero-fade flex flex-wrap items-center gap-4 pt-2"
+                style={{ "--hero-fade-delay": "760ms" } as CSSProperties}
+              >
                 {cta ? (
                   <Button href={ctaHref} variant="primary" withArrow>
                     {ctaLabel}
@@ -92,12 +110,13 @@ export async function V2Hero({
             ) : null}
           </Reveal>
           {media ? (
-            <Reveal delay={0.12} className="lg:col-span-6">
+            // The picture's own entrance is the curtain on `.hero-media`; it does not also travel.
+            <div className="lg:col-span-6">
               <div className="relative mx-auto aspect-[4/3] w-full max-w-xl lg:max-w-none">
                 <div aria-hidden className="absolute inset-8 rounded-full bg-gold-soft/25 blur-3xl" />
                 {media}
               </div>
-            </Reveal>
+            </div>
           ) : null}
         </div>
       </Container>

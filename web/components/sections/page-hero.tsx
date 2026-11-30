@@ -1,12 +1,12 @@
 import { Container } from "@/components/ui/container";
-import { Eyebrow, Accent } from "@/components/ui/typography";
+import { Eyebrow } from "@/components/ui/typography";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
-import { Words } from "@/components/motion/words";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { heroOverride, overrideMedia } from "./hero-override";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { MaskedLines } from "@/components/motion/masked-lines";
 import { Breadcrumb, type Crumb } from "@/components/ui/breadcrumb";
 
 /** Inner-page hero: eyebrow + large display headline (with accent word) + subhead + CTA.
@@ -18,7 +18,7 @@ export async function PageHero({
   subhead: pageSubhead,
   cta = true,
   media: pageMedia,
-  animate = false,
+  animate: _animate = false,
   frame: pageFrame = true,
   route,
   path,
@@ -31,7 +31,8 @@ export async function PageHero({
   subhead?: ReactNode;
   cta?: boolean;
   media?: ReactNode;
-  /** Bring the headline in word by word (the homepage treatment) rather than as one block. */
+  /** No longer used: every hero headline now arrives line by line (option 2, 2026-11-30). Kept so
+   *  existing call sites still type-check. */
   animate?: boolean;
   /** Put the media in the glass card (the default) or straight on the page. */
   frame?: boolean;
@@ -54,17 +55,30 @@ export async function PageHero({
       <Container className="relative w-full">
         <div className={cn(media && "grid items-center gap-10 lg:grid-cols-2 lg:gap-16")}>
           <Reveal className="flex max-w-4xl flex-col gap-6">
-            {path?.length ? <Breadcrumb items={path} /> : null}
-            {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+            {/* Option 2 hero choreography (globals.css, `.hero-lines`): rule, breadcrumb and
+                eyebrow, the headline's lines from their masks, then the subhead and button. */}
+            <div className="flex flex-col gap-4">
+              <span aria-hidden className="hero-rule" />
+              {path?.length || eyebrow ? (
+                <div className="hero-fade flex flex-col gap-4" style={{ "--hero-fade-delay": "60ms" } as CSSProperties}>
+                  {path?.length ? <Breadcrumb items={path} /> : null}
+                  {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+                </div>
+              ) : null}
+            </div>
             <h1 className="text-display font-display font-bold">
-              {animate ? <Words variant="rise">{headline}</Words> : headline}{" "}
-              {accentWord ? <Accent>{accentWord}</Accent> : null}
+              <MaskedLines text={headline} accent={accentWord} />
             </h1>
             {subhead ? (
-              <p className="max-w-measure text-lg leading-relaxed text-foreground-muted md:text-xl">{subhead}</p>
+              <p
+                className="hero-fade max-w-measure text-lg leading-relaxed text-foreground-muted md:text-xl"
+                style={{ "--hero-fade-delay": "650ms" } as CSSProperties}
+              >
+                {subhead}
+              </p>
             ) : null}
             {cta ? (
-              <div className="pt-2">
+              <div className="hero-fade pt-2" style={{ "--hero-fade-delay": "760ms" } as CSSProperties}>
                 <Button href={site.primaryCta.href} variant="primary" withArrow>
                   {site.primaryCta.label}
                 </Button>
@@ -72,11 +86,12 @@ export async function PageHero({
             ) : null}
           </Reveal>
           {media ? (
-            <Reveal delay={0.12} className="mx-auto w-full max-w-md lg:max-w-none">
+            // The picture's own entrance is the curtain on `.hero-media`; it does not also travel.
+            <div className="mx-auto w-full max-w-md lg:max-w-none">
               <div className={cn("aspect-[3/2] w-full lg:aspect-[4/3]", frame && "glass-elevated rounded-feature p-2")}>
                 {media}
               </div>
-            </Reveal>
+            </div>
           ) : null}
         </div>
       </Container>

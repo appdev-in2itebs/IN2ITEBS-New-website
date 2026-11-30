@@ -211,7 +211,15 @@ export default async function AboutPage() {
                       <h3 className="text-h3 font-bold leading-tight text-foreground">{leader.name}</h3>
                       <span className="label-caps text-gold">{leader.title}</span>
                     </div>
-                    <p className="text-[0.92rem] leading-relaxed text-foreground-muted">{leader.bio}</p>
+                    {/* A bio may run to several paragraphs, separated by blank lines. */}
+                    {leader.bio
+                      .split(/\n\s*\n/)
+                      .filter(Boolean)
+                      .map((para, i) => (
+                        <p key={i} className="text-[0.92rem] leading-relaxed text-foreground-muted">
+                          {para}
+                        </p>
+                      ))}
                     {/* The homepage ribbon sends people here for the full profile, so the link it
                         shows has to be here too. */}
                     {leader.linkedin ? (
