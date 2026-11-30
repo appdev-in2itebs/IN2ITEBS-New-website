@@ -11,6 +11,7 @@ import { heroPicture } from "@/components/sections/hero-override";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { CtaSection } from "@/components/sections/cta-section";
 import { social } from "@/content/site";
+import { getKekaJobs } from "@/lib/keka";
 
 export const metadata = pageMetadata("/careers/", {
   title: "Careers",
@@ -33,7 +34,11 @@ const whyWeSucceed = [
   },
 ];
 
-export default function CareersPage() {
+/** The open-roles count is read live from Keka Hire, so the page renders per request. */
+export const dynamic = "force-dynamic";
+
+export default async function CareersPage() {
+  const keka = await getKekaJobs();
   return (
     <>
       <BreadcrumbJsonLd path="/careers/" />
@@ -88,17 +93,37 @@ export default function CareersPage() {
             </SectionHeading>
           </Reveal>
           <Reveal delay={0.1} className="max-w-3xl">
-            <Card tone="light" bezel>
-              <p className="text-[0.95rem] leading-relaxed text-foreground-muted">
-                Vacancies and applications are not managed through this website yet. Visit our official LinkedIn page
-                for company updates. Do not send CVs or sensitive personal documents through the business enquiry form.
-              </p>
-              <div className="mt-6">
-                <Button href={social.linkedin} variant="primary" withArrow>
-                  In2IT EBS on LinkedIn
-                </Button>
-              </div>
-            </Card>
+            {keka.ok ? (
+              <Card tone="light" bezel>
+                <p className="text-[0.95rem] leading-relaxed text-foreground-muted">
+                  {keka.jobs.length === 0
+                    ? "There are no open roles right now. This is read live from our Keka careers portal, so new roles appear here as soon as HR publishes them."
+                    : `${keka.jobs.length} open ${keka.jobs.length === 1 ? "role" : "roles"}, live from our Keka careers portal: ${keka.jobs
+                        .slice(0, 3)
+                        .map((j) => j.title)
+                        .join(", ")}${keka.jobs.length > 3 ? " and more" : ""}.`}{" "}
+                  Do not send CVs through the business enquiry form.
+                </p>
+                <div className="mt-6">
+                  <Button href="/careers/current-openings/" variant="primary" withArrow>
+                    {keka.jobs.length === 0 ? "Current openings" : "See all open roles"}
+                  </Button>
+                </div>
+              </Card>
+            ) : (
+              <Card tone="light" bezel>
+                <p className="text-[0.95rem] leading-relaxed text-foreground-muted">
+                  Vacancies and applications are not managed through this website yet. Visit our official LinkedIn page
+                  for company updates. Do not send CVs or sensitive personal documents through the business enquiry
+                  form.
+                </p>
+                <div className="mt-6">
+                  <Button href={social.linkedin} variant="primary" withArrow>
+                    In2IT EBS on LinkedIn
+                  </Button>
+                </div>
+              </Card>
+            )}
           </Reveal>
         </Container>
       </Section>
