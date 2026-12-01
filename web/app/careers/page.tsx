@@ -4,11 +4,12 @@ import { Container, Section } from "@/components/ui/container";
 import { Eyebrow, Accent, SectionHeading } from "@/components/ui/typography";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Reveal } from "@/components/motion/reveal";
+import Link from "next/link";
+import { ArrowRight, BookOpen, Heart, Sprout } from "lucide-react";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { PageHero } from "@/components/sections/page-hero";
 import { HeroFigure } from "@/components/sections/hero-figure";
 import { heroPicture } from "@/components/sections/hero-override";
-import { FeatureGrid } from "@/components/sections/feature-grid";
 import { CtaSection } from "@/components/sections/cta-section";
 import { social } from "@/content/site";
 import { getKekaJobs } from "@/lib/keka";
@@ -21,14 +22,17 @@ export const metadata = pageMetadata("/careers/", {
 
 const whyWeSucceed = [
   {
+    Icon: Heart,
     title: "A values-led mindset",
     body: "A customer-oriented mindset driven by our core values — customer focus, inclusion, accountability, integrity, teamwork, innovation, open communication, enthusiasm and empowerment.",
   },
   {
+    Icon: BookOpen,
     title: "Knowledge that's shared",
     body: "Knowledge management that makes business systems and process documentation available to everyone, promoting continuous learning across our teams.",
   },
   {
+    Icon: Sprout,
     title: "Talent that's developed",
     body: "Recruiting, developing and retaining talent through coaching, extensive training, fair compensation and effective talent management.",
   },
@@ -67,21 +71,46 @@ export default async function CareersPage() {
             </SectionHeading>
           </Reveal>
 
-          <Reveal delay={0.1} className="mb-12 max-w-3xl">
-            <Card tone="white" bezel>
-              <h3 className="text-h3 font-medium text-foreground">Diversely united</h3>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-foreground-muted">
-                Our team comes from many walks of life. In2IT EBS is committed to equality of opportunity, fairness,
-                mutual respect and dignity at work for all — valuing differences across disability, sexual orientation,
-                race, ethnicity, age, thinking styles, gender and religion.
-              </p>
-            </Card>
-          </Reveal>
-
-          <Reveal delay={0.15} className="mb-8 max-w-2xl">
-            <Eyebrow>Why we succeed</Eyebrow>
-          </Reveal>
-          <FeatureGrid features={whyWeSucceed} columns={3} />
+          {/* A mosaic rather than one box floating alone above three identical cards (owner's
+              pick, 1 December 2026, round 3 of the section review): Diversely united as a tall
+              navy panel with a slow light behind it, the three reasons arranged around it. */}
+          <Stagger className="grid gap-4 lg:grid-cols-[1.15fr_1fr_1fr]">
+            <StaggerItem className="h-full lg:row-span-2">
+              <div className="culture-light theme-on-brand relative isolate flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-feature bg-brand p-8 text-on-brand md:p-10">
+                <h3 className="text-[clamp(1.6rem,2.4vw,2.1rem)] font-medium leading-tight">Diversely united</h3>
+                <p className="mt-4 text-[0.95rem] leading-relaxed text-on-brand/80">
+                  Our team comes from many walks of life. In2IT EBS is committed to equality of opportunity, fairness,
+                  mutual respect and dignity at work for all — valuing differences across disability, sexual
+                  orientation, race, ethnicity, age, thinking styles, gender and religion.
+                </p>
+              </div>
+            </StaggerItem>
+            {whyWeSucceed.map(({ title, body, Icon }) => (
+              <StaggerItem key={title} className="h-full">
+                <div className="culture-card group relative flex h-full flex-col overflow-hidden rounded-feature border border-border-subtle/70 bg-surface p-7 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-glass-hover">
+                  <span className="icon-tile h-12 w-12 rounded-surface">
+                    <Icon size={22} strokeWidth={1.4} aria-hidden />
+                  </span>
+                  <h3 className="mt-5 text-h3 font-medium text-foreground">{title}</h3>
+                  <p className="mt-3 text-[0.92rem] leading-relaxed text-foreground-muted">{body}</p>
+                </div>
+              </StaggerItem>
+            ))}
+            <StaggerItem className="h-full">
+              <div className="culture-card relative flex h-full flex-col justify-center overflow-hidden rounded-feature border border-border-subtle/70 bg-surface p-7">
+                <Eyebrow>Why we succeed</Eyebrow>
+                <p className="mt-3 font-display text-h3 font-medium leading-snug text-foreground">
+                  Values, shared knowledge and developed talent.
+                </p>
+                <Link
+                  href="/careers/current-openings/"
+                  className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-action hover:underline"
+                >
+                  See current openings <ArrowRight aria-hidden size={16} />
+                </Link>
+              </div>
+            </StaggerItem>
+          </Stagger>
         </Container>
       </Section>
 

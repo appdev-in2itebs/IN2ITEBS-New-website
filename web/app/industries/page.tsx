@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import Link from "next/link";
@@ -12,6 +13,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { HeroFigure } from "@/components/sections/hero-figure";
 import { heroPicture } from "@/components/sections/hero-override";
 import { LogoMarquee } from "@/components/sections/logo-marquee";
+import { SectorIndex } from "@/components/sections/sector-index";
 import { CtaSection } from "@/components/sections/cta-section";
 import { industries } from "@/content/industries";
 import { getClientsBySectors } from "@/lib/content";
@@ -172,26 +174,9 @@ export default function IndustriesPage() {
             </SectionHeading>
           </Reveal>
 
-          <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {industries.map((ind) => (
-              <StaggerItem key={ind.slug} className="h-full">
-                <Link
-                  href={`/industries/${ind.slug}/`}
-                  className="group glass-card flex h-full flex-col justify-between gap-6 rounded-surface p-7"
-                >
-                  <h3 className="text-h3 font-medium leading-snug text-foreground">{ind.name}</h3>
-                  <span className="inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-gold">
-                    See clients in this sector
-                    <ArrowUpRight
-                      size={16}
-                      strokeWidth={1.5}
-                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </span>
-                </Link>
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <Reveal>
+            <SectorIndex sectors={industries.map(({ slug, name }) => ({ slug, name }))} />
+          </Reveal>
         </Container>
       </Section>
 
@@ -208,17 +193,22 @@ export default function IndustriesPage() {
             </SectionHeading>
           </Reveal>
 
-          <Stagger className="grid gap-5 md:grid-cols-3">
+          {/* Outlined numerals that fill with colour one after another (owner's pick, 1 December 2026). */}
+          <Reveal className="r3-own numerals-in grid gap-5 md:grid-cols-3">
             {howEachPageWorks.map((item, i) => (
-              <StaggerItem key={item.title} className="h-full">
-                <Card className="flex h-full flex-col">
-                  <span className="label-caps text-gold">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-3 text-h3 font-medium text-foreground">{item.title}</h3>
-                  <p className="mt-3 text-[0.95rem] leading-relaxed text-foreground-muted">{item.body}</p>
-                </Card>
-              </StaggerItem>
+              <Card key={item.title} className="numeral-card flex h-full flex-col">
+                <span
+                  aria-hidden
+                  className="outline-numeral font-display font-medium"
+                  style={{ "--i": i } as CSSProperties}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 text-h3 font-medium text-foreground">{item.title}</h3>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-foreground-muted">{item.body}</p>
+              </Card>
             ))}
-          </Stagger>
+          </Reveal>
         </Container>
       </Section>
 

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
@@ -36,32 +37,25 @@ export function IndustryStrip() {
       className="border-b border-border-subtle bg-surface-subtle py-7 md:py-9"
     >
       <Container>
-        <Reveal className="flex flex-col gap-4 lg:flex-row lg:items-baseline lg:gap-10">
-          <h2 id="industry-strip-heading" className="label-caps shrink-0 text-gold lg:pt-px">
+        {/* Pills that pop in as a wave and fill navy when pointed at (owner's pick, 1 December 2026,
+            round 3 of the section review). Still one band: the pills wrap to two or three rows. */}
+        <Reveal className="r3-own pill-wave flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-10">
+          <h2 id="industry-strip-heading" className="label-caps shrink-0 text-gold lg:pt-3.5">
             Find your sector
           </h2>
-          <ul className="flex flex-wrap items-baseline gap-x-6 gap-y-3">
-            {industries.map((industry) => (
-              <li key={industry.slug}>
-                <Link
-                  href={`/industries/${industry.slug}/`}
-                  className="inline-flex min-h-11 items-center text-[0.95rem] font-semibold leading-snug text-foreground underline-offset-4 transition-colors hover:text-action hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-                >
+          <ul className="flex flex-wrap gap-2.5">
+            {industries.map((industry, index) => (
+              <li key={industry.slug} style={{ "--i": index } as CSSProperties}>
+                <Link href={`/industries/${industry.slug}/`} className="sector-pill">
                   {industry.name}
+                  <ArrowRight size={15} aria-hidden className="sector-pill__arrow shrink-0" />
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/industries/"
-                className="group inline-flex min-h-11 items-center gap-1.5 text-[0.95rem] font-semibold leading-snug text-action underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-              >
+            <li style={{ "--i": industries.length } as CSSProperties}>
+              <Link href="/industries/" className="sector-pill sector-pill--all">
                 All industries
-                <ArrowRight
-                  size={15}
-                  aria-hidden
-                  className="transition-transform duration-200 group-hover:translate-x-1"
-                />
+                <ArrowRight size={15} aria-hidden className="sector-pill__arrow shrink-0" />
               </Link>
             </li>
           </ul>

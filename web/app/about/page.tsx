@@ -1,18 +1,19 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Container, Section } from "@/components/ui/container";
 import { Eyebrow, Accent, SectionHeading } from "@/components/ui/typography";
 import { Card } from "@/components/ui/card";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 import { PageHero } from "@/components/sections/page-hero";
 import { HeroFigure } from "@/components/sections/hero-figure";
 import { heroPicture } from "@/components/sections/hero-override";
 import { StatBand } from "@/components/sections/stat-band";
-import { FeatureGrid } from "@/components/sections/feature-grid";
 import { CtaSection } from "@/components/sections/cta-section";
 import { PillarsSection } from "@/components/sections/pillars";
+import { StructureCycle } from "@/components/sections/structure-cycle";
 import { footerCertifications } from "@/content/site";
 import { LeadershipSelector } from "@/components/sections/leadership-selector";
 import { getCms } from "@/lib/cms/content";
@@ -42,6 +43,15 @@ const structureReasons = [
     body: "AI is woven across every pillar rather than bolted on, positioning the enterprise for continuous, intelligence-led change as platforms and operating models evolve.",
   },
 ];
+
+/** What each credential is about, as the standard itself defines it. Not the issuer: that and the
+ *  certificates live on /about/credentials/. */
+const credentialSubject: Record<string, string> = {
+  "CMMI Level 3": "Delivery process maturity",
+  "ISO 9001": "Quality management",
+  "ISO/IEC 27001": "Information security management",
+  "SAP Gold Partner": "SAP partner status",
+};
 
 /** Footprint exactly as the deck states — Blueprint §4 / proof register. */
 const deliveryCentres = ["Bengaluru", "Hyderabad", "Delhi NCR", "Bhubaneswar"];
@@ -94,7 +104,7 @@ export default async function AboutPage() {
               One structure, built to <Accent>compound</Accent>.
             </SectionHeading>
           </Reveal>
-          <FeatureGrid features={structureReasons} columns={2} />
+          <StructureCycle reasons={structureReasons} />
         </Container>
       </Section>
 
@@ -153,15 +163,37 @@ export default async function AboutPage() {
               Backed by recognised <Accent>standards</Accent>.
             </SectionHeading>
           </Reveal>
-          <Stagger className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {footerCertifications.map((cert) => (
-              <StaggerItem key={cert}>
-                <div className="glass flex h-full items-center justify-center rounded-surface px-4 py-6 text-center text-sm font-semibold text-foreground">
-                  {cert}
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
+          {/* Round seals whose ring draws itself, then a tick lands (owner's pick, 1 December 2026). */}
+          <Reveal className="r3-own seals-in">
+            <ul className="grid max-w-4xl grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4">
+              {footerCertifications.map((cert, i) => (
+                <li
+                  key={cert}
+                  className="seal grid justify-items-center gap-3 text-center"
+                  style={{ "--i": i } as CSSProperties}
+                >
+                  <span className="relative grid h-36 w-36 place-items-center">
+                    <svg aria-hidden viewBox="0 0 150 150" className="absolute inset-0 h-full w-full overflow-visible">
+                      <circle className="seal-orbit" cx="75" cy="75" r="72" />
+                      <circle className="seal-ring" cx="75" cy="75" r="62" pathLength={1} />
+                    </svg>
+                    <span className="seal-text relative max-w-[7.5rem] font-display text-lg font-medium leading-tight text-foreground">
+                      {cert}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="seal-tick absolute bottom-2.5 right-1.5 grid h-8 w-8 place-items-center rounded-full bg-success text-on-action ring-4 ring-surface-subtle"
+                    >
+                      <Check size={16} strokeWidth={2.4} />
+                    </span>
+                  </span>
+                  {credentialSubject[cert] ? (
+                    <span className="seal-text text-[0.82rem] text-foreground-muted">{credentialSubject[cert]}</span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
           <Reveal className="mt-10">
             <Link
               href="/about/credentials/"

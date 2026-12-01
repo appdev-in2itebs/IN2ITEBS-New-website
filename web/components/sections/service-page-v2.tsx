@@ -1,4 +1,5 @@
 import { heroPicture } from "@/components/sections/hero-override";
+import { DeliverPanels } from "@/components/sections/deliver-panels";
 import { serviceIcon } from "@/components/sections/service-icon";
 import { HeroFigure } from "@/components/sections/hero-figure";
 import { DiagramBand } from "@/components/sections/diagram-band";
@@ -52,6 +53,16 @@ export function ServicePageV2({ page }: { page: ServicePage & { heroImage?: stri
    * nothing is printed twice and nothing is lost.
    */
   const [position, ...closingRest] = page.closing ?? [];
+  /*
+   * The pillar hubs' "What we deliver here" runs as expanding panels (owner's pick, 1 December
+   * 2026). Only where the cards are short — a title, a sentence and a link — which is what the
+   * panels are built for; a page whose sections carry bullet lists or pictures keeps the grid.
+   */
+  const panels =
+    page.sectionsHeading === "What we deliver here" &&
+    page.sections.length >= 3 &&
+    page.sections.length <= 5 &&
+    page.sections.every((section) => !section.bullets?.length);
   const items: BentoItem[] = page.sections.map((section) => ({
     title: section.title,
     body: section.body,
@@ -103,6 +114,20 @@ export function ServicePageV2({ page }: { page: ServicePage & { heroImage?: stri
         >
           {page.layout === "blueprint" ? (
             <V2Blueprint steps={page.sections.map((s) => ({ title: s.title, body: s.body, bullets: s.bullets }))} />
+          ) : panels ? (
+            <Reveal>
+              <DeliverPanels
+                items={page.sections.map((section) => {
+                  const Icon = section.iconImage ? undefined : serviceIcon(section.icon);
+                  return {
+                    title: section.title,
+                    body: section.body,
+                    href: section.href,
+                    icon: Icon ? <Icon size={24} strokeWidth={1.5} aria-hidden /> : undefined,
+                  };
+                })}
+              />
+            </Reveal>
           ) : (
             <V2Bento items={items} />
           )}
