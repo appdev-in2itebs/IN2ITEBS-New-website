@@ -977,7 +977,7 @@ html:not([data-motion-ready]) .client-ribbon {
   }
   html[data-splash="done"] .hero-media {
     /* The open state reaches past the box so the picture's soft shadow is never cut off. */
-    animation: hero-curtain 1000ms cubic-bezier(0.65, 0, 0.35, 1) 300ms forwards;
+    animation: hero-curtain 800ms cubic-bezier(0.65, 0, 0.35, 1) 80ms forwards;
   }
   @keyframes hero-curtain {
     0% {
@@ -1063,6 +1063,130 @@ html:not([data-motion-ready]) .client-ribbon {
       animation: none !important;
     }
   }
+  /* "Two things you can work out yourself" (components/sections/tools-band.tsx; owner, 1 Dec 2026):
+     the heading's line draws out from its middle, then a gold line grows down between the cards and
+     each card is revealed outward from it. Hidden pre-states apply only once motion is ready, so the
+     finished section shows before hydration, without JavaScript and with motion off or paused. The
+     two groups opt out of the generic reveal fade so only this entrance plays. */
+  html[data-motion-ready]:not([data-motion-paused="true"]) .reveal.tools-wipe:not([data-reveal="in"]) {
+    opacity: 1;
+    transform: none;
+  }
+  html[data-motion-ready]:not([data-motion-paused="true"]) .tools-head:not([data-reveal="in"]) .tools-rule {
+    transform: scaleX(0);
+  }
+  .tools-head[data-reveal="in"] .tools-rule {
+    animation: tools-rule 550ms cubic-bezier(0.6, 0, 0.2, 1) 350ms both;
+  }
+  .tools-seam {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: oklch(var(--color-gold-soft));
+    opacity: 0;
+    transform-origin: center;
+    pointer-events: none;
+  }
+  html[data-motion-ready]:not([data-motion-paused="true"]) .tools-wipe:not([data-reveal="in"]) .tools-card {
+    clip-path: inset(0 0 0 100% round var(--radius-feature));
+  }
+  html[data-motion-ready]:not([data-motion-paused="true"])
+    .tools-wipe:not([data-reveal="in"])
+    .tools-card:nth-of-type(2) {
+    clip-path: inset(0 100% 0 0 round var(--radius-feature));
+  }
+  .tools-wipe[data-reveal="in"] .tools-seam {
+    animation: tools-seam 1500ms cubic-bezier(0.6, 0, 0.2, 1) 100ms both;
+  }
+  .tools-wipe[data-reveal="in"] .tools-card {
+    animation: tools-wipe-left 700ms cubic-bezier(0.6, 0, 0.2, 1) 550ms both;
+  }
+  .tools-wipe[data-reveal="in"] .tools-card:nth-of-type(2) {
+    animation-name: tools-wipe-right;
+  }
+  @keyframes tools-rule {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes tools-seam {
+    0% {
+      opacity: 1;
+      transform: scaleY(0);
+    }
+    35% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: scaleY(1);
+    }
+  }
+  @keyframes tools-wipe-left {
+    from {
+      clip-path: inset(0 0 0 100% round var(--radius-feature));
+    }
+    to {
+      clip-path: inset(0 0 0 0 round var(--radius-feature));
+    }
+  }
+  @keyframes tools-wipe-right {
+    from {
+      clip-path: inset(0 100% 0 0 round var(--radius-feature));
+    }
+    to {
+      clip-path: inset(0 0 0 0 round var(--radius-feature));
+    }
+  }
+  /* Stacked on a phone (or a single tool) there is no middle to grow from: each card wipes in from
+     its left edge, one after the other, and the seam stays hidden. */
+  @media (max-width: 767px) {
+    .tools-seam {
+      display: none;
+    }
+    html[data-motion-ready]:not([data-motion-paused="true"])
+      .tools-wipe:not([data-reveal="in"])
+      .tools-card:nth-of-type(2) {
+      clip-path: inset(0 100% 0 0 round var(--radius-feature));
+    }
+    .tools-wipe[data-reveal="in"] .tools-card,
+    .tools-wipe[data-reveal="in"] .tools-card:nth-of-type(2) {
+      animation-name: tools-wipe-right;
+      animation-delay: 150ms;
+    }
+    .tools-wipe[data-reveal="in"] .tools-card:nth-of-type(2) {
+      animation-delay: 300ms;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tools-card,
+    .tools-rule,
+    .tools-seam {
+      animation: none !important;
+      clip-path: none !important;
+      transform: none !important;
+    }
+    .tools-seam {
+      opacity: 0 !important;
+    }
+  }
+  html[data-motion-paused="true"] .tools-card,
+  html[data-motion-paused="true"] .tools-rule {
+    animation: none !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+
   .hero-media-float {
     animation: hero-media-float 9s ease-in-out 1400ms infinite;
   }

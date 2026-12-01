@@ -70,7 +70,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Pages published from the admin's page builder.
   const built = await livePagePaths();
   // Every open job post (written in /admin/openings).
-  const jobs = (await getOpenOpenings().catch(() => [])).map((o) => `/careers/current-openings/${o.id}/`);
+  // Never the Keka sample roles (lib/keka/sample.ts, ids 5a3c1f00-0000-4000-8000-…): they are
+  // demonstration rows, and the demo's sitemap was sending crawlers to two of them that 404.
+  const jobs = (await getOpenOpenings().catch(() => []))
+    .filter((o) => !o.id.startsWith("5a3c1f00-0000-4000-8000-"))
+    .map((o) => `/careers/current-openings/${o.id}/`);
 
   const all = Array.from(new Set([...staticPaths, ...dynamicPaths, ...built, ...jobs]));
 

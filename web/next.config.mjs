@@ -36,7 +36,11 @@ const nextConfig = {
     // hosts the browser blocks gtm.js outright and every measurement signal is lost silently —
     // the page still renders, so nobody notices until a month of analytics is missing.
     const gtmScript = "https://www.googletagmanager.com";
-    const gtmBeacon = "https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
+    // GA4 also sends to google.com/ccm, doubleclick.net and the visitor's regional Google domain
+    // (google.co.in for India) once Google signals is on; blocked, they filled every page's console
+    // with CSP errors and the conversion signals were lost (found 1 Dec 2026 on all 92 pages).
+    const gtmBeacon =
+      "https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://*.doubleclick.net https://www.google.co.in";
     const csp = [
       "default-src 'self'",
       `frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com ${gtmScript}`,
@@ -71,10 +75,37 @@ const nextConfig = {
           ...(indexingEnabled ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }]),
         ],
       },
+      // Pictures, logos and the hero footage were sent with `max-age=0`, so every visit asked the
+      // server again for each one. A replaced hero picture always gets a new file name (the image
+      // cache keys on the URL), so a week in the browser is safe; a day for the rest.
+      ...["/hero/:path*", "/video/:path*", "/brand/:path*", "/logos/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      })),
+      ...[
+        "/team/:path*",
+        "/partners/:path*",
+        "/awards/:path*",
+        "/events/:path*",
+        "/testimonials/:path*",
+        "/youtube/:path*",
+        "/diagrams/:path*",
+        "/heroes/:path*",
+        // These three share their names with page routes, so only image files match, never a page.
+        "/about/:file(.*\\.(?:webp|png|jpe?g|svg|avif))",
+        "/industries/:file(.*\\.(?:webp|png|jpe?g|svg|avif))",
+        "/insights/:file(.*\\.(?:webp|png|jpe?g|svg|avif))",
+      ].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=86400" }],
+      })),
     ];
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Resized copies were kept for 60 seconds, so the small demo server kept re-encoding the same
+    // hero pictures. Thirty days: a replaced picture gets a new file name, and uploads a new URL.
+    minimumCacheTTL: 2592000,
     // Images uploaded in /admin/media: served from the public bucket, resized by next/image.
     remotePatterns: [
       { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/media/**" },

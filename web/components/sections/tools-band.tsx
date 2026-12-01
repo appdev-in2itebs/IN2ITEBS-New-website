@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 import { siteTools } from "@/content/tools";
 
 /**
@@ -45,25 +45,33 @@ export function ToolsBand({
       className={`py-16 md:py-24 ${tone === "canvas" ? "bg-surface" : "bg-surface-subtle"}`}
     >
       <Container>
-        <Reveal className="max-w-measure">
+        {/* Centred, with a short gold line that draws out from the middle (owner, 1 Dec 2026). */}
+        <Reveal className="tools-head mx-auto flex max-w-measure flex-col items-center text-center">
           <span className="label-caps text-gold">{eyebrow}</span>
           <h2 id="tools-band-heading" className="mt-4 font-display text-h2 font-medium text-foreground">
             {heading}
           </h2>
-          <p className="mt-4 text-foreground-muted">
+          <span aria-hidden className="tools-rule mt-5 block h-0.5 w-16 bg-gold-soft" />
+          <p className="mt-5 text-foreground-muted">
             Both give you an answer on the page. Neither asks for your email first, and neither one needs us to be
             involved for the answer to be worth having.
           </p>
         </Reveal>
 
-        <Stagger className={`mt-10 grid gap-6 ${tools.length > 1 ? "md:grid-cols-2" : ""}`}>
+        {/* "Centre line and wipe" (owner's pick, 1 Dec 2026): a gold line grows down the middle, then
+            each card is revealed outward from it, the left one leftwards and the right one rightwards,
+            and the line fades. Plays once, as the cards scroll into view (globals.css, `.tools-wipe`). */}
+        <Reveal
+          className={`tools-wipe relative mt-12 grid gap-6 ${tools.length > 1 ? "md:grid-cols-2" : "tools-wipe-single"}`}
+        >
+          {tools.length > 1 ? <span aria-hidden className="tools-seam" /> : null}
           {tools.map((tool) => (
-            <StaggerItem key={tool.href} className="h-full">
+            <div key={tool.href} className="tools-card h-full">
               <Link
                 href={tool.href}
                 className="group flex h-full flex-col rounded-feature border border-border-subtle bg-surface p-7 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-gold-soft/70 hover:shadow-glass md:p-8"
               >
-                <span className="font-display text-h3 font-semibold leading-snug text-foreground transition-colors group-hover:text-action">
+                <span className="font-display text-h3 font-medium leading-snug text-foreground transition-colors group-hover:text-action">
                   {tool.question}
                 </span>
                 <span className="mt-4 block max-w-measure text-foreground-muted">{tool.answer}</span>
@@ -79,9 +87,9 @@ export function ToolsBand({
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
-            </StaggerItem>
+            </div>
           ))}
-        </Stagger>
+        </Reveal>
       </Container>
     </section>
   );
