@@ -2379,3 +2379,35 @@ html[data-motion-ready]:not([data-motion-paused="true"]) .numerals-in:not([data-
     transition: none !important;
   }
 }
+
+/*
+ * The first-visit logo splash (components/layout/page-loader.tsx): timed here, not by script, so
+ * it clears at 450ms and is gone by 750ms however slowly the page hydrates (1 December 2026; it
+ * had been covering pages for up to 6.8 seconds). Not shown at all under reduced motion.
+ */
+@keyframes page-splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes page-splash-logo-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+.page-splash {
+  animation: page-splash-out 300ms ease-out 450ms forwards;
+}
+.page-splash-logo {
+  animation: page-splash-logo-in 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-splash {
+    display: none;
+  }
+}
+html[data-motion-paused="true"] .page-splash {
+  display: none;
+}
