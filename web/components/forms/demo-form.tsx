@@ -6,6 +6,7 @@ import { interests, offers } from "@/lib/lead-schema";
 import { regions } from "@/content/site";
 import { useRegion } from "@/components/layout/region-preference";
 import { signalMeasurement } from "@/lib/measurement";
+import { ECC_QUIZ_KEY } from "@/lib/ecc-quiz";
 // `border-border-strong` is not decoration: `.glass`'s white hairline over a 62%-alpha white panel
 // leaves the field boundary at about 1.1:1. The utility overrides the glass border colour on all
 // four sides and keeps every input, select and textarea at the 3:1 non-text floor.
@@ -28,6 +29,9 @@ export function DemoForm() {
   const [offer, setOffer] = useState<keyof typeof offers>("conversation");
   const [assessment, setAssessment] = useState("");
   const [interest, setInterest] = useState("Not sure");
+  /** The message box; prefilled when the visitor arrives from the ECC quiz with their answers. */
+  const [message, setMessage] = useState("");
+  const [fromQuiz, setFromQuiz] = useState(false);
   const errorRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     const query = new URLSearchParams(location.search);
@@ -40,6 +44,17 @@ export function DemoForm() {
     }
     const requested = query.get("interest");
     if (interests.some((i) => i === requested)) setInterest(requested!);
+    if (query.get("from") === "ecc-quiz") {
+      try {
+        const summary = sessionStorage.getItem(ECC_QUIZ_KEY);
+        if (summary) {
+          setMessage(summary);
+          setFromQuiz(true);
+        }
+      } catch {
+        // Storage blocked: the form opens empty.
+      }
+    }
   }, []);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -145,7 +160,19 @@ export function DemoForm() {
       )}
       <label className="grid gap-2">
         <span className="text-sm font-semibold">Message (optional)</span>
-        <textarea name="message" rows={5} maxLength={5000} className={field + " resize-y"} />
+        {fromQuiz && (
+          <span className="text-sm text-foreground-muted">
+            We added your ECC quiz answers below, so you do not have to repeat them. Edit or delete them before sending.
+          </span>
+        )}
+        <textarea
+          name="message"
+          rows={fromQuiz ? 9 : 5}
+          maxLength={5000}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          className={field + " resize-y"}
+        />
       </label>
       <p className="text-sm text-foreground-muted">
         We use these details to respond to your enquiry. Read our{" "}

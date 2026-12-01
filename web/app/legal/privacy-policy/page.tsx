@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Container, Section } from "@/components/ui/container";
@@ -36,6 +37,17 @@ export default function PrivacyPolicyPage() {
 
       <Section tone="white">
         <Container>
+          {/* See the note on /legal/privacy-notice/: two documents on purpose, each says which it is. */}
+          <Reveal className="mb-10 max-w-measure rounded-surface border border-border-subtle bg-surface-subtle p-5 text-sm leading-relaxed text-foreground-muted">
+            <p>
+              <span className="font-semibold text-foreground">This is the full version.</span> For a one-page summary of
+              what we collect and why, read the{" "}
+              <Link href="/legal/privacy-notice/" className="font-semibold text-action underline">
+                short privacy notice
+              </Link>
+              .
+            </p>
+          </Reveal>
           <Reveal className="mb-12 max-w-measure">
             <p className="label-caps text-gold">On this page</p>
             <ul className="mt-4 space-y-2">

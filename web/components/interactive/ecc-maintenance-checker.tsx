@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Eyebrow, Accent } from "@/components/ui/typography";
 import { cn } from "@/lib/utils";
+import { ECC_QUIZ_KEY } from "@/lib/ecc-quiz";
 
 /**
  * Which SAP maintenance door are you eligible for?
@@ -248,6 +249,21 @@ export function EccMaintenanceChecker() {
     return null;
   }, [answers, door]);
 
+  // The answers travel with "Talk to us": written once the result is shown, read by the form.
+  useEffect(() => {
+    if (!done || !door) return;
+    const lines = QUESTIONS.map((q) => {
+      const chosen = q.options.find((o) => o.id === answers[q.id]);
+      return `- ${q.legend} ${chosen?.label ?? ""}`;
+    });
+    const summary = ["From the ECC maintenance quiz:", ...lines, `Result: ${door.title} ${door.accent}`].join("\n");
+    try {
+      sessionStorage.setItem(ECC_QUIZ_KEY, summary);
+    } catch {
+      // Storage blocked: the form simply opens empty, as it did before.
+    }
+  }, [done, door, answers]);
+
   if (done && door) {
     return (
       <div className="rounded-card border border-border-subtle bg-surface p-7 md:p-10">
@@ -284,7 +300,7 @@ export function EccMaintenanceChecker() {
         ) : null}
 
         <div className="mt-10 flex flex-wrap gap-4">
-          <Button href="/contact/">Talk to us</Button>
+          <Button href="/contact/?from=ecc-quiz&interest=SAP">Talk to us</Button>
           <Button href="/services/ecc-prism/" variant="ghost">
             What an assessment covers
           </Button>
@@ -300,6 +316,11 @@ export function EccMaintenanceChecker() {
             Start again
           </button>
         </div>
+
+        <p className="mt-4 max-w-measure text-sm text-foreground-muted">
+          &ldquo;Talk to us&rdquo; takes your answers to the contact form, where you can edit or delete them before
+          sending.
+        </p>
 
         <p className="mt-8 max-w-measure text-sm text-foreground-muted">
           Dates from SAP&rsquo;s published maintenance strategy and from &ldquo;Planning Beyond 2030&rdquo;, SAP News

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Container, Section } from "@/components/ui/container";
@@ -26,6 +27,19 @@ export default function PrivacyNoticePage() {
 
       <Section tone="white">
         <Container>
+          {/* Two privacy documents is deliberate, not a duplicate (review, 1 Dec 2026): say which is
+              which on both pages. Merging them is a decision for legal, not for the website. */}
+          <Reveal className="mb-10 max-w-measure rounded-surface border border-border-subtle bg-surface-subtle p-5 text-sm leading-relaxed text-foreground-muted">
+            <p>
+              <span className="font-semibold text-foreground">This is the short version.</span> It summarises what we
+              collect and why. The{" "}
+              <Link href="/legal/privacy-policy/" className="font-semibold text-action underline">
+                full privacy policy
+              </Link>{" "}
+              gives the detail: the legal basis for each kind of processing, cookies, embedded content and the
+              provisions for each country we operate in.
+            </p>
+          </Reveal>
           <Reveal>
             <div className="prose prose-neutral max-w-measure">
               <h2>1. Information we collect</h2>
