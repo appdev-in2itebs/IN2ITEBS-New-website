@@ -83,9 +83,11 @@ export function HomeManifesto() {
         className="ambient-orb pointer-events-none absolute -right-20 top-10 h-[26rem] w-[26rem] rounded-full bg-gold/10 blur-[140px]"
       />
       <Container className="relative">
-        {/* 27 Nov 2026 (owner): the empty right of the heading row carries an illustration, an open
-            cube with every layer visible from outside: nothing hidden, the point of the band.
-            Firefly Image 5, cut out solid for a navy band (scripts/dark-cutout.mjs). */}
+        {/* The right of the heading row carries an illustration of the band's point: three panels,
+            one per claim (the register with its tagged row, the dated check, the SAP-listed
+            certificate), being checked with a magnifying glass. Flat style in light colours so it
+            reads on navy; Firefly Image 5, cut out solid (scripts/dark-cutout.mjs). Owner, 1 Dec 2026,
+            replacing the 27 Nov open cube. */}
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <Reveal className="max-w-[46ch] lg:col-span-7">
             <span className="label-caps text-gold-on-brand">What only we can say</span>
@@ -97,17 +99,17 @@ export function HomeManifesto() {
               each one links to the thing itself rather than to a page about it.
             </p>
           </Reveal>
-          <Reveal className="hidden lg:col-span-5 lg:block" delay={0.1}>
+          <Reveal className="lg:col-span-5" delay={0.1}>
             <Image
-              src="/hero/manifesto-open-cube.webp"
+              src="/hero/manifesto-claims-check.webp"
               alt=""
-              width={949}
-              height={683}
-              sizes="(min-width: 1024px) 34vw, 0px"
-              // Served as the file itself: it is already a 66 KB WebP cut-out, and on the demo server the
+              width={1155}
+              height={898}
+              sizes="(min-width: 1024px) 34vw, 90vw"
+              // Served as the file itself: it is already a small WebP cut-out, and on the demo server the
               // resizer stalled on one width (750) of it, so 1.5x screens were left with an empty column.
               unoptimized
-              className="mx-auto h-auto w-full max-w-[30rem] drop-shadow-[0_24px_40px_rgba(0,0,0,0.45)]"
+              className="mx-auto h-auto w-full max-w-[22rem] drop-shadow-[0_18px_30px_rgba(0,0,0,0.35)] sm:max-w-[26rem] lg:max-w-[32rem]"
             />
           </Reveal>
         </div>

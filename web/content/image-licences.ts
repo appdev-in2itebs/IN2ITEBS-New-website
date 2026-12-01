@@ -893,13 +893,13 @@ export const imageLicences: ImageLicence[] = [
     approvedBy: "Rudra Shatapathy",
   },
   {
-    file: "public/hero/manifesto-open-cube.webp",
+    file: "public/hero/manifesto-claims-check.webp",
     source: "licensed-generative",
     provider: "Adobe Firefly",
-    reference: "firefly-image5-2026-11-27-claims-03 (2K, cut out solid for a navy band)",
-    acquired: "2026-11-27",
+    reference: "firefly-image5-2026-12-01-flat3-claims-1 (cut out solid for a navy band)",
+    acquired: "2026-12-01",
     depicts:
-      "An open wireframe cube of thin pale-blue rods with three flat layers stacked inside, all visible from outside, sand accents at the corners",
+      "Flat illustration of three tall panels, a list with one tagged row, a calendar page with a check mark and a certificate with a seal, as a woman holds a magnifying glass up to them and a man points at the calendar",
     aiGenerated: true,
     approvedBy: "Rudra Shatapathy",
   },
