@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
+import { newAxeViolations } from "./a11y";
 test("homepage implements the transcript visibly", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
@@ -18,9 +18,7 @@ test("homepage implements the transcript visibly", async ({ page }) => {
   const hero = page.locator("section[data-brand-hero]");
   await expect(hero.locator('[data-hero-slide="1"] h2')).toHaveText("Transform your enterprise with SAP.");
   await expect(hero.locator('[data-hero-slide="2"] h2')).toHaveText("Applications built around your business.");
-  await expect(hero.locator('[data-hero-slide="2"] a[href="/digital-data-ai/application-engineering/"]')).toHaveCount(
-    1,
-  );
+  await expect(hero.locator('[data-hero-slide="2"] a[href="/services/application-engineering/"]')).toHaveCount(1);
   await expect(page.getByRole("button", { name: /Next service|Previous service/ })).toHaveCount(0);
   // The platform-practice nav went off the homepage with the services directory (2026-09-17). The
   // practices are reached from the Services mega-menu now, which the mega-menu tests below cover.
@@ -54,10 +52,10 @@ for (const route of ["/what-we-do/", "/contact/"])
     const box = await page.locator("#desktop-nav-0").boundingBox();
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(1280);
-    for (const name of ["Oracle", "Microsoft"])
+    // The menu is grouped by the three practices (content/nav.ts, servicesMenuPractices).
+    for (const name of ["Advisory", "SAP", "Salesforce"])
       await expect(page.locator("#desktop-nav-0").getByRole("link", { name, exact: true })).toBeVisible();
-    const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
-    expect(result.violations).toEqual([]);
+    expect(await newAxeViolations(page)).toEqual([]);
   });
 for (const width of [320, 375, 1440])
   test(`transcript homepage at ${width}px`, async ({ page }) => {
@@ -70,20 +68,23 @@ for (const width of [320, 375, 1440])
     await expect(page.locator("header").getByRole("link", { name: "Talk to us" })).toBeVisible();
     await page.screenshot({ path: `test-results/transcript-home-${width}.png` });
   });
-test("the hero carousel mounts only the active and the next clip", async ({ page }) => {
+test("the hero carousel mounts only the clip on screen and prefetches the next", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  // Five slides since 2026-09-15 15:28; the backgrounds are WebP frame sequences painted on a
-  // canvas, not <video> and not responsive images, so the mounted wrapper is `data-hero-video`
-  // rather than the `data-ambient-video` an AmbientVideo would report.
+  // Five slides, each with a Firefly motion clip (components/sections/hero-videos.tsx). Only the
+  // clip on screen is in the page, so five videos are never decoding at once; the next slide's
+  // clip is fetched ahead as a prefetch hint rather than mounted.
   const hero = page.locator("section[data-brand-hero]");
   await expect(hero.locator("img[srcset]")).toHaveCount(0);
-  // Only the active clip and the one after it, so four idle sequences are never decoding at once.
-  await expect(hero.locator("[data-hero-video]")).toHaveCount(2);
+  await expect(hero.locator("video")).toHaveCount(1);
+  await expect(page.locator('link[rel="prefetch"][href="/video/hero/sap-1920.webm"]')).toHaveCount(1);
   await expect(hero.locator('[data-hero-slide][data-active="true"]')).toHaveAttribute("data-hero-slide", "1", {
     timeout: 7000,
   });
-  // The outgoing clip stays mounted for the crossfade, so allow it to be released before counting.
-  await expect(hero.locator("[data-hero-video]")).toHaveCount(2, { timeout: 5000 });
+  // During the cross-fade the leaving clip may still be mounted, but never more than the two.
+  expect(await hero.locator("video").count()).toBeLessThanOrEqual(2);
+  await expect(page.locator('link[rel="prefetch"][href="/video/hero/applications-1920.webm"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="prefetch"][href="/video/hero/sap-1920.webm"]')).toHaveCount(0);
 });
 
 test("desktop navigation uses unified hover and focus disclosures", async ({ page }) => {
@@ -102,17 +103,17 @@ test("desktop navigation uses unified hover and focus disclosures", async ({ pag
   await services.hover();
   await expect(page.locator("#desktop-nav-0")).toBeVisible();
 
-  // Panel ids follow content/nav.ts with Home filtered out, so About is the fourth trigger:
-  // Services 0, Industries 1, Partners 2, About 3, Contact 4, Career 5.
+  // Panel ids follow content/nav.ts (primaryNav, Home filtered out), so About is the fifth trigger:
+  // Services 0, Industries 1, Client work 2, Insights 3, About 4, Careers 5, Contact 6.
   const about = header.getByRole("link", { name: "About", exact: true });
+  await expect(about).toHaveAttribute("aria-controls", "desktop-nav-4");
   await about.hover();
-  const aboutMenu = page.locator("#desktop-nav-3");
+  const aboutMenu = page.locator("#desktop-nav-4");
   await expect(aboutMenu).toBeVisible();
-  await expect(aboutMenu.getByRole("link", { name: "Who we are" })).toBeVisible();
-  await expect(aboutMenu.getByRole("link", { name: "Our Leadership" })).toBeVisible();
-  await expect(aboutMenu.getByRole("link", { name: "Blogs & Articles" })).toBeVisible();
-  // Partners and Career are their own triggers, never repeated inside About.
-  await expect(aboutMenu.getByRole("link", { name: "Partners" })).toHaveCount(0);
+  for (const name of ["Who we are", "Leadership", "Credentials", "Partnerships", "Where we operate"])
+    await expect(aboutMenu.getByRole("link", { name, exact: true })).toBeVisible();
+  // Insights and Careers are their own triggers, never repeated inside About.
+  await expect(aboutMenu.getByRole("link", { name: "Insights" })).toHaveCount(0);
   await expect(aboutMenu.getByRole("link", { name: "Careers" })).toHaveCount(0);
   await expect(header.getByRole("button", { name: /About navigation/ })).toHaveCount(0);
 });

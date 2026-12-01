@@ -2,11 +2,11 @@ import { test, expect } from "@playwright/test";
 
 // Display headings arrive word by word (`components/motion/words.tsx`), and the homepage alternates
 // between the variants down the page so no two sections in a row make the same move
-// (owner, 2026-09-17: "not only one way different text animation").
+// (owner, 2026-09-17: "not only one way different text animation"). The leadership ribbon and the
+// office map are no longer in the shipped homepage (lib/builder/blocks.ts, DEFAULT_HOME_ORDER).
 const headings = [
   { section: "section[data-home-services]", text: "Services we offer." },
   { section: "section[data-partners]", text: "Our partners & technology ecosystem." },
-  { section: "section[data-home-team]", text: "Meet our team." },
   { section: "section[data-home-news]", text: "News & articles." },
 ];
 
@@ -52,9 +52,10 @@ test("the homepage display headings arrive word by word, in more than one way", 
 test("the words are held back until their section arrives, then settle in place", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  // The map closes the page, so at the top of the document its heading has not been revealed yet.
-  const word = page.locator("#offices h2 .words .word-rise").first();
-  // Start from the top on purpose. A restored scroll position would put the map on screen, the
+  // The news deck closes the page, so at the top of the document its heading has not been revealed.
+  const news = page.locator("section[data-home-news]");
+  const word = news.locator("h2 .words .word-rise").first();
+  // Start from the top on purpose. A restored scroll position would put the deck on screen, the
   // heading would already have been revealed, and the first assertion below would never come true.
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(page.locator("html")).toHaveAttribute("data-motion-ready", /.*/);
@@ -63,7 +64,7 @@ test("the words are held back until their section arrives, then settle in place"
   // loaded machine the flag itself can take a moment to land.
   await expect.poll(() => word.evaluate((el) => getComputedStyle(el).opacity), { timeout: 15000 }).toBe("0");
 
-  await page.locator("#offices").scrollIntoViewIfNeeded();
+  await news.scrollIntoViewIfNeeded();
   await expect.poll(() => word.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
   // The opacity lands at 560ms but the transform keeps easing until 900ms, so sampling it the
   // instant the word is opaque reads a last fraction of a pixel of travel. Poll until it settles.

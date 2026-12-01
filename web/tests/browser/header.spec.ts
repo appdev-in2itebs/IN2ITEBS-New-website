@@ -121,8 +121,11 @@ test("the hero hamburger calls the bar in on desktop and opens the drawer on a p
   // A press outside the bar dismisses it too.
   await page.getByRole("button", { name: "Open site menu" }).click();
   await expect(bar).toHaveAttribute("data-pinned", "true");
-  await page.mouse.click(720, 600);
+  // Press on empty hero ground at the left edge: the centre of the hero holds the slide's call to
+  // action, and a press there navigates away instead of testing the dismissal.
+  await page.mouse.click(60, 600);
   await expect(bar).not.toHaveAttribute("data-pinned", "true");
+  expect(new URL(page.url()).pathname).toBe("/");
 
   // Phone: the same hamburger opens the drawer, exactly as before.
   await page.setViewportSize({ width: 390, height: 844 });

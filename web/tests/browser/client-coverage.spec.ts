@@ -1,10 +1,15 @@
 import { test, expect } from "@playwright/test";
 import { clients } from "../../content/clients";
-import { clientIdentityApproved } from "../../content/compliance";
+import { clientIdentityApproved, clientTestimonialsApproved } from "../../content/compliance";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
-test("every source client has an asset while unapproved evidence stays off the homepage", async ({ page }) => {
+// Client names and logos are approved since the Managing Director's decision of 12 November 2026
+// (content/compliance.ts, clientIdentityApproved). The homepage band under the hero shows every
+// client once for assistive technology; the second copy that keeps the marquee seamless is hidden.
+// Named testimonials are a separate permission and stay off.
+
+test("every source client has an asset and appears once in the homepage logo band", async ({ page }) => {
   test.setTimeout(120000);
   expect(clients).toHaveLength(94);
   expect(new Set(clients.map((c) => c.logo)).size).toBe(clients.length);
@@ -14,18 +19,39 @@ test("every source client has an asset while unapproved evidence stays off the h
     expect(client.logo, client.name).toBeTruthy();
     expect(existsSync(path.join(process.cwd(), "public", client.logo!)), client.name).toBeTruthy();
   }
-  expect(clientIdentityApproved).toBe(false);
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(clientIdentityApproved).toBe(true);
+  expect(clientTestimonialsApproved).toBe(false);
+
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await expect(page.locator(".client-ribbon-list [role=listitem]")).toHaveCount(0);
+  const band = page.getByRole("region", { name: "Client and client-brand logos" });
+  const items = band.locator(".client-ribbon-list [role=listitem]");
+  await expect(items).toHaveCount(clients.length);
+  for (const [index, client] of clients.entries())
+    await expect(items.nth(index)).toHaveAttribute("data-client", client.slug);
+  // Every mark carries the client's name as its text alternative.
+  expect(
+    await band
+      .locator(".client-ribbon-list img")
+      .evaluateAll((imgs) => imgs.filter((img) => !img.getAttribute("alt")).length),
+  ).toBe(0);
+  // The marquee's duplicate is hidden from assistive technology and holds no list items.
+  const copy = band.locator(".client-ribbon-copy");
+  await expect(copy).toHaveCount(1);
+  await expect(copy).toHaveAttribute("aria-hidden", "true");
+  await expect(copy.locator("[role=listitem]")).toHaveCount(0);
+  // The band carries no controls (the pause button and view-all grid went on 2026-09-15).
   await expect(page.getByRole("button", { name: /client ribbon|client entries/ })).toHaveCount(0);
-  await expect(page.locator(".client-ribbon-copy")).toHaveCount(0);
+  // Both labels above the band are links.
+  await expect(page.getByRole("link", { name: /Our Clients/ }).first()).toHaveAttribute("href", "/case-studies/");
 });
 
-test("unapproved client evidence is absent on mobile", async ({ page }) => {
+test("reduced motion lays the logo band out in full without a duplicate", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".client-ribbon-list img")).toHaveCount(0);
+  await expect(page.locator(".client-ribbon-list [role=listitem]")).toHaveCount(clients.length);
+  expect(await page.locator(".client-ribbon-copy").evaluate((el) => getComputedStyle(el).display)).toBe("none");
+  expect(await page.locator(".client-ribbon-list").evaluate((el) => getComputedStyle(el).flexWrap)).toBe("wrap");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });

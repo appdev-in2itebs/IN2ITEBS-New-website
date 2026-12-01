@@ -1,13 +1,14 @@
 import { test, expect } from "@playwright/test";
 import { services } from "../../content/services";
 
-// "Services we offer" follows the hero after the unapproved client ribbon was withheld.
+// "Services we offer" sits below the hero, the client logo band and the manifesto
+// (lib/builder/blocks.ts, DEFAULT_HOME_ORDER), and above the "Find your sector" strip.
 const grid = "section#services";
 
-test("the service ribbon follows the hero and lists every service in the existing order", async ({ page }) => {
+test("the service ribbon sits below the hero and lists every service in the existing order", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await expect(page.locator(`main > section[data-brand-hero] + ${grid}`)).toHaveCount(1);
+  await expect(page.locator(`main > section[data-brand-hero] ~ ${grid}`)).toHaveCount(1);
 
   const title = page.locator("#home-services-title");
   await expect(title).toHaveText("Services we offer.");
@@ -26,16 +27,16 @@ test("the service ribbon follows the hero and lists every service in the existin
     expect(service.blurb).not.toMatch(/\.\.$/);
   }
 
-  // Every card carries its drawn figure. The photographs went on 18 November 2026 — see
-  // content/hero-images.ts — so there is no file to resolve and nothing to wait for: the figure is
-  // inline SVG in the markup. It is presentational, so it must be hidden from assistive tech, and
-  // the card's accessible name has to come from the link text rather than from a picture.
+  // Every card carries a picture: its generated hero image where content/services.ts names one
+  // (25 Nov 2026), otherwise the drawn figure, inline SVG hidden from assistive tech. SAP services
+  // also wear the SAP mark (27 Nov 2026). The card's accessible name still comes from its text.
   await page.locator(grid).scrollIntoViewIfNeeded();
   for (const service of services) {
     const card = page.locator(`${grid} [data-service="${service.slug}"]`).first();
-    await expect(card.locator("svg[aria-hidden='true']").first()).toBeAttached();
-    await expect(card.locator("img")).toHaveCount(0);
-    await expect(card).toContainText(service.name);
+    if (service.heroImage) await expect(card.locator("img:not([alt='SAP'])").first()).toBeAttached();
+    else await expect(card.locator("svg[aria-hidden='true']").first()).toBeAttached();
+    await expect(card.locator('img[alt="SAP"]')).toHaveCount(service.brand ? 1 : 0);
+    await expect(card.getByRole("heading", { level: 3 })).toHaveText(service.name);
   }
 
   // The duplicates must never be reachable or announced, or they multiply the list for screen readers.

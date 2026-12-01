@@ -659,7 +659,7 @@ export const servicePages: ServicePage[] = [
           "A subscription, not a maintenance extension, that runs to 31 December 2035. According to SAPinsider, it requires SAP HANA, a move to SAP ERP, private edition, before 31 December 2030, a system of at least 2 TB and a Max Success Plan charged alongside it. Java-dependent capabilities are not supported, and products the option excludes need a mitigation in place.",
       },
       {
-        question: "We run SAP ECC on Oracle, SQL Server or DB2. What changes?",
+        question: "Our SAP ECC system runs on Oracle, SQL Server or DB2. What changes?",
         answer:
           "SAP's support arrangements for third-party databases end on 31 December 2030, and conversion tooling is only available before then. The transition option requires SAP HANA, so on a third-party database the route beyond 2030 is customer-specific maintenance or a move.",
       },
