@@ -49,22 +49,33 @@ const socials = [
 /** Entrance order within a footer block (globals.css, "Cinematic entrances"): milliseconds after it. */
 const cine = (ms: number) => ({ "--cine-d": `${ms}ms` }) as CSSProperties;
 
+/**
+ * Footer wording where it differs from the page's own name. The two privacy pages are two
+ * documents, not a duplicate: the short website notice and the full statement. Merging them is a
+ * legal decision; until then the footer says which is which (review, 1 Dec 2026). Breadcrumbs keep
+ * the pages' own names.
+ */
+const footerLabel: Record<string, string> = {
+  "/legal/privacy-notice/": "Privacy notice (short)",
+  "/legal/privacy-policy/": "Privacy policy (full)",
+};
+
 function LinkColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <div className="cine">
       <h3 style={cine(0)} className="cine-slide text-xs font-semibold uppercase tracking-[0.18em] text-gold-on-brand">
         {title}
       </h3>
-      <ul className="mt-5 space-y-2">
+      <ul className="mt-5 lg:space-y-2">
         {links.map((link, index) => (
           <li key={link.href} style={cine(160 + index * 70)} className="cine-item cine-left">
-            {/* `inline-flex` plus a minimum height gives each link a 24px tap target on a phone
-                (WCAG 2.2 SC 2.5.8); the text itself is only 18px tall. */}
+            {/* A 44px tap area on phones and tablets, 24px with a pointer (WCAG 2.2 SC 2.5.8); the
+                text itself is only 18px tall, so the links look the same and are easier to hit. */}
             <Link
               href={link.href}
-              className="inline-flex min-h-6 items-center text-sm text-on-brand/70 transition-colors hover:text-on-brand"
+              className="inline-flex min-h-11 items-center text-sm text-on-brand/70 transition-colors hover:text-on-brand lg:min-h-6"
             >
-              {link.label}
+              {footerLabel[link.href] ?? link.label}
             </Link>
           </li>
         ))}
@@ -108,15 +119,17 @@ export function Footer() {
         </div>
 
         <div className="grid gap-8 border-b border-on-brand/20 py-7 lg:grid-cols-[1fr_auto] lg:items-center">
-          <Reveal className="flex flex-wrap gap-x-5 gap-y-2">
+          <Reveal className="flex flex-wrap gap-x-5">
+            {/* Each credential opens the page that names who issued it (review, 1 Dec 2026). */}
             {footerCertifications.map((certification, index) => (
-              <span
+              <Link
                 key={certification}
+                href="/about/credentials/"
                 style={cine(index * 90)}
-                className="cine-item text-xs font-semibold uppercase tracking-[0.14em] text-gold-on-brand"
+                className="cine-item inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.14em] text-gold-on-brand underline-offset-4 hover:underline"
               >
                 {certification}
-              </span>
+              </Link>
             ))}
           </Reveal>
 

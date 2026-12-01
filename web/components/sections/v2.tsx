@@ -36,8 +36,11 @@ export async function V2Hero({
   ctaHref = site.primaryCta.href,
   exploreId = "overview",
   route,
+  eyebrow,
 }: {
   path: Crumb[];
+  /** A short line above the headline, usually the words people search for. */
+  eyebrow?: string;
   title: string;
   lead?: ReactNode;
   media?: ReactNode;
@@ -77,6 +80,14 @@ export async function V2Hero({
                 </div>
               ) : null}
             </div>
+            {eyebrow ? (
+              <p
+                className="hero-fade label-caps -mb-3 text-gold"
+                style={{ "--hero-fade-delay": "120ms" } as CSSProperties}
+              >
+                {eyebrow}
+              </p>
+            ) : null}
             <h1 className="text-display font-medium">
               <MaskedLines text={title} />
             </h1>

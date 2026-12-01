@@ -155,6 +155,13 @@ export interface ServicePage {
    * so that content/ stays data and components/ stays markup. Add a case in ServicePageV2.
    */
   interactive?: "rise-grow-chooser" | "sap-toolchain" | "estate-review-diagnostic" | "ecc-maintenance-checker";
+  /** A short line above the hero headline, carrying the words people search for. */
+  heroEyebrow?: string;
+  /**
+   * Questions and answers shown on the page and, word for word, in content/faqs.ts for the FAQ
+   * markup. The two must match: an FAQ that differs from its page is two answers to one question.
+   */
+  faq?: { question: string; answer: string }[];
   /**
    * Show the "two things you can work out yourself" band on this page.
    *
@@ -636,6 +643,32 @@ export const servicePages: ServicePage[] = [
     slug: "ecc-prism",
     heroImage: "/hero/service-ecc-prism.webp",
     interactive: "ecc-maintenance-checker",
+    faq: [
+      {
+        question: "When does mainstream maintenance for SAP ECC end?",
+        answer: "On 31 December 2027, for SAP ECC 6.0 and the rest of SAP Business Suite 7.",
+      },
+      {
+        question: "Can we stay on SAP ECC after 2027?",
+        answer:
+          "Yes. Extended maintenance is available from 2028 to 31 December 2030, for an additional fee. Most ECC customers can therefore reach at least two dates, 2027 and 2030, without changing anything else.",
+      },
+      {
+        question: "What is the SAP ERP, private edition, transition option, and who can use it?",
+        answer:
+          "A subscription, not a maintenance extension, that runs to 31 December 2035. According to SAPinsider, it requires SAP HANA, a move to SAP ERP, private edition, before 31 December 2030, a system of at least 2 TB and a Max Success Plan charged alongside it. Java-dependent capabilities are not supported, and products the option excludes need a mitigation in place.",
+      },
+      {
+        question: "We run SAP ECC on Oracle, SQL Server or DB2. What changes?",
+        answer:
+          "SAP's support arrangements for third-party databases end on 31 December 2030, and conversion tooling is only available before then. The transition option requires SAP HANA, so on a third-party database the route beyond 2030 is customer-specific maintenance or a move.",
+      },
+      {
+        question: "What happens after 2030 if we do nothing?",
+        answer:
+          "The system enters customer-specific maintenance: the contract continues, but there are no new support packages, no legal-change updates and no SAP commitment to fix newly discovered high-severity vulnerabilities.",
+      },
+    ],
     // Built as live HTML (components/sections/stage-flow.tsx) rather than the drawn
     // /diagrams/m5-ecc-prism-stages.svg: same words, right fonts, reflows on a phone, and the
     // build animation gives the reader the order of the three stages.
@@ -643,9 +676,9 @@ export const servicePages: ServicePage[] = [
       kind: "stages",
       eyebrow: "ECC PRISM",
       title: "Three stages.",
-      titleAccent: "Each one sellable on its own.",
+      titleAccent: "Each one stands on its own.",
       summary:
-        "ECC Prism in three stages — assess the estate, remediate it to the date you chose, then run it to that date — each one priced and sellable on its own, with a decision point between each.",
+        "ECC Prism in three stages — assess the estate, remediate it to the date you chose, then run it to that date — each one priced and bought on its own, with a decision point between each.",
       decisionLabel: "Decision point",
       stages: [
         {
@@ -654,7 +687,7 @@ export const servicePages: ServicePage[] = [
           title: "Assess",
           body: "We establish which maintenance door you are actually eligible for, what your custom code and database position allow, and what the real risk is in each year between now and your chosen date.",
           bullets: [
-            "Eligibility finding: 2027, 2030 or 2033",
+            "Eligibility finding: 2027, 2030 or 2035",
             "Custom code and Z-object inventory",
             "Security and compliance exposure, year by year",
             "A costed comparison against migrating now",
@@ -701,14 +734,19 @@ export const servicePages: ServicePage[] = [
     group: "enterprise-platforms",
     icon: "prism",
     sourceUrl: "https://www.in2itebs.com/services/ecc-prism/",
-    metaTitle: "SAP ECC End of Support: 2027, 2030 or 2033",
+    // 2033 became 2035 when SAP extended the transition option (SAPinsider, 6 November 2026; SAP's
+    // own transition-option page shows the new date from about 13 October 2026). The address stays
+    // /services/ecc-prism/: it never carried a date.
+    metaTitle: "SAP ECC End of Support: 2027, 2030 or 2035",
     metaDescription:
-      "2027, 2030 or 2033 — most ECC customers do not know which maintenance date applies to them. ECC Prism establishes which, and gets you safe to it.",
+      "2027, 2030 or 2035 — most SAP ECC customers can reach at least two of these dates, and few have checked how far they can go. ECC Prism establishes which, and gets you safe to it.",
+    heroEyebrow: "SAP ECC end of support · ECC Prism",
     intro: [
-      "Most ECC customers believe they are facing a single deadline. They are facing three, they are eligible for only one of them, and almost nobody has checked which.",
+      "Most SAP ECC customers believe they are facing a single deadline. They are facing three, most can reach at least two, and almost nobody has checked how far they can actually go.",
       "The second thing almost nobody has checked is what the estate is costing them in the meantime — in licences nobody uses, custom code nobody runs, data nobody has archived and reporting running against the wrong system. Those four are usually enough to pay for the work of finding them.",
     ],
-    sectionsHeading: "Three stages, each one sellable on its own",
+    // Not a second "Three stages" heading: the diagram above already says that (review, 1 Dec 2026).
+    sectionsHeading: "What each stage covers",
     layout: "blueprint",
     sections: [
       {
@@ -716,7 +754,7 @@ export const servicePages: ServicePage[] = [
         icon: "search",
         body: "Which maintenance door you are actually eligible for, what your custom code and database position allow, and what the real risk is in each year between now and your chosen date.",
         bullets: [
-          "Eligibility finding — 2027, 2030 or 2033",
+          "Eligibility finding — 2027, 2030 or 2035",
           "Custom code and Z-object inventory",
           "Security and compliance exposure, year by year",
           "A costed comparison against migrating now",
@@ -799,7 +837,7 @@ export const servicePages: ServicePage[] = [
         {
           title: "Security and controls",
           icon: "lock",
-          body: "User and role hygiene, firefighter and super-user access, segregation of duties, and the IT general controls a statutory audit will test. For public sector undertakings, the specific gaps a CAG audit tends to raise.",
+          body: "User and role hygiene, firefighter and super-user access, segregation of duties, and the IT general controls a statutory audit will test. For public sector undertakings, the specific gaps an audit by India's Comptroller and Auditor General (CAG) tends to raise.",
         },
       ],
       closing: [

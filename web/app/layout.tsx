@@ -58,6 +58,9 @@ export const metadata: Metadata = {
   alternates: {
     types: { "application/rss+xml": [{ url: "/insights/feed.xml", title: "In2IT EBS — Insights" }] },
   },
+  // Preview builds (the demo host) also carry a noindex tag in the page, not only the server's
+  // X-Robots-Tag header: a reviewer reading the source should see it too (review, 1 Dec 2026).
+  ...(process.env.SITE_ENV === "preview" ? { robots: { index: false, follow: false } } : {}),
 };
 
 /** One theme since 2026-09-15 (dark mode and its cookie script were removed at the owner's request). */

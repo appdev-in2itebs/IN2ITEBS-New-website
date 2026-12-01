@@ -40,6 +40,7 @@ export function ServicePageV2({ page }: { page: ServicePage & { heroImage?: stri
     ...(page.extraSections
       ? [{ id: "detail", label: page.extraSections.anchorLabel ?? page.extraSections.heading }]
       : []),
+    ...(page.faq?.length ? [{ id: "faq", label: "Questions" }] : []),
     ...(page.qualifiedPackages ? [{ id: "qualified", label: "Qualified by SAP" }] : []),
     ...(siblings.length ? [{ id: "related", label: `More in ${group?.name ?? "Services"}` }] : []),
     { id: "talk", label: "Talk to us" },
@@ -89,7 +90,10 @@ export function ServicePageV2({ page }: { page: ServicePage & { heroImage?: stri
         ]}
         title={title}
         lead={lead}
-        media={heroPicture(page.heroImage, <HeroFigure figureKey={`services/${page.slug}`} />, title)}
+        eyebrow={page.heroEyebrow}
+        // The service heroes are generated illustrations beside the headline: decorative, so empty
+        // alt text. With the headline as alt, a screen reader read the heading twice (review, 1 Dec).
+        media={heroPicture(page.heroImage, <HeroFigure figureKey={`services/${page.slug}`} />, "")}
       />
       <V2StickyNav anchors={anchors} />
       <V2Overview
@@ -256,6 +260,27 @@ export function ServicePageV2({ page }: { page: ServicePage & { heroImage?: stri
             <EccMaintenanceChecker />
           </Container>
         </section>
+      ) : null}
+      {page.faq?.length ? (
+        // Shown on the page and, word for word, in the FAQ markup (content/faqs.ts).
+        <V2Section id="faq" eyebrow="Questions" heading="The dates, answered." tone="canvas">
+          <Reveal className="max-w-measure divide-y divide-border-subtle border-y border-border-subtle">
+            {page.faq.map((item, index) => (
+              <details key={item.question} open={index === 0} className="group py-5">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 font-display text-h3 font-medium text-foreground [&::-webkit-details-marker]:hidden">
+                  <h3 className="heading-plain text-h3 font-medium">{item.question}</h3>
+                  <span
+                    aria-hidden
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border-subtle text-gold transition-transform duration-300 group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 max-w-[62ch] leading-relaxed text-foreground-muted">{item.answer}</p>
+              </details>
+            ))}
+          </Reveal>
+        </V2Section>
       ) : null}
       {page.qualifiedPackages ? (
         <V2Section

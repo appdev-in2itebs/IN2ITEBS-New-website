@@ -239,7 +239,7 @@ export const EXPLAINERS = {
     ],
     note: {
       title: "We do not sell what we recommend.",
-      body: "No licence resale, no product commission, no analytics vendor we are paid to name. The findings are worth something precisely because nothing in them earns us a margin.",
+      body: "Nothing in this assessment earns us a licence margin: no product commission, no analytics vendor we are paid to name. The findings are worth something precisely because of that.",
     },
   },
 
@@ -276,7 +276,7 @@ export const EXPLAINERS = {
         marker: "d",
         finding: "Indirect access indicators on logistics interfaces",
         measure: "Two interfaces flagged for review",
-        action: "Run a LAW correction after the cleanup",
+        action: "Run a correction in SAP's License Administration Workbench (LAW) after the cleanup",
       },
     ],
     impact: {

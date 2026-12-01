@@ -17,21 +17,24 @@ import { cn } from "@/lib/utils";
  *   - Mainstream maintenance for SAP Business Suite 7 runs to 31 December 2027.
  *   - Optional extended maintenance runs to 31 December 2030, at an additional fee.
  *   - Customer-specific maintenance begins in 2031. There is no follow-on release.
- *   - A Transition Option for SAP ERP covers 2031 through 2033. It requires the system to be moved
- *     to SAP ERP, private edition, on SAP HANA before 31 December 2030; SAP states that further
- *     eligibility requirements apply and that it does not support Java-dependent capabilities.
+ *   - A Transition Option for SAP ERP covers 2031 through 31 December 2035 (extended from 2033;
+ *     SAPinsider, 6 November 2026, with SAP's own transition-option page showing 2035 from about
+ *     13 October 2026). It requires the system to be moved to SAP ERP, private edition, on SAP
+ *     HANA before 31 December 2030, and it does not support Java-dependent capabilities.
+ *   - SAPinsider (6 and 10 November 2026) also reports: subscribed systems must be at least 2 TB;
+ *     a Max Success Plan is required alongside the subscription; products the option excludes
+ *     need mitigation in place (SAP Note 3591251).
  *   - Conversion tooling is available only until the end of 2030. After that, only greenfield.
  *
  * WHAT IS DELIBERATELY NOT HERE, and must not be added without a source on the page:
  *   - The uplift percentage for extended maintenance. SAP says "an additional fee" and publishes
  *     no percentage. A number widely repeated in the market is not a number we can publish.
- *   - A minimum database size for the transition option. SAP has not published one.
  *   - Any migration-progress percentage. ASUG (Americas) and DSAG (DACH) disagree by more than
  *     twenty points on how many customers have moved, so no global figure is reliable.
  *   - An end date for customer-specific maintenance. SAP has not given one.
  *
- * Re-verify every date before any campaign. The 2033 transition option was announced weeks before
- * this was written, and the terms that sit underneath it are still moving.
+ * Re-verify every date before any campaign, and move REVIEWED below when you do. The transition
+ * option has already moved once, from 2033 to 2035, and the terms underneath it are still moving.
  *
  * ── WHAT THIS PAGE IS NOT ────────────────────────────────────────────────────────────────────
  * This is an eligibility tool, not an argument against migrating. We migrate clients to S/4HANA
@@ -43,6 +46,18 @@ import { cn } from "@/lib/utils";
  */
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
+/** When every date on this page was last checked against SAP's announcements. */
+const REVIEWED = "1 December 2026";
+
+/** The transition option's conditions, as SAP and SAPinsider state them. */
+const TRANSITION_GATES = [
+  "On SAP ERP, private edition, on SAP HANA before 31 December 2030",
+  "A system of at least 2 TB",
+  "A Max Success Plan alongside the subscription, charged separately",
+  "No Java-dependent capabilities in scope",
+  "A mitigation in place for products the option excludes (SAP Note 3591251)",
+];
 
 type Question = { id: string; legend: string; help?: string; options: { id: string; label: string }[] };
 
@@ -121,7 +136,7 @@ function evaluate(a: Record<string, string>): Door {
       accent: "past all of it",
       tone: "ok",
       body: [
-        "None of the 2027, 2030 or 2033 dates apply to an estate already on S/4HANA Cloud. SAP's innovation commitment for S/4HANA runs to 2040.",
+        "None of the 2027, 2030 or 2035 dates apply to an estate already on S/4HANA Cloud. SAP's innovation commitment for S/4HANA runs to 2040.",
         "If you came here looking for something, it is probably a question about release strategy or about an estate somewhere else in the group. Both are worth a conversation, but this tool will not answer either.",
       ],
     };
@@ -158,18 +173,14 @@ function evaluate(a: Record<string, string>): Door {
       key: "transition",
       eyebrow: "The longest runway available",
       title: "You can reach",
-      accent: "the 2033 transition option",
+      accent: "the transition option, to 2035",
       tone: "ok",
       body: [
-        "Mainstream maintenance ends 31 December 2027 and extended maintenance is available to 31 December 2030. Because you are already on SAP HANA and nothing depends on NetWeaver AS Java, the Transition Option for SAP ERP — 2031 to 2033 — is open to you.",
-        "It is not automatic. It requires the system to be on SAP ERP, private edition, on SAP HANA before 31 December 2030, and SAP states that further eligibility requirements apply beyond the ones published.",
-        "The thing most people miss: conversion tooling is only available until the end of 2030. After that, SAP supports greenfield only — a new implementation rather than a conversion of what you have. The 2033 date buys you running room, not decision room.",
+        "Mainstream maintenance ends 31 December 2027 and extended maintenance is available to 31 December 2030. Because you are already on SAP HANA and nothing depends on NetWeaver AS Java, the Transition Option for SAP ERP — 2031 to 31 December 2035 — can be open to you.",
+        "It is a subscription, not a maintenance extension, and it is not automatic. Every condition below has to be met, including a minimum system size and a Max Success Plan that is charged on top.",
+        "The thing most people miss: conversion tooling is only available until the end of 2030. After that, SAP supports greenfield only — a new implementation rather than a conversion of what you have. The 2035 date buys you running room, not decision room.",
       ],
-      gates: [
-        "On SAP ERP, private edition, on SAP HANA before 31 December 2030",
-        "No Java-dependent capabilities in scope",
-        "Further SAP eligibility requirements, which SAP has not published in full",
-      ],
+      gates: TRANSITION_GATES,
     };
 
   if (onHana && java)
@@ -181,13 +192,13 @@ function evaluate(a: Record<string, string>): Door {
       tone: "watch",
       body: [
         "You are on HANA, which is the hard part done. But SAP states that the Transition Option does not support Java-dependent capabilities, and SAP's reselling and support arrangements for NetWeaver AS Java also run out at the end of 2030.",
-        "So the question is not whether to take the 2033 door. It is what the Java components actually are, whether they can be retired or re-platformed before the end of 2030, and what is left if they cannot.",
+        "So the question is not whether to take the 2035 door. It is what the Java components actually are, whether they can be retired or re-platformed before the end of 2030, and what is left if they cannot.",
         "That is a scoping exercise of a few weeks, and it is worth doing early, because the answer changes the whole plan rather than one workstream of it.",
       ],
       gates: [
         "Identify every NetWeaver AS Java dependency — portals, PI, Adobe Document Services, MDM",
         "Retire or re-platform them before 31 December 2030",
-        "Then the 2033 conditions apply as normal",
+        "Then the other conditions apply: SAP HANA, private edition before 2031, at least 2 TB and a Max Success Plan",
       ],
     };
 
@@ -197,20 +208,20 @@ function evaluate(a: Record<string, string>): Door {
     key: "database",
     eyebrow: unknownDb ? "Find this out first" : "The database is the gate",
     title: unknownDb ? "One answer decides" : "A third-party database",
-    accent: unknownDb ? "everything else" : "closes the 2033 door",
+    accent: unknownDb ? "everything else" : "closes the 2035 door",
     tone: "act",
     body: [
       unknownDb
         ? "Whether the system runs on SAP HANA decides which options exist at all, and it is a question your Basis team can answer in a minute. Everything below assumes the answer is a third-party database, which is the more common case."
-        : "SAP's reselling and support arrangements for third-party databases run out at the end of 2030, and the Transition Option for SAP ERP requires SAP HANA. On a third-party database, the 2031–2033 door is not available.",
+        : "SAP's reselling and support arrangements for third-party databases run out at the end of 2030, and the Transition Option for SAP ERP requires SAP HANA. On a third-party database, the 2031–2035 door is not available.",
       "That leaves mainstream maintenance to 31 December 2027, optional extended maintenance to 31 December 2030 at an additional fee, and then customer-specific maintenance from 2031.",
       "Customer-specific maintenance is the part worth understanding before anyone treats 2031 as a safe harbour. The contract continues and you get limited technology compatibility updates — but no new support packages, no SAP commitment to fix newly discovered high-severity vulnerabilities, and no legal-change updates.",
-      "That last one is the one that bites in India. GST changes, statutory payroll and e-invoicing requirements do not stop arriving because your maintenance phase changed. Somebody has to build them, and after 2030 that somebody is you or a partner.",
+      "That last one bites wherever tax and payroll law keeps changing. In India, for example, GST changes, statutory payroll and e-invoicing requirements do not stop arriving because your maintenance phase changed, and the same is true of statutory changes in every country you operate in. Somebody has to build them, and after 2030 that somebody is you or a partner.",
     ],
     gates: [
       "Moving to SAP HANA before the end of 2030 removes the third-party database problem",
       "On its own it does not extend maintenance — the system still enters customer-specific maintenance",
-      "To reach 2031–2033 it must be SAP ERP, private edition, on HANA, before 31 December 2030",
+      "To reach 2031–2035 it must be SAP ERP, private edition, on HANA, before 31 December 2030, with the size and Max Success Plan conditions too",
     ],
   };
 }
@@ -241,9 +252,9 @@ export function EccMaintenanceChecker() {
     return (
       <div className="rounded-card border border-border-subtle bg-surface p-7 md:p-10">
         <Eyebrow>{door.eyebrow}</Eyebrow>
-        <h3 className="mt-3 max-w-measure font-display text-h2 text-foreground">
+        <h2 className="mt-3 max-w-measure font-display text-h2 text-foreground">
           {door.title} <Accent>{door.accent}</Accent>
-        </h3>
+        </h2>
 
         <div className="mt-6 max-w-measure space-y-4">
           {door.body.map((p) => (
@@ -292,9 +303,13 @@ export function EccMaintenanceChecker() {
 
         <p className="mt-8 max-w-measure text-sm text-foreground-muted">
           Dates from SAP&rsquo;s published maintenance strategy and from &ldquo;Planning Beyond 2030&rdquo;, SAP News
-          Center, 7 October 2026. SAP states that further eligibility requirements apply to the transition option beyond
-          those published. This tool gives you SAP&rsquo;s position, not a commitment from us or from SAP — confirm your
-          own entitlement with SAP or with your account team before you plan against it.
+          Center, 7 October 2026. The 2035 extension, the 2 TB minimum and the Max Success Plan requirement are as
+          reported by SAPinsider, 6 and 10 November 2026. This tool gives you SAP&rsquo;s position, not a commitment
+          from us or from SAP — confirm your own entitlement with SAP or with your account team before you plan against
+          it.
+        </p>
+        <p className="mt-2 max-w-measure text-sm text-foreground-muted">
+          Dates last checked against SAP&rsquo;s announcements: {REVIEWED}.
         </p>
       </div>
     );
@@ -302,18 +317,29 @@ export function EccMaintenanceChecker() {
 
   return (
     <div className="rounded-card border border-border-subtle bg-surface p-7 md:p-10">
+      {/* The page title and the quiz were built around 2033; say plainly that the date moved. */}
+      <p className="mb-8 flex max-w-measure gap-3 rounded-card border border-action/25 bg-action/[0.06] p-4 text-sm leading-relaxed text-foreground">
+        <span aria-hidden className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-action ring-4 ring-action/15" />
+        <span>
+          <strong className="font-semibold">Updated December 2026.</strong> SAP has extended the transition option for
+          SAP ERP, private edition, from 2033 to 31 December 2035. The dates and conditions below reflect the change.
+        </span>
+      </p>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <Eyebrow>2027 · 2030 · 2033</Eyebrow>
+        <Eyebrow>2027 · 2030 · 2035</Eyebrow>
         <p className="text-sm text-foreground-muted">
           {answered} of {QUESTIONS.length} answered
         </p>
       </div>
-      <h3 className="mt-3 max-w-measure font-display text-h2 text-foreground">
+      <h2 className="mt-3 max-w-measure font-display text-h2 text-foreground">
         Which maintenance door are you <Accent>actually eligible for?</Accent>
-      </h3>
+      </h2>
       <p className="mt-4 max-w-measure text-foreground-muted">
         Five questions. It is a staircase, not a cliff — there are three dates, not one, and which of them applies to
         you is decided mostly by your database and your Java estate rather than by your ambition.
+      </p>
+      <p className="mt-2 text-sm text-foreground-muted">
+        Dates last checked against SAP&rsquo;s announcements: {REVIEWED}.
       </p>
 
       <div className="mt-10 space-y-10">

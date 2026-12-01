@@ -1,3 +1,4 @@
+import { servicePages } from "./legacy-services";
 /**
  * QUESTIONS THIS SITE ALREADY ANSWERS, WRITTEN AS QUESTIONS.
  *
@@ -104,13 +105,15 @@ export const faqs: Faq[] = [
   },
 
   // ── The question most of this market is being asked this year ────────────────────────────
-  {
+  // The ECC Prism page's visible "Questions" section, word for word (content/legacy-services.ts,
+  // `faq`). Replaced 1 December 2026: the one entry here asked when support ends and answered with
+  // the hero teaser, which gives no dates.
+  ...(servicePages.find((page) => page.slug === "ecc-prism")?.faq ?? []).map((faq) => ({
     route: "/services/ecc-prism/",
-    question: "When does SAP ECC support end — 2027, 2030 or 2033?",
-    answer:
-      "Most ECC customers believe they are facing a single deadline. They are facing three, they are eligible for only one of them, and almost nobody has checked which.",
+    question: faq.question,
+    answer: faq.answer,
     source: "content/legacy-services.ts",
-  },
+  })),
 ];
 
 /** The entries for one route, in the order they are declared. */
