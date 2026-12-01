@@ -1,23 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { HeroFigure } from "@/components/sections/hero-figure";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { HeroFigure } from "@/components/sections/hero-figure";
 import { Container } from "@/components/ui/container";
-import { Stagger, StaggerItem } from "@/components/motion/reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { Words } from "@/components/motion/words";
-import { useAutoplay } from "@/components/motion/use-autoplay";
-import { cn } from "@/lib/utils";
 import { insights as shippedInsights } from "@/content/insights";
 import type { Insight } from "@/content/types";
-
-/** Pixels a second the strip travels on its own — a read, not a ride. */
-const DRIFT = 28;
-
-/** How many times the archive is rendered. See the wrap rule in `home-team.tsx` for why it is not 2. */
-const COPIES = 3;
 
 /**
  * "08 DEC 2026" — the old site's badge, with the year restored.
@@ -40,74 +32,61 @@ function badge(iso: string) {
   return Number.isNaN(date.getTime()) ? null : badgeFormatter.format(date).toUpperCase();
 }
 
+/** How long a card takes to leave or step forward; matches `.news-deck-card` in globals.css. */
+const SETTLE_MS = 700;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
 /**
- * "News & articles" — the article strip, travelling right to left on its own the way the service
- * and leadership ribbons do, so the closing run of the page shares one motion language.
+ * "News & articles" as a card deck (owner's pick, 1 December 2026, option B of the section review).
  *
- * It is a real scroll container whose `scrollLeft` a rAF loop advances, so a trackpad, a swipe or a
- * drag move the very same property and never fight the animation. The archive is rendered `COPIES`
- * times and `scrollLeft` turns over a copy at a time, so the strip never shows an end.
+ * The strip it replaces drifted right to left with its cards running off the edge, so the last
+ * headline was always cut in half and nothing said there were more. Now one article sits in front
+ * with the next two peeking out behind it. Next throws the front card aside and the one behind
+ * steps up; Previous brings it back from the left. Buttons, a swipe and the arrow keys all work.
  *
- * It runs as soon as the section is on screen and stops under `prefers-reduced-motion`, offscreen,
- * on a hidden tab, under the page pause control, and for a few seconds after a hand has moved it —
- * see `useAutoplay`. Only the first copy is the real list; the rest are `aria-hidden` with
- * untabbable links, so assistive technology and the keyboard meet each article exactly once.
+ * Only the front card is reachable by keyboard and assistive technology; the others are inert
+ * until they come forward. Pictures load for the front three and the one behind the left edge,
+ * so a long archive does not fetch every image at once. Under reduced motion the cards swap
+ * without travelling.
  */
 export function HomeNews({ insights = shippedInsights }: { insights?: Insight[] }) {
-  const root = useRef<HTMLElement>(null);
-  const track = useRef<HTMLUListElement>(null);
-  const { running, bump, sectionProps } = useAutoplay(root);
-  /** Set while the strip is re-anchored on purpose, so the wrap handler does not undo the jump. */
-  const suppressWrap = useRef(false);
+  const count = insights.length;
+  const [current, setCurrent] = useState(0);
+  const [flying, setFlying] = useState<number | null>(null);
+  const [entering, setEntering] = useState<number | null>(null);
+  const busy = useRef(false);
+  const startX = useRef<number | null>(null);
+  const swiped = useRef(false);
 
-  useEffect(() => {
-    const element = track.current;
-    if (!element) return;
-    const wrap = () => {
-      if (suppressWrap.current) return;
-      const span = element.scrollWidth / COPIES;
-      if (span <= 0) return;
-      if (element.scrollLeft >= span * 2) element.scrollLeft -= span;
-      else if (element.scrollLeft <= 0) element.scrollLeft += span;
-    };
-    element.addEventListener("scroll", wrap, { passive: true });
-    return () => element.removeEventListener("scroll", wrap);
-  }, []);
-
-  useEffect(() => {
-    if (!running) return;
-    const element = track.current;
-    if (!element) return;
-    let frame: number;
-    let last = performance.now();
-    let offset = element.scrollLeft;
-    const step = (now: number) => {
-      const elapsed = now - last;
-      last = now;
-      if (!document.hidden && document.documentElement.dataset.motionPaused !== "true") {
-        // See home-team.tsx: `scrollLeft` snaps to whole pixels, so the sub-pixel step has to be
-        // carried in `offset` or the strip never moves. Re-anchor when something else moved it.
-        if (Math.abs(element.scrollLeft - offset) > 1.5) offset = element.scrollLeft;
-        offset += (DRIFT * elapsed) / 1000;
-        element.scrollLeft = offset;
+  const go = useCallback(
+    (direction: 1 | -1) => {
+      if (busy.current || count < 2) return;
+      busy.current = true;
+      setTimeout(() => (busy.current = false), 420);
+      if (direction === 1) {
+        // The front card flies off to the left while everything behind it steps forward.
+        setFlying(current);
+        setCurrent((current + 1) % count);
+        setTimeout(() => setFlying(null), SETTLE_MS);
+      } else {
+        // The previous card is placed off to the left with no transition, then released so it
+        // travels back in to the front.
+        const back = (current - 1 + count) % count;
+        setEntering(back);
+        setCurrent(back);
+        requestAnimationFrame(() => requestAnimationFrame(() => setEntering(null)));
       }
-      frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame((now) => {
-      last = now;
-      frame = requestAnimationFrame(step);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [running]);
+    },
+    [count, current],
+  );
 
-  if (!insights.length) return null;
+  if (!count) return null;
 
   return (
     <section
-      ref={root}
       data-home-news
       aria-labelledby="home-news-title"
-      {...sectionProps}
       className="seamless-section relative overflow-hidden border-t border-border-subtle bg-surface py-20 md:py-28"
     >
       <div aria-hidden className="absolute -right-32 top-16 h-96 w-96 rounded-full bg-action/[0.05] blur-[110px]" />
@@ -122,82 +101,140 @@ export function HomeNews({ insights = shippedInsights }: { insights?: Insight[] 
           </StaggerItem>
         </Stagger>
 
-        <ul
-          ref={track}
-          data-news-track
-          aria-label="News and articles"
-          onPointerDown={bump}
-          onTouchStart={bump}
-          onKeyDown={bump}
-          // No scroll snapping here: snap points fight a continuous drift, dragging each frame back
-          // to the nearest card edge instead of letting it travel.
-          className="video-ribbon-track -mx-5 flex gap-5 overflow-x-auto px-5 pb-4 lg:-mx-8 lg:px-8"
-        >
-          {Array.from({ length: COPIES }, (_, copy) =>
-            insights.map((article) => {
-              // The live listing prints a day and month on every card; only some articles state a
-              // year, so fall back to that listing label rather than leaving a card undated.
+        <Reveal className="mx-auto max-w-5xl">
+          <div
+            data-news-track
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="News and articles"
+            tabIndex={-1}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowRight") go(1);
+              if (event.key === "ArrowLeft") go(-1);
+            }}
+            onPointerDown={(event) => (startX.current = event.clientX)}
+            onPointerUp={(event) => {
+              if (startX.current === null) return;
+              const dx = event.clientX - startX.current;
+              startX.current = null;
+              swiped.current = Math.abs(dx) > 50;
+              if (swiped.current) go(dx < 0 ? 1 : -1);
+            }}
+            // A swipe that ends over the card must not also open the article.
+            onClickCapture={(event) => {
+              if (!swiped.current) return;
+              swiped.current = false;
+              event.preventDefault();
+              event.stopPropagation();
+            }}
+            className="news-deck select-none"
+          >
+            {insights.map((article, index) => {
+              const depth = (index - current + count) % count;
+              const front = depth === 0;
+              // Cards beyond the second one behind sit hidden at the back of the stack.
+              const p = Math.min(depth, 3);
+              const loadImage = depth <= 2 || depth === count - 1;
               const day = badge(article.date) ?? article.dateLabel?.toUpperCase();
               return (
-                <li
-                  key={`${copy}-${article.slug}`}
-                  className={cn("w-[16.5rem] shrink-0", copy === 0 ? "news-list" : "news-copy")}
-                  aria-hidden={copy > 0 || undefined}
+                <article
+                  key={article.slug}
+                  data-p={p}
+                  data-depth={depth >= 3 ? "far" : undefined}
+                  data-fly={flying === index || entering === index ? "" : undefined}
+                  data-instant={entering === index ? "" : undefined}
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${count}`}
+                  aria-hidden={!front || undefined}
+                  inert={!front}
+                  style={{ "--p": p, zIndex: count - depth } as CSSProperties}
+                  className="news-deck-card"
                 >
                   <Link
                     href={article.href ?? `/insights/${article.slug}/`}
-                    data-news-article={copy === 0 ? article.slug : undefined}
-                    tabIndex={copy > 0 ? -1 : undefined}
-                    className="glass-card group flex h-full flex-col overflow-hidden rounded-surface"
+                    data-news-article={article.slug}
+                    draggable={false}
+                    className="group grid h-full overflow-hidden rounded-feature border border-border-subtle/70 bg-surface shadow-glass-hover md:min-h-[20rem] md:grid-cols-[1.05fr_1fr]"
                   >
-                    <span className="relative block aspect-[16/9] w-full overflow-hidden bg-surface-subtle">
-                      {article.image ? (
-                        <Image
-                          src={article.image}
-                          alt=""
-                          fill
-                          sizes="16.5rem"
-                          loading="lazy"
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-                        />
-                      ) : (
-                        <HeroFigure figureKey={`insights/${article.slug}`} className="absolute inset-0" />
-                      )}
-                      <span
-                        aria-hidden
-                        className="absolute inset-0 bg-gradient-to-t from-brand/70 via-brand/10 to-transparent"
-                      />
+                    <span className="relative block aspect-[16/9] overflow-hidden bg-surface-subtle md:aspect-auto">
+                      {loadImage &&
+                        (article.image ? (
+                          <Image
+                            src={article.image}
+                            alt=""
+                            fill
+                            draggable={false}
+                            sizes="(min-width: 768px) 30rem, 100vw"
+                            loading={front ? "eager" : "lazy"}
+                            className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]"
+                          />
+                        ) : (
+                          <HeroFigure figureKey={`insights/${article.slug}`} className="absolute inset-0" />
+                        ))}
                       {/* Every card carries its date, as the live listing does. */}
                       {day && (
-                        <span className="absolute bottom-3 left-3 inline-flex items-center rounded-full bg-gold px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-on-action">
+                        <span className="absolute bottom-3 left-3 inline-flex items-center rounded-full bg-brand px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-on-brand">
                           {day}
                         </span>
                       )}
                     </span>
 
-                    <span className="flex flex-1 flex-col gap-2 p-4">
+                    <span className="news-deck-body flex flex-col justify-center gap-3 p-6 md:p-10">
                       <span className="label-caps text-gold">{article.category}</span>
-                      <span className="text-[0.95rem] font-semibold leading-snug tracking-[-0.02em] text-foreground transition-colors group-hover:text-action">
+                      <span className="font-display text-[clamp(1.35rem,2.2vw,1.9rem)] font-medium leading-[1.18] text-foreground transition-colors group-hover:text-action">
                         {article.title}
                       </span>
-                      <span className="line-clamp-2 text-[0.82rem] leading-relaxed text-foreground-muted">
+                      <span className="line-clamp-3 text-[0.95rem] leading-relaxed text-foreground-muted">
                         {article.excerpt}
                       </span>
-                      <span className="mt-auto inline-flex items-center gap-2 pt-3 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-foreground group-hover:text-action">
-                        Read more
+                      <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-action">
+                        Read article
                         <ArrowRight
                           aria-hidden
                           size={16}
-                          className="transition-transform duration-200 group-hover:translate-x-1"
+                          className="transition-transform duration-300 group-hover:translate-x-1"
                         />
                       </span>
                     </span>
                   </Link>
-                </li>
+                </article>
               );
-            }),
-          )}
-        </ul>
+            })}
+          </div>
+
+          <div className="mt-7 flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous article"
+              className="news-deck-button grid h-12 w-12 place-items-center rounded-full border border-border-subtle bg-surface text-foreground"
+            >
+              <ArrowLeft aria-hidden size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next article"
+              className="news-deck-button grid h-12 w-12 place-items-center rounded-full border border-border-subtle bg-surface text-foreground"
+            >
+              <ArrowRight aria-hidden size={18} />
+            </button>
+            {/* A progress line rather than one dot per article: the archive runs to eighteen. */}
+            <span
+              aria-hidden
+              className="relative h-[3px] max-w-[12rem] flex-1 overflow-hidden rounded-full bg-border-subtle"
+            >
+              <span
+                className="absolute inset-y-0 left-0 rounded-full bg-gold transition-[width] duration-700 ease-out motion-reduce:transition-none"
+                style={{ width: `${((current + 1) / count) * 100}%` }}
+              />
+            </span>
+            <span className="ml-auto font-display text-lg tabular-nums text-foreground-muted" aria-live="polite">
+              <span className="text-foreground">{pad(current + 1)}</span> / {pad(count)}
+            </span>
+          </div>
+        </Reveal>
+
         <div className="mt-8 flex justify-center">
           <Link
             href="/insights/"

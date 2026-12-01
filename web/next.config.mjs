@@ -38,9 +38,10 @@ const nextConfig = {
     const gtmScript = "https://www.googletagmanager.com";
     // GA4 also sends to google.com/ccm, doubleclick.net and the visitor's regional Google domain
     // (google.co.in for India) once Google signals is on; blocked, they filled every page's console
-    // with CSP errors and the conversion signals were lost (found 1 Dec 2026 on all 92 pages).
+    // with CSP errors and the conversion signals were lost (found 1 Dec 2026 on all 92 pages). The bare
+    // analytics.google.com host is listed too: `*.` does not match the domain itself.
     const gtmBeacon =
-      "https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://*.doubleclick.net https://www.google.co.in";
+      "https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://*.doubleclick.net https://www.google.co.in";
     const csp = [
       "default-src 'self'",
       `frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com ${gtmScript}`,

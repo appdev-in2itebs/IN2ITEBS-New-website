@@ -929,12 +929,14 @@
   font-size: 16px;
   font-weight: 600;
 }
-.ex-compare dl {
+.ex-compare dl,
+.ex-flip dl {
   margin: 0;
   display: grid;
   gap: 12px;
 }
-.ex-compare dt {
+.ex-compare dt,
+.ex-flip dt {
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -944,7 +946,8 @@
 .ex-compare__side--left dt {
   color: var(--ex-muted);
 }
-.ex-compare dd {
+.ex-compare dd,
+.ex-flip dd {
   margin: 3px 0 0;
   font-size: 13.5px;
   line-height: 1.45;
@@ -1267,5 +1270,75 @@
   .ex--steps .ex__closing {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* ---- compare as a flip card (owner's pick, 1 December 2026) ---- */
+.ex-flip {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+.ex-flip__switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 24rem;
+  margin: 0 auto 22px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--ex-white);
+  border: 1px solid var(--ex-rule);
+}
+.ex-flip__thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: var(--ex-ink);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ex-flip__switch[data-side="1"] .ex-flip__thumb {
+  transform: translateX(100%);
+}
+.ex-flip__switch button {
+  position: relative;
+  z-index: 1;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ex-ink);
+  transition: color 400ms;
+}
+.ex-flip__switch button[aria-pressed="true"] {
+  color: var(--ex-white);
+}
+.ex-flip__box {
+  perspective: 1600px;
+}
+.ex-flip__card {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ex-flip__card[data-side="1"] {
+  transform: rotateY(180deg);
+}
+.ex-flip__card > .ex-compare__side {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.ex-flip__card > .ex-compare__side:last-child {
+  transform: rotateY(180deg);
+  border-color: var(--ex-steel);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-flip__thumb,
+  .ex-flip__card {
+    transition: none;
   }
 }

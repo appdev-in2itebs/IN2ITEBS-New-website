@@ -73,9 +73,14 @@ const enterVariants = {
 } satisfies Record<string, Variants>;
 
 /** Under `prefers-reduced-motion` nothing travels; the same pieces simply fade up in order. */
+// Every property the travelling variants set is reset here too. The first render cannot know the
+// visitor's motion setting, so the copy starts in the travelling "hidden" state (blurred, offset);
+// a variant that only named `opacity` left that blur in place for good, and under reduced motion
+// the headline and buttons stayed unreadable (found 1 Dec 2026).
+const settled = { x: 0, y: 0, scale: 1, filter: "blur(0px)" };
 const staticVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.3 } },
+  hidden: { opacity: 0, ...settled },
+  visible: { opacity: 1, ...settled, transition: { duration: 0.3 } },
 };
 
 /**
