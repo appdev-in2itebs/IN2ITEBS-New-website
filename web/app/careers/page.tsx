@@ -5,14 +5,14 @@ import { Eyebrow, Accent, SectionHeading } from "@/components/ui/typography";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Heart, Sprout } from "lucide-react";
+import { ArrowRight, BookOpen, Briefcase, Heart, Sprout } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { PageHero } from "@/components/sections/page-hero";
 import { HeroFigure } from "@/components/sections/hero-figure";
 import { heroPicture } from "@/components/sections/hero-override";
 import { CtaSection } from "@/components/sections/cta-section";
 import { social } from "@/content/site";
-import { getKekaJobs } from "@/lib/keka";
+import { getKekaJobs, kekaExperience, kekaJobType, kekaJobUrl, kekaLocations } from "@/lib/keka";
 
 export const metadata = pageMetadata("/careers/", {
   title: "Careers",
@@ -54,7 +54,7 @@ export default async function CareersPage() {
         accentWord="opportunities."
         subhead="Are you ready to thrive in a welcoming, diverse and open environment where you can keep learning, growing and making a lasting impact? You've found your destination."
         cta={false}
-        media={heroPicture("/hero/careers-hub.webp", <HeroFigure figureKey="pages/careers" />, "Careers")}
+        media={heroPicture("/hero/careers-hub-illus.webp", <HeroFigure figureKey="pages/careers" />, "Careers")}
         frame={false}
       />
 
@@ -122,21 +122,97 @@ export default async function CareersPage() {
               Open <Accent>roles</Accent>.
             </SectionHeading>
           </Reveal>
+          {/* Real job cards rather than one sentence listing titles, which read like a system message
+              (review, 1 December 2026). Up to three roles, each with what a candidate scans for. */}
+          {keka.ok && keka.jobs.length ? (
+            <Reveal delay={0.1}>
+              <p className="mb-5 flex items-center gap-2.5 text-sm text-foreground-muted">
+                <span aria-hidden className="relative flex h-2.5 w-2.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-50 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success" />
+                </span>
+                <span>
+                  <span className="font-semibold text-foreground">
+                    {keka.jobs.length} open {keka.jobs.length === 1 ? "role" : "roles"}
+                  </span>
+                  , live from our careers portal
+                </span>
+              </p>
+              <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {keka.jobs.slice(0, 3).map((job) => {
+                  const facts = [job.departmentName, kekaLocations(job), kekaExperience(job), kekaJobType(job)].filter(
+                    (fact): fact is string => Boolean(fact),
+                  );
+                  const href = kekaJobUrl(job.id) ?? "/careers/current-openings/";
+                  return (
+                    <li key={job.id}>
+                      <a
+                        href={href}
+                        target={href.startsWith("http") ? "_blank" : undefined}
+                        rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="group flex h-full flex-col gap-4 rounded-feature border border-border-subtle/70 bg-surface p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-glass-hover"
+                      >
+                        <span className="flex items-start justify-between gap-4">
+                          <span className="icon-tile h-11 w-11 shrink-0 rounded-surface">
+                            <Briefcase size={20} strokeWidth={1.5} aria-hidden />
+                          </span>
+                          {typeof job.publishedSinceDays === "number" ? (
+                            <span className="rounded-full bg-surface-subtle px-2.5 py-1 text-xs font-medium text-foreground-muted">
+                              {job.publishedSinceDays === 0
+                                ? "Posted today"
+                                : `Posted ${job.publishedSinceDays} ${job.publishedSinceDays === 1 ? "day" : "days"} ago`}
+                            </span>
+                          ) : null}
+                        </span>
+                        <span className="font-display text-h3 font-medium leading-snug text-foreground transition-colors group-hover:text-action">
+                          {job.title}
+                        </span>
+                        {facts.length ? (
+                          <span className="flex flex-wrap gap-2">
+                            {facts.map((fact) => (
+                              <span
+                                key={fact}
+                                className="rounded-full border border-border-subtle px-2.5 py-1 text-xs text-foreground-muted"
+                              >
+                                {fact}
+                              </span>
+                            ))}
+                          </span>
+                        ) : null}
+                        <span className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold text-action">
+                          View and apply
+                          <ArrowRight
+                            aria-hidden
+                            size={16}
+                            className="transition-transform duration-300 group-hover:translate-x-1"
+                          />
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Button href="/careers/current-openings/" variant="primary" withArrow>
+                  {keka.jobs.length > 3 ? `See all ${keka.jobs.length} open roles` : "See all open roles"}
+                </Button>
+                <p className="text-sm text-foreground-muted">
+                  Apply through the role itself. Please do not send CVs through the business enquiry form.
+                </p>
+              </div>
+            </Reveal>
+          ) : null}
           <Reveal delay={0.1} className="max-w-3xl">
-            {keka.ok ? (
+            {keka.ok && keka.jobs.length ? null : keka.ok ? (
               <Card tone="light" bezel>
-                <p className="text-[0.95rem] leading-relaxed text-foreground-muted">
-                  {keka.jobs.length === 0
-                    ? "There are no open roles right now. This is read live from our Keka careers portal, so new roles appear here as soon as HR publishes them."
-                    : `${keka.jobs.length} open ${keka.jobs.length === 1 ? "role" : "roles"}, live from our Keka careers portal: ${keka.jobs
-                        .slice(0, 3)
-                        .map((j) => j.title)
-                        .join(", ")}${keka.jobs.length > 3 ? " and more" : ""}.`}{" "}
-                  Do not send CVs through the business enquiry form.
+                <p className="font-display text-h3 font-medium text-foreground">No open roles right now.</p>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-foreground-muted">
+                  This list is read live from our careers portal, so new roles appear here as soon as HR publishes them.
+                  Please do not send CVs through the business enquiry form.
                 </p>
                 <div className="mt-6">
                   <Button href="/careers/current-openings/" variant="primary" withArrow>
-                    {keka.jobs.length === 0 ? "Current openings" : "See all open roles"}
+                    Current openings
                   </Button>
                 </div>
               </Card>

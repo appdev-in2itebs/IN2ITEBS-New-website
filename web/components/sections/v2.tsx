@@ -10,6 +10,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { Words } from "@/components/motion/words";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
+import { SectionNav } from "@/components/sections/section-nav";
 import { heroOverride, overrideMedia } from "./hero-override";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -137,24 +138,7 @@ export async function V2Hero({
 
 /** The sticky navy bar under the hero: one link per section of the page. */
 export function V2StickyNav({ anchors }: { anchors: { id: string; label: string }[] }) {
-  return (
-    <div className="theme-on-brand sticky top-20 z-30 bg-brand/90 text-on-brand backdrop-blur-xl md:top-24">
-      <Container>
-        <ul className="flex gap-1 overflow-x-auto py-2 text-sm font-semibold [scrollbar-width:none]">
-          {anchors.map((anchor) => (
-            <li key={anchor.id} className="shrink-0">
-              <a
-                href={`#${anchor.id}`}
-                className="inline-flex min-h-10 items-center rounded-full px-4 text-on-brand/70 transition-colors hover:bg-on-brand/10 hover:text-on-brand"
-              >
-                {anchor.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </div>
-  );
+  return <SectionNav anchors={anchors} />;
 }
 
 /** Copy as an editorial column: a heading on the left, the paragraphs beside a gold rule. */

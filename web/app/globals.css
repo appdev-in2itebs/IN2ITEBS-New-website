@@ -2411,3 +2411,10 @@ html[data-motion-ready]:not([data-motion-paused="true"]) .numerals-in:not([data-
 html[data-motion-paused="true"] .page-splash {
   display: none;
 }
+
+/* Long lists on a phone show four items and a "Show all" button (components/ui/phone-more.tsx). */
+@media (max-width: 767px) {
+  .phone-more[data-collapsed] > :first-child > :nth-child(n + 5) {
+    display: none;
+  }
+}

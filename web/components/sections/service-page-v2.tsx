@@ -25,6 +25,7 @@ import {
 import { getServiceGroup, flattenItems, type ServicePage } from "@/content/legacy-services";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/motion/reveal";
+import { PhoneMore } from "@/components/ui/phone-more";
 import { packagesFor, SAP_PROFILE_URL } from "@/content/qpps";
 
 /** Every service page the existing site's menu lists, in the approved design (components/sections/v2.tsx). */
@@ -190,16 +191,20 @@ export function ServicePageV2({ page }: { page: ServicePage & { heroImage?: stri
               </Reveal>
             ) : null}
             <div className={page.extraSections.intro ? "mt-10" : undefined}>
-              <V2Bento
-                items={page.extraSections.items.map((section) => ({
-                  title: section.title,
-                  body: section.body,
-                  bullets: section.bullets,
-                  iconImage: section.iconImage,
-                  icon: section.iconImage ? undefined : serviceIcon(section.icon),
-                  href: section.href,
-                }))}
-              />
+              {/* A long grid (ECC Prism's nine domains ran to five phone screens) shows four on a
+                  phone, then "Show all"; tablets and desktops see every card as before. */}
+              <PhoneMore count={page.extraSections.items.length > 6 ? page.extraSections.items.length : 0} noun="areas">
+                <V2Bento
+                  items={page.extraSections.items.map((section) => ({
+                    title: section.title,
+                    body: section.body,
+                    bullets: section.bullets,
+                    iconImage: section.iconImage,
+                    icon: section.iconImage ? undefined : serviceIcon(section.icon),
+                    href: section.href,
+                  }))}
+                />
+              </PhoneMore>
             </div>
             {page.extraSections.closing?.length ? (
               <Reveal className="mt-12 space-y-5">

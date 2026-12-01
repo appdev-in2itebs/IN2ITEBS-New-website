@@ -233,6 +233,53 @@ export const imageLicences: ImageLicence[] = [
     approvedBy: "Rudra Shatapathy",
   },
   {
+    // Illustration rule, owner's option A (1 December 2026): a people scene on a section page.
+    file: "public/hero/careers-hub-illus.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-01-flat2-careers-2",
+    acquired: "2026-12-01",
+    depicts:
+      "A team of four welcoming a new colleague with a backpack into a bright office, beside a short staircase and an open door",
+    aiGenerated: true,
+    approvedBy: "Rudra Shatapathy",
+  },
+  {
+    // Illustration rule, owner's option A (1 December 2026): a people scene on a section page.
+    file: "public/hero/about-who-we-are-illus.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-01-flat2-whoweare-1 (left third cut off: generated filler text)",
+    acquired: "2026-12-01",
+    depicts:
+      "A team of five working across three connected platforms of different heights, passing a pale blue cube between them",
+    aiGenerated: true,
+    approvedBy: "Rudra Shatapathy",
+  },
+  {
+    // Illustration rule, owner's option A (1 December 2026): a people scene on a section page.
+    file: "public/hero/about-where-we-stand-illus.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-01-flat2-wherewestand-2",
+    acquired: "2026-12-01",
+    depicts: "Two consultants and a client reviewing a status board of ticked cards on an easel, one at a laptop",
+    aiGenerated: true,
+    approvedBy: "Rudra Shatapathy",
+  },
+  {
+    // Illustration rule, owner's option A (1 December 2026): a people scene on a section page.
+    file: "public/hero/about-credentials-awards-illus.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-01-flat2-awards-2",
+    acquired: "2026-12-01",
+    depicts:
+      "A small team celebrating as one colleague receives a plain trophy, with a blank framed certificate and a shelf of trophies",
+    aiGenerated: true,
+    approvedBy: "Rudra Shatapathy",
+  },
+  {
     file: "public/hero/careers-our-culture-illus.webp",
     source: "licensed-generative",
     provider: "Adobe Firefly",
