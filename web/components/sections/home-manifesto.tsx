@@ -132,7 +132,7 @@ export function HomeManifesto() {
                     href={c.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="group mt-7 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-gold-on-brand underline-offset-4 hover:underline"
+                    className="group mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold-on-brand underline-offset-4 hover:underline"
                   >
                     {c.label}
                     <ArrowUpRight size={16} aria-hidden className="transition-transform group-hover:-translate-y-0.5" />
@@ -140,7 +140,7 @@ export function HomeManifesto() {
                 ) : (
                   <Link
                     href={c.href}
-                    className="group mt-7 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-gold-on-brand underline-offset-4 hover:underline"
+                    className="group mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold-on-brand underline-offset-4 hover:underline"
                   >
                     {c.label}
                     <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1" />

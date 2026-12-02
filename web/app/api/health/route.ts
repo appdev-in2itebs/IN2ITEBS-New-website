@@ -7,7 +7,8 @@ export function GET(request: Request) {
   return Response.json(
     {
       app: "in2it-ebs-website",
-      release: "2026-09-08-phase-2",
+      // When this build was made (next.config.mjs), not a hand-typed label that goes stale.
+      release: process.env.BUILT_AT ?? "development",
       status: "ok",
       siteEnv: process.env.SITE_ENV ?? "unset",
       // False means no visitor address is resolved, so every per-address rate limit collapses

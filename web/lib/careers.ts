@@ -46,3 +46,64 @@ export function places(location: string): string[] {
     .map((p) => p.replace(/\b\d+\s*more\b/i, "").trim())
     .filter((p) => p.length > 1);
 }
+
+/**
+ * A readable address for a job post (audit, 2 December 2026): the title as words, then the last
+ * eight characters of the opening's id, e.g. /careers/current-openings/sap-fico-consultant-4f2a9c1e/.
+ * The id part is what finds the role, so renaming a role keeps its link working (the page
+ * redirects to the new words). The old addresses with the full id redirect here permanently.
+ */
+export function jobSlug(o: { id: string; title: string }): string {
+  const words = o.title
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+/, "")
+    .slice(0, 60)
+    .replace(/-+$/, "");
+  const tail = o.id.replace(/-/g, "").slice(-8).toLowerCase();
+  return words ? `${words}-${tail}` : tail;
+}
+
+export function jobPath(o: { id: string; title: string }): string {
+  return `/careers/current-openings/${jobSlug(o)}/`;
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** What a job address points at: a full id (the old form) or the eight-character id ending. */
+export function jobKey(param: string): { uuid: string } | { tail: string } | null {
+  const p = decodeURIComponent(param).trim();
+  if (UUID.test(p)) return { uuid: p.toLowerCase() };
+  const m = /(?:^|-)([0-9a-f]{8})$/i.exec(p);
+  return m ? { tail: m[1]!.toLowerCase() } : null;
+}
+
+/** True when this opening's id ends in the given eight characters. */
+export function idEndsWith(id: string, tail: string): boolean {
+  return id.replace(/-/g, "").toLowerCase().endsWith(tail);
+}
+
+/**
+ * The search description (audit, 2 December 2026): the role's overview when it is long enough,
+ * otherwise a sentence built from the title, place and experience, so that a role with a
+ * one-line overview still gets a useful 120 to 160 character snippet.
+ */
+export function jobDescription(o: {
+  title: string;
+  location: string;
+  experience?: string | null;
+  overview?: string | null;
+}): string {
+  const overview = (o.overview ?? "").replace(/\s+/g, " ").trim();
+  if (overview.length >= 120) return clip(overview, 160);
+  const facts = `${o.title} at In2IT EBS, ${o.location}${o.experience ? `, ${o.experience}${/experience/i.test(o.experience) ? "" : " experience"}` : ""}.`;
+  const more = "Read the responsibilities and skills we look for, and apply online in a few minutes.";
+  return clip([overview, facts, more].filter(Boolean).join(" "), 160);
+}
+
+function clip(s: string, max: number) {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,.;:]$/, "")}…`;
+}

@@ -28,8 +28,11 @@ function OfficeCard({ office }: { office: Office }) {
         <p className="text-xs font-semibold text-foreground-muted">{office.legalEntity}</p>
       </div>
       <p className="text-sm leading-relaxed text-foreground-muted">{office.address}</p>
-      <div className="mt-auto flex flex-col gap-1 pt-2 text-sm">
-        <a href={`mailto:${office.email}`} className="inline-block min-h-6 font-medium text-action hover:underline">
+      <div className="mt-auto flex flex-col pt-1 text-sm">
+        <a
+          href={`mailto:${office.email}`}
+          className="inline-flex min-h-11 items-center font-medium text-action hover:underline"
+        >
           {office.email}
         </a>
         {office.phone ? <span className="text-foreground-muted">{office.phone}</span> : null}
@@ -136,7 +139,7 @@ export default async function ContactPage() {
                       <span className="label-caps text-foreground-muted">{r.region}</span>
                       <a
                         href={`mailto:${r.email}`}
-                        className="text-sm inline-block min-h-6 font-medium text-action hover:underline"
+                        className="inline-flex min-h-11 items-center text-sm font-medium text-action hover:underline"
                       >
                         {r.email}
                       </a>
@@ -164,7 +167,7 @@ export default async function ContactPage() {
                       <dd className="mt-1">
                         <a
                           href={`mailto:${row.who}`}
-                          className="inline-block min-h-6 font-medium text-action hover:underline"
+                          className="inline-flex min-h-11 items-center font-medium text-action hover:underline"
                         >
                           {row.who}
                         </a>

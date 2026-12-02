@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, RotateCcw, Search } from "lucide-react";
-import { places } from "@/lib/careers";
+import { jobPath, places } from "@/lib/careers";
 import { cn } from "@/lib/utils";
 
 export type JobCard = {
@@ -197,7 +197,7 @@ function JobLink({ job }: { job: JobCard }) {
       {body}
     </a>
   ) : (
-    <Link href={`/careers/current-openings/${job.id}/`} className={cls}>
+    <Link href={jobPath(job)} className={cls}>
       {body}
     </Link>
   );

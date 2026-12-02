@@ -43,7 +43,7 @@ export function homeSections(cms: Cms): Record<HomeSection, ReactNode> {
           <div className="mb-1.5 flex items-center justify-between gap-x-6">
             <Link
               href="/case-studies/"
-              className="inline-flex min-h-7 items-center gap-1.5 text-xs font-semibold text-gold underline decoration-gold/40 underline-offset-4 md:text-sm"
+              className="relative inline-flex min-h-7 items-center gap-1.5 text-xs font-semibold text-gold underline before:absolute before:-inset-x-1 before:-inset-y-2 before:content-['']  decoration-gold/40 underline-offset-4 md:text-sm"
             >
               <span className="sm:hidden">Our Clients</span>
               <span className="hidden sm:inline">Our Clients &amp; Their Stories</span>
@@ -51,7 +51,7 @@ export function homeSections(cms: Cms): Record<HomeSection, ReactNode> {
             </Link>
             <Link
               href="/about/partnerships/"
-              className="inline-flex min-h-7 items-center gap-1.5 text-xs font-semibold text-gold underline decoration-gold/40 underline-offset-4 md:text-sm"
+              className="relative inline-flex min-h-7 items-center gap-1.5 text-xs font-semibold text-gold underline before:absolute before:-inset-x-1 before:-inset-y-2 before:content-['']  decoration-gold/40 underline-offset-4 md:text-sm"
             >
               <span className="hidden sm:inline">Partners &amp; Technology Ecosystem</span>
               <span className="sm:hidden">Partners</span>

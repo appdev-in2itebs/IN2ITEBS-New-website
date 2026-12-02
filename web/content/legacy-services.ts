@@ -741,7 +741,7 @@ export const servicePages: ServicePage[] = [
     // /services/ecc-prism/: it never carried a date.
     metaTitle: "SAP ECC End of Support: 2027, 2030 or 2035",
     metaDescription:
-      "2027, 2030 or 2035 — most SAP ECC customers can reach at least two of these dates, and few have checked how far they can go. ECC Prism establishes which, and gets you safe to it.",
+      "2027, 2030 or 2035: most SAP ECC customers can reach two of these dates, but few have checked how far. ECC Prism establishes which, and gets you safe to it.",
     heroEyebrow: "SAP ECC end of support · ECC Prism",
     intro: [
       "Most SAP ECC customers believe they are facing a single deadline. They are facing three, most can reach at least two, and almost nobody has checked how far they can actually go.",

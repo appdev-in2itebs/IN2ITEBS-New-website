@@ -6,6 +6,7 @@ import { ConfirmSubmit } from "@/components/admin/confirm-submit";
 import { SelectAll } from "@/components/admin/select-all";
 import { kekaEnabled, kekaJobsEnabled } from "@/lib/keka/config";
 import { bulkOpenings, setOpeningStatus, syncKekaNow } from "./actions";
+import { jobPath } from "@/lib/careers";
 
 /** The form the ticked openings belong to (the checkboxes sit in the table, the buttons above it). */
 const BULK = "bulk-openings";
@@ -191,7 +192,7 @@ export default async function OpeningsPage({
                   Edit
                 </Link>
                 {o.status === "open" ? (
-                  <Link href={`/careers/current-openings/${o.id}/`} target="_blank" className={link}>
+                  <Link href={jobPath(o)} target="_blank" className={link}>
                     View
                   </Link>
                 ) : null}

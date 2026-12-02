@@ -28,7 +28,7 @@ export const dynamicParams = false;
 export const metadata = pageMetadata(ROUTE, {
   title: "ECC Prism one-page brief and sample report",
   description:
-    "The one-page ECC Prism brief: what the SAP ECC landscape audit analyses, the seven reports you receive, how we work, a completed PSU engagement and two pages from a sample report.",
+    "The one-page ECC Prism brief: what the SAP ECC landscape audit covers, the seven reports you receive, a completed PSU engagement and two sample report pages.",
 });
 
 export default async function EccPrismBriefPage({ params }: { params: Promise<{ slug: string }> }) {

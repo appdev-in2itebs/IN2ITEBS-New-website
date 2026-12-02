@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { supabaseAdmin, supabaseConfigured } from "@/lib/supabase";
 import { defaultSettings, readSetting, type SettingKey, type Settings } from "./settings";
 import type { Faq, Opening } from "@/lib/chatbot/engine";
+import { idEndsWith, jobKey } from "@/lib/careers";
 import { kekaSamplesOn, sampleClosedKekaOpening, sampleClosedList, sampleKekaOpenings } from "@/lib/keka/sample";
 
 /**
@@ -91,12 +92,24 @@ export async function getOpening(id: string): Promise<OpeningRow | null> {
  * One opening whether open or closed. "*" rather than a column list, so the read works the same on a
  * database with or without the Keka columns (source, closed_at) from migration 0007.
  */
-export async function getOpeningAnyStatus(id: string): Promise<OpeningRow | null> {
+/** An opening by its full id or by its readable address (lib/careers.ts jobSlug). */
+export async function getOpeningAnyStatus(idOrSlug: string): Promise<OpeningRow | null> {
+  const key = jobKey(idOrSlug);
+  if (!key) return null;
+  const matches = (id: string) => ("uuid" in key ? id.toLowerCase() === key.uuid : idEndsWith(id, key.tail));
   if (kekaSamplesOn()) {
-    const sample = [...sampleKekaOpenings(), sampleClosedKekaOpening()].find((o) => o.id === id);
+    const sample = [...sampleKekaOpenings(), sampleClosedKekaOpening()].find((o) => matches(o.id));
     if (sample) return sample;
   }
-  if (!supabaseConfigured() || !/^[0-9a-f-]{36}$/i.test(id)) return null;
+  if (!supabaseConfigured()) return null;
+  let id = "uuid" in key ? key.uuid : null;
+  if (!id) {
+    // uuid columns cannot be filtered with LIKE through the API; the table is a few hundred rows.
+    const { data: ids } = await supabaseAdmin().from("job_openings").select("id");
+    const hits = ((ids as { id: string }[] | null) ?? []).filter((r) => matches(r.id));
+    if (hits.length !== 1) return null;
+    id = hits[0]!.id;
+  }
   const { data } = await supabaseAdmin().from("job_openings").select("*").eq("id", id).maybeSingle();
   return (data as OpeningRow | null) ?? null;
 }

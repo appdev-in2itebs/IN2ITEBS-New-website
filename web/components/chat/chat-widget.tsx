@@ -33,6 +33,7 @@ import {
   type Recording,
 } from "./voice";
 import { VoiceMode, type VoiceReply } from "./voice-mode";
+import { jobPath } from "@/lib/careers";
 
 type Link_ = { label: string; url: string };
 type Opening = { id: string; title: string; location: string; employment_type: string };
@@ -809,7 +810,7 @@ export function ChatWidget() {
                     {m.openings.map((o) => (
                       <li key={o.id}>
                         <Link
-                          href={`/careers/current-openings/${o.id}/`}
+                          href={jobPath(o)}
                           className="block rounded-xl border border-border-subtle px-3 py-2 text-sm hover:border-action"
                         >
                           <span className="font-semibold text-foreground">{o.title}</span>

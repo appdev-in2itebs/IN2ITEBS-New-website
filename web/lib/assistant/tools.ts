@@ -9,6 +9,7 @@ import type { Faq, SiteEntry } from "@/lib/chatbot/engine";
 import type { OpeningRow } from "@/lib/cms/store";
 import type { ToolSpec } from "./llm";
 import { searchSite, type AgentState } from "./knowledge";
+import { jobPath } from "@/lib/careers";
 
 /**
  * What the assistant can do, as tools the model calls.
@@ -135,7 +136,7 @@ export async function runTool(
           responsibilities: o.responsibilities.slice(0, 3000),
           qualifications: o.requirements.slice(0, 3000),
           key_skills: o.skills.slice(0, 1500),
-          page: `/careers/current-openings/${o.id}/`,
+          page: jobPath(o),
           // Jobs read from Keka's public careers feed carry no description: point to Keka's page.
           ...(o.keka_url && !o.description ? { full_description: o.keka_url } : {}),
           ...(applyOnKeka(o)

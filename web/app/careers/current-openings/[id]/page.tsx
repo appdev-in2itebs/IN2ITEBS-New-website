@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Briefcase, Building2, CalendarDays, Clock, MapPin } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
@@ -10,7 +10,17 @@ import { applyOnKeka } from "@/lib/keka/apply";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ShareJob } from "@/components/sections/share-job";
 import { closedRecently, getOpeningAnyStatus, getOpenOpenings, type OpeningRow } from "@/lib/cms/store";
-import { daysSince, lines, paragraphs, places, postedLabel, skillList } from "@/lib/careers";
+import {
+  daysSince,
+  jobDescription,
+  jobPath,
+  jobSlug,
+  lines,
+  paragraphs,
+  places,
+  postedLabel,
+  skillList,
+} from "@/lib/careers";
 import { SITE_URL } from "@/lib/utils";
 
 /** Openings change in /admin at any time, so the post is read on every visit. */
@@ -22,20 +32,15 @@ export async function generateMetadata({ params }: Props) {
   const { id } = await params;
   const found = await getOpeningAnyStatus(id);
   if (found && found.status !== "open" && closedRecently(found))
-    return pageMetadata(`/careers/current-openings/${id}/`, {
+    return pageMetadata(jobPath(found), {
       title: `${found.title} (closed) · Careers`,
       description: `This role at In2IT EBS has closed. See the current openings.`,
       robots: { index: false, follow: true },
     });
   const o = found?.status === "open" ? found : null;
-  return pageMetadata(`/careers/current-openings/${id}/`, {
+  return pageMetadata(o ? jobPath(o) : `/careers/current-openings/${id}/`, {
     title: o ? `${o.title} · Careers` : "Job opening",
-    description: o
-      ? (
-          o.overview ||
-          `${o.title} at In2IT EBS in ${o.location}${o.experience ? `, ${o.experience}` : ""}. Apply online.`
-        ).slice(0, 200)
-      : "A job opening at In2IT EBS.",
+    description: o ? jobDescription(o) : "A job opening at In2IT EBS.",
   });
 }
 
@@ -48,6 +53,8 @@ export async function generateMetadata({ params }: Props) {
 export default async function JobPage({ params }: Props) {
   const { id } = await params;
   const found = await getOpeningAnyStatus(id);
+  // The old address (the full id) and a renamed role's old words move to the readable address.
+  if (found && decodeURIComponent(id) !== jobSlug(found)) permanentRedirect(jobPath(found));
   // A role closed recently (it has a closing date, e.g. synced from Keka) keeps its address and says
   // so; anything else that is not open is gone, as before.
   if (found && found.status !== "open" && closedRecently(found)) return <ClosedJob opening={found} />;
@@ -70,7 +77,7 @@ export default async function JobPage({ params }: Props) {
 
   return (
     <>
-      <BreadcrumbJsonLd path={`/careers/current-openings/${o.id}/`} name={o.title} />
+      <BreadcrumbJsonLd path={jobPath(o)} name={o.title} />
       <JobPostingJsonLd opening={o} />
       <section className="relative isolate overflow-hidden bg-canvas pb-16 pt-36 md:pt-44">
         <div aria-hidden className="pointer-events-none absolute inset-0 hero-ambient" />
@@ -271,7 +278,7 @@ async function ClosedJob({ opening }: { opening: OpeningRow }) {
   });
   return (
     <>
-      <BreadcrumbJsonLd path={`/careers/current-openings/${opening.id}/`} name={opening.title} />
+      <BreadcrumbJsonLd path={jobPath(opening)} name={opening.title} />
       <section className="relative isolate overflow-hidden bg-canvas pb-16 pt-36 md:pt-44">
         <div aria-hidden className="pointer-events-none absolute inset-0 hero-ambient" />
         <Container className="relative">
@@ -306,7 +313,7 @@ async function ClosedJob({ opening }: { opening: OpeningRow }) {
               {others.map((r) => (
                 <li key={r.id}>
                   <Link
-                    href={`/careers/current-openings/${r.id}/`}
+                    href={jobPath(r)}
                     className="block rounded-feature border border-border-subtle bg-surface p-5 transition-colors hover:border-action"
                   >
                     <span className="block font-semibold text-foreground">{r.title}</span>
@@ -394,7 +401,7 @@ function JobPostingJsonLd({ opening: o }: { opening: OpeningRow }) {
       "@type": "Place",
       address: { "@type": "PostalAddress", addressLocality: city, addressCountry: "IN" },
     })),
-    url: `${SITE_URL}/careers/current-openings/${o.id}/`,
+    url: `${SITE_URL}${jobPath(o)}`,
   };
   return (
     <script

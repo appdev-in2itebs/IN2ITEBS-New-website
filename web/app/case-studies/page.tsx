@@ -15,7 +15,7 @@ import { publicCaseStudies } from "@/content/case-studies";
 import { clientIdentityApproved } from "@/content/compliance";
 
 export const metadata = pageMetadata("/case-studies/", {
-  title: "Illustration of a consultant presenting a board of delivered projects, each marked with its industry",
+  title: "Clients & Case Studies",
   description:
     "Anonymised SAP case studies across industries and delivery paths, published while named-client permissions are verified.",
 });
@@ -99,10 +99,7 @@ export default function CaseStudiesPage() {
               </p>
               <p className="text-[0.95rem] leading-relaxed text-foreground-muted">
                 To request a named reference or the full version of an anonymised study, get in touch via our{" "}
-                <Link
-                  href="/contact/"
-                  className="inline-block min-h-6 font-semibold text-action underline-offset-4 hover:underline"
-                >
+                <Link href="/contact/" className="font-semibold text-action underline-offset-4 hover:underline">
                   contact page
                 </Link>
                 .

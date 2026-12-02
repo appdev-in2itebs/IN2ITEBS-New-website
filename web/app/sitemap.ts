@@ -10,6 +10,7 @@ import { SITE_URL } from "@/lib/utils";
 import { getCms } from "@/lib/cms/content";
 import { livePagePaths } from "@/lib/builder/store";
 import { getOpenOpenings } from "@/lib/cms/store";
+import { jobPath } from "@/lib/careers";
 
 /**
  * Canonical route inventory. All paths use trailing slashes.
@@ -74,7 +75,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // demonstration rows, and the demo's sitemap was sending crawlers to two of them that 404.
   const jobs = (await getOpenOpenings().catch(() => []))
     .filter((o) => !o.id.startsWith("5a3c1f00-0000-4000-8000-"))
-    .map((o) => `/careers/current-openings/${o.id}/`);
+    .map((o) => jobPath(o));
 
   const all = Array.from(new Set([...staticPaths, ...dynamicPaths, ...built, ...jobs]));
 
