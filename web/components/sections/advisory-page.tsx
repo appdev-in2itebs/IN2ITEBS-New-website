@@ -402,7 +402,9 @@ function Lifecycle() {
         <Reveal className="mt-10">
           <figure>
             <div className="overflow-x-auto rounded-feature border border-border-subtle bg-surface p-4 md:p-8">
-              <div role="img" aria-label={lifecycle.alt} className="min-w-[760px]">
+              {/* A labelled group, not role="img": the bars inside are links, and an image role hides
+                  them from assistive technology (axe nested-interactive, 2 December 2026). */}
+              <div role="group" aria-label={lifecycle.alt} className="min-w-[760px]">
                 <div className="grid grid-cols-[7rem_repeat(4,1fr)] pb-3">
                   <span />
                   {lifecycle.phases.map((phase) => (

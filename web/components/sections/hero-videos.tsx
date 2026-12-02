@@ -59,7 +59,13 @@ const FADE_MS = 1000;
 /** A video that has its data but still has not started by now is treated as blocked. */
 const START_TIMEOUT_MS = 6000;
 
-type Mode = "video" | "image" | "still";
+/**
+ * "pending" until the visitor's device has been checked: the server cannot know about reduced
+ * motion or data saver, so the first render shows the still frame and fetches no video at all.
+ * Rendering `<video preload="auto">` first and switching later meant reduced-motion visitors still
+ * downloaded two clips (found by tests/browser/hero.spec.ts, 1 December 2026).
+ */
+type Mode = "pending" | "video" | "image" | "still";
 
 export function hasHeroClip(id: string | undefined) {
   return Boolean(id && CLIPS[id]);
@@ -73,7 +79,7 @@ function canPlayWebm() {
 export function HeroVideos({ slides, active, reduced }: { slides: HeroSlide[]; active: number; reduced: boolean }) {
   const [leaving, setLeaving] = useState<number | null>(null);
   const [current, setCurrent] = useState(active);
-  const [mode, setMode] = useState<Mode>("video");
+  const [mode, setMode] = useState<Mode>("pending");
   const [wide, setWide] = useState(true);
   const [webm, setWebm] = useState(true);
   const blocked = useCallback(() => setMode((m) => (m === "video" ? "image" : m)), []);
@@ -84,7 +90,9 @@ export function HeroVideos({ slides, active, reduced }: { slides: HeroSlide[]; a
     setWide(mq.matches);
     setWebm(canPlayWebm());
     const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
-    if (reduced || saveData) setMode("still");
+    // Read the setting directly: `reduced` from Framer Motion is still null on the first client render.
+    const prefersReduced = reduced || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setMode((m) => (prefersReduced || saveData ? "still" : m === "pending" ? "video" : m));
     const onChange = () => setWide(mq.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -94,9 +102,16 @@ export function HeroVideos({ slides, active, reduced }: { slides: HeroSlide[]; a
     if (active === current) return;
     setLeaving(current);
     setCurrent(active);
+  }, [active, current]);
+
+  // Release the leaving clip once its cross-fade ends. On its own effect: inside the one above, the
+  // change to `current` re-ran it and its cleanup cleared this timer, so the old clip stayed mounted
+  // and kept decoding until the next slide (found by tests/browser/hero.spec.ts, 1 December 2026).
+  useEffect(() => {
+    if (leaving === null) return;
     const timer = window.setTimeout(() => setLeaving(null), FADE_MS);
     return () => window.clearTimeout(timer);
-  }, [active, current]);
+  }, [leaving]);
 
   const videoSrc = (clip: Clip) => {
     const pair = wide ? clip.v1920 : clip.v1080;
@@ -105,7 +120,7 @@ export function HeroVideos({ slides, active, reduced }: { slides: HeroSlide[]; a
 
   // Fetch the next slide's clip in the background so it is ready when its turn comes.
   useEffect(() => {
-    if (mode === "still" || slides.length < 2) return;
+    if (mode === "still" || mode === "pending" || slides.length < 2) return;
     const next = CLIPS[slides[(active + 1) % slides.length]?.id];
     if (!next) return;
     if (mode === "video") {

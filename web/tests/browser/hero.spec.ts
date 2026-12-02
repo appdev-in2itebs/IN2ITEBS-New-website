@@ -71,10 +71,8 @@ test("the hero advances on its own every 4.5 seconds and keeps the h1 in the doc
   await expect(page.locator(activeSlide)).toHaveAttribute("data-hero-slide", "2", { timeout: 7000 });
 });
 
-// Suspected site bug (hero-videos.tsx): the effect that schedules `setLeaving(null)` re-runs when
-// `current` changes and its cleanup clears that timer, so the leaving clip is never unmounted and
-// two videos keep decoding until the next slide change.
-test.fixme("the leaving clip is released once the one-second cross-fade ends", async ({ page }) => {
+// Fixed 2 December 2026: the leaving clip's release timer lives on its own effect in hero-videos.tsx.
+test("the leaving clip is released once the one-second cross-fade ends", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await expect(page.locator(activeSlide)).toHaveAttribute("data-hero-slide", "1", { timeout: 7000 });
@@ -102,11 +100,8 @@ test("reduced motion holds the first slide on its still frame", async ({ page })
   await expect(page.locator(activeSlide)).toHaveAttribute("data-hero-slide", "0");
 });
 
-// Suspected site bug (hero-videos.tsx): `mode` starts as "video", so the server-rendered markup
-// carries an autoplaying <video preload="auto"> and the first client commit adds a prefetch for the
-// next clip before the reduced-motion check switches to the still. Reduced-motion visitors download
-// two clips (brand-1920.webm and sap-1920.webm) that are never shown.
-test.fixme("reduced motion never fetches a hero clip", async ({ page }) => {
+// Fixed 2 December 2026: hero-videos.tsx starts in a "pending" mode that renders the still and fetches nothing.
+test("reduced motion never fetches a hero clip", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");

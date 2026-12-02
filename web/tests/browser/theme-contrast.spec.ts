@@ -114,18 +114,15 @@ test("semantic colour contrast", async ({ page }) => {
   const failing = measured.results
     .filter((pair) => pair.ratio < pair.minimum)
     .map((pair) => `${pair.fg} on ${pair.bg}: ${pair.ratio.toFixed(2)} < ${pair.minimum}`);
-  // Known site defect, tracked by the fixme below: the gold text role fails on bg-subtle, bare and
-  // under a glass card.
   expect(failing.filter((f) => !KNOWN_TOKEN_FAILURES.some((known) => known.test(f)))).toEqual([]);
 });
 
-/** Token pairs that fail today. Remove an entry when the site fixes it (see the fixme below). */
-const KNOWN_TOKEN_FAILURES = [/^gold on bg-subtle:/, /^gold on glass [\d.]+ over bg-subtle:/];
+/** Token pairs that fail today. Empty since 2 December 2026, when --color-gold was deepened. */
+const KNOWN_TOKEN_FAILURES: RegExp[] = [];
 
-// Suspected site bug (app/globals.css): `--color-gold` (Steel Blue #3F75A3) measures 4.01:1 on
-// `--color-bg-subtle` (#E3E9F1), below the 4.5:1 text floor; axe reports the same pair on eyebrow
-// labels across almost every route. The other known axe defects are listed in ./a11y.ts.
-test.fixme("gold text clears 4.5:1 on bg-subtle, and axe finds nothing on the key routes", async ({ page }) => {
+// Fixed 2 December 2026: --color-gold deepened to #356A98 (4.68:1 on bg-subtle), and the other axe
+// defects that ./a11y.ts used to filter were fixed in the site.
+test("gold text clears 4.5:1 on bg-subtle, and axe finds nothing on the key routes", async ({ page }) => {
   await page.goto("/");
   const ratio = await page.evaluate(() => {
     const styles = getComputedStyle(document.documentElement);

@@ -47,10 +47,11 @@ test("gold and glass tokens exist in the root block and the on-video scope", () 
   // The accent has moved twice: gold/amber until 2026-09-17, a deep teal until 2026-11-12, and
   // now the brand palette. These pins are what stop it moving again by accident.
   //
-  // Two values, because one accent cannot serve both surfaces. On light it is Steel Blue #3F75A3
-  // (4.90:1 on white; Muted Sand would be 1.69:1). On navy it is Muted Sand #CDC8A5 (9.73:1; Steel
-  // Blue would be 3.36:1 and fail). Brand book v2.0 sets this rule.
-  assert.match(light, /--color-gold:\s*54\.57% 0\.092 246\.3/);
+  // Two values, because one accent cannot serve both surfaces. On light it is Steel Blue, deepened
+  // on 2 December 2026 from the book's #3F75A3 to #356A98 so eyebrow text clears 4.5:1 on bg-subtle
+  // (4.68:1; 5.70:1 on white). On navy it is Muted Sand #CDC8A5 (9.73:1; Steel Blue would fail).
+  // Brand book v2.0 sets this rule.
+  assert.match(light, /--color-gold:\s*51% 0\.092 246\.3/);
   assert.match(light, /--color-gold-on-brand:\s*82\.77% 0\.047 100\.6/);
   // Hue 196 is the retired teal. It must not reappear under any token name.
   assert.doesNotMatch(light, /--color-gold[\w-]*:\s*[\d.]+% [\d.]+ 196/);

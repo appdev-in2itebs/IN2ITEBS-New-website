@@ -84,7 +84,7 @@ export function DeliverPanels({ items }: { items: DeliverItem[] }) {
             </div>
             <span
               aria-hidden
-              className="deliver-panel-num pointer-events-none absolute bottom-5 left-7 hidden font-display text-[4.2rem] font-medium leading-none text-border-subtle lg:block"
+              className="deliver-panel-num pointer-events-none absolute bottom-5 left-7 hidden font-display text-[4.2rem] font-medium leading-none text-border-strong lg:block"
             >
               {number}
             </span>

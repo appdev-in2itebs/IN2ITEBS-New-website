@@ -98,7 +98,7 @@ export function ServiceGroupPanels({ groups }: { groups: Group[] }) {
 
             {/* The closed panels show their size, so the narrow column is not an empty box. */}
             <p aria-hidden className="group-panel-big pointer-events-none absolute bottom-5 left-7 hidden lg:block">
-              <span className="block font-display text-[5.5rem] font-medium leading-none text-border-subtle">
+              <span className="block font-display text-[5.5rem] font-medium leading-none text-border-strong">
                 {rows.length}
               </span>
               <span className="label-caps mt-1 block text-foreground-muted">services</span>

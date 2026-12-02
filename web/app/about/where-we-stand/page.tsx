@@ -44,7 +44,8 @@ const ORDER: CapabilityStatus[] = ["delivered", "partner", "building", "ahead"];
 
 const STATUS_CLASS: Record<CapabilityStatus, string> = {
   delivered: "bg-brand text-on-brand",
-  partner: "bg-brand-muted text-on-brand",
+  // Navy text: white on this light blue measured 1.55:1 (2 December 2026).
+  partner: "bg-brand-muted text-foreground",
   building: "bg-surface-subtle text-foreground",
   ahead: "border border-border-strong bg-surface text-foreground-muted",
 };

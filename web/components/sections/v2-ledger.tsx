@@ -111,7 +111,7 @@ export function V2Blueprint({ steps }: { steps: BlueprintStep[] }) {
             <div className="relative">
               <span
                 aria-hidden
-                className="block font-display text-[clamp(2.75rem,6vw,4rem)] font-bold leading-none tracking-[-0.05em] text-gold-soft"
+                className="block font-display text-[clamp(2.75rem,6vw,4rem)] font-bold leading-none tracking-[-0.05em] text-gold"
               >
                 {String(i + 1).padStart(2, "0")}
               </span>

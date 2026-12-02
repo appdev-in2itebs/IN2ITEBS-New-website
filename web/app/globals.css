@@ -220,8 +220,11 @@ html:not([data-motion-ready]) .client-ribbon {
 
        The token names still say "gold" so the swap stays one edit, exactly as the previous note
        intended. Only these values decide the colour. */
-    --color-gold: 54.57% 0.092 246.3; /* Steel Blue #3F75A3 — on white and off-white */
-    --color-gold-display: 54.57% 0.092 246.3;
+    /* Steel Blue, deepened from the brand book's #3F75A3 (54.57%) to #356A98 (2 December 2026): the
+       book's value measured 4.01:1 as eyebrow text on --color-bg-subtle, under the 4.5:1 floor. Same
+       hue and chroma; 4.68:1 on bg-subtle, 5.70:1 on white. Diagrams keep the book's #3F75A3. */
+    --color-gold: 51% 0.092 246.3;
+    --color-gold-display: 51% 0.092 246.3;
     --color-gold-on-brand: 82.77% 0.047 100.6; /* Muted Sand #CDC8A5 — on navy */
     --color-gold-soft: 82.77% 0.047 100.6;
     --color-glass: 99.2% 0.003 255;
@@ -2375,7 +2378,8 @@ html[data-motion-ready]:not([data-motion-paused="true"]) .numerals-in:not([data-
   .sector-pill__arrow,
   .deliver-panel,
   .deliver-panel-wrap,
-  .deliver-panel-text {
+  .deliver-panel-text,
+  .deliver-panel-num {
     transition: none !important;
   }
 }
