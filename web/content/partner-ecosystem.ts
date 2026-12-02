@@ -48,12 +48,16 @@ export const partnerCategories: PartnerCategory[] = [
     intro:
       "The platforms our clients run. We implement some of these and integrate to others — \u201cWhere we stand\u201d says which is which, capability by capability.",
     partners: [
-      { name: "SAP", note: "Gold Partner", logo: "/logos/partners/sap.svg" },
+      // SAP's partner badge and product marks, supplied by the owner on 2 December 2026.
+      { name: "SAP", logo: "/logos/sap/sap-gold-partner.webp" }, // the badge says Gold Partner itself
+      { name: "SAP S/4HANA Cloud, private edition", logo: "/logos/sap/sap-s4hana-private-cloud-logo.webp" },
+      { name: "SAP S/4HANA Cloud, public edition", logo: "/logos/sap/sap-s4hana-public-cloud-logo.webp" },
+      { name: "SAP BTP", logo: "/logos/sap/sap-btp-logo.webp" },
+      { name: "SAP SuccessFactors", logo: "/logos/sap/sap-successfactors-logo.webp" },
+      { name: "SAP Ariba", logo: "/logos/sap/sap-ariba-logo.webp" },
+      { name: "SAP Concur", logo: "/logos/sap/sap-concur-logo.webp" },
       { name: "Salesforce", logo: "/logos/partners/salesforce.svg" },
       { name: "Workday", logo: "/logos/partners/workday.svg" },
-      { name: "SAP Concur", logo: "/logos/sap/sap-concur.png" },
-      { name: "SAP Ariba", logo: "/logos/sap/sap-ariba.png" },
-      { name: "SAP SuccessFactors" },
       { name: "Oracle", logo: "/logos/partners/oracle.svg" },
       { name: "Microsoft", note: "Dynamics 365 · Microsoft 365", logo: "/logos/partners/microsoft.svg" },
     ],
@@ -73,7 +77,7 @@ export const partnerCategories: PartnerCategory[] = [
     intro: "The data, migration and analytics stack behind every transformation.",
     partners: [
       { name: "SAP Datasphere & SAC" },
-      { name: "Syniti", note: "data migration" },
+      { name: "Syniti", note: "data migration", logo: "/logos/partners/syniti-logo.webp" },
       { name: "Tableau, Power BI, Qlik" },
       { name: "Snowflake, Databricks", note: "integration" },
     ],

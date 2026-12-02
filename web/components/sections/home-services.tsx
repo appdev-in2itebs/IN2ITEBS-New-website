@@ -154,11 +154,29 @@ export function HomeServices() {
                     )}
                     {service.brand ? (
                       <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-2 rounded-md border border-border-subtle bg-logo-surface px-2.5 py-1.5 shadow-sm">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={service.brand.logo} alt="SAP" width={46} height={23} className="h-[1.4rem] w-auto" />
-                        <span className="text-[0.78rem] font-semibold leading-none tracking-[-0.01em] text-logo-foreground">
-                          {service.brand.product}
-                        </span>
+                        {service.brand.lockup ? (
+                          // SAP's own product mark already carries the SAP logo and the product name.
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={service.brand.logo}
+                            alt={service.brand.product}
+                            className={`${service.brand.logo.includes("public-cloud") ? "h-[2.4rem]" : "h-[1.6rem]"} w-auto max-w-[9rem] object-contain`}
+                          />
+                        ) : (
+                          <>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={service.brand.logo}
+                              alt="SAP"
+                              width={46}
+                              height={23}
+                              className="h-[1.4rem] w-auto"
+                            />
+                            <span className="text-[0.78rem] font-semibold leading-none tracking-[-0.01em] text-logo-foreground">
+                              {service.brand.product}
+                            </span>
+                          </>
+                        )}
                       </span>
                     ) : null}
                   </span>

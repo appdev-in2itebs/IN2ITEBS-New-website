@@ -127,7 +127,18 @@ export default function CredentialsPage() {
       <V2Section id="sap" eyebrow="Our SAP relationship" heading="Three designations, not one" tone="subtle">
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-card border border-border-subtle bg-surface p-7">
-            <h3 className="font-display text-h3 text-foreground">What we hold</h3>
+            <div className="flex items-start justify-between gap-4">
+              <h3 className="font-display text-h3 text-foreground">What we hold</h3>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logos/sap/sap-gold-partner.webp"
+                alt="SAP Gold Partner"
+                width={480}
+                height={265}
+                loading="lazy"
+                className="h-16 w-auto shrink-0 rounded-sm shadow-sm"
+              />
+            </div>
             <ul className="mt-4 space-y-2 text-foreground-muted">
               <li>SAP Gold Partner</li>
               <li>RISE with SAP Partnership (BTaaS)</li>

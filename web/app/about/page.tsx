@@ -177,9 +177,21 @@ export default async function AboutPage() {
                       <circle className="seal-orbit" cx="75" cy="75" r="72" />
                       <circle className="seal-ring" cx="75" cy="75" r="62" pathLength={1} />
                     </svg>
-                    <span className="seal-text relative max-w-[7.5rem] font-display text-lg font-medium leading-tight text-foreground">
-                      {cert}
-                    </span>
+                    {cert === "SAP Gold Partner" ? (
+                      // SAP's own badge in place of the words (owner, 2 December 2026).
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src="/logos/sap/sap-gold-partner.webp"
+                        alt="SAP Gold Partner"
+                        width={480}
+                        height={265}
+                        className="seal-text relative w-[5.5rem] rounded-sm"
+                      />
+                    ) : (
+                      <span className="seal-text relative max-w-[7.5rem] font-display text-lg font-medium leading-tight text-foreground">
+                        {cert}
+                      </span>
+                    )}
                     <span
                       aria-hidden
                       className="seal-tick absolute bottom-2.5 right-1.5 grid h-8 w-8 place-items-center rounded-full bg-success text-on-action ring-4 ring-surface-subtle"

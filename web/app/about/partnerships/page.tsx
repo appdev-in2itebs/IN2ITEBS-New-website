@@ -19,11 +19,27 @@ export const metadata = pageMetadata("/about/partnerships/", {
  * implied by a logo. Every tier requires written confirmation from Alliances before publish.
  */
 
-const platforms = [
+const platforms: {
+  partner: string;
+  logo: string;
+  tier: string;
+  delivers: string;
+  badge?: string;
+  products?: { name: string; logo: string; height: number }[];
+}[] = [
   {
     partner: "SAP",
     logo: "/logos/partners/sap.svg",
     tier: "Gold Partner · RISE Partnership (BTaaS) · Co-Innovation Partner",
+    badge: "/logos/sap/sap-gold-partner.webp",
+    products: [
+      { name: "SAP S/4HANA Cloud, private edition", logo: "/logos/sap/sap-s4hana-private-cloud-logo.webp", height: 43 },
+      { name: "SAP S/4HANA Cloud, public edition", logo: "/logos/sap/sap-s4hana-public-cloud-logo.webp", height: 77 },
+      { name: "SAP BTP", logo: "/logos/sap/sap-btp-logo.webp", height: 35 },
+      { name: "SAP SuccessFactors", logo: "/logos/sap/sap-successfactors-logo.webp", height: 27 },
+      { name: "SAP Ariba", logo: "/logos/sap/sap-ariba-logo.webp", height: 39 },
+      { name: "SAP Concur", logo: "/logos/sap/sap-concur-logo.webp", height: 43 },
+    ],
     delivers:
       "RISE with SAP · S/4HANA Cloud Public Edition · Business Technology Platform · SuccessFactors · Ariba · Analytics Cloud · Signavio · Concur",
   },
@@ -111,8 +127,41 @@ export default function PartnershipsPage() {
                   className="h-12 w-auto max-w-[10rem] shrink-0 object-contain md:h-14"
                 />
               </div>
-              <p className="mt-2 text-sm uppercase tracking-label text-foreground-muted">{p.tier}</p>
+              {p.badge ? (
+                <div className="mt-4 flex flex-wrap items-center gap-4">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.badge}
+                    alt={`${p.partner} Gold Partner`}
+                    width={480}
+                    height={265}
+                    loading="lazy"
+                    className="h-14 w-auto shrink-0 rounded-sm shadow-sm"
+                  />
+                  <p className="min-w-0 flex-1 text-sm uppercase tracking-label text-foreground-muted">{p.tier}</p>
+                </div>
+              ) : (
+                <p className="mt-2 text-sm uppercase tracking-label text-foreground-muted">{p.tier}</p>
+              )}
               <p className="mt-3 text-foreground-muted">{p.delivers}</p>
+              {p.products?.length ? (
+                <ul className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-border-subtle pt-5">
+                  {p.products.map((product) => (
+                    <li key={product.name}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={product.logo}
+                        alt={product.name}
+                        loading="lazy"
+                        // Never taller than the file's own pixels: an enlarged logo goes soft.
+                        style={{ maxHeight: product.height }}
+                        // The two-line S/4HANA Public Cloud mark needs more height to read at the same size.
+                        className={`${product.logo.includes("public-cloud") ? "h-12" : "h-8"} w-auto max-w-[10rem] object-contain`}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           ))}
         </div>

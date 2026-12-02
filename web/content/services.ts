@@ -32,7 +32,7 @@ export type ServiceCard = {
    * services put SAP respective logos ... this we are entitled to", as an SAP Gold Partner). SAP's
    * partner branding pairs the SAP logo with the product name, so the card shows that lockup.
    */
-  brand?: { logo: string; product: string };
+  brand?: { logo: string; product: string; lockup?: boolean };
 };
 
 const SAP_LOGO = "/logos/partners/sap.svg";
@@ -54,7 +54,11 @@ export const services: ServiceCard[] = [
     slug: "rise-with-sap",
     heroImage: "/hero/service-rise-s4hana.webp",
     name: "RISE with SAP",
-    brand: { logo: SAP_LOGO, product: "RISE with SAP" },
+    brand: {
+      logo: "/logos/sap/sap-s4hana-private-cloud-logo.webp",
+      product: "SAP S/4HANA Cloud, private edition",
+      lockup: true,
+    },
     blurb:
       "SAP S/4HANA is a real-time enterprise resource management suite for digital business, built on the in-memory SAP HANA platform and deployable on-premise, in the cloud or hybrid.",
     href: "/services/rise-s4hana/",
@@ -63,7 +67,7 @@ export const services: ServiceCard[] = [
     slug: "sap-successfactors",
     heroImage: "/hero/service-successfactors.webp",
     name: "SAP SuccessFactors",
-    brand: { logo: SAP_LOGO, product: "SuccessFactors" },
+    brand: { logo: "/logos/sap/sap-successfactors-logo.webp", product: "SAP SuccessFactors", lockup: true },
     blurb:
       "The SAP SuccessFactors HXM Suite provides cloud-based solutions for core HR and payroll, talent management and the everyday experience of working in your organisation.",
     href: "/services/successfactors/",
@@ -81,7 +85,11 @@ export const services: ServiceCard[] = [
     slug: "grow-with-sap",
     heroImage: "/hero/service-converged-pulse.webp",
     name: "Grow with SAP",
-    brand: { logo: SAP_LOGO, product: "GROW with SAP" },
+    brand: {
+      logo: "/logos/sap/sap-s4hana-public-cloud-logo.webp",
+      product: "SAP S/4HANA Cloud, public edition",
+      lockup: true,
+    },
     blurb:
       "S/4HANA Public Cloud on pre-configured industry processes — a fit-to-standard path for the mid-market and for net-new business units, on a quarterly release cadence.",
     href: "/services/converged-pulse/",

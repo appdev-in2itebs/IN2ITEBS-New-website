@@ -22,7 +22,8 @@ export function PartnerEcosystem({ categories }: { categories: PartnerCategory[]
                       <img
                         src={partner.logo}
                         alt={partner.name}
-                        className="h-5 w-auto max-w-[88px] object-contain"
+                        // Tall enough for SAP's two-line product marks to stay legible.
+                        className={`${partner.logo.includes("public-cloud") ? "h-10" : "h-7"} w-auto max-w-[150px] object-contain`}
                         loading="lazy"
                       />
                     ) : (

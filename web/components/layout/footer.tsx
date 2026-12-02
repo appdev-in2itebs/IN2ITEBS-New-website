@@ -119,7 +119,22 @@ export function Footer() {
         </div>
 
         <div className="grid gap-8 border-b border-on-brand/20 py-7 lg:grid-cols-[1fr_auto] lg:items-center">
-          <Reveal className="flex flex-wrap gap-x-5">
+          <Reveal className="flex flex-wrap items-center gap-x-5">
+            <Link
+              href="/about/credentials/"
+              style={cine(0)}
+              className="cine-item mr-1 inline-flex min-h-11 items-center"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logos/sap/sap-gold-partner.webp"
+                alt="SAP Gold Partner"
+                width={480}
+                height={265}
+                loading="lazy"
+                className="h-10 w-auto rounded-sm"
+              />
+            </Link>
             {/* Each credential opens the page that names who issued it (review, 1 Dec 2026). */}
             {footerCertifications.map((certification, index) => (
               <Link
