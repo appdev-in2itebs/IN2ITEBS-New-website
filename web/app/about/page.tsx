@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Container, Section } from "@/components/ui/container";
@@ -15,6 +15,7 @@ import { CtaSection } from "@/components/sections/cta-section";
 import { PillarsSection } from "@/components/sections/pillars";
 import { StructureCycle } from "@/components/sections/structure-cycle";
 import { footerCertifications } from "@/content/site";
+import { SAP_PROFILE_URL } from "@/content/qpps";
 import { LeadershipSelector } from "@/components/sections/leadership-selector";
 import { getCms } from "@/lib/cms/content";
 
@@ -163,7 +164,7 @@ export default async function AboutPage() {
               Backed by recognised <Accent>standards</Accent>.
             </SectionHeading>
           </Reveal>
-          {/* Round seals whose ring draws itself, then a tick lands (owner's pick, 1 December 2026). */}
+          {/* Credentials as plain marks, matching the SAP logo (owner, 2 December 2026). */}
           <Reveal className="r3-own seals-in">
             <ul className="grid max-w-4xl grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4">
               {footerCertifications.map((cert, i) => (
@@ -172,35 +173,31 @@ export default async function AboutPage() {
                   className="seal grid justify-items-center gap-3 text-center"
                   style={{ "--i": i } as CSSProperties}
                 >
-                  <span className="relative grid h-36 w-36 place-items-center">
-                    <svg aria-hidden viewBox="0 0 150 150" className="absolute inset-0 h-full w-full overflow-visible">
-                      <circle className="seal-orbit" cx="75" cy="75" r="72" />
-                      <circle className="seal-ring" cx="75" cy="75" r="62" pathLength={1} />
-                    </svg>
-                    {cert === "SAP Gold Partner" ? (
-                      // SAP's own badge in place of the words (owner, 2 December 2026).
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        // SAP's file as supplied, 96px wide (SAP's minimum is 92px), and outside the
-                        // seal's pop-in animation: SAP logos are never animated.
-                        src="/logos/sap/sap-gold-partner.svg"
-                        alt="SAP Gold Partner"
-                        width={96}
-                        height={56}
-                        className="relative w-[6rem]"
-                      />
-                    ) : (
-                      <span className="seal-text relative max-w-[7.5rem] font-display text-lg font-medium leading-tight text-foreground">
+                  {cert === "SAP Gold Partner" ? (
+                    // SAP's own logo in place of a seal (owner, 2 December 2026). SAP's rules: no ring
+                    // or tick inside its clear space (half the logo's height), at least 92px wide,
+                    // never animated, and linked to our profile on sap.com.
+                    <span className="grid h-36 w-36 place-items-center">
+                      <a href={SAP_PROFILE_URL} target="_blank" rel="noopener noreferrer">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/logos/sap/sap-gold-partner.svg"
+                          alt="SAP Gold Partner: our profile on sap.com (opens in a new tab)"
+                          width={96}
+                          height={56}
+                          className="w-[6rem]"
+                        />
+                      </a>
+                    </span>
+                  ) : (
+                    // Owner, 2 December 2026: every credential sits plain like the SAP logo, with no
+                    // ring or tick.
+                    <span className="grid h-36 w-full place-items-center">
+                      <span className="seal-text whitespace-nowrap font-display text-2xl font-medium leading-tight text-foreground">
                         {cert}
                       </span>
-                    )}
-                    <span
-                      aria-hidden
-                      className="seal-tick absolute bottom-2.5 right-1.5 grid h-8 w-8 place-items-center rounded-full bg-success text-on-action ring-4 ring-surface-subtle"
-                    >
-                      <Check size={16} strokeWidth={2.4} />
                     </span>
-                  </span>
+                  )}
                   {credentialSubject[cert] ? (
                     <span className="seal-text text-[0.82rem] text-foreground-muted">{credentialSubject[cert]}</span>
                   ) : null}

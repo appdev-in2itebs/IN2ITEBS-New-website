@@ -63,7 +63,8 @@ export const leadership: Leader[] = [
     slug: "kunwar-krishna-menon",
     name: "Kunwar Krishna Menon",
     title: "Managing Partner, Global Business",
-    photo: "/team/kunwar-krishna-menon.png",
+    // New portrait supplied by the owner on 2 December 2026.
+    photo: "/team/kunwar-krishna-menon.webp",
     linkedin: "https://www.linkedin.com/in/kunwar-krishna-a3a24a1a/",
     // Bio supplied by the owner on 2026-11-30 (three paragraphs, separated by blank lines).
     bio: "Kunwar Menon is a Managing Partner at In2IT EBS, where he leads the firm's global business. He helps organisations across India, APAC, EMEA and Africa turn enterprise technology investments into measurable business results.\n\nOver more than 16 years in enterprise technology, Kunwar has led SAP, Oracle and Microsoft engagements for large and mid-sized organisations. His work centres on SAP-led transformation, including SAP SuccessFactors, S/4HANA, HCM and payroll, and application management services. He advises senior executives on where to invest, how to sequence change, and how to build the partner ecosystems needed to deliver it.\n\nDuring his eight years at In2IT EBS, Kunwar has grown from AVP Sales – Global Business to a partner-level leadership role. He has expanded the firm's presence across regions, built strategic alliances and consortium partnerships, and strengthened long-term client relationships. His approach combines commercial rigour with a clear view of what it takes to deliver.",

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Container, Section } from "@/components/ui/container";
@@ -13,12 +12,16 @@ export const metadata = pageMetadata("/legal/privacy-policy/", {
 });
 
 const toc = [
+  { href: "#at-a-glance", label: "At a glance" },
   { href: "#general-information", label: "General information" },
   { href: "#statutory-permission", label: "Processing based on a statutory permission" },
   { href: "#consent", label: "Processing based on consent" },
   { href: "#embedded-content", label: "Embedded content from other websites" },
   { href: "#cookies", label: "Cookies and similar tools" },
   { href: "#country-specific", label: "Additional country-specific provisions" },
+  { href: "#security", label: "Security measures" },
+  { href: "#changes", label: "Changes to this policy" },
+  { href: "#contact", label: "Contact us" },
 ];
 
 export default function PrivacyPolicyPage() {
@@ -37,16 +40,51 @@ export default function PrivacyPolicyPage() {
 
       <Section tone="white">
         <Container>
-          {/* See the note on /legal/privacy-notice/: two documents on purpose, each says which it is. */}
-          <Reveal className="mb-10 max-w-measure rounded-surface border border-border-subtle bg-surface-subtle p-5 text-sm leading-relaxed text-foreground-muted">
-            <p>
-              <span className="font-semibold text-foreground">This is the full version.</span> For a one-page summary of
-              what we collect and why, read the{" "}
-              <Link href="/legal/privacy-notice/" className="font-semibold text-action underline">
-                short privacy notice
-              </Link>
-              .
+          {/* One privacy page since 2 December 2026 (Legal, Raveena): the short privacy notice is
+              merged in as "At a glance", with its security and changes sections; its old address
+              redirects here. Updating the wording for the DPDP Act, 2023 (purposes, rights,
+              grievance contact) is with Legal and the MD. */}
+          <Reveal className="mb-10 max-w-measure rounded-surface border border-border-subtle bg-surface-subtle p-6 text-[0.95rem] leading-relaxed text-foreground-muted">
+            <p id="at-a-glance" className="label-caps scroll-mt-28 text-gold">
+              At a glance
             </p>
+            <dl className="mt-4 space-y-3">
+              <div>
+                <dt className="font-semibold text-foreground">What we collect</dt>
+                <dd>
+                  Personal information (such as your name and email address), financial information (such as payment
+                  details) and technical data (such as your IP address and browser type).
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-foreground">Why we use it</dt>
+                <dd>
+                  To provide our services, to communicate with you, for marketing with your consent, and to comply with
+                  legal obligations.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-foreground">Who we share it with</dt>
+                <dd>Service providers, business partners and, where required, regulatory authorities.</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-foreground">Your rights</dt>
+                <dd>
+                  To access your personal data, request corrections, request deletion, restrict processing and withdraw
+                  consent.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-foreground">Questions</dt>
+                <dd>
+                  Write to{" "}
+                  <a href="mailto:legal@in2itebs.com" className="font-semibold text-action underline">
+                    legal@in2itebs.com
+                  </a>
+                  . The sections below give the detail.
+                </dd>
+              </div>
+            </dl>
           </Reveal>
           <Reveal className="mb-12 max-w-measure">
             <p className="label-caps text-gold">On this page</p>
@@ -366,6 +404,15 @@ export default function PrivacyPolicyPage() {
                 not allow third parties to gather information about you over time and across sites.
               </p>
 
+              <h2 id="security">Security measures</h2>
+              <p>
+                We implement security measures to protect your personal data, including encryption and access controls.
+              </p>
+
+              <h2 id="changes">Changes to this policy</h2>
+              <p>We may update this privacy policy and will notify you of any changes via our website.</p>
+
+              <h2 id="contact">Contact us</h2>
               <p>
                 For questions about this privacy policy or your personal data, please contact us at{" "}
                 <a href="mailto:legal@in2itebs.com">legal@in2itebs.com</a>.

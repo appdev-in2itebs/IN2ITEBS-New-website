@@ -52,15 +52,10 @@ const socials = [
 const cine = (ms: number) => ({ "--cine-d": `${ms}ms` }) as CSSProperties;
 
 /**
- * Footer wording where it differs from the page's own name. The two privacy pages are two
- * documents, not a duplicate: the short website notice and the full statement. Merging them is a
- * legal decision; until then the footer says which is which (review, 1 Dec 2026). Breadcrumbs keep
- * the pages' own names.
+ * Footer wording where it differs from the page's own name. Empty since 2 December 2026, when Legal
+ * merged the short privacy notice into the one Privacy Policy.
  */
-const footerLabel: Record<string, string> = {
-  "/legal/privacy-notice/": "Privacy notice (short)",
-  "/legal/privacy-policy/": "Privacy policy (full)",
-};
+const footerLabel: Record<string, string> = {};
 
 function LinkColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (

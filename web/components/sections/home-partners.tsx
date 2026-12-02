@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { isSapLogo, sapLogoClass, sapLogoSize } from "@/content/sap-logos";
+import { SAP_LOGOS, isSapLogo, sapLogoClass, sapLogoSize } from "@/content/sap-logos";
+import { SAP_PROFILE_URL } from "@/content/qpps";
 import { ArrowUpRight } from "lucide-react";
 import { AmbientVideo } from "@/components/media/ambient-video";
 import { Container } from "@/components/ui/container";
@@ -55,7 +56,22 @@ export function HomePartners() {
               key={partner.name}
               className="glass-liquid flex min-h-28 flex-col items-center justify-center gap-3 px-4 py-5 text-logo-foreground"
             >
-              {partner.logo ? (
+              {partner.logo === SAP_LOGOS.goldPartner ? (
+                <>
+                  {/* SAP asks that its partner logo, on screen, links to our profile on sap.com. */}
+                  <a href={SAP_PROFILE_URL} target="_blank" rel="noopener noreferrer">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={partner.logo}
+                      alt="SAP Gold Partner: our profile on sap.com (opens in a new tab)"
+                      {...sapLogoSize(partner.logo, 56)}
+                      loading="lazy"
+                      className={sapLogoClass(partner.logo, "tile")}
+                    />
+                  </a>
+                  <span className="text-xs font-medium">{partner.name}</span>
+                </>
+              ) : partner.logo ? (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img

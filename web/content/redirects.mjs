@@ -94,7 +94,9 @@ export const redirects = [
   p("/in2it-melbourne", "/"),
 
   // --- Legal ---
-  p("/privacy-notice", "/legal/privacy-notice/"),
+  // One privacy page since 2 December 2026 (Legal): the short notice merged into the policy.
+  p("/privacy-notice", "/legal/privacy-policy/"),
+  p("/legal/privacy-notice", "/legal/privacy-policy/"),
   p("/privacy-policy", "/legal/privacy-policy/"),
   p("/privacy-policy-2", "/legal/privacy-policy/"),
   p("/disclaimer", "/legal/disclaimer/"),

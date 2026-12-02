@@ -941,7 +941,7 @@ export function ChatWidget() {
           <p className="px-4 pb-2 text-[11px] leading-snug text-foreground-muted">
             {ai ? "AI assistant: answers may contain mistakes. " : ""}Conversations are stored to improve our answers.
             See our{" "}
-            <Link href="/legal/privacy-notice/" className="underline">
+            <Link href="/legal/privacy-policy/" className="underline">
               privacy notice
             </Link>
             .

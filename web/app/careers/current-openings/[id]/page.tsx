@@ -243,7 +243,7 @@ export default async function JobPage({ params }: Props) {
                   </div>
                   <p className="mt-4 text-sm text-foreground-muted">
                     Keka is the recruitment system our HR team uses. Your details are handled under our{" "}
-                    <Link href="/legal/privacy-notice/" className="font-semibold text-action hover:underline">
+                    <Link href="/legal/privacy-policy/" className="font-semibold text-action hover:underline">
                       privacy notice
                     </Link>
                     .

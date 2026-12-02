@@ -224,7 +224,7 @@ test("displayed contact and lead delivery are separate settings", async () => {
 
 test("the legal pages send enquiries to legal@, not to info@", async () => {
   const { readFile } = await import("node:fs/promises");
-  for (const page of ["privacy-policy", "privacy-notice", "disclaimer"]) {
+  for (const page of ["privacy-policy", "disclaimer"]) {
     const source = await readFile(new URL(`../app/legal/${page}/page.tsx`, import.meta.url), "utf8");
     assert.match(source, /mailto:legal@in2itebs\.com/, `${page} should contact legal@`);
     assert.doesNotMatch(source, /mailto:info@in2itebs\.com/, `${page} should not contact info@`);

@@ -47,7 +47,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/careers/events-celebrations/",
     // Contact and legal
     "/contact/",
-    "/legal/privacy-notice/",
     "/legal/privacy-policy/",
     "/legal/disclaimer/",
   ];
