@@ -1,4 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
+import { SAP_LOGOS, sapLogoClass, sapLogoSize } from "@/content/sap-logos";
+import { SAP_PROFILE_URL } from "@/content/qpps";
 import { AllianceStrip } from "@/components/sections/alliance-strip";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { heroPicture } from "@/components/sections/hero-override";
@@ -21,7 +23,7 @@ export const metadata = pageMetadata("/about/partnerships/", {
 
 const platforms: {
   partner: string;
-  logo: string;
+  logo?: string;
   tier: string;
   delivers: string;
   badge?: string;
@@ -29,16 +31,15 @@ const platforms: {
 }[] = [
   {
     partner: "SAP",
-    logo: "/logos/partners/sap.svg",
+    // No SAP corporate logo: SAP reserves it for itself. The Gold Partner logo carries the name.
     tier: "Gold Partner · RISE Partnership (BTaaS) · Co-Innovation Partner",
-    badge: "/logos/sap/sap-gold-partner.webp",
+    badge: SAP_LOGOS.goldPartner,
+    // The three font treatments SAP issues to us (content/sap-logos.ts); the other products are named
+    // in the line below.
     products: [
-      { name: "SAP S/4HANA Cloud, private edition", logo: "/logos/sap/sap-s4hana-private-cloud-logo.webp", height: 43 },
-      { name: "SAP S/4HANA Cloud, public edition", logo: "/logos/sap/sap-s4hana-public-cloud-logo.webp", height: 77 },
-      { name: "SAP BTP", logo: "/logos/sap/sap-btp-logo.webp", height: 35 },
-      { name: "SAP SuccessFactors", logo: "/logos/sap/sap-successfactors-logo.webp", height: 27 },
-      { name: "SAP Ariba", logo: "/logos/sap/sap-ariba-logo.webp", height: 39 },
-      { name: "SAP Concur", logo: "/logos/sap/sap-concur-logo.webp", height: 43 },
+      { name: "RISE with SAP", logo: SAP_LOGOS.rise, height: 48 },
+      { name: "GROW with SAP", logo: SAP_LOGOS.grow, height: 40 },
+      { name: "SAP S/4HANA", logo: SAP_LOGOS.s4hana, height: 18 },
     ],
     delivers:
       "RISE with SAP · S/4HANA Cloud Public Edition · Business Technology Platform · SuccessFactors · Ariba · Analytics Cloud · Signavio · Concur",
@@ -117,27 +118,31 @@ export default function PartnershipsPage() {
               {/* Owner, 26 Nov 2026: each platform's mark at a readable size, to the right of its name. */}
               <div className="flex items-center justify-between gap-6">
                 <h3 className="font-display text-h3 text-foreground">{p.partner}</h3>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={p.logo}
-                  alt={`${p.partner} logo`}
-                  width={160}
-                  height={64}
-                  loading="lazy"
-                  className="h-12 w-auto max-w-[10rem] shrink-0 object-contain md:h-14"
-                />
+                {p.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={p.logo}
+                    alt={`${p.partner} logo`}
+                    width={160}
+                    height={64}
+                    loading="lazy"
+                    className="h-12 w-auto max-w-[10rem] shrink-0 object-contain md:h-14"
+                  />
+                ) : null}
               </div>
               {p.badge ? (
-                <div className="mt-4 flex flex-wrap items-center gap-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={p.badge}
-                    alt={`${p.partner} Gold Partner`}
-                    width={480}
-                    height={265}
-                    loading="lazy"
-                    className="h-14 w-auto shrink-0 rounded-sm shadow-sm"
-                  />
+                <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-4">
+                  {/* SAP asks that its partner logo, on screen, links to our profile on sap.com. */}
+                  <a href={SAP_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={p.badge}
+                      alt={`${p.partner} Gold Partner: our profile on sap.com (opens in a new tab)`}
+                      {...sapLogoSize(p.badge, 56)}
+                      loading="lazy"
+                      className={sapLogoClass(p.badge, "tile")}
+                    />
+                  </a>
                   <p className="min-w-0 flex-1 text-sm uppercase tracking-label text-foreground-muted">{p.tier}</p>
                 </div>
               ) : (
@@ -145,7 +150,7 @@ export default function PartnershipsPage() {
               )}
               <p className="mt-3 text-foreground-muted">{p.delivers}</p>
               {p.products?.length ? (
-                <ul className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-border-subtle pt-5">
+                <ul className="mt-5 flex flex-wrap items-center gap-x-12 gap-y-6 border-t border-border-subtle pt-6">
                   {p.products.map((product) => (
                     <li key={product.name}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -153,10 +158,8 @@ export default function PartnershipsPage() {
                         src={product.logo}
                         alt={product.name}
                         loading="lazy"
-                        // Never taller than the file's own pixels: an enlarged logo goes soft.
-                        style={{ maxHeight: product.height }}
-                        // The two-line S/4HANA Public Cloud mark needs more height to read at the same size.
-                        className={`${product.logo.includes("public-cloud") ? "h-12" : "h-8"} w-auto max-w-[10rem] object-contain`}
+                        {...sapLogoSize(product.logo, product.height)}
+                        className={sapLogoClass(product.logo, "row")}
                       />
                     </li>
                   ))}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isSapLogo, sapLogoClass, sapLogoSize } from "@/content/sap-logos";
 import { ArrowUpRight } from "lucide-react";
 import { AmbientVideo } from "@/components/media/ambient-video";
 import { Container } from "@/components/ui/container";
@@ -60,10 +61,12 @@ export function HomePartners() {
                   <img
                     src={partner.logo}
                     alt=""
-                    width={112}
-                    height={40}
+                    // SAP's Gold Partner logo keeps its own proportions and SAP's 92px minimum width.
+                    {...(isSapLogo(partner.logo) ? sapLogoSize(partner.logo, 56) : { width: 112, height: 40 })}
                     loading="lazy"
-                    className="h-10 w-28 object-contain"
+                    className={
+                      isSapLogo(partner.logo) ? sapLogoClass(partner.logo, "tile") : "h-10 w-28 object-contain"
+                    }
                   />
                   <span className="text-xs font-medium">{partner.name}</span>
                 </>

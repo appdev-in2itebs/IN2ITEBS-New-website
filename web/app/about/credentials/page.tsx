@@ -1,6 +1,7 @@
 import { Explainer } from "@/components/explainers/explainer";
 import { EXPLAINERS } from "@/content/explainers";
 import Link from "next/link";
+import { SAP_PROFILE_URL } from "@/content/qpps";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/json-ld";
 import { heroPicture } from "@/components/sections/hero-override";
@@ -129,15 +130,17 @@ export default function CredentialsPage() {
           <div className="rounded-card border border-border-subtle bg-surface p-7">
             <div className="flex items-start justify-between gap-4">
               <h3 className="font-display text-h3 text-foreground">What we hold</h3>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/logos/sap/sap-gold-partner.webp"
-                alt="SAP Gold Partner"
-                width={480}
-                height={265}
-                loading="lazy"
-                className="h-16 w-auto shrink-0 rounded-sm shadow-sm"
-              />
+              <a href={SAP_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/logos/sap/sap-gold-partner.svg"
+                  alt="SAP Gold Partner: our profile on sap.com (opens in a new tab)"
+                  width={109}
+                  height={64}
+                  loading="lazy"
+                  className="h-16 w-auto"
+                />
+              </a>
             </div>
             <ul className="mt-4 space-y-2 text-foreground-muted">
               <li>SAP Gold Partner</li>

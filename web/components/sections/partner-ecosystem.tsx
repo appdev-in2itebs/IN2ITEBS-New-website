@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { PartnerCategory } from "@/content/partner-ecosystem";
+import { isSapLogo, sapLogoClass } from "@/content/sap-logos";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 
 /** Four partner-category blocks — title, intro and partner list.
@@ -22,8 +23,11 @@ export function PartnerEcosystem({ categories }: { categories: PartnerCategory[]
                       <img
                         src={partner.logo}
                         alt={partner.name}
-                        // Tall enough for SAP's two-line product marks to stay legible.
-                        className={`${partner.logo.includes("public-cloud") ? "h-10" : "h-7"} w-auto max-w-[150px] object-contain`}
+                        className={
+                          isSapLogo(partner.logo)
+                            ? sapLogoClass(partner.logo, "tile")
+                            : "h-7 w-auto max-w-[150px] object-contain"
+                        }
                         loading="lazy"
                       />
                     ) : (

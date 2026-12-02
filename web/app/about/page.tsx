@@ -181,11 +181,13 @@ export default async function AboutPage() {
                       // SAP's own badge in place of the words (owner, 2 December 2026).
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src="/logos/sap/sap-gold-partner.webp"
+                        // SAP's file as supplied, 96px wide (SAP's minimum is 92px), and outside the
+                        // seal's pop-in animation: SAP logos are never animated.
+                        src="/logos/sap/sap-gold-partner.svg"
                         alt="SAP Gold Partner"
-                        width={480}
-                        height={265}
-                        className="seal-text relative w-[5.5rem] rounded-sm"
+                        width={96}
+                        height={56}
+                        className="relative w-[6rem]"
                       />
                     ) : (
                       <span className="seal-text relative max-w-[7.5rem] font-display text-lg font-medium leading-tight text-foreground">

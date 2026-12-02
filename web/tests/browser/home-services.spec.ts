@@ -35,9 +35,11 @@ test("the service ribbon sits below the hero and lists every service in the exis
     const card = page.locator(`${grid} [data-service="${service.slug}"]`).first();
     if (service.heroImage) await expect(card.locator("img:not([alt='SAP'])").first()).toBeAttached();
     else await expect(card.locator("svg[aria-hidden='true']").first()).toBeAttached();
-    // Since 2 Dec 2026 a card with SAP's own product lockup shows that instead of the plain mark.
+    // SAP's partner logo rules (Marketing's pack, 2 Dec 2026): RISE and GROW wear SAP's own font
+    // treatment; SAP products with no partner logo show their name; the SAP corporate logo never.
     if (service.brand?.lockup) await expect(card.locator(`img[src="${service.brand.logo}"]`)).toHaveCount(1);
-    else await expect(card.locator('img[alt="SAP"]')).toHaveCount(service.brand ? 1 : 0);
+    else if (service.brand) await expect(card).toContainText(service.brand.product);
+    await expect(card.locator('img[alt="SAP"]')).toHaveCount(0);
     await expect(card.getByRole("heading", { level: 3 })).toHaveText(service.name);
   }
 

@@ -48,14 +48,17 @@ export const partnerCategories: PartnerCategory[] = [
     intro:
       "The platforms our clients run. We implement some of these and integrate to others — \u201cWhere we stand\u201d says which is which, capability by capability.",
     partners: [
-      // SAP's partner badge and product marks, supplied by the owner on 2 December 2026.
-      { name: "SAP", logo: "/logos/sap/sap-gold-partner.webp" }, // the badge says Gold Partner itself
-      { name: "SAP S/4HANA Cloud, private edition", logo: "/logos/sap/sap-s4hana-private-cloud-logo.webp" },
-      { name: "SAP S/4HANA Cloud, public edition", logo: "/logos/sap/sap-s4hana-public-cloud-logo.webp" },
-      { name: "SAP BTP", logo: "/logos/sap/sap-btp-logo.webp" },
-      { name: "SAP SuccessFactors", logo: "/logos/sap/sap-successfactors-logo.webp" },
-      { name: "SAP Ariba", logo: "/logos/sap/sap-ariba-logo.webp" },
-      { name: "SAP Concur", logo: "/logos/sap/sap-concur-logo.webp" },
+      // SAP's partner logos from Marketing's pack (2 December 2026, content/sap-logos.ts): the Gold
+      // Partner logo and the three font treatments SAP issues to us. SAP has no partner logos for
+      // the other products, so they are names.
+      { name: "SAP", logo: "/logos/sap/sap-gold-partner.svg" }, // the logo says Gold Partner itself
+      { name: "RISE with SAP", logo: "/logos/sap/rise-with-sap.svg" },
+      { name: "GROW with SAP", logo: "/logos/sap/grow-with-sap.svg" },
+      { name: "SAP S/4HANA", logo: "/logos/sap/sap-s4hana.png" },
+      { name: "SAP BTP" },
+      { name: "SAP SuccessFactors" },
+      { name: "SAP Ariba" },
+      { name: "SAP Concur" },
       { name: "Salesforce", logo: "/logos/partners/salesforce.svg" },
       { name: "Workday", logo: "/logos/partners/workday.svg" },
       { name: "Oracle", logo: "/logos/partners/oracle.svg" },

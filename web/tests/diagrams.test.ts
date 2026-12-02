@@ -291,7 +291,6 @@ test("every bitmap in an exempt folder is one the site actually uses", () => {
       // Marks carried for clients the site does not currently publish a reference for.
       "public/logos/deck-clients/mrs-bectors.png",
       "public/logos/deck-clients/p42-Image24.png",
-      "public/logos/sap/sap-s4hana.png",
     ].sort(),
     "an unreferenced bitmap appeared in an exempt folder. If it is a client mark, wire it up; if it is a photograph, it does not belong here.",
   );

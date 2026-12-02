@@ -6,6 +6,8 @@ import { LinkedInMark } from "@/components/ui/linkedin-mark";
 import { footerNav } from "@/content/nav";
 import { footerCertifications, site, social } from "@/content/site";
 import { Logo } from "@/components/ui/logo";
+import { SAP_LOGOS, SAP_TRADEMARK_NOTICE, sapLogoSize } from "@/content/sap-logos";
+import { SAP_PROFILE_URL } from "@/content/qpps";
 
 const socials = [
   {
@@ -120,21 +122,23 @@ export function Footer() {
 
         <div className="grid gap-8 border-b border-on-brand/20 py-7 lg:grid-cols-[1fr_auto] lg:items-center">
           <Reveal className="flex flex-wrap items-center gap-x-5">
-            <Link
-              href="/about/credentials/"
-              style={cine(0)}
-              className="cine-item mr-1 inline-flex min-h-11 items-center"
+            {/* SAP's rules: the Gold Partner logo links to our sap.com profile, is at least 92px
+                wide, and is never animated, so it sits outside the footer's entrance motion. */}
+            <a
+              href={SAP_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mr-3 inline-flex min-h-11 items-center py-2"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/logos/sap/sap-gold-partner.webp"
-                alt="SAP Gold Partner"
-                width={480}
-                height={265}
+                src={SAP_LOGOS.goldPartner}
+                alt="SAP Gold Partner: our profile on sap.com (opens in a new tab)"
+                {...sapLogoSize(SAP_LOGOS.goldPartner, 56)}
                 loading="lazy"
-                className="h-10 w-auto rounded-sm"
+                className="h-14 w-auto"
               />
-            </Link>
+            </a>
             {/* Each credential opens the page that names who issued it (review, 1 Dec 2026). */}
             {footerCertifications.map((certification, index) => (
               <Link
@@ -170,6 +174,7 @@ export function Footer() {
           <p>
             © {site.copyrightYear} {site.legalName}. CIN: {site.cin}. All rights reserved.
           </p>
+          <p className="max-w-[60ch] md:text-right">{SAP_TRADEMARK_NOTICE}</p>
         </div>
       </div>
     </footer>
