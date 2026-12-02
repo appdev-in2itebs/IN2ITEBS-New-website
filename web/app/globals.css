@@ -2438,3 +2438,17 @@ html[data-motion-paused="true"] .page-splash {
     transform: none !important;
   }
 }
+
+/*
+ * Arabic pages (/ae/ar/). The brand fonts have no Arabic letters, so Arabic text uses the
+ * system's Arabic face; and the label style's letter-spacing and capitals are switched off,
+ * because spacing letters apart breaks how Arabic letters join.
+ */
+html .arabic,
+html .arabic * {
+  font-family: "Segoe UI", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", Tahoma, var(--font-plex), sans-serif;
+}
+html .arabic *:not([lang="en"]) {
+  letter-spacing: 0;
+  text-transform: none;
+}

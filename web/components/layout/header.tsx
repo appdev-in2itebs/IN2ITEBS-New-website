@@ -7,6 +7,7 @@ import { primaryNav, servicesMenuPractices } from "@/content/nav";
 import type { NavItem } from "@/content/types";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
+import { MobileRegionLinks, RegionMenu } from "./region-menu";
 
 /** The logo now carries "home", so the desktop row does not repeat it as a link. The full list,
  *  Home included, still drives the mobile drawer and the breadcrumb labels in lib/json-ld.ts. */
@@ -301,13 +302,16 @@ export function Header() {
           </nav>
         </div>
 
-        {/* Right: the one call to action, in the site's action blue rather than the gold pill. */}
-        <Link
-          href="/contact/"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-action px-4 py-2 text-xs font-semibold text-on-action transition-colors hover:bg-action-hover sm:px-5 sm:text-sm"
-        >
-          Talk to us <span aria-hidden>↗</span>
-        </Link>
+        {/* Right: the region menu (desktop), then the one call to action, in the site's action blue. */}
+        <div className="flex items-center gap-3 self-stretch">
+          <RegionMenu />
+          <Link
+            href="/contact/"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-action px-4 py-2 text-xs font-semibold text-on-action transition-colors hover:bg-action-hover sm:px-5 sm:text-sm"
+          >
+            Talk to us <span aria-hidden>↗</span>
+          </Link>
+        </div>
       </div>
       <dialog
         ref={drawer}
@@ -357,6 +361,7 @@ export function Header() {
         <nav aria-label="Mobile">
           <MobileLinks items={primaryNav} onNavigate={close} />
         </nav>
+        <MobileRegionLinks onNavigate={close} />
         <div className="mt-6 flex flex-col gap-4 border-t border-border-subtle pt-5">
           <div className="flex flex-col gap-0.5">
             <span className="text-xs text-foreground-muted">Direct Email</span>

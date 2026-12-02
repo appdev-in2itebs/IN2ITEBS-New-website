@@ -11,6 +11,7 @@ import { getCms } from "@/lib/cms/content";
 import { livePagePaths } from "@/lib/builder/store";
 import { getOpenOpenings } from "@/lib/cms/store";
 import { jobPath } from "@/lib/careers";
+import { arabicUae, arabicValidated, regionList, regionPath } from "@/content/regions";
 
 /**
  * Canonical route inventory. All paths use trailing slashes.
@@ -36,6 +37,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/about/",
     "/about/who-we-are/",
     "/about/our-leadership/",
+    // Region pages (content/regions.ts). The Arabic UAE page joins once it has been checked.
+    ...regionList.map((r) => regionPath(r.code)),
+    ...(arabicValidated ? [arabicUae.path] : []),
     "/about/credentials/",
     "/about/credentials/awards/",
     "/about/partnerships/",

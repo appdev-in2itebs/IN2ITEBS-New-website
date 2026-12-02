@@ -18,6 +18,8 @@ export interface CaseStudy {
   featuredSolution: string;
   employees: string;
   region: string;
+  /** Region pages this study belongs on (content/regions.ts), when `region` does not name the country. */
+  markets?: import("./regions").RegionCode[];
   scenario: string;
   summary?: string; // ≤155 characters, used as the page meta description (named studies only)
   /**
