@@ -105,6 +105,11 @@ test("the hero hamburger calls the bar in on desktop and opens the drawer on a p
   // The transition is 500ms; poll windows below allow for a loaded first paint, not just that.
   const settled = { timeout: 15000 };
 
+  // On a slow runner the hero is still settling when the page reports ready, and for that moment
+  // the hidden bar can still take the press meant for the hamburger beneath it. Wait until the bar
+  // has really stepped aside (no pointer events) before pressing.
+  await expect.poll(() => bar.evaluate((el) => getComputedStyle(el).pointerEvents), settled).toBe("none");
+
   // Desktop: the bar slides in with the flat navigation; the drawer stays shut.
   await page.getByRole("button", { name: "Open site menu" }).click();
   await expect(bar).toHaveAttribute("data-pinned", "true");

@@ -43,7 +43,7 @@ export default async function EccPrismBriefPage({ params }: { params: Promise<{ 
           <Reveal className="flex flex-wrap items-start justify-between gap-6">
             <div className="max-w-3xl">
               <nav aria-label="Breadcrumb" className="text-sm text-foreground-muted print:hidden">
-                <Link href="/services/ecc-prism/" className="text-action hover:underline">
+                <Link href="/services/ecc-prism/" className="text-action underline underline-offset-4">
                   ECC Prism
                 </Link>{" "}
                 › One-page brief
