@@ -35,7 +35,9 @@ test("the service ribbon sits below the hero and lists every service in the exis
     const card = page.locator(`${grid} [data-service="${service.slug}"]`).first();
     if (service.heroImage) await expect(card.locator("img:not([alt='SAP'])").first()).toBeAttached();
     else await expect(card.locator("svg[aria-hidden='true']").first()).toBeAttached();
-    await expect(card.locator('img[alt="SAP"]')).toHaveCount(service.brand ? 1 : 0);
+    // Since 2 Dec 2026 a card with SAP's own product lockup shows that instead of the plain mark.
+    if (service.brand?.lockup) await expect(card.locator(`img[alt="${service.brand.product}"]`)).toHaveCount(1);
+    else await expect(card.locator('img[alt="SAP"]')).toHaveCount(service.brand ? 1 : 0);
     await expect(card.getByRole("heading", { level: 3 })).toHaveText(service.name);
   }
 
