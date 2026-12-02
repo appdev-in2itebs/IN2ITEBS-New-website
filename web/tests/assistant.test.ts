@@ -150,8 +150,8 @@ test("the leadership and the global footprint are found and linked", () => {
     faqs: [],
   });
   assert.match(team, /\[Rudra Shankar Shatapathy\]\(\/about\/our-leadership\/\)/);
-  assert.match(team, /\[Sudhansu Mishra\]\(\/about\/#leadership\)/);
-  assert.match(team, /\[Abhijit Shukla\]\(\/about\/#leadership\)/);
+  assert.match(team, /\[Sudhansu Mishra\]\(\/about\/our-leadership\/#sudhansu-mishra\)/);
+  assert.match(team, /\[Abhijit Shukla\]\(\/about\/our-leadership\/#abhijit-shukla\)/);
 });
 
 test("location, team and contact questions link the website's own sections", () => {
@@ -164,8 +164,8 @@ test("location, team and contact questions link the website's own sections", () 
     "/about/#footprint",
     "/contact/",
   ]);
-  assert.deepEqual(links("Who is the MD?"), ["/#team", "/about/#leadership"]);
-  assert.deepEqual(links("Tell me about your team"), ["/#team", "/about/#leadership"]);
+  assert.deepEqual(links("Who is the MD?"), ["/#team", "/about/our-leadership/"]);
+  assert.deepEqual(links("Tell me about your team"), ["/#team", "/about/our-leadership/"]);
   assert.deepEqual(links("How can I contact you?"), ["/contact/"]);
   // Not for a service question that happens to mention a team.
   assert.equal(links("Can your team help with SAP S/4HANA?").includes("/#team"), false);
@@ -233,7 +233,7 @@ test("questions about the company's leadership are never blocked as off-topic; p
 
 test("a link named after a leader goes to that leader's page", () => {
   const out = addLinks("Read more: [Kunwar Krishna Menon](/about/our-leadership/).", { index: siteIndex(), faqs: [] });
-  assert.match(out, /\[Kunwar Krishna Menon\]\(\/about\/#leadership\)/);
+  assert.match(out, /\[Kunwar Krishna Menon\]\(\/about\/our-leadership\/#kunwar-krishna-menon\)/);
 });
 
 test("testimonial, client and case-study questions link those sections", () => {

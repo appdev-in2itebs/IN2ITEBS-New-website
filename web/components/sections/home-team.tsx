@@ -183,7 +183,7 @@ export function HomeTeam({ leadership = shippedLeadership }: { leadership?: Lead
                     </div>
 
                     {/* The bios run from one line to a full page on the source pages, so the card shows
-                        a fixed five and /about/#leadership carries every word. */}
+                        a fixed five and /about/our-leadership/ carries every word. */}
                     <p className="line-clamp-4 min-h-[5.1rem] text-[0.84rem] leading-relaxed text-foreground-muted">
                       {leader.bio}
                     </p>
@@ -211,7 +211,7 @@ export function HomeTeam({ leadership = shippedLeadership }: { leadership?: Lead
 
         <div className="mt-8 flex justify-center">
           <Link
-            href="/about/#leadership"
+            href="/about/our-leadership/"
             className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold hover:underline"
           >
             Read the full profiles <ArrowUpRight aria-hidden size={18} />

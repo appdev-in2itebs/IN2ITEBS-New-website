@@ -126,7 +126,7 @@ export function ApplyForm({ openingId, title }: { openingId: string; title: stri
           I agree that In2IT EBS may store my details and CV to consider me for this and similar roles, as described in
           the{" "}
           <Link href="/legal/privacy-policy/" className="underline">
-            privacy notice
+            Privacy Policy
           </Link>
           . *
         </span>

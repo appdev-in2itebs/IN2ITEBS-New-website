@@ -37,9 +37,11 @@ const shipped: Sources = {
   leadership: shippedLeadership,
 };
 
-/** The Managing Director has a page of their own; the rest of the team is on /about/. */
+/** Every leader's full profile is on /about/our-leadership/ since 2 December 2026, each at its own anchor. */
 export const leaderUrl = (leader: Leader, i: number) =>
-  i === 0 || /managing director/i.test(leader.title) ? "/about/our-leadership/" : "/about/#leadership";
+  i === 0 || /managing director/i.test(leader.title)
+    ? "/about/our-leadership/"
+    : `/about/our-leadership/#${leader.slug}`;
 
 /** "Chief Operating Officer (COO)" → ["coo"]; "Managing Director" → ["md"]. */
 const titleShort = (title: string) => {
@@ -153,7 +155,7 @@ export function siteIndex(sources: Sources = shipped): SiteEntry[] {
   entries.push({
     title: "Leadership team",
     summary: clip(leadership.map((l) => `${l.name}, ${l.title}`).join("; ")),
-    url: "/about/#leadership",
+    url: "/about/our-leadership/",
     keywords: tokens("leadership team management leaders founder director officer"),
   });
   return entries;

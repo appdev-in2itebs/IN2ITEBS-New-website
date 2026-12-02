@@ -189,7 +189,7 @@ ${site.name} (${site.legalName}), "${site.tagline}". ${site.description}
 # Global footprint (offices; ${byCountry.size} countries, ${cms.offices.length} locations; full list and map on [Contact and offices](/contact/) and the homepage [office map](/#offices))
 ${offices}
 
-# Leadership team (as shown on [About → Leadership](/about/#leadership))
+# Leadership team (as shown on [Our Leadership](/about/our-leadership/))
 ${leaders}
 
 # What our clients say (publication status and any approved evidence)
