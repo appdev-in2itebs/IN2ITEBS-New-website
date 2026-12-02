@@ -641,7 +641,9 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "ecc-prism",
-    heroImage: "/hero/service-ecc-prism.webp",
+    // The MD Office's ECC Prism artwork (2 December 2026) redrawn in the house hero style: the same
+    // server, prism, streams, arrow, cloud and gauge, as matte navy and steel objects.
+    heroImage: "/hero/service-ecc-prism-illus.webp",
     interactive: "ecc-maintenance-checker",
     faq: [
       {

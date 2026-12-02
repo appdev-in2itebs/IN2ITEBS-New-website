@@ -26,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // What we do
     "/services/",
     "/services/how-we-price/",
+    "/services/ecc-prism/brief/",
     // Proof
     "/industries/",
     "/case-studies/",

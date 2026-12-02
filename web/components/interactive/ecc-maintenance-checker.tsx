@@ -301,8 +301,8 @@ export function EccMaintenanceChecker() {
 
         <div className="mt-10 flex flex-wrap gap-4">
           <Button href="/contact/?from=ecc-quiz&interest=SAP">Talk to us</Button>
-          <Button href="/services/ecc-prism/" variant="ghost">
-            What an assessment covers
+          <Button href="/services/ecc-prism/brief/" variant="ghost">
+            Read the one-page brief
           </Button>
           <button
             type="button"

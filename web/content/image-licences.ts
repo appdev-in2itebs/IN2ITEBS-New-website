@@ -85,6 +85,18 @@ export interface ImageLicence {
  * that arrives without one.
  */
 export const imageLicences: ImageLicence[] = [
+  {
+    // The MD Office's ECC Prism artwork (2 Dec 2026) redrawn in the house abstract-object style.
+    file: "public/hero/service-ecc-prism-illus.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-02-ecc-prism-illus-2",
+    acquired: "2026-12-02",
+    depicts:
+      "A navy platform with a stack of server units feeding flat bands into a pale blue prism, an arrow running on to a cloud, two database cylinders and a gauge",
+    aiGenerated: true,
+    approvedBy: "Rudra Shatapathy",
+  },
   // public/hero: the 26 November 2026 set from docs/In2IT EBS - Image Specification - 60 Hero Figures.docx
   // (abstract instrument objects, no people), generated in Firefly Image 5 and cut out by
   // scripts/spec63-hero.mjs; chosen downloads and selections are in assets/firefly/spec63/_sources/.
@@ -1010,6 +1022,7 @@ export const OUR_OWN_IMAGE_FOLDERS = [
   "public/testimonials", // named individuals, behind the per-person consent gate
   "public/youtube", // stills from our own channel
   "public/video", // our own clip and its poster
+  "public/reports", // pages from our own assessment reports, client names removed (MD Office, 2 Dec 2026)
 ];
 
 /** Folders holding third-party marks, governed by trademark rather than by a stock licence. */

@@ -26,6 +26,7 @@ import { getServiceGroup, flattenItems, type ServicePage } from "@/content/legac
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/motion/reveal";
 import { PhoneMore } from "@/components/ui/phone-more";
+import { EccPrismProof } from "@/components/sections/ecc-prism-proof";
 import { packagesFor, SAP_PROFILE_URL } from "@/content/qpps";
 
 /** Every service page the existing site's menu lists, in the approved design (components/sections/v2.tsx). */
@@ -41,6 +42,7 @@ export function ServicePageV2({ page }: { page: ServicePage & { heroImage?: stri
     ...(page.extraSections
       ? [{ id: "detail", label: page.extraSections.anchorLabel ?? page.extraSections.heading }]
       : []),
+    ...(page.slug === "ecc-prism" ? [{ id: "proof", label: "Proof" }] : []),
     ...(page.faq?.length ? [{ id: "faq", label: "Questions" }] : []),
     ...(page.qualifiedPackages ? [{ id: "qualified", label: "Qualified by SAP" }] : []),
     ...(siblings.length ? [{ id: "related", label: `More in ${group?.name ?? "Services"}` }] : []),
@@ -266,6 +268,8 @@ export function ServicePageV2({ page }: { page: ServicePage & { heroImage?: stri
           </Container>
         </section>
       ) : null}
+      {/* ECC Prism's completed engagement and the link to its brief (MD Office inputs, 2 Dec 2026). */}
+      {page.slug === "ecc-prism" ? <EccPrismProof /> : null}
       {page.faq?.length ? (
         // Shown on the page and, word for word, in the FAQ markup (content/faqs.ts).
         <V2Section id="faq" eyebrow="Questions" heading="The dates, answered." tone="canvas">

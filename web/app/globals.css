@@ -2418,3 +2418,19 @@ html[data-motion-paused="true"] .page-splash {
     display: none;
   }
 }
+
+/* Pages marked data-print-page (the ECC Prism brief) print clean: no header, footer, chat or floating buttons. */
+@media print {
+  body:has([data-print-page]) header,
+  body:has([data-print-page]) footer,
+  body:has([data-print-page]) [data-scroll-down],
+  body:has([data-print-page]) .page-splash,
+  body:has([data-print-page]) [aria-label*="chat" i],
+  body:has([data-print-page]) [aria-label*="assistant" i] {
+    display: none !important;
+  }
+  body:has([data-print-page]) .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
