@@ -7,7 +7,6 @@ import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Container, Section } from "@/components/ui/container";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
-import { PrintButton } from "@/components/ui/print-button";
 import { eccPrismBrief as brief, eccPrismSampleReport as report } from "@/content/ecc-prism-brief";
 
 /**
@@ -15,8 +14,8 @@ import { eccPrismBrief as brief, eccPrismSampleReport as report } from "@/conten
  * point 16). Content from the MD Office's website inputs of 2 December 2026
  * (content/ecc-prism-brief.ts). Only ECC Prism has a brief, so every other slug is a 404.
  *
- * It prints to a single clean page: the header, footer, chat and section bar are hidden in print
- * (globals.css, `[data-print-page]`), so "Save as PDF" in the browser gives the downloadable brief.
+ * No print button (owner, 2 December 2026); if a visitor prints it anyway, the header, footer and
+ * chat are left out (globals.css, `[data-print-page]`).
  */
 const ROUTE = "/services/ecc-prism/brief/";
 
@@ -57,7 +56,6 @@ export default async function EccPrismBriefPage({ params }: { params: Promise<{ 
               <p className="mt-4 max-w-measure leading-relaxed text-foreground-muted">{brief.intro}</p>
             </div>
             <div className="flex w-full flex-col items-end gap-5 sm:w-auto">
-              <PrintButton />
               {/* ECC Prism's hero illustration; left out of the printed page. */}
               <Image
                 src="/hero/service-ecc-prism-illus.webp"
