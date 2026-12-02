@@ -140,6 +140,9 @@ test("gold text clears 4.5:1 on bg-subtle, and axe finds nothing on the key rout
     return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   });
   expect(ratio).toBeGreaterThanOrEqual(4.5);
+  // Scan the settled page, as all-routes.spec does: with motion on, axe catches words and cards
+  // mid-fade and reports their half-transparent colours.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const route of [
     "/",
     "/contact/",
