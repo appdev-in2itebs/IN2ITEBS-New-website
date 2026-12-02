@@ -69,6 +69,11 @@ export function jobPath(o: { id: string; title: string }): string {
   return `/careers/current-openings/${jobSlug(o)}/`;
 }
 
+/** Where a listed role opens: its Keka page for a role read live from Keka, otherwise its page here. */
+export function jobHref(o: { id: string; title: string; href?: string }): string {
+  return o.href || jobPath(o);
+}
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** What a job address points at: a full id (the old form) or the eight-character id ending. */

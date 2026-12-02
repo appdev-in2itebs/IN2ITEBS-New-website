@@ -16,8 +16,8 @@ import { SAP_LOGOS, sapLogoSize } from "@/content/sap-logos";
 import { SAP_PROFILE_URL } from "@/content/qpps";
 import { services } from "@/content/services";
 import { certifications } from "@/content/site";
-import { getOpenOpenings } from "@/lib/cms/store";
-import { jobPath } from "@/lib/careers";
+import { getListedOpenings } from "@/lib/cms/store";
+import { jobHref } from "@/lib/careers";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
@@ -47,7 +47,7 @@ export async function RegionPage({ code, lang = "en" }: { code: RegionCode; lang
   const t = arabicUae.ui;
   const route = ar ? arabicUae.path : regionPath(code);
   const studies = publicCaseStudies.filter((s) => s.markets?.includes(code) || r.caseMatch.test(s.region)).slice(0, 6);
-  const jobs = (await getOpenOpenings().catch(() => [])).filter((o) => r.jobMatch.test(o.location)).slice(0, 6);
+  const jobs = (await getListedOpenings().catch(() => [])).filter((o) => r.jobMatch.test(o.location)).slice(0, 6);
   const regionOffices = r.officeSlugs.map((slug) => offices.find((o) => o.slug === slug)).filter((o) => !!o);
   const serviceCards = services.filter((s, i, all) => all.findIndex((x) => x.name === s.name) === i);
   const facts: [string, string][] = ar
@@ -217,7 +217,8 @@ export async function RegionPage({ code, lang = "en" }: { code: RegionCode; lang
             {jobs.map((o) => (
               <li key={o.id}>
                 <Link
-                  href={jobPath(o)}
+                  href={jobHref(o)}
+                  {...(o.href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   lang="en"
                   className="flex h-full flex-col gap-1 rounded-feature border border-border-subtle bg-surface p-5 transition-colors hover:border-action"
                 >

@@ -204,7 +204,13 @@ export async function POST(request: Request) {
     const answer = reply(input.message, {
       faqs,
       site: index,
-      openings: openings.map(({ id, title, location, employment_type }) => ({ id, title, location, employment_type })),
+      openings: openings.map(({ id, title, location, employment_type, href }) => ({
+        id,
+        title,
+        location,
+        employment_type,
+        ...(href ? { href } : {}),
+      })),
       quickReplies: settings.chatbot.quickReplies,
       contactEmail: settings.contact.email,
     });

@@ -9,7 +9,7 @@ import { publicCaseStudies } from "@/content/case-studies";
 import { clients } from "@/content/clients";
 import { clientIdentityApproved, clientTestimonialsApproved } from "@/content/compliance";
 import { applyOnKeka } from "@/lib/keka/apply";
-import { jobPath } from "@/lib/careers";
+import { jobHref } from "@/lib/careers";
 
 /**
  * What the assistant knows and how it behaves: the system prompt, built on every turn from the
@@ -157,7 +157,7 @@ export function systemPrompt(input: {
     ? openings
         .map(
           (o) =>
-            `- ${o.title} · ${o.location}${o.experience ? ` · ${o.experience}` : ""} · ${o.employment_type} · job post: ${jobPath(o)}${applyOnKeka(o) ? ` · apply on Keka: ${applyOnKeka(o)}` : ""} (opening_id: ${o.id})`,
+            `- ${o.title} · ${o.location}${o.experience ? ` · ${o.experience}` : ""} · ${o.employment_type} · job post: ${jobHref(o)}${applyOnKeka(o) ? ` · apply on Keka: ${applyOnKeka(o)}` : ""} (opening_id: ${o.id})`,
         )
         .join("\n")
     : "- No open roles right now. Invite candidates to email " + settings.contact.hrEmail + ".";

@@ -1,7 +1,7 @@
 import { getCms, type Cms } from "@/lib/cms/content";
 import {
   getActiveFaqs,
-  getOpenOpenings,
+  getListedOpenings,
   getRecentlyClosedOpenings,
   getSettings,
   type ClosedOpening,
@@ -35,7 +35,7 @@ export function chatContext(): Promise<ChatContext> {
   const value = Promise.all([
     getSettings(),
     getActiveFaqs(),
-    getOpenOpenings(),
+    getListedOpenings(),
     getRecentlyClosedOpenings().catch(() => []),
     getCms(),
   ]).then(([settings, faqs, openings, closedOpenings, cms]) => ({

@@ -3,6 +3,7 @@ import { supabaseAdmin, supabaseConfigured } from "@/lib/supabase";
 import { defaultSettings, readSetting, type SettingKey, type Settings } from "./settings";
 import type { Faq, Opening } from "@/lib/chatbot/engine";
 import { idEndsWith, jobKey } from "@/lib/careers";
+import { getKekaJobs, kekaExperience, kekaJobType, kekaJobUrl, kekaLocations, type KekaJob } from "@/lib/keka";
 import { kekaSamplesOn, sampleClosedKekaOpening, sampleClosedList, sampleKekaOpenings } from "@/lib/keka/sample";
 
 /**
@@ -64,6 +65,8 @@ export type OpeningRow = Opening & {
   closed_at?: string | null;
   /** The job on Keka's careers site; in the no-key mode its full description is only there. */
   keka_url?: string | null;
+  /** Set on roles read live from Keka's careers feed, which have no page here: their Keka page. */
+  href?: string;
 };
 
 /** A role that closed recently: its page says so, and the assistant can tell candidates. */
@@ -92,6 +95,46 @@ export async function getOpening(id: string): Promise<OpeningRow | null> {
  * One opening whether open or closed. "*" rather than a column list, so the read works the same on a
  * database with or without the Keka columns (source, closed_at) from migration 0007.
  */
+/**
+ * The roles the site lists, everywhere: the careers pages, the region pages, the chat assistant
+ * and the sitemap. While Keka's careers feed is live (lib/keka.ts) that is Keka's list only, so a
+ * role HR has not published in Keka shows nowhere (owner, 2 December 2026: the demo listed Keka's
+ * roles on Current Openings while the region pages, the assistant and the sitemap still offered
+ * the roles typed in /admin, duplicates included). Without Keka, the /admin openings as before.
+ */
+export async function getListedOpenings(): Promise<OpeningRow[]> {
+  const keka = await getKekaJobs();
+  return keka.ok ? keka.jobs.map(kekaRow) : getOpenOpenings();
+}
+
+/** True while the site's roles come from Keka's careers feed rather than /admin. */
+export async function kekaFeedLive(): Promise<boolean> {
+  return (await getKekaJobs()).ok;
+}
+
+function kekaRow(j: KekaJob): OpeningRow {
+  const url = kekaJobUrl(j.id) ?? "";
+  const days = Math.max(0, Math.round(Number(j.publishedSinceDays ?? 0)) || 0);
+  return {
+    id: `keka-${j.id}`,
+    title: j.title.trim(),
+    location: kekaLocations(j),
+    employment_type: kekaJobType(j),
+    department: j.departmentName ?? null,
+    experience: kekaExperience(j),
+    overview: "",
+    description: "",
+    requirements: "",
+    responsibilities: "",
+    skills: "",
+    posted_at: new Date(Date.now() - days * 86_400_000).toISOString(),
+    source: "keka",
+    status: "open",
+    keka_url: url,
+    href: url,
+  };
+}
+
 /** An opening by its full id or by its readable address (lib/careers.ts jobSlug). */
 export async function getOpeningAnyStatus(idOrSlug: string): Promise<OpeningRow | null> {
   const key = jobKey(idOrSlug);

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { Briefcase, Building2, CalendarDays, Clock, MapPin } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
@@ -9,10 +9,11 @@ import { ApplyForm } from "@/components/forms/apply-form";
 import { applyOnKeka } from "@/lib/keka/apply";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ShareJob } from "@/components/sections/share-job";
-import { closedRecently, getOpeningAnyStatus, getOpenOpenings, type OpeningRow } from "@/lib/cms/store";
+import { closedRecently, getListedOpenings, getOpeningAnyStatus, kekaFeedLive, type OpeningRow } from "@/lib/cms/store";
 import {
   daysSince,
   jobDescription,
+  jobHref,
   jobPath,
   jobSlug,
   lines,
@@ -52,6 +53,10 @@ export async function generateMetadata({ params }: Props) {
  */
 export default async function JobPage({ params }: Props) {
   const { id } = await params;
+  // While the roles come from Keka's careers feed, a role typed in /admin is not listed anywhere,
+  // so its old address goes to the list rather than offering a role HR has not published in Keka.
+  // Temporary (307): the page returns if Keka is disconnected.
+  if (await kekaFeedLive()) redirect("/careers/current-openings/");
   const found = await getOpeningAnyStatus(id);
   // The old address (the full id) and a renamed role's old words move to the readable address.
   if (found && decodeURIComponent(id) !== jobSlug(found)) permanentRedirect(jobPath(found));
@@ -269,7 +274,7 @@ export default async function JobPage({ params }: Props) {
 
 /** A role that has closed: no apply form, no job-posting markup, and a way on to open roles. */
 async function ClosedJob({ opening }: { opening: OpeningRow }) {
-  const others = (await getOpenOpenings().catch(() => [])).slice(0, 4);
+  const others = (await getListedOpenings().catch(() => [])).slice(0, 4);
   const closedOn = new Date(opening.closed_at ?? Date.now()).toLocaleDateString("en-IN", {
     day: "numeric",
     month: "short",
@@ -313,7 +318,7 @@ async function ClosedJob({ opening }: { opening: OpeningRow }) {
               {others.map((r) => (
                 <li key={r.id}>
                   <Link
-                    href={jobPath(r)}
+                    href={jobHref(r)}
                     className="block rounded-feature border border-border-subtle bg-surface p-5 transition-colors hover:border-action"
                   >
                     <span className="block font-semibold text-foreground">{r.title}</span>
