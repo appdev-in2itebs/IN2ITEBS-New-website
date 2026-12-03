@@ -2575,3 +2575,66 @@ html .arabic *:not([lang="en"]) {
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------------------------------------------
+ * Legal pages (3 Dec 2026): numbered sections beside a sticky contents list. Sub-questions get a
+ * gold rule so the long General information section reads as a set of answers, short lists run in
+ * two columns, and the India rights sit in a boxed callout.
+ * --------------------------------------------------------------------------------------------- */
+.legal-prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.legal-prose > :first-child {
+  margin-top: 0;
+}
+.legal-prose h3 {
+  position: relative;
+  margin-top: 2.5em;
+  margin-bottom: 0.75em;
+  padding-left: 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.legal-prose h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 3px;
+  border-radius: 999px;
+  background: oklch(var(--color-gold));
+}
+.legal-prose > h3:first-child {
+  margin-top: 0;
+}
+.legal-prose ul > li::marker {
+  color: oklch(var(--color-gold));
+}
+@media (min-width: 640px) {
+  .legal-prose ul.legal-columns {
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+  .legal-prose ul.legal-columns > li {
+    break-inside: avoid;
+  }
+}
+.legal-callout {
+  margin-top: 2.5em;
+  border-radius: 1rem;
+  border: 1px solid oklch(var(--color-border-subtle));
+  border-left: 3px solid oklch(var(--color-gold));
+  background: oklch(var(--color-bg-subtle));
+  padding: 1.25rem 1.5rem;
+}
+.legal-callout h4 {
+  margin-top: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.legal-callout > :last-child {
+  margin-bottom: 0;
+}
