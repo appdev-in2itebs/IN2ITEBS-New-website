@@ -5,7 +5,7 @@ import { Container, Section } from "@/components/ui/container";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { PageHero } from "@/components/sections/page-hero";
 import { CtaSection } from "@/components/sections/cta-section";
-import { LegalBlock, LegalContents, type LegalSection } from "@/components/sections/legal-layout";
+import { LegalBlock, LegalContact, LegalContents, type LegalSection } from "@/components/sections/legal-layout";
 
 export const metadata = pageMetadata("/legal/privacy-policy/", {
   title: "Privacy Policy",
@@ -458,23 +458,7 @@ export default function PrivacyPolicyPage() {
 
                 <LegalBlock id="contact" index={n("contact")} title={title("contact")}>
                   <p>For questions about this privacy policy or your personal data, please contact us.</p>
-                  <div className="not-prose mt-6 flex flex-col gap-4 rounded-feature border border-border-subtle bg-surface-subtle p-6 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-4">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-gold ring-1 ring-gold/30">
-                        <Mail aria-hidden className="size-5" />
-                      </span>
-                      <div>
-                        <p className="text-sm text-foreground-muted">Legal and privacy</p>
-                        <p className="font-semibold text-foreground">legal@in2itebs.com</p>
-                      </div>
-                    </div>
-                    <a
-                      href="mailto:legal@in2itebs.com"
-                      className="inline-flex min-h-11 items-center justify-center rounded-full bg-action px-6 text-sm font-semibold text-on-action transition-colors hover:bg-action-hover"
-                    >
-                      Write to us
-                    </a>
-                  </div>
+                  <LegalContact />
                 </LegalBlock>
               </div>
             </div>

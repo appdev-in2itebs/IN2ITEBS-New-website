@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type LegalSection = { id: string; label: string };
@@ -115,5 +115,28 @@ export function LegalBlock({
       </h2>
       <div className="legal-prose prose prose-neutral mt-6 max-w-none">{children}</div>
     </section>
+  );
+}
+
+/** The legal@ mailbox as a card with a mail button, at the end of a legal page. */
+export function LegalContact() {
+  return (
+    <div className="not-prose mt-6 flex flex-col gap-4 rounded-feature border border-border-subtle bg-surface-subtle p-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex items-center gap-4">
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-gold ring-1 ring-gold/30">
+          <Mail aria-hidden className="size-5" />
+        </span>
+        <div>
+          <p className="text-sm text-foreground-muted">Legal and privacy</p>
+          <p className="font-semibold text-foreground">legal@in2itebs.com</p>
+        </div>
+      </div>
+      <a
+        href="mailto:legal@in2itebs.com"
+        className="inline-flex min-h-11 items-center justify-center rounded-full bg-action px-6 text-sm font-semibold text-on-action transition-colors hover:bg-action-hover"
+      >
+        Write to us
+      </a>
+    </div>
   );
 }
