@@ -2,7 +2,8 @@ import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { heroPicture } from "@/components/sections/hero-override";
 import { HeroFigure } from "@/components/sections/hero-figure";
-import { V2Hero, V2StickyNav, V2Overview, V2Section, V2Bento, V2Rail, V2Closing } from "@/components/sections/v2";
+import { V2Hero, V2StickyNav, V2Overview, V2Section, V2Closing } from "@/components/sections/v2";
+import { CultureReasons, CultureRail } from "@/components/sections/culture-sections";
 
 export const metadata = pageMetadata("/careers/our-culture/", {
   title: "Our Culture",
@@ -69,9 +70,9 @@ export default function OurCulturePage() {
         ]}
       />
       <V2Section id="success" eyebrow="Why we succeed" heading="Reasons of Success for In2IT EBS" tone="canvas">
-        <V2Bento items={reasons} />
+        <CultureReasons items={reasons} />
       </V2Section>
-      <V2Rail
+      <CultureRail
         eyebrow="Career"
         heading="Join our team."
         items={[
