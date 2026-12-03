@@ -64,11 +64,30 @@ Jobs appear only once HR publishes them on the Keka careers page (on 30 Nov 2026
 5. Apply for a test role on the demo; check Admin → Applications shows "Sent to Keka" and the
    candidate is in Keka. Then repeat for the live site after approval.
 
-## Still to confirm with Keka
+## Checked against Keka's API reference (3 Dec 2026)
 
-1. Does `POST /v1/hire/jobs/{jobId}/candidate` return the candidate id? (Needed to attach the CV.
-   If not, the candidate is added and the CV stays in Admin; the row says so.)
-2. Can the candidate's source be set on create?
-3. Which `status` numbers mean published / closed / archived? (Then set `KEKA_OPEN_STATUSES`.)
-4. Token URL: `login.keka.com` or `login.kekad.com`? (Set `KEKA_TOKEN_URL` if the second.)
-5. Sandbox access, IP whitelisting (VM: 57.159.30.28), and Hire webhooks.
+Source: <https://developers.keka.com/reference/getting-started-with-your-api> and its authentication,
+rate-limit, pagination and Hire pages. `web/lib/keka/client.ts` already matches every documented point:
+
+| Point | Keka's documentation | Our code |
+| --- | --- | --- |
+| Token | `POST https://login.keka.com/connect/token` (sandbox `login.kekademo.com`), form-encoded | same, from `KEKA_ENVIRONMENT` |
+| Token body | `grant_type=kekaapi`, `scope=kekaapi`, `client_id`, `client_secret`, `api_key` | same |
+| Token life | `expires_in` 86400 (24 hours), `Bearer` | cached until expiry |
+| API base | `https://{company}.keka.com/api/v1/hire/...` (`kekademo` for sandbox) | same |
+| Jobs | `GET /v1/hire/jobs?pageNumber=&pageSize=` (max 200); returns Published, Confidential and Archived | same |
+| Candidate | `POST /v1/hire/jobs/{jobId}/candidate`, JSON of string fields | same |
+| CV | `POST /v1/hire/jobs/candidate/{candidateId}/resume`, multipart field `fileName` | same |
+| Rate limit | 50 requests a minute per endpoint; 429 `rateLimitExceeded`, wait a minute | 429 reported, sync retries next run |
+| Client tip | send a `user-agent` like "Mozilla" if requests are refused | sent |
+
+## Still to confirm with Keka (not in their documentation)
+
+1. Does `POST /v1/hire/jobs/{jobId}/candidate` return the candidate id? The reference only says the
+   response is a string. (Needed to attach the CV. If not, the candidate is added and the CV stays in
+   Admin; the row says so.)
+2. Can the candidate's source be set on create? No source field is documented.
+3. Which `status` numbers mean published / confidential / archived? (Then set `KEKA_OPEN_STATUSES`.)
+4. Where the Global admin creates the client id, secret and API key, and how to get sandbox
+   (`kekademo`) access. The reference does not say.
+5. IP whitelisting (VM: 57.159.30.28) and Hire webhooks: not covered by the pages read.
