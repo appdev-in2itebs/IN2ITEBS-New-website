@@ -85,6 +85,96 @@ export interface ImageLicence {
  * that arrives without one.
  */
 export const imageLicences: ImageLicence[] = [
+  // public/contact/landmarks: a public landmark in each office's city, at the top of the office
+  // cards on /contact/ (3 Dec 2026). Watercolours generated in Firefly Image 5, no people, no text,
+  // no logos; decoration, not a picture of our offices. Firefly originals in assets/firefly/landmarks/.
+  {
+    file: "public/contact/landmarks/bangalore.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-03-landmark-bangalore",
+    acquired: "2026-12-03",
+    depicts:
+      "Vidhana Soudha, the state legislature building in Bengaluru, as a watercolour under a pale morning sky; no people, no text",
+    aiGenerated: true,
+    approvedBy: "Elisaya Nayak",
+  },
+  {
+    file: "public/contact/landmarks/bhubaneswar.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-03-landmark-bhubaneswar",
+    acquired: "2026-12-03",
+    depicts:
+      "The Konark Sun Temple in Odisha with one of its carved stone wheels, as a watercolour under a pale morning sky; no people, no text",
+    aiGenerated: true,
+    approvedBy: "Elisaya Nayak",
+  },
+  {
+    file: "public/contact/landmarks/hyderabad.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-03-landmark-hyderabad",
+    acquired: "2026-12-03",
+    depicts: "The Charminar monument in Hyderabad, as a watercolour under a pale morning sky; no people, no text",
+    aiGenerated: true,
+    approvedBy: "Elisaya Nayak",
+  },
+  {
+    file: "public/contact/landmarks/delhi-ncr.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-03-landmark-delhi-ncr",
+    acquired: "2026-12-03",
+    depicts:
+      "India Gate war memorial in New Delhi seen down the avenue, as a watercolour under a pale morning sky; no people, no text",
+    aiGenerated: true,
+    approvedBy: "Elisaya Nayak",
+  },
+  {
+    file: "public/contact/landmarks/singapore.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-03-landmark-singapore",
+    acquired: "2026-12-03",
+    depicts:
+      "The Marina Bay waterfront skyline in Singapore with garden supertrees, as a watercolour across calm water; no people, no text",
+    aiGenerated: true,
+    approvedBy: "Elisaya Nayak",
+  },
+  {
+    file: "public/contact/landmarks/dubai.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-03-landmark-dubai",
+    acquired: "2026-12-03",
+    depicts:
+      "The Downtown Dubai skyline with its tallest needle-like tower above desert sand, as a watercolour; no people, no text",
+    aiGenerated: true,
+    approvedBy: "Elisaya Nayak",
+  },
+  {
+    file: "public/contact/landmarks/kenya.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-03-landmark-kenya",
+    acquired: "2026-12-03",
+    depicts:
+      "The Nairobi skyline with the cylindrical KICC tower, a cone-roofed amphitheatre and acacia trees, as a watercolour; no people, no text",
+    aiGenerated: true,
+    approvedBy: "Elisaya Nayak",
+  },
+  {
+    file: "public/contact/landmarks/south-africa.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-03-landmark-south-africa",
+    acquired: "2026-12-03",
+    depicts:
+      "A historic steel gold-mine headframe with a winding wheel beside golden mine dumps near Johannesburg, as a watercolour; no people, no text",
+    aiGenerated: true,
+    approvedBy: "Elisaya Nayak",
+  },
   {
     // The MD Office's ECC Prism artwork (2 Dec 2026) redrawn in the house abstract-object style.
     file: "public/hero/service-ecc-prism-illus.webp",

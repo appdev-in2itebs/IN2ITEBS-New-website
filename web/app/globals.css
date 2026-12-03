@@ -2452,3 +2452,126 @@ html .arabic *:not([lang="en"]) {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/*
+ * Contact page (3 Dec 2026): the form's border spins while you type in it; office cards get a
+ * light that follows the cursor, a border that runs round on hover, and a landmark picture
+ * that twinkles with stars when it is night at that office.
+ */
+@property --cd-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes cd-spin {
+  to {
+    --cd-a: 360deg;
+  }
+}
+@keyframes cd-sheen {
+  0%,
+  100% {
+    background-position: 0% 0;
+  }
+  50% {
+    background-position: 100% 0;
+  }
+}
+@keyframes oc-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+.cd-accent {
+  background: linear-gradient(100deg, oklch(var(--color-action)), oklch(62% 0.12 235), oklch(var(--color-action)));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cd-sheen 6s ease-in-out infinite;
+  font-style: italic;
+}
+.cd-form {
+  background: oklch(var(--color-border-subtle) / 0.7);
+  transition: background 0.4s;
+}
+.cd-form:focus-within {
+  background: conic-gradient(
+    from var(--cd-a, 0deg),
+    oklch(var(--color-action)),
+    oklch(var(--color-gold-soft)),
+    oklch(var(--color-action) / 0.2),
+    oklch(var(--color-action))
+  );
+  animation: cd-spin 4s linear infinite;
+}
+.oc-spot {
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 0%),
+    oklch(var(--color-action) / 0.1),
+    transparent 65%
+  );
+}
+.oc-ring {
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--cd-a, 0deg),
+    transparent 0deg,
+    oklch(var(--color-action)) 80deg,
+    oklch(var(--color-gold-soft)) 150deg,
+    transparent 210deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.oc:hover .oc-ring {
+  animation: cd-spin 3.2s linear infinite;
+}
+.oc-btn:hover .oc-arrow {
+  transform: translate(2px, -2px);
+}
+.oc-moon {
+  background: #f3efd9;
+  box-shadow:
+    0 0 24px 6px rgba(243, 239, 217, 0.35),
+    inset -6px -3px 0 0 #d9d3b4;
+}
+.oc-star {
+  animation: oc-twinkle 2.4s ease-in-out infinite;
+}
+.oc-art {
+  transform-origin: 50% 100%;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.oc:hover .oc-art {
+  transform: scale(1.06);
+}
+.oc-scene::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, oklch(var(--color-border-subtle)), transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-accent,
+  .cd-form:focus-within,
+  .oc:hover .oc-ring,
+  .oc-star {
+    animation: none;
+  }
+  .oc:hover .oc-art {
+    transform: none;
+  }
+}
