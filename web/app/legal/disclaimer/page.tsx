@@ -192,7 +192,10 @@ export default function DisclaimerPage() {
                     written permission. The section titles of this disclaimer are displayed for convenience only and
                     have no legal effect.
                   </p>
-                  <p>Please send any questions or comments, or report violations with regard to this website, to us.</p>
+                  <p>
+                    Please send any questions or comments, or report violations with regard to this website, to{" "}
+                    <a href="mailto:legal@in2itebs.com">legal@in2itebs.com</a>.
+                  </p>
                   <LegalContact />
                 </LegalBlock>
               </div>
