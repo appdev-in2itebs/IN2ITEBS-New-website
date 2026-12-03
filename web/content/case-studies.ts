@@ -735,6 +735,7 @@ export const caseStudies: CaseStudy[] = [
    */
   {
     slug: "powergrid",
+    heroImage: "/hero/case-study-central-power-transmission-utility-india.webp",
     anonymous: {
       slug: "central-power-transmission-utility-india",
       client: "A central power transmission utility, India",
@@ -776,6 +777,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "nmdc",
+    heroImage: "/hero/case-study-iron-ore-miner-india.webp",
     anonymous: {
       slug: "iron-ore-miner-india",
       client: "A state-owned iron-ore miner, India",
@@ -820,6 +822,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "nmdc-steel",
+    heroImage: "/hero/case-study-integrated-steel-plant-india.webp",
     anonymous: {
       slug: "integrated-steel-plant-india",
       client: "A state-owned integrated steel plant, India",
@@ -862,6 +865,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "hero-motocorp",
+    heroImage: "/hero/case-study-two-wheeler-manufacturer-india.webp",
     anonymous: {
       slug: "two-wheeler-manufacturer-india",
       client: "A two-wheeler manufacturer, India",
@@ -897,6 +901,7 @@ export const caseStudies: CaseStudy[] = [
   {
     // Anonymised only (brief, 3 Dec 2026): no client name, logo or identifying detail.
     slug: "global-footwear-retailer",
+    heroImage: "/hero/case-study-global-footwear-retailer.webp",
     client: "A global footwear retailer",
     named: false,
     industry: "Retail",
@@ -922,6 +927,7 @@ export const caseStudies: CaseStudy[] = [
   {
     // Anonymised only (brief, 3 Dec 2026): no client name, logo or identifying detail.
     slug: "state-port-operator-south-africa",
+    heroImage: "/hero/case-study-state-port-operator-south-africa.webp",
     client: "A South African state-owned port operator",
     named: false,
     industry: "Government & Public Enterprises (PSUs)",
@@ -954,6 +960,7 @@ export const caseStudies: CaseStudy[] = [
   {
     // Anonymised only (brief, 3 Dec 2026): no client name, logo or identifying detail.
     slug: "development-finance-agency-southern-africa",
+    heroImage: "/hero/case-study-development-finance-agency-southern-africa.webp",
     metaTitle: "SAP S/4HANA for a development-finance agency",
     client: "A government development-finance agency in Southern Africa",
     named: false,
@@ -986,6 +993,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "tredence",
+    heroImage: "/hero/case-study-data-science-consultancy-india-north-america.webp",
     anonymous: {
       slug: "data-science-consultancy-india-north-america",
       client: "A data science and AI consultancy, India and North America",
@@ -1027,6 +1035,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "livspace",
+    heroImage: "/hero/case-study-home-interiors-platform-asia.webp",
     anonymous: {
       slug: "home-interiors-platform-asia",
       client: "A technology-led home interiors platform, Asia and the Middle East",
@@ -1068,6 +1077,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "avaso-technology",
+    heroImage: "/hero/case-study-global-it-infrastructure-provider.webp",
     anonymous: {
       slug: "global-it-infrastructure-provider",
       client: "A global IT infrastructure and services provider",
