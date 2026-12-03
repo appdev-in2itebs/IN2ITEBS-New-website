@@ -81,13 +81,28 @@ rate-limit, pagination and Hire pages. `web/lib/keka/client.ts` already matches 
 | Rate limit | 50 requests a minute per endpoint; 429 `rateLimitExceeded`, wait a minute | 429 reported, sync retries next run |
 | Client tip | send a `user-agent` like "Mozilla" if requests are refused | sent |
 
-## Still to confirm with Keka (not in their documentation)
+## Confirmed against in2itebs.keka.com (3 Dec 2026, live API keys)
 
-1. Does `POST /v1/hire/jobs/{jobId}/candidate` return the candidate id? The reference only says the
-   response is a string. (Needed to attach the CV. If not, the candidate is added and the CV stays in
-   Admin; the row says so.)
-2. Can the candidate's source be set on create? No source field is documented.
-3. Which `status` numbers mean published / confidential / archived? (Then set `KEKA_OPEN_STATUSES`.)
-4. Where the Global admin creates the client id, secret and API key, and how to get sandbox
-   (`kekademo`) access. The reference does not say.
-5. IP whitelisting (VM: 57.159.30.28) and Hire webhooks: not covered by the pages read.
+- Sign-in at `login.keka.com` works with the keys; Hire endpoints answer (jobs, candidates, fields).
+- **Job id:** the API's job id is a GUID (`f8b1cdc5-…`); the careers feed's `148809` is only the
+  careers-page number (it appears in the job's `careerPortalUrl`). The sync uses the GUID.
+- **Open status:** the published test job had `status: 1` and `canListOnCareersSite: true`; closed jobs
+  had `status: 4` and `false`. `isListed` already requires `canListOnCareersSite`.
+- **Phone:** must be `["+91", "9876543210"]`. An object is refused: "Invalid phone field Format".
+- **Required fields:** Keka refuses a candidate without every required field of the job's application
+  form ("Required field expectedSalary not found"). So the sync stores each job's fields
+  (`GET /v1/hire/jobs/{jobId}/applicationfields` → `job_openings.keka_fields`, migration 0008), the
+  apply form asks them ("About this role"), the route checks them and saves the answers
+  (`job_applications.keka_answers`), and forwarding sends them (`lib/keka/questions.ts`).
+  Shapes Keka accepted: money `["INR", 1200000]`, numbers and text as strings, a choice as the option id.
+  fieldType seen: 1 text, 5 one option, 9 number.
+- **Candidate id:** `POST …/candidate` returns `{"data": "<candidate id>", "succeeded": true}`.
+- **CV:** `POST /v1/hire/jobs/candidate/{id}/resume`, multipart `fileName`, returned 200 for a PDF.
+- With the API keys on, every careers list (Careers, Current openings, region pages, assistant,
+  sitemap) shows the synced Keka roles only, and each opens its page here with our form.
+
+## Still to confirm with Keka
+
+1. Can the candidate's source be set on create? No source field is documented.
+2. IP whitelisting (VM: 57.159.30.28) and Hire webhooks: not covered by the pages read.
+3. Duplicate handling when the same email applies twice.

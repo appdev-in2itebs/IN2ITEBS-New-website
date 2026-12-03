@@ -32,6 +32,23 @@ export type KekaCandidate = {
   lastName: string;
   email: string;
   phone: { countryCode: string; mobileNumber: string } | null;
+  /** The job's own application fields (GET .../applicationfields), keyed by field id, in Keka's shape. */
+  extra?: Record<string, unknown>;
+};
+
+/**
+ * One question on a job's Keka application form (GET /v1/hire/jobs/{jobId}/applicationfields).
+ * Keka requires every `required` one when a candidate is added, so the website asks them too.
+ * fieldType, as Keka returned it for In2IT's jobs on 3 Dec 2026: 1 text, 5 one option from
+ * fieldOptions, 9 number. Other numbers are not documented; with options they are treated as a choice,
+ * 4 and 6 as several choices, anything else as text.
+ */
+export type KekaField = {
+  id: string;
+  fieldName: string;
+  required: boolean;
+  fieldType: number;
+  fieldOptions: { id: string; value: string }[];
 };
 
 export class KekaError extends Error {
@@ -115,8 +132,13 @@ export function kekaClient(cfg: KekaConfig, fetchImpl: Fetch = fetch) {
 
     /** Adds a candidate to a Keka job. Returns the candidate id when Keka sends one back. */
     async createCandidate(jobId: string, c: KekaCandidate): Promise<string | null> {
-      const body: Record<string, unknown> = { firstName: c.firstName, lastName: c.lastName, email: c.email };
-      if (c.phone) body.phone = c.phone;
+      const body: Record<string, unknown> = { ...(c.extra ?? {}) };
+      body.firstName = c.firstName;
+      body.lastName = c.lastName;
+      body.email = c.email;
+      // Keka takes the phone as ["countryCode", "mobileNumber"]; an object is refused with
+      // "Invalid phone field Format" (checked against in2itebs.keka.com, 3 Dec 2026).
+      if (c.phone) body.phone = [c.phone.countryCode || "+91", c.phone.mobileNumber];
       const res = await api(`/v1/hire/jobs/${encodeURIComponent(jobId)}/candidate`, {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -126,6 +148,13 @@ export function kekaClient(cfg: KekaConfig, fetchImpl: Fetch = fetch) {
       if (!res.ok)
         throw new KekaError(`Keka refused the candidate (HTTP ${res.status}): ${errorText(text)}`, res.status);
       return candidateId(text);
+    },
+
+    /** The questions on a job's Keka application form. */
+    async applicationFields(jobId: string): Promise<KekaField[]> {
+      const res = await api(`/v1/hire/jobs/${encodeURIComponent(jobId)}/applicationfields`);
+      if (!res.ok) throw new KekaError(`Keka application fields failed (HTTP ${res.status}).`, res.status);
+      return readFields(await res.json().catch(() => null));
     },
 
     /** Attaches the CV to a candidate in Keka. */
@@ -159,6 +188,33 @@ export function readPage(body: unknown): { items: KekaJob[]; hasNext: boolean } 
     return { items, hasNext };
   }
   return { items: [], hasNext: false };
+}
+
+/** Keka's application fields, from { data: [...] } or a bare array; anything malformed is dropped. */
+export function readFields(body: unknown): KekaField[] {
+  const list = Array.isArray(body)
+    ? body
+    : body && typeof body === "object" && Array.isArray((body as { data?: unknown }).data)
+      ? ((body as { data: unknown[] }).data as unknown[])
+      : [];
+  const out: KekaField[] = [];
+  for (const f of list) {
+    if (!f || typeof f !== "object") continue;
+    const o = f as Record<string, unknown>;
+    const id = typeof o.id === "string" ? o.id.trim() : "";
+    if (!id || id.length > 80) continue;
+    out.push({
+      id,
+      fieldName: String(o.fieldName ?? id).slice(0, 200),
+      required: o.required === true,
+      fieldType: Number(o.fieldType) || 0,
+      fieldOptions: (Array.isArray(o.fieldOptions) ? o.fieldOptions : [])
+        .filter((x): x is { id: unknown; value: unknown } => !!x && typeof x === "object")
+        .map((x) => ({ id: String(x.id ?? ""), value: String(x.value ?? "").slice(0, 200) }))
+        .filter((x) => x.id && x.value),
+    });
+  }
+  return out;
 }
 
 const isJob = (j: unknown): j is KekaJob =>

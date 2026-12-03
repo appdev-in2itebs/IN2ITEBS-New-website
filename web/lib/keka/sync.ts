@@ -56,6 +56,7 @@ export type SyncResult = {
 };
 
 const RETRY_BATCH = 10;
+const FIELDS_PER_RUN = 40;
 
 export async function runKekaSync(opts: {
   db: SupabaseClient;
@@ -109,10 +110,27 @@ export async function runKekaSync(opts: {
     const plan = planSync(jobs, (rows ?? []) as ExistingKekaRow[], now, client ? openStatusesFromEnv() : []);
 
     const stamp = now.toISOString();
+    let fieldsRead = 0;
     for (const row of plan.upserts) {
+      // Each job's application questions, which Keka requires when a candidate is added. Only through
+      // the API, at most FIELDS_PER_RUN jobs a run (Keka allows 50 calls a minute per endpoint), and a
+      // failed read leaves the copy saved last time in place (the column is simply not sent).
+      let fields: Awaited<ReturnType<KekaClient["applicationFields"]>> | null = null;
+      if (client && fieldsRead < FIELDS_PER_RUN) {
+        fieldsRead++;
+        fields = await client.applicationFields(row.keka_job_id).catch((err: unknown) => {
+          console.error(
+            JSON.stringify({ event: "keka_fields_failed", message: err instanceof Error ? err.message : "" }),
+          );
+          return null;
+        });
+      }
       const { error } = await db
         .from("job_openings")
-        .upsert({ ...row, updated_at: stamp }, { onConflict: "keka_job_id" });
+        .upsert(
+          { ...row, ...(fields ? { keka_fields: fields } : {}), updated_at: stamp },
+          { onConflict: "keka_job_id" },
+        );
       if (error) throw new Error(`Could not save "${row.title}": ${error.message}`);
     }
     for (const c of plan.close) {

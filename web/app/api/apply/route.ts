@@ -4,6 +4,7 @@ import { kekaEnabled } from "@/lib/keka/config";
 import { forwardApplicationById } from "@/lib/keka/forward";
 import { sendApplicationAlert } from "@/lib/mail/application-alert";
 import { applyOnKeka } from "@/lib/keka/apply";
+import { answerText, readAnswers } from "@/lib/keka/questions";
 import { supabaseAdmin, supabaseConfigured } from "@/lib/supabase";
 import { getOpening, hashIp } from "@/lib/cms/store";
 import { applySchema, CV_MAX_BYTES, cvType } from "@/lib/cms/schemas";
@@ -51,6 +52,11 @@ export async function POST(request: Request) {
   if (kekaApply)
     return json(409, { ok: false, error: `Please apply for this role on our Keka careers page: ${kekaApply}` });
 
+  // A Keka role: its own application questions, which Keka requires before it accepts the candidate.
+  const fromKeka = opening.source === "keka" && kekaEnabled();
+  const keka = fromKeka ? readAnswers(form, opening.keka_fields) : { answers: {} };
+  if (keka.error) return json(400, { ok: false, error: keka.error });
+
   const file = form.get("cv");
   if (!(file instanceof File) || file.size === 0) return json(400, { ok: false, error: "Please attach your CV." });
   if (file.size > CV_MAX_BYTES) return json(413, { ok: false, error: "The CV must be 5 MB or smaller." });
@@ -69,7 +75,7 @@ export async function POST(request: Request) {
     });
   }
   const d = parsed.data;
-  const fromKeka = opening.source === "keka" && kekaEnabled();
+  const salary = answerText(keka.answers, opening.keka_fields, /^expectedSalary$/);
   const { data: saved, error } = await db
     .from("job_applications")
     .insert({
@@ -80,15 +86,15 @@ export async function POST(request: Request) {
       phone: d.phone,
       location: d.location || null,
       current_position: d.currentRole || null,
-      notice_period: d.noticePeriod || null,
-      expected_ctc: d.expectedCtc || null,
+      notice_period: d.noticePeriod || answerText(keka.answers, opening.keka_fields, /notice/i) || null,
+      expected_ctc: d.expectedCtc || (salary ? `INR ${salary} a year` : null),
       linkedin_url: d.linkedinUrl || null,
       cover_note: d.coverNote || null,
       resume_path: path,
       consent_at: new Date().toISOString(),
       source: "website",
       // Only set for Keka roles, so this insert also works on a database without migration 0007.
-      ...(fromKeka ? { keka_sync_status: "pending" } : {}),
+      ...(fromKeka ? { keka_sync_status: "pending", keka_answers: keka.answers } : {}),
     })
     .select("id")
     .single();

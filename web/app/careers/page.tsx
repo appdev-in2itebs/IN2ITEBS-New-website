@@ -12,7 +12,8 @@ import { HeroFigure } from "@/components/sections/hero-figure";
 import { heroPicture } from "@/components/sections/hero-override";
 import { CtaSection } from "@/components/sections/cta-section";
 import { social } from "@/content/site";
-import { getKekaJobs, kekaExperience, kekaJobType, kekaJobUrl, kekaLocations } from "@/lib/keka";
+import { getListedOpenings, kekaListing, type OpeningRow } from "@/lib/cms/store";
+import { daysSince, jobPath } from "@/lib/careers";
 
 export const metadata = pageMetadata("/careers/", {
   title: "Careers",
@@ -42,7 +43,12 @@ const whyWeSucceed = [
 export const dynamic = "force-dynamic";
 
 export default async function CareersPage() {
-  const keka = await getKekaJobs();
+  // Up to three of the roles the site lists; only Keka's roles count as "live" here.
+  const [fromKeka, roles] = await Promise.all([
+    kekaListing().catch(() => false),
+    getListedOpenings().catch(() => [] as OpeningRow[]),
+  ]);
+  const keka = { ok: fromKeka, jobs: fromKeka ? roles : [] };
   return (
     <>
       <BreadcrumbJsonLd path="/careers/" />
@@ -140,10 +146,12 @@ export default async function CareersPage() {
               </p>
               <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {keka.jobs.slice(0, 3).map((job) => {
-                  const facts = [job.departmentName, kekaLocations(job), kekaExperience(job), kekaJobType(job)].filter(
+                  const facts = [job.department, job.location, job.experience, job.employment_type].filter(
                     (fact): fact is string => Boolean(fact),
                   );
-                  const href = kekaJobUrl(job.id) ?? "/careers/current-openings/";
+                  // A feed role opens on Keka; a synced role opens its page here, where the candidate applies.
+                  const href = job.href ?? jobPath(job);
+                  const posted = daysSince(job.posted_at);
                   return (
                     <li key={job.id}>
                       <a
@@ -156,13 +164,9 @@ export default async function CareersPage() {
                           <span className="icon-tile h-11 w-11 shrink-0 rounded-surface">
                             <Briefcase size={20} strokeWidth={1.5} aria-hidden />
                           </span>
-                          {typeof job.publishedSinceDays === "number" ? (
-                            <span className="rounded-full bg-surface-subtle px-2.5 py-1 text-xs font-medium text-foreground-muted">
-                              {job.publishedSinceDays === 0
-                                ? "Posted today"
-                                : `Posted ${job.publishedSinceDays} ${job.publishedSinceDays === 1 ? "day" : "days"} ago`}
-                            </span>
-                          ) : null}
+                          <span className="rounded-full bg-surface-subtle px-2.5 py-1 text-xs font-medium text-foreground-muted">
+                            {posted === 0 ? "Posted today" : `Posted ${posted} ${posted === 1 ? "day" : "days"} ago`}
+                          </span>
                         </span>
                         <span className="font-display text-h3 font-medium leading-snug text-foreground transition-colors group-hover:text-action">
                           {job.title}

@@ -2,13 +2,26 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import type { KekaField } from "@/lib/keka/client";
+import { FIELD_PREFIX, questionKind, questionLabel } from "@/lib/keka/questions";
 
 const field =
   "mt-1.5 block w-full rounded-control border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-foreground focus:border-action focus:outline-none";
 const labelCls = "block text-sm font-medium text-foreground";
 
 /** The careers application: details plus a CV (PDF or Word, up to 5 MB), posted to /api/apply. */
-export function ApplyForm({ openingId, title }: { openingId: string; title: string }) {
+export function ApplyForm({
+  openingId,
+  title,
+  questions = [],
+}: {
+  openingId: string;
+  title: string;
+  /** A Keka role's own application questions (lib/keka/questions.ts formQuestions); Keka requires them. */
+  questions?: KekaField[];
+}) {
+  // Keka asks salary and notice in its own words; the generic boxes would ask them twice.
+  const kekaAsks = questions.length > 0;
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
 
@@ -87,14 +100,18 @@ export function ApplyForm({ openingId, title }: { openingId: string; title: stri
           Current role and company
           <input name="currentRole" maxLength={160} className={field} />
         </label>
-        <label className={labelCls}>
-          Notice period
-          <input name="noticePeriod" maxLength={60} placeholder="e.g. 30 days" className={field} />
-        </label>
-        <label className={labelCls}>
-          Expected CTC
-          <input name="expectedCtc" maxLength={60} className={field} />
-        </label>
+        {kekaAsks ? null : (
+          <>
+            <label className={labelCls}>
+              Notice period
+              <input name="noticePeriod" maxLength={60} placeholder="e.g. 30 days" className={field} />
+            </label>
+            <label className={labelCls}>
+              Expected CTC
+              <input name="expectedCtc" maxLength={60} className={field} />
+            </label>
+          </>
+        )}
         <label className={labelCls}>
           LinkedIn profile
           <input
@@ -106,6 +123,14 @@ export function ApplyForm({ openingId, title }: { openingId: string; title: stri
           />
         </label>
       </div>
+      {kekaAsks ? (
+        <fieldset className="grid gap-5 sm:grid-cols-2">
+          <legend className="mb-1 text-sm font-semibold text-foreground">About this role</legend>
+          {questions.map((q) => (
+            <KekaQuestion key={q.id} q={q} />
+          ))}
+        </fieldset>
+      ) : null}
       <label className={labelCls}>
         Cover note
         <textarea name="coverNote" rows={4} maxLength={3000} className={field} />
@@ -144,5 +169,64 @@ export function ApplyForm({ openingId, title }: { openingId: string; title: stri
         {state === "sending" ? "Sending…" : "Submit application"}
       </button>
     </form>
+  );
+}
+
+/** One Keka question: a dropdown, tick boxes, a number or a text box, as Keka's field type says. */
+function KekaQuestion({ q }: { q: KekaField }) {
+  const name = `${FIELD_PREFIX}${q.id}`;
+  const label = `${questionLabel(q)}${q.required ? " *" : ""}`;
+  const kind = questionKind(q);
+  if (kind === "multi")
+    return (
+      <fieldset className="sm:col-span-2">
+        <legend className={labelCls}>{label}</legend>
+        <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+          {q.fieldOptions.map((o) => (
+            <label key={o.id} className="inline-flex items-center gap-2 text-sm text-foreground">
+              <input type="checkbox" name={name} value={o.id} className="h-4 w-4" />
+              {o.value}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    );
+  if (kind === "choice")
+    return (
+      <label className={labelCls}>
+        {label}
+        <select name={name} required={q.required} defaultValue="" className={field}>
+          <option value="" disabled>
+            Choose…
+          </option>
+          {q.fieldOptions.map((o) => (
+            <option key={o.id} value={o.id}>
+              {o.value}
+            </option>
+          ))}
+        </select>
+      </label>
+    );
+  if (kind === "number" || kind === "money")
+    return (
+      <label className={labelCls}>
+        {label}
+        <input
+          name={name}
+          type="number"
+          inputMode="numeric"
+          min={0}
+          step={kind === "money" ? 1000 : "any"}
+          required={q.required}
+          placeholder={kind === "money" ? "e.g. 1200000" : undefined}
+          className={field}
+        />
+      </label>
+    );
+  return (
+    <label className={labelCls}>
+      {label}
+      <input name={name} required={q.required} maxLength={500} className={field} />
+    </label>
   );
 }

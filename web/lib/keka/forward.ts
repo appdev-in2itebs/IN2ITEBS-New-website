@@ -1,6 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { kekaClient, type KekaCandidate, type KekaClient } from "./client";
 import { kekaConfig } from "./config";
+import { toKekaExtra, type KekaAnswers } from "./questions";
+import type { KekaField } from "./client";
 
 /**
  * Sending one saved application to the same job in Keka Hire.
@@ -33,12 +35,13 @@ export async function forwardApplication(
 ): Promise<ForwardStatus> {
   const { data: app } = await db
     .from("job_applications")
-    .select("id, name, email, phone, resume_path, opening_id, keka_attempts, keka_candidate_id, keka_sync_status")
+    // "*" so the read also works on a database without migration 0008 (keka_answers).
+    .select("*")
     .eq("id", applicationId)
     .maybeSingle();
   if (!app || app.keka_sync_status === "sent") return "skipped";
   const { data: opening } = app.opening_id
-    ? await db.from("job_openings").select("keka_job_id, source").eq("id", app.opening_id).maybeSingle()
+    ? await db.from("job_openings").select("*").eq("id", app.opening_id).maybeSingle()
     : { data: null };
   if (!opening || opening.source !== "keka" || !opening.keka_job_id) {
     // Role typed in /admin: nothing to send to Keka; the application stays in Admin as before.
@@ -50,7 +53,11 @@ export async function forwardApplication(
   try {
     let candidateId = (app.keka_candidate_id as string | null) ?? null;
     if (!candidateId) {
-      candidateId = await client.createCandidate(opening.keka_job_id as string, toCandidate(app));
+      const extra = toKekaExtra(
+        (app.keka_answers as KekaAnswers | null) ?? null,
+        (opening.keka_fields as KekaField[] | null) ?? null,
+      );
+      candidateId = await client.createCandidate(opening.keka_job_id as string, { ...toCandidate(app), extra });
       // Remember the candidate at once, so a CV retry never adds the same person twice.
       await db
         .from("job_applications")

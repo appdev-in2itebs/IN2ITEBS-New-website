@@ -4,6 +4,8 @@ import { defaultSettings, readSetting, type SettingKey, type Settings } from "./
 import type { Faq, Opening } from "@/lib/chatbot/engine";
 import { idEndsWith, jobKey } from "@/lib/careers";
 import { getKekaJobs, kekaExperience, kekaJobType, kekaJobUrl, kekaLocations, type KekaJob } from "@/lib/keka";
+import type { KekaField } from "@/lib/keka/client";
+import { kekaEnabled } from "@/lib/keka/config";
 import { kekaSamplesOn, sampleClosedKekaOpening, sampleClosedList, sampleKekaOpenings } from "@/lib/keka/sample";
 
 /**
@@ -65,6 +67,8 @@ export type OpeningRow = Opening & {
   closed_at?: string | null;
   /** The job on Keka's careers site; in the no-key mode its full description is only there. */
   keka_url?: string | null;
+  /** The job's Keka application questions, saved by the sync (migration 0008). */
+  keka_fields?: KekaField[] | null;
   /** Set on roles read live from Keka's careers feed, which have no page here: their Keka page. */
   href?: string;
 };
@@ -103,12 +107,22 @@ export async function getOpening(id: string): Promise<OpeningRow | null> {
  * the roles typed in /admin, duplicates included). Without Keka, the /admin openings as before.
  */
 export async function getListedOpenings(): Promise<OpeningRow[]> {
+  // With the Keka API keys set, the roles are the ones the sync copied from Keka Hire (each with its
+  // full description and its own page here, where the candidate applies); roles typed in /admin are
+  // not listed, for the same reason as above.
+  if (kekaEnabled()) return (await getOpenOpenings()).filter((o) => o.source === "keka");
   const keka = await getKekaJobs();
   return keka.ok ? keka.jobs.map(kekaRow) : getOpenOpenings();
 }
 
-/** True while the site's roles come from Keka's careers feed rather than /admin. */
+/** True while the site's roles come from Keka (the API sync or the careers feed) rather than /admin. */
+export async function kekaListing(): Promise<boolean> {
+  return kekaEnabled() || (await getKekaJobs()).ok;
+}
+
+/** True while the site's roles come from Keka's careers feed, which has no job pages here. */
 export async function kekaFeedLive(): Promise<boolean> {
+  if (kekaEnabled()) return false;
   return (await getKekaJobs()).ok;
 }
 

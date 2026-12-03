@@ -3,10 +3,10 @@ import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { heroPicture } from "@/components/sections/hero-override";
 import { HeroFigure } from "@/components/sections/hero-figure";
 import { V2Hero, V2StickyNav, V2Overview, V2Section, V2Rail, V2Closing } from "@/components/sections/v2";
-import { getOpenOpenings } from "@/lib/cms/store";
+import { getListedOpenings, kekaListing, type OpeningRow } from "@/lib/cms/store";
 import { OpeningsBrowser, type JobCard } from "@/components/sections/openings-browser";
 import { daysSince } from "@/lib/careers";
-import { getKekaJobs, kekaExperience, kekaJobType, kekaJobUrl, kekaLocations, kekaPortalUrl } from "@/lib/keka";
+import { kekaPortalUrl } from "@/lib/keka";
 
 /** Openings come from /admin (HR edits them there), so the list is read on every visit. */
 export const dynamic = "force-dynamic";
@@ -83,33 +83,28 @@ const fallbackOpenings: Job[] = [
 ];
 
 export default async function CurrentOpeningsPage() {
-  // Keka Hire is the source of truth when it is configured and reachable; /admin openings otherwise.
-  const keka = await getKekaJobs();
-  const live = keka.ok ? [] : await getOpenOpenings().catch(() => []);
+  // The roles the whole site lists (lib/cms/store.ts getListedOpenings): Keka Hire when it is
+  // connected (API sync or careers feed), the /admin openings otherwise.
+  const [roles, fromKeka] = await Promise.all([
+    getListedOpenings().catch(() => [] as OpeningRow[]),
+    kekaListing().catch(() => false),
+  ]);
   const now = Date.now();
-  const jobs: JobCard[] = keka.ok
-    ? keka.jobs.map((j) => ({
-        id: j.id,
-        title: j.title,
-        department: j.departmentName || null,
-        location: kekaLocations(j),
-        experience: kekaExperience(j),
-        type: kekaJobType(j),
-        days: Math.max(0, Number(j.publishedSinceDays) || 0),
-        skills: "",
-        href: kekaJobUrl(j.id) ?? undefined,
+  const jobs: JobCard[] = roles.length
+    ? roles.map((o) => ({
+        id: o.id,
+        title: o.title,
+        department: o.department,
+        location: o.location,
+        experience: o.experience,
+        type: o.employment_type,
+        days: daysSince(o.posted_at, now),
+        skills: o.skills,
+        // Feed roles have no page here and open on Keka; synced and /admin roles open their page here.
+        href: o.href,
       }))
-    : live.length
-      ? live.map((o) => ({
-          id: o.id,
-          title: o.title,
-          department: o.department,
-          location: o.location,
-          experience: o.experience,
-          type: o.employment_type,
-          days: daysSince(o.posted_at, now),
-          skills: o.skills,
-        }))
+    : fromKeka
+      ? []
       : fallbackOpenings.map((j) => ({
           id: j.href + j.title,
           title: j.title,
@@ -121,6 +116,8 @@ export default async function CurrentOpeningsPage() {
           skills: "",
           href: j.href,
         }));
+  const keka = { ok: fromKeka };
+  const viaFeed = roles.some((o) => Boolean(o.href));
   return (
     <>
       <BreadcrumbJsonLd path="/careers/current-openings/" name="Current Openings" />
@@ -177,7 +174,9 @@ export default async function CurrentOpeningsPage() {
         )}
         {keka.ok && jobs.length > 0 ? (
           <p className="mt-6 text-sm text-foreground-muted">
-            Live from Keka Hire. Selecting a role opens its post on our Keka careers portal, where you apply.
+            {viaFeed
+              ? "Live from Keka Hire. Selecting a role opens its post on our Keka careers portal, where you apply."
+              : "Live from Keka Hire. Select a role to read the full post and apply here."}
           </p>
         ) : null}
       </V2Section>

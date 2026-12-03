@@ -11,6 +11,8 @@ import { fromPublic, listPublicJobs } from "../lib/keka/public-feed";
 import { applicationAlertTo, applicationRows } from "../lib/mail/application-alert";
 import { applyOnKeka, kekaApplyUrl } from "../lib/keka/apply";
 import { kekaExperience } from "../lib/keka";
+import { readFields, type KekaField } from "../lib/keka/client";
+import { answerLines, answerText, formQuestions, readAnswers, toKekaExtra } from "../lib/keka/questions";
 
 const PUBLIC_ENV = {
   KEKA_PUBLIC_FEED: "true",
@@ -283,7 +285,8 @@ test("the client signs in once, pages through jobs and adds a candidate", async 
     firstName: "Asha",
     lastName: "Rani",
     email: "a@b.in",
-    phone: { countryCode: "+91", mobileNumber: "9876543210" },
+    // Keka refuses an object ("Invalid phone field Format"); it takes [countryCode, mobileNumber].
+    phone: ["+91", "9876543210"],
   });
 });
 
@@ -314,4 +317,97 @@ test("the careers feed's experience reads as years, whether a number or a range"
   assert.equal(exp("5 - 8"), "5–8 years");
   assert.equal(exp("2-5 years"), "2-5 years");
   assert.equal(exp(""), "");
+});
+
+// The application form Keka returned for In2IT's test job on 3 Dec 2026 (ids shortened).
+const KEKA_FIELDS: KekaField[] = readFields({
+  data: [
+    { fieldName: "First Name", id: "firstName", required: true, fieldType: 1, fieldOptions: [] },
+    { fieldName: "Email", id: "email", required: true, fieldType: 1, fieldOptions: [] },
+    { fieldName: "Mobile Phone", id: "phone", required: true, fieldType: 1, fieldOptions: [] },
+    { fieldName: "Expected Salary", id: "expectedSalary", required: true, fieldType: 1, fieldOptions: [] },
+    { fieldName: "Available To Join (in days)", id: "availability", required: true, fieldType: 9, fieldOptions: [] },
+    {
+      fieldName: "Notice Period",
+      id: "notice-id",
+      required: true,
+      fieldType: 5,
+      fieldOptions: [
+        { id: "opt-serving", value: "Serving" },
+        { id: "opt-immediate", value: "Immediate Joiner" },
+      ],
+    },
+    { fieldName: "Current/Previous Organization", id: "org-id", required: false, fieldType: 1, fieldOptions: [] },
+    { id: "", fieldName: "broken" },
+  ],
+});
+
+const formOf = (entries: Record<string, string | string[]>) => ({
+  getAll: (name: string) => {
+    const v = entries[name];
+    return v == null ? [] : Array.isArray(v) ? v : [v];
+  },
+});
+
+test("a Keka job's own questions: the base form's fields are not asked twice", () => {
+  assert.equal(KEKA_FIELDS.length, 7);
+  assert.deepEqual(
+    formQuestions(KEKA_FIELDS).map((f) => f.id),
+    ["expectedSalary", "availability", "notice-id", "org-id"],
+  );
+});
+
+test("answers are checked against the job's fields and sent in Keka's shape", () => {
+  const missing = readAnswers(formOf({ kq_expectedSalary: "1200000" }), KEKA_FIELDS);
+  assert.match(missing.error ?? "", /Available To Join/);
+  const wrongOption = readAnswers(
+    formOf({ kq_expectedSalary: "1200000", kq_availability: "30", "kq_notice-id": "made-up" }),
+    KEKA_FIELDS,
+  );
+  assert.match(wrongOption.error ?? "", /choose an option/);
+  const notNumber = readAnswers(formOf({ kq_expectedSalary: "a lot" }), KEKA_FIELDS);
+  assert.match(notNumber.error ?? "", /enter a number/);
+
+  const ok = readAnswers(
+    formOf({ kq_expectedSalary: "12,00,000", kq_availability: "30", "kq_notice-id": "opt-immediate" }),
+    KEKA_FIELDS,
+  );
+  assert.equal(ok.error, undefined);
+  assert.deepEqual(ok.answers, { expectedSalary: "1200000", availability: "30", "notice-id": "opt-immediate" });
+  // As Keka accepted it on in2itebs.keka.com: money as [currency, number], the rest as strings.
+  assert.deepEqual(toKekaExtra(ok.answers, KEKA_FIELDS), {
+    expectedSalary: ["INR", 1200000],
+    availability: "30",
+    "notice-id": "opt-immediate",
+  });
+  assert.equal(answerText(ok.answers, KEKA_FIELDS, /notice/i), "Immediate Joiner");
+  assert.ok(answerLines(ok.answers, KEKA_FIELDS).includes("Notice Period: Immediate Joiner"));
+});
+
+test("the job's answers go to Keka with the candidate", async () => {
+  const calls: { url: string; body?: unknown }[] = [];
+  const fake = (async (url: string, init?: RequestInit) => {
+    calls.push({ url: String(url), body: init?.body });
+    if (String(url).includes("/connect/token"))
+      return new Response(JSON.stringify({ access_token: "t", expires_in: 86400 }), { status: 200 });
+    return new Response(JSON.stringify({ data: "cand-1", succeeded: true }), { status: 200 });
+  }) as typeof fetch;
+  const cfg = kekaConfig({
+    KEKA_ENABLED: "true",
+    KEKA_COMPANY: "in2itebs",
+    KEKA_CLIENT_ID: "id",
+    KEKA_CLIENT_SECRET: "secret",
+    KEKA_API_KEY: "api-key",
+    KEKA_SYNC_SECRET: "a-sync-secret-of-24-chars+",
+  });
+  assert.ok(cfg);
+  const id = await kekaClient(cfg, fake).createCandidate("job-1", {
+    ...toCandidate({ name: "Asha Rani", email: "a@b.in", phone: "+91 98765 43210" }),
+    extra: toKekaExtra({ expectedSalary: "900000", "notice-id": "opt-serving" }, KEKA_FIELDS),
+  });
+  assert.equal(id, "cand-1");
+  const sent = JSON.parse(String(calls.at(-1)?.body));
+  assert.deepEqual(sent.expectedSalary, ["INR", 900000]);
+  assert.equal(sent["notice-id"], "opt-serving");
+  assert.deepEqual(sent.phone, ["+91", "9876543210"]);
 });

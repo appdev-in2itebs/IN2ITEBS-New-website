@@ -7,6 +7,8 @@ import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { ApplyForm } from "@/components/forms/apply-form";
 import { applyOnKeka } from "@/lib/keka/apply";
+import { kekaEnabled } from "@/lib/keka/config";
+import { formQuestions } from "@/lib/keka/questions";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ShareJob } from "@/components/sections/share-job";
 import { closedRecently, getListedOpenings, getOpeningAnyStatus, kekaFeedLive, type OpeningRow } from "@/lib/cms/store";
@@ -262,7 +264,11 @@ export default async function JobPage({ params }: Props) {
                   </p>
                 </div>
               ) : (
-                <ApplyForm openingId={o.id} title={o.title} />
+                <ApplyForm
+                  openingId={o.id}
+                  title={o.title}
+                  questions={o.source === "keka" && kekaEnabled() ? formQuestions(o.keka_fields) : []}
+                />
               )}
             </div>
           </div>
