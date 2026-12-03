@@ -925,7 +925,7 @@ export const EXPLAINERS = {
     title: "The reference book,",
     titleAccent: "by sector.",
     summary:
-      "Twenty-one named clients by sector: power, utilities and energy; metals, mining and heavy industry; consumer, retail and food; government, transport and logistics; technology, telecom and services. Each one has a written engagement behind it.",
+      "Twenty-five clients by sector, nineteen of them named: power, utilities and energy; metals, mining and heavy industry; consumer, retail and food; government, transport and logistics; technology, telecom and services. Each one has a written engagement behind it.",
     layers: [
       {
         label: "Power, utilities and energy",
@@ -934,7 +934,7 @@ export const EXPLAINERS = {
           { name: "TGNPDCL", text: "State discom · ECC to RISE with S/4HANA", href: "/case-studies/tgnpdcl/" },
           { name: "APTRANSCO", text: "Transmission · three-year onsite AMS", href: "/case-studies/aptransco/" },
           { name: "Delhi Transco", text: "Transmission · full-estate AMS", href: "/case-studies/delhi-transco/" },
-          { name: "POWERGRID", text: "Maharatna PSU · SuccessFactors succession" },
+          { name: "POWERGRID", text: "Maharatna PSU · SuccessFactors succession", href: "/case-studies/powergrid/" },
           { name: "A global energy major", text: "Global template · 126 plants, 26 countries" },
         ],
       },
@@ -942,8 +942,8 @@ export const EXPLAINERS = {
         label: "Metals, mining and heavy industry",
         tone: "steel",
         entries: [
-          { name: "NMDC Limited", text: "Iron ore, Navratna · S/4HANA and AMS" },
-          { name: "NMDC Steel", text: "Integrated steel · S/4HANA" },
+          { name: "NMDC Limited", text: "Iron ore, Navratna · S/4HANA AMS", href: "/case-studies/nmdc/" },
+          { name: "NMDC Steel", text: "Integrated steel · 24x7 S/4HANA AMS", href: "/case-studies/nmdc-steel/" },
           { name: "NALCO", text: "Aluminium, Navratna · Plant Maintenance, 13 months", href: "/case-studies/nalco/" },
           {
             name: "Welspun Group",
@@ -966,8 +966,16 @@ export const EXPLAINERS = {
         label: "Consumer, retail and food",
         tone: "light",
         entries: [
-          { name: "Hero MotoCorp", text: "Two-wheelers · SuccessFactors, 14,000 staff" },
-          { name: "Bata India", text: "Footwear retail · SuccessFactors in six months" },
+          {
+            name: "Hero MotoCorp",
+            text: "Two-wheelers · SuccessFactors, 14,000 staff",
+            href: "/case-studies/hero-motocorp/",
+          },
+          {
+            name: "A global footwear retailer",
+            text: "Footwear retail · SuccessFactors in six months",
+            href: "/case-studies/global-footwear-retailer/",
+          },
           {
             name: "Varun Beverages",
             text: "Beverages · Ariba across 14 countries",
@@ -981,13 +989,21 @@ export const EXPLAINERS = {
         label: "Government, transport and logistics",
         tone: "plain",
         entries: [
-          { name: "Transnet SOC Ltd", text: "State freight, ports and pipelines · ECC 6.0 to S/4HANA on RISE" },
+          {
+            name: "A South African state-owned port operator",
+            text: "Ports · ECC 6.0 to S/4HANA conversion",
+            href: "/case-studies/state-port-operator-south-africa/",
+          },
           {
             name: "Kenya Railways Corporation",
             text: "State rail · greenfield SAP ECC, ten months",
             href: "/case-studies/kenya-railways/",
           },
-          { name: "CEDA, Botswana", text: "Development finance · ECC 6.0 to S/4HANA on RISE" },
+          {
+            name: "A development-finance agency, Southern Africa",
+            text: "Development finance · ECC 6.0 to S/4HANA conversion",
+            href: "/case-studies/development-finance-agency-southern-africa/",
+          },
         ],
       },
       {
@@ -999,9 +1015,13 @@ export const EXPLAINERS = {
             text: "Belgian telecoms · S/4HANA Public Cloud, IFRS 15",
             href: "/case-studies/proximus-nxt/",
           },
-          { name: "Tredence", text: "Data science · SuccessFactors, seven countries" },
-          { name: "Livspace", text: "Digital design · SuccessFactors and Concur" },
-          { name: "AVASO Technology", text: "Global IT services · GROW, RISE and SuccessFactors" },
+          { name: "Tredence", text: "Data science · SuccessFactors, three countries", href: "/case-studies/tredence/" },
+          { name: "Livspace", text: "Home interiors · SuccessFactors and Concur", href: "/case-studies/livspace/" },
+          {
+            name: "AVASO Technology",
+            text: "Global IT services · RISE and SuccessFactors",
+            href: "/case-studies/avaso-technology/",
+          },
           { name: "An EdTech unicorn", text: "Education · GROW with SAP", href: "/case-studies/edtech-unicorn/" },
           {
             name: "A global engineering consultancy",
@@ -1012,7 +1032,7 @@ export const EXPLAINERS = {
       },
     ],
     closing: {
-      title: "Twenty-one named clients. Not a logo wall.",
+      title: "Nineteen named clients. Not a logo wall.",
       body: "Each one has a written engagement behind it. Each one publishes only with that client's consent: name, figures and logo asked for separately.",
     },
   },

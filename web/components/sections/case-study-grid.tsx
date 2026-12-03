@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { PhoneMore } from "@/components/ui/phone-more";
 
 const ALL = "All" as const;
-const SAP_PATHS: SapPath[] = ["RISE", "GROW", "ECC", "AMS"];
+const SAP_PATHS: SapPath[] = ["RISE", "GROW", "S/4HANA", "ECC", "AMS", "SuccessFactors"];
 
 /** Filterable case-study grid — filter by industry and SAP path.
  *  Client component: holds filter state and renders CaseStudyCard. */

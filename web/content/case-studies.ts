@@ -6,7 +6,11 @@ import { EXPLAINERS } from "./explainers";
 import { namedCaseStudiesApproved } from "./compliance";
 import type { Metric } from "./evidence";
 
-export type SapPath = "GROW" | "RISE" | "ECC" | "AMS";
+/**
+ * The engagement's SAP path, as the /case-studies/ filter offers it. "S/4HANA" is a conversion or
+ * implementation outside RISE and GROW; "SuccessFactors" is an HR programme with no ERP move.
+ */
+export type SapPath = "GROW" | "RISE" | "S/4HANA" | "ECC" | "AMS" | "SuccessFactors";
 
 export interface CaseStudy {
   slug: string;
@@ -16,7 +20,8 @@ export interface CaseStudy {
   industry: string; // matches an industry name/sector
   sapPath: SapPath;
   featuredSolution: string;
-  employees: string;
+  /** Workforce size where the client told us; left out rather than guessed. */
+  employees?: string;
   region: string;
   /** Region pages this study belongs on (content/regions.ts), when `region` does not name the country. */
   markets?: import("./regions").RegionCode[];
@@ -719,6 +724,388 @@ export const caseStudies: CaseStudy[] = [
     ],
     differentiator:
       "Plant Maintenance is demonstrated everywhere. Work Clearance Management rarely is — it sits between a maintenance order and a person with a spanner, and it is what stops an isolation being lifted while someone is still inside the equipment. In a smelter that is not a software feature; in a Government of India enterprise under statutory audit it is also a record somebody will ask to see.",
+  },
+  /*
+   * ── THE TEN FROM THE CLIENT-WORK BRIEF (3 Dec 2026) ─────────────────────────────────────────
+   * Written from "Client Case Studies for 10 Clients" (Chinmaya, website client-work brief), which
+   * covers industry and scope, challenge, delivery, results and name/logo consent for each. Seven
+   * are approved to be named with logo; three (footwear retail, the port operator and the
+   * development-finance agency) are approved only anonymised, under the labels the brief gives.
+   * Nothing here goes beyond the brief: where it gives no workforce size, `employees` is left out.
+   */
+  {
+    slug: "powergrid",
+    anonymous: {
+      slug: "central-power-transmission-utility-india",
+      client: "A central power transmission utility, India",
+      scenario:
+        "A Maharatna public sector transmission utility introduced a new succession planning and leadership development policy. Succession planning was manual and spreadsheet-driven, with limited visibility of critical roles and successor readiness across a geographically spread workforce.",
+      summary:
+        "SAP SuccessFactors succession planning for about 1,200 senior executives at an Indian central power transmission utility.",
+      region: "India",
+    },
+    client: "POWERGRID",
+    named: true,
+    industry: "Energy & Utilities",
+    sapPath: "SuccessFactors",
+    featuredSolution: "SAP SuccessFactors Succession & Development",
+    region: "India",
+    scenario:
+      "Power Grid Corporation of India, a Maharatna company under the Ministry of Power and India's central power transmission utility, introduced a new Succession Planning & Leadership Development Policy aligned with the Capacity Building Commission's guidelines. Succession planning was manual and spreadsheet-driven, with limited visibility of critical roles and successor readiness, no standard way to identify high-potential talent across a geographically spread workforce, and a weak link between performance, potential and career progression.",
+    summary:
+      "SAP SuccessFactors succession planning for about 1,200 senior executives at POWERGRID, alongside its existing SAP ECC estate.",
+    benefits: [
+      "Requirement study and business blueprint for role-based succession at executive levels E7 to E9, DGM to Executive Director",
+      "SAP SuccessFactors Succession & Career Development Planning and Performance & Goals configured",
+      "A Nine-Box model placing each executive on performance and potential",
+      "Employee data integrated from SAP ECC HCM through SAP Integration Suite",
+      "Testing, go-live, user training and post-go-live support, delivered in phases",
+    ],
+    solution: [
+      "SAP SuccessFactors Succession & Development",
+      "Performance & Goals",
+      "SAP Integration Suite",
+      "SAP ECC HCM integration",
+      "About 1,200 licences",
+      "12-month programme",
+    ],
+    differentiator:
+      "A phased delivery shaped to POWERGRID's structure and geographic spread, with the new succession process running alongside the existing SAP ECC estate rather than replacing it.",
+    outcome:
+      "Role-based succession planning is live for about 1,200 senior executives. High-potential talent is identified objectively through the Nine-Box model, and employees can see their career paths.",
+  },
+  {
+    slug: "nmdc",
+    anonymous: {
+      slug: "iron-ore-miner-india",
+      client: "A state-owned iron-ore miner, India",
+      scenario:
+        "A Navratna mining PSU runs round-the-clock mining and sales operations on SAP S/4HANA across its head office, mines, plants and regional offices, and needed a partner to keep the system stable while delivering a steady flow of business changes.",
+      summary:
+        "Onsite SAP S/4HANA application management for a state-owned Indian iron-ore miner, with more than 40 change requests delivered.",
+      region: "India",
+    },
+    client: "NMDC Limited",
+    named: true,
+    industry: "Metals, Mining & Heavy Engineering",
+    sapPath: "AMS",
+    featuredSolution: "SAP S/4HANA Application Management Services",
+    employees: "5,500+",
+    region: "India (head office in Hyderabad)",
+    scenario:
+      "NMDC, a Navratna PSU under the Ministry of Steel and India's largest iron-ore miner, runs round-the-clock mining and sales operations on SAP S/4HANA across its head office, mines, plants and regional offices. It needed a partner to keep the system stable while delivering a steady flow of business changes: e-auction sales models, government e-procurement (GeM) integration, new site and company roll-outs, and statutory HR requirements.",
+    summary:
+      "Onsite SAP S/4HANA application management for NMDC, India's largest iron-ore miner, with more than 40 change requests delivered across NMDC and NMDC Steel.",
+    benefits: [
+      "L1 to L3 application support from a dedicated onsite functional and technical team",
+      "Government e-Marketplace (GeM) integration, and spot and mega auction sales pricing",
+      "Roll-outs to six plants, coal mines, the slurry pipeline project and a new company code",
+      "NMDC–NMDC Steel integration and a capex dashboard",
+      "MII shop-floor automation, HCM Fiori apps for the annual property return and ESS, and customer payment automation",
+      "A system and version upgrade",
+    ],
+    solution: [
+      "SAP S/4HANA",
+      "FICO, MM, PP, PM, PS, SD, QM",
+      "HCM: ESS, MSS and payroll",
+      "EHS",
+      "ABAP and Basis",
+      "Fiori apps and dashboards",
+      "AMS contract from December 2024",
+    ],
+    differentiator:
+      "One onsite team covering every module from finance to payroll, so support and change requests are handled by the same people who know the system, across head office, mines and regional offices.",
+    outcome:
+      "Business continuity with minimal downtime, faster issue resolution without escalations, and better compliance, reporting and governance. More than 40 change requests delivered across NMDC and NMDC Steel.",
+  },
+  {
+    slug: "nmdc-steel",
+    anonymous: {
+      slug: "integrated-steel-plant-india",
+      client: "A state-owned integrated steel plant, India",
+      scenario:
+        "A newly commissioned integrated steel plant in public ownership needed stable round-the-clock SAP operations, integration between the ERP and its plant-floor and third-party systems, and steady knowledge transfer to build its own SAP capability.",
+      summary:
+        "24x7 onsite SAP S/4HANA support for a newly commissioned state-owned integrated steel plant in India, with plant-floor integrations.",
+      region: "India",
+    },
+    client: "NMDC Steel Limited",
+    named: true,
+    industry: "Metals, Mining & Heavy Engineering",
+    sapPath: "AMS",
+    featuredSolution: "24x7 SAP S/4HANA Application Management Services",
+    region: "Nagarnar, Chhattisgarh, India",
+    scenario:
+      "NMDC Steel Limited, a PSU under the Ministry of Steel, operates a newly commissioned integrated steel plant at Nagarnar, Chhattisgarh. It needed stable, round-the-clock SAP operations, integration between the ERP and plant-floor and third-party systems, inter-company processes with NMDC and SAIL, and steady knowledge transfer to build its own SAP capability.",
+    summary:
+      "24x7 onsite SAP S/4HANA support for NMDC Steel's integrated plant at Nagarnar, with plant-floor, NMDC, SAIL and GeM integrations.",
+    benefits: [
+      "Onsite 24x7 application management with ongoing knowledge transfer to the plant's own team",
+      "NSL–NMDC and NSL–SAIL inter-company integration, and GeM integration",
+      "MII integration with shop-floor and IBMS systems",
+      "FMS integration for PP, PM and MM, and CYMS integration for production planning and dispatch",
+      "Third-party QMS integration and a steel-sales pricing procedure",
+      "A system and version upgrade",
+    ],
+    solution: [
+      "SAP S/4HANA",
+      "FICO, MM/SRM, PP (variant configuration), PM, PS, SD, QM",
+      "HCM and EHS",
+      "SAP MII and FLM",
+      "ABAP and Basis",
+      "Custom Fiori apps, Python portals and dashboards",
+    ],
+    differentiator:
+      "Support for a plant still building its own SAP team: fixes and integrations come with knowledge transfer, so capability moves to NSL over time. The roadmap covers SAP BTP automation and SAP Analytics Cloud.",
+    outcome:
+      "SAP operations running with improved uptime and SLA adherence, and reporting and dashboards that support better decisions at the plant.",
+  },
+  {
+    slug: "hero-motocorp",
+    anonymous: {
+      slug: "two-wheeler-manufacturer-india",
+      client: "A two-wheeler manufacturer, India",
+      scenario:
+        "A large two-wheeler manufacturer wanted to modernise HR operations for its workforce. Employee data was spread across systems, which made HR processes slow and hard to keep accurate.",
+      summary:
+        "SAP SuccessFactors Employee Central for an Indian two-wheeler manufacturer, with integrations and full support ownership since 2019–20.",
+      region: "India",
+    },
+    client: "Hero MotoCorp",
+    named: true,
+    industry: "Automotive",
+    sapPath: "SuccessFactors",
+    featuredSolution: "SAP SuccessFactors Employee Central and support",
+    employees: "14,000",
+    region: "India",
+    scenario:
+      "Hero MotoCorp, the world's largest two-wheeler manufacturer, wanted to modernise HR operations for its 14,000-strong workforce. Employee data was spread across systems, which made HR processes slow and hard to keep accurate.",
+    summary:
+      "SAP SuccessFactors Employee Central for Hero MotoCorp's 14,000-strong workforce, with integrations and full support ownership since 2019–20.",
+    benefits: [
+      "SAP SuccessFactors Employee Central bringing employee data onto a single platform",
+      "The integrations around it",
+      "End-to-end HR consulting and advisory support",
+      "Full ownership of SuccessFactors support under an annual support contract, since 2019–20",
+    ],
+    solution: ["SAP SuccessFactors HXM", "Employee Central", "Integrations", "Application support"],
+    differentiator:
+      "We own SuccessFactors support end to end under an annual contract, so the team that set up Employee Central is the team that keeps it running.",
+    outcome:
+      "Employee data for a 14,000-strong workforce on one platform, more accurate and efficient HR operations, and a support relationship running since 2019–20.",
+  },
+  {
+    // Anonymised only (brief, 3 Dec 2026): no client name, logo or identifying detail.
+    slug: "global-footwear-retailer",
+    client: "A global footwear retailer",
+    named: false,
+    industry: "Retail",
+    sapPath: "SuccessFactors",
+    featuredSolution: "SAP SuccessFactors Employee Central and Performance & Goals",
+    employees: "About 10,000",
+    region: "India",
+    scenario:
+      "A footwear retailer with a large store network across India, part of a global footwear group. HR data sat across locations with manual processes, and there was no structured, transparent framework for performance and goals.",
+    summary:
+      "SAP SuccessFactors Employee Central and Performance & Goals for about 10,000 employees of a footwear retailer, live in six months.",
+    benefits: [
+      "SAP SuccessFactors Employee Central for about 10,000 employees",
+      "Performance & Goals Management (PMGM)",
+      "Live in six months",
+    ],
+    solution: ["SAP SuccessFactors", "Employee Central", "Performance & Goals", "Six-month implementation"],
+    differentiator:
+      "Employee records and the performance and goals cycle delivered together, in six months, across a store network.",
+    outcome:
+      "Employee data centralised across locations, automated HR operations with fewer manual errors, a structured performance and goals framework, and real-time workforce insight for HR decisions.",
+  },
+  {
+    // Anonymised only (brief, 3 Dec 2026): no client name, logo or identifying detail.
+    slug: "state-port-operator-south-africa",
+    client: "A South African state-owned port operator",
+    named: false,
+    industry: "Government & Public Enterprises (PSUs)",
+    sapPath: "S/4HANA",
+    featuredSolution: "SAP ECC 6.0 to SAP S/4HANA 2020 conversion",
+    region: "South Africa",
+    scenario:
+      "The client runs port terminal operations across South Africa as part of the country's state-owned freight and logistics group. With a global systems-integrator partner, it had to complete an in-flight conversion of SAP ECC 6.0 to SAP S/4HANA 2020, with complex custom code including client-specific fixed-asset customisation, alongside several enterprise integration programmes, on tight timelines and with no tolerance for downtime in critical port operations.",
+    summary:
+      "An in-flight SAP ECC 6.0 to S/4HANA 2020 conversion for a South African state-owned port operator, completed without disrupting port operations.",
+    benefits: [
+      "Support through the Realize, Deploy, go-live and hypercare phases",
+      "Mock conversions, and cutover planning and execution",
+      "A gap analysis of the custom fixed-asset solution against equivalent S/4HANA functionality",
+      "Integration with the group's shared-services, travel management and capital management systems",
+      "Eight weeks of post-go-live hypercare",
+    ],
+    solution: [
+      "SAP S/4HANA 2020",
+      "System conversion from SAP ECC 6.0",
+      "Sandbox, development, quality and production",
+      "About 4 TB database",
+      "Seven months, hybrid onsite and offshore",
+    ],
+    differentiator:
+      "Delivered with a global systems-integrator partner in a hybrid onsite and offshore model, taking an in-flight conversion through mock runs, cutover and hypercare while the ports kept working.",
+    outcome:
+      "System conversion and production cutover completed, UAT sign-off achieved, and a stable production environment with structured hypercare, giving the client a future-ready digital core while port operations continued without disruption.",
+  },
+  {
+    // Anonymised only (brief, 3 Dec 2026): no client name, logo or identifying detail.
+    slug: "development-finance-agency-southern-africa",
+    metaTitle: "SAP S/4HANA for a development-finance agency",
+    client: "A government development-finance agency in Southern Africa",
+    named: false,
+    industry: "Government & Public Enterprises (PSUs)",
+    sapPath: "S/4HANA",
+    featuredSolution: "SAP ECC 6.0 to SAP S/4HANA brownfield conversion",
+    region: "Southern Africa",
+    scenario:
+      "A statutory government agency that finances and supports citizen-owned small and medium businesses. Its on-premise SAP ECC 6.0 was limiting scalability; S/4HANA readiness needed complex pre-projects (New General Ledger, Customer-Vendor Integration and Asset Accounting); the system had to stay stable through financial period closes; and the work had to meet strict governance and national data-protection requirements across three parties.",
+    summary:
+      "A brownfield SAP ECC 6.0 to S/4HANA conversion for a development-finance agency, cut over in a single weekend with no business disruption.",
+    benefits: [
+      "Conversion pre-projects: New General Ledger, Customer-Vendor Integration and Asset Accounting",
+      "A multi-cycle conversion: sandbox, refactoring and build, then SIT and UAT",
+      "All landscapes converted, with disaster recovery on real-time replication and an upgraded Solution Manager",
+      "Finance and Controlling, Cash Management, MM, HR and Payroll with local payroll localisation, Basis, security and ABAP",
+      "A single-weekend cutover, then two months of hypercare covering two month-end closes",
+      "Training and documentation for super users",
+    ],
+    solution: [
+      "SAP S/4HANA",
+      "Brownfield conversion from SAP ECC 6.0",
+      "Development, quality, production and disaster recovery",
+      "10-month conversion plus post-go-live support",
+    ],
+    differentiator:
+      "Delivered with a prime partner across three parties under strict governance, with the conversion rehearsed over several cycles so that production could be cut over in a single weekend.",
+    outcome:
+      "The client moved to SAP S/4HANA across all landscapes with controlled downtime and no business disruption: the cutover finished in one weekend and the first two month-end closes ran with hypercare. Trained super users reduce dependency on external support.",
+  },
+  {
+    slug: "tredence",
+    anonymous: {
+      slug: "data-science-consultancy-india-north-america",
+      client: "A data science and AI consultancy, India and North America",
+      scenario:
+        "A fast-growing data science and AI consulting firm hiring across three countries needed one HR platform from requisition to compensation, with country-specific application, offer and onboarding requirements.",
+      summary:
+        "SAP SuccessFactors hire-to-compensation for a data science consultancy across three countries, with AMS renewed every year since 2020.",
+      region: "India and North America",
+    },
+    client: "Tredence",
+    named: true,
+    industry: "IT & Professional Services",
+    sapPath: "SuccessFactors",
+    featuredSolution: "SAP SuccessFactors implementation and Platinum AMS",
+    region: "India, the USA and Canada",
+    scenario:
+      "Tredence, a data science and AI consulting firm, was growing fast and hiring across India, the USA and Canada. It needed one HR platform from requisition to compensation, with country-specific application, offer and onboarding requirements in each of the three countries.",
+    summary:
+      "SAP SuccessFactors hire-to-compensation for Tredence across India, the USA and Canada, with Platinum AMS renewed every year since 2020.",
+    benefits: [
+      "SAP SuccessFactors Recruiting: a global career site, job-board posting, talent pools, and country-specific application and offer templates",
+      "Onboarding and Offboarding templates for each country",
+      "Employee Central and Performance & Goals, then Compensation planning in a second phase",
+      "Ongoing offshore AMS: incidents, problem management, bug fixes, SuccessFactors-side integration issues and user training",
+    ],
+    solution: [
+      "SAP SuccessFactors Recruiting",
+      "Onboarding and Offboarding",
+      "Employee Central",
+      "Performance & Goals",
+      "Compensation",
+      "Three legal entities, two phases",
+      "Platinum AMS to December 2026",
+    ],
+    differentiator:
+      "One platform across three legal entities and three countries' hiring rules, delivered in two phases and then supported under a Platinum AMS engagement renewed every year since 2020.",
+    outcome:
+      "One HR platform covering hire-to-compensation across India, the USA and Canada, and a support partnership renewed every year since 2020.",
+  },
+  {
+    slug: "livspace",
+    anonymous: {
+      slug: "home-interiors-platform-asia",
+      client: "A technology-led home interiors platform, Asia and the Middle East",
+      scenario:
+        "A technology-led home interiors and design platform operating in four countries was pursuing growth through an employee-experience-led transformation, and needed a single source of truth for HR with travel and expense in the same experience.",
+      summary:
+        "SAP SuccessFactors and SAP Concur for about 4,000 employees of a home interiors platform across four countries, live within five months.",
+      region: "Asia and the Middle East",
+    },
+    client: "Livspace",
+    named: true,
+    industry: "IT & Professional Services",
+    sapPath: "SuccessFactors",
+    featuredSolution: "SAP SuccessFactors and SAP Concur Travel & Expense",
+    employees: "About 4,000",
+    region: "India, Singapore, Malaysia and Saudi Arabia",
+    scenario:
+      "Livspace, a technology-led home interiors and design platform operating in India, Singapore, Malaysia and Saudi Arabia, was pursuing ambitious growth through an employee-experience-led transformation. It needed a single source of truth for HR across four countries, with travel and expense in the same experience.",
+    summary:
+      "SAP SuccessFactors and SAP Concur for about 4,000 Livspace employees across four countries, live within five months.",
+    benefits: [
+      "An integrated SAP SuccessFactors suite covering the employee lifecycle, from onboarding to learning, performance, succession and compensation",
+      "SAP Concur Travel & Expense in the same employee experience",
+      "Five months of implementation and one month of hypercare, followed by AMS",
+      "A hybrid onsite and offshore delivery model",
+    ],
+    solution: [
+      "Employee Central",
+      "Performance & Goals",
+      "Onboarding and Offboarding",
+      "Learning",
+      "Succession & Career Development",
+      "Compensation",
+      "SAP Concur Travel & Expense",
+    ],
+    differentiator:
+      "The whole employee lifecycle and travel and expense delivered as one programme across four countries in five months, then carried on under AMS.",
+    outcome: "One HR platform for about 4,000 employees across four countries, live within five months.",
+  },
+  {
+    slug: "avaso-technology",
+    anonymous: {
+      slug: "global-it-infrastructure-provider",
+      client: "A global IT infrastructure and services provider",
+      scenario:
+        "A global IT infrastructure and services provider needed to manage revenue, billing and financial reporting across 46 legal entities in many countries, with real-time insight from a single source of truth instead of fragmented processes.",
+      summary:
+        "RISE with SAP S/4HANA Cloud for a global IT services provider across 46 legal entities, with IFRS and US GAAP reporting, in nine months.",
+      region: "Americas, APAC and EMEA",
+    },
+    client: "AVASO Technology Solutions",
+    named: true,
+    industry: "IT & Professional Services",
+    sapPath: "RISE",
+    featuredSolution: "RISE with SAP S/4HANA Cloud and SAP SuccessFactors Recruiting",
+    region: "Americas, APAC and EMEA (headquartered in India)",
+    scenario:
+      "AVASO, a global IT infrastructure and services provider headquartered in India with coverage in more than 150 countries across the Americas, APAC and EMEA, needed to manage revenue, billing and financial reporting across 46 legal entities, with real-time insight from a single source of truth instead of fragmented processes.",
+    summary:
+      "RISE with SAP S/4HANA Cloud for AVASO across 46 legal entities, with IFRS and US GAAP group reporting, live within nine months.",
+    benefits: [
+      "RISE with SAP S/4HANA Cloud implemented on SAP Activate",
+      "Finance with group ledgers for IFRS and US GAAP",
+      "Lean Sales and Procurement for 46 legal entities, with third-party integration",
+      "SAP SuccessFactors Recruiting",
+      "Nine months including two months of post-go-live support, onsite in Mohali and offshore",
+    ],
+    solution: [
+      "RISE with SAP S/4HANA Cloud",
+      "Finance: IFRS and US GAAP group ledgers",
+      "Lean Sales",
+      "Procurement",
+      "SAP Activate",
+      "SAP SuccessFactors Recruiting",
+    ],
+    differentiator:
+      "Forty-six legal entities brought onto one finance and operations platform in nine months, with IFRS and US GAAP group ledgers, by a hybrid team onsite in Mohali and offshore.",
+    outcome:
+      "One global finance and operations platform across 46 legal entities, with group reporting for IFRS and US GAAP, live within nine months.",
   },
 ];
 

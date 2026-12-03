@@ -27,7 +27,6 @@ export const ribbonLogos: Record<string, { src: string; w: number; h: number; in
   aknamed: { src: "/logos/ribbon/aknamed.webp", w: 209, h: 160, ink: 0.112, native: 97 },
   "tata-md": { src: "/logos/ribbon/tata-md.webp", w: 568, h: 160, ink: 0.323, native: 126 },
   "natural-remedies": { src: "/logos/ribbon/natural-remedies.webp", w: 205, h: 160, ink: 0.176, native: 155 },
-  bata: { src: "/logos/ribbon/bata.webp", w: 561, h: 160, ink: 0.384, native: 0 },
   rasasi: { src: "/logos/ribbon/rasasi.webp", w: 354, h: 160, ink: 0.104, native: 100 },
   "welspun-flooring": { src: "/logos/ribbon/welspun-flooring.webp", w: 304, h: 160, ink: 0.162, native: 89 },
   "rp-apparels": { src: "/logos/ribbon/rp-apparels.webp", w: 496, h: 160, ink: 0.169, native: 97 },

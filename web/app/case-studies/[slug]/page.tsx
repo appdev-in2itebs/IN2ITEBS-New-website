@@ -63,15 +63,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
    * A comma is the tell: the house style writes "<what they are>, <where>", and a real company
    * name does not contain one. The subhead carries the solution either way, so nothing is lost.
    */
-  const labelIsPhrase = study.client.includes(",");
-  const accentWord = labelIsPhrase ? undefined : study.featuredSolution.split(" ")[0];
+  // An anonymised label can also be a phrase without a comma ("A global footwear retailer").
+  const labelIsPhrase = study.client.includes(",") || /^(A|An) /.test(study.client);
+  // "SAP" and "24x7" say nothing about the engagement, so the accent skips them ("POWERGRID SuccessFactors").
+  const accentWord = labelIsPhrase
+    ? undefined
+    : study.featuredSolution.split(" ").find((w) => !/^(SAP|24x7)$/i.test(w));
 
   const facts = [
     { value: study.industry, label: "Industry" },
     { value: study.sapPath, label: "SAP path" },
     { value: study.employees, label: "Employees" },
     { value: study.region, label: "Region" },
-  ];
+  ].filter((f): f is { value: string; label: string } => Boolean(f.value));
 
   return (
     <>
@@ -102,7 +106,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               The engagement at a <Accent>glance</Accent>.
             </SectionHeading>
           </Reveal>
-          <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <Stagger className={`grid gap-5 md:grid-cols-2 ${facts.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
             {facts.map((f) => (
               <StaggerItem key={f.label} className="h-full">
                 <Card className="h-full">

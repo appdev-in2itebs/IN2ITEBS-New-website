@@ -132,6 +132,8 @@ export function siteIndex(sources: Sources = shipped): SiteEntry[] {
       ...offices.flatMap((o) => [...tokens(o.city), ...tokens(o.country)]),
       ...tokens("global footprint presence locations countries office address"),
     ],
+    // Strong terms, so "global footprint" lands here rather than on a study titled "A global …".
+    aliases: tokens("footprint presence locations offices"),
   });
   // Each leader, by the name and title shown on the website (never anything more personal). They come
   // before the team entry so "who is the COO" finds the person first.
