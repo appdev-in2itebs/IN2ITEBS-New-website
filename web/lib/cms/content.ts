@@ -118,7 +118,7 @@ export function applyEdits(rows: Row[], heroes: Record<string, HeroEdit> = {}): 
     leadership: list("leadership", base.leadership),
     offices: list<Office>("offices", base.offices).filter((office) => !blockedOfficeSlugs.has(office.slug)),
     testimonials: clientTestimonialsApproved ? list("testimonials", base.testimonials) : [],
-    homeHero: list("home-hero", base.homeHero),
+    homeHero: list("home-hero-2026-12", base.homeHero),
     stats: list("stats", base.stats),
     heroes,
     edited,

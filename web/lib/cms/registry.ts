@@ -232,7 +232,10 @@ export const CONTENT_TYPES = {
   },
   homeHero: {
     label: "Homepage hero",
-    collection: "home-hero",
+    // New key 3 Dec 2026: copies saved under "home-hero" predate the current slides (old links,
+    // Oracle and Microsoft on slide 4) and replaced them on every site that had one. Those rows are
+    // left in place, unused; edits from now on save here. Keep in step with lib/cms/content.ts.
+    collection: "home-hero-2026-12",
     shape: "list",
     intro: "The big headline slides at the top of the homepage: label, headline, text and the two buttons on each.",
     fields: [
