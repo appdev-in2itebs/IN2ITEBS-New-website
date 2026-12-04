@@ -9,6 +9,10 @@
  * ₹2.5 Cr+ two-year potential, in dollars); the engagement took 6 weeks, not 6 months; and no price
  * or price band is shown anywhere for ECC Prism ("We show none"). "Fixed price" stays: it says how
  * it is priced, not how much.
+ *
+ * Confirmed by the Case Study Library (Dec 2026 v5) and the SAP Competency deck (Nov 2026): the
+ * savings are "signed off" and "more than the cost of the audit", and the deck shows the report
+ * page as "Sample report page — anonymised", which clears it for publication.
  */
 
 export type ProofFact = { label: string; value: string };
@@ -26,7 +30,7 @@ export const eccPrismProof = {
     { label: "Users", value: "2,000+" },
     { label: "Modules", value: "7 — FI/CO, MM, SD, PS, PM, PP, HCM" },
     { label: "Duration", value: "6 weeks (completed)" },
-    { label: "Result", value: "USD 260K+ two-year savings identified" },
+    { label: "Result", value: "USD 260K+ two-year savings identified and signed off, more than the cost of the audit" },
   ] satisfies ProofFact[],
   challenge: "Budget limits blocked an S/4HANA move; gaps in performance, cost, audit readiness and reporting.",
   scope:

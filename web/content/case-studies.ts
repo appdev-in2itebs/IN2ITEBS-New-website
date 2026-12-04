@@ -945,7 +945,9 @@ export const caseStudies: CaseStudy[] = [
     named: false,
     industry: "Government & Public Enterprises (PSUs)",
     sapPath: "S/4HANA",
-    featuredSolution: "SAP ECC 6.0 to SAP S/4HANA brownfield conversion",
+    // On-premise before and after: Case Study Library, Dec 2026 v5 ("brownfield system conversion,
+    // on-premise").
+    featuredSolution: "SAP ECC 6.0 to SAP S/4HANA brownfield conversion, on-premise",
     region: "Southern Africa",
     scenario:
       "A statutory government agency that finances and supports citizen-owned small and medium businesses. Its on-premise SAP ECC 6.0 was limiting scalability; S/4HANA readiness needed complex pre-projects (New General Ledger, Customer-Vendor Integration and Asset Accounting); the system had to stay stable through financial period closes; and the work had to meet strict governance and national data-protection requirements across three parties.",
@@ -960,7 +962,7 @@ export const caseStudies: CaseStudy[] = [
       "Training and documentation for super users",
     ],
     solution: [
-      "SAP S/4HANA",
+      "SAP S/4HANA, on-premise",
       "Brownfield conversion from SAP ECC 6.0",
       "Development, quality, production and disaster recovery",
       "10-month conversion plus post-go-live support",
