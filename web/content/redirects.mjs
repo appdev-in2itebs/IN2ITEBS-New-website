@@ -168,6 +168,10 @@ export const redirects = [
   p("/about/customer-stories", "/case-studies/"),
   p("/about/customer-stories/welspun", "/case-studies/welspun-group/"),
   p("/about/customer-stories/:path*", "/case-studies/"),
+  // Case studies renamed on 4 Dec 2026: the anonymous IT services study was AVASO (RISE, not GROW),
+  // and the retail study's label was made more general.
+  p("/case-studies/global-it-services-provider", "/case-studies/avaso-technology/"),
+  p("/case-studies/global-footwear-retailer", "/case-studies/national-retail-chain-india/"),
 
   // --- Leadership profile pages: one destination, not nine dead ends ---
   p("/abhijit-shukla", "/about/our-leadership/"),

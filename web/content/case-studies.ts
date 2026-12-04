@@ -114,27 +114,6 @@ export const caseStudies: CaseStudy[] = [
       "In2IT EBS recommended a package that uses data across the company and processes it centrally — accelerating IFRS-aligned financial close and consolidated project reporting across regions.",
   },
   {
-    slug: "global-it-services-provider",
-    heroImage: "/hero/case-study-global-it-services-provider.webp",
-    client: "Global IT Services Provider",
-    named: false,
-    industry: "IT & Professional Services",
-    sapPath: "GROW",
-    featuredSolution: "GROW with SAP Public Cloud",
-    employees: "1,000+",
-    region: "Americas, APAC, EMEA (HQ Chandigarh, India)",
-    scenario:
-      "A global IT services provider specialising in infrastructure services, outsourcing, eSolutions and business process optimisation needed a single platform to streamline IT operations and financial close across regions.",
-    benefits: [
-      "Single integrated platform for IT infrastructure, cloud and security operations",
-      "End-to-end IT outsourcing with optimised resource allocation",
-      "Unified stack: Procure-to-Pay, Order-to-Cash, Hire-to-Retire, Record-to-Report",
-    ],
-    solution: ["Finance", "Source-to-Procure", "Sales", "IFRS & US GAAP Close", "Consolidated Reporting"],
-    differentiator:
-      "In2IT EBS recommended a centralised package — enabling IFRS and US GAAP financial close, consolidated reporting and operational consistency across regions.",
-  },
-  {
     /**
      * Our first European reference, and the only study here where the assessment IS the
      * engagement — no migration followed it in scope. That makes it the natural companion to
@@ -729,7 +708,7 @@ export const caseStudies: CaseStudy[] = [
    * ── THE TEN FROM THE CLIENT-WORK BRIEF (3 Dec 2026) ─────────────────────────────────────────
    * Written from "Client Case Studies for 10 Clients" (Chinmaya, website client-work brief), which
    * covers industry and scope, challenge, delivery, results and name/logo consent for each. Seven
-   * are approved to be named with logo; three (footwear retail, the port operator and the
+   * are approved to be named with logo; three (the retail chain, the port operator and the
    * development-finance agency) are approved only anonymised, under the labels the brief gives.
    * Nothing here goes beyond the brief: where it gives no workforce size, `employees` is left out.
    */
@@ -899,22 +878,22 @@ export const caseStudies: CaseStudy[] = [
       "Employee data for a 14,000-strong workforce on one platform, more accurate and efficient HR operations, and a support relationship running since 2019–20.",
   },
   {
-    // Anonymised only (brief, 3 Dec 2026): no client name, logo or identifying detail.
-    slug: "global-footwear-retailer",
-    heroImage: "/hero/case-study-global-footwear-retailer.webp",
-    client: "A global footwear retailer",
+    // Anonymised only (brief, 3 Dec 2026): no client name, logo or identifying detail. Kept
+    // general on purpose (Chinmaya, 4 Dec 2026): no product category, parent group or store count.
+    slug: "national-retail-chain-india",
+    heroImage: "/hero/case-study-national-retail-chain-india.webp",
+    client: "A national retail chain",
     named: false,
     industry: "Retail",
     sapPath: "SuccessFactors",
     featuredSolution: "SAP SuccessFactors Employee Central and Performance & Goals",
-    employees: "About 10,000",
     region: "India",
     scenario:
-      "A footwear retailer with a large store network across India, part of a global footwear group. HR data sat across locations with manual processes, and there was no structured, transparent framework for performance and goals.",
+      "A retailer with a large store network across India. HR data sat across locations with manual processes, and there was no structured, transparent framework for performance and goals.",
     summary:
-      "SAP SuccessFactors Employee Central and Performance & Goals for about 10,000 employees of a footwear retailer, live in six months.",
+      "SAP SuccessFactors Employee Central and Performance & Goals for a national retail chain, live in six months.",
     benefits: [
-      "SAP SuccessFactors Employee Central for about 10,000 employees",
+      "SAP SuccessFactors Employee Central across the store network",
       "Performance & Goals Management (PMGM)",
       "Live in six months",
     ],
@@ -1091,6 +1070,7 @@ export const caseStudies: CaseStudy[] = [
     named: true,
     industry: "IT & Professional Services",
     sapPath: "RISE",
+    // Confirmed by Chinmaya, 4 Dec 2026: RISE with SAP plus SuccessFactors (no GROW work).
     featuredSolution: "RISE with SAP S/4HANA Cloud and SAP SuccessFactors Recruiting",
     region: "Americas, APAC and EMEA (headquartered in India)",
     scenario:

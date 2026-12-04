@@ -972,9 +972,9 @@ export const EXPLAINERS = {
             href: "/case-studies/hero-motocorp/",
           },
           {
-            name: "A global footwear retailer",
-            text: "Footwear retail · SuccessFactors in six months",
-            href: "/case-studies/global-footwear-retailer/",
+            name: "A national retail chain",
+            text: "Retail · SuccessFactors in six months",
+            href: "/case-studies/national-retail-chain-india/",
           },
           {
             name: "Varun Beverages",

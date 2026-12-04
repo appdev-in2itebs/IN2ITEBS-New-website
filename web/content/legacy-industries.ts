@@ -242,8 +242,8 @@ export const legacyIndustries: LegacyIndustry[] = [
         body: "Revenue authority integrations across southern and eastern Africa: electronic signature devices, virtual fiscal devices, e-invoicing dashboards for sales and purchase registers, smart invoicing for imports and procurement, and an e-invoicing solution for a plant in a special economic zone. Work with a legal deadline and a direct consequence if it is late.",
       },
       {
-        title: "Retail and footwear",
-        body: "SuccessFactors Employee Central with Performance and Goals delivered in six months for a national footwear retailer with more than thirteen hundred stores — centralising employee data, automating HR operations and introducing a structured performance framework.",
+        title: "Retail",
+        body: "SuccessFactors Employee Central with Performance and Goals delivered in six months for a national retail chain — centralising employee data, automating HR operations and introducing a structured performance framework.",
       },
       {
         title: "Procurement at scale",

@@ -63,7 +63,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
    * A comma is the tell: the house style writes "<what they are>, <where>", and a real company
    * name does not contain one. The subhead carries the solution either way, so nothing is lost.
    */
-  // An anonymised label can also be a phrase without a comma ("A global footwear retailer").
+  // An anonymised label can also be a phrase without a comma ("A national retail chain").
   const labelIsPhrase = study.client.includes(",") || /^(A|An) /.test(study.client);
   // "SAP" and "24x7" say nothing about the engagement, so the accent skips them ("POWERGRID SuccessFactors").
   const accentWord = labelIsPhrase
