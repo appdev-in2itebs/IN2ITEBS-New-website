@@ -130,30 +130,42 @@ export const CLIENT_FACTS: { figure: string; about: string }[] = [
   },
 ];
 
-export const UNPROVENANCED: { figure: string; study: string; needs: string }[] = [
+/**
+ * `statedIn`: where the company's own record states the figure. Checked 4 December 2026: all five
+ * appear word for word in the "Outcomes" of the In2IT EBS Case Study Library (Dec 2026 v5), with no
+ * "to confirm" flag, and again in the SAP Competency deck (Nov 2026). That clears them to stay in
+ * the prose as claims. It does not make them metrics: neither document says what each is a number
+ * of, over what window, or who measured it, which is what `needs` still asks.
+ */
+export const UNPROVENANCED: { figure: string; study: string; needs: string; statedIn?: string }[] = [
   {
     figure: "40%",
     study: "incident resolution time",
+    statedIn: "Case Study Library, Dec 2026 v5, GOV-02 APTRANSCO, Outcomes; SAP Competency deck, Nov 2026",
     needs: "Resolution time against which ticket classes, over which months, measured from the ITSM tool or from ours?",
   },
   {
     figure: "99.9%",
     study: "system availability",
+    statedIn: "Case Study Library, Dec 2026 v5, GOV-06 Delhi Transco, Outcomes; SAP Competency deck, Nov 2026",
     needs: "Availability of which systems, over which period, and against the contracted SLA or measured separately?",
   },
   {
     figure: "30%",
     study: "workflow acceleration via Fiori",
+    statedIn: "Case Study Library, Dec 2026 v5, GOV-06 Delhi Transco, Outcomes; SAP Competency deck, Nov 2026",
     needs: "Which workflows, measured how, before and after what dates?",
   },
   {
     figure: "40%",
     study: "user adoption improvement",
+    statedIn: "Case Study Library, Dec 2026 v5, GOV-06 Delhi Transco, Outcomes; SAP Competency deck, Nov 2026",
     needs: "Adoption measured as what — logins, transactions, licensed users active? Against what starting point?",
   },
   {
     figure: "18%",
     study: "VAHDAM manpower cost reduction",
+    statedIn: "Case Study Library, Dec 2026 v5, FNB-05 Vahdam Teas, Outcomes; SAP Competency deck, Nov 2026",
     needs: "The client's figure or ours? Against which cost base, and over which twelve months?",
   },
 ];
