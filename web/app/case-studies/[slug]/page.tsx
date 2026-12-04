@@ -205,20 +205,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </StaggerItem>
             ) : null}
           </Stagger>
-          {study.clientQuote ? (
-            <Reveal className="mt-5">
-              <figure className="rounded-feature border border-gold-on-brand/30 p-8 md:p-10">
-                <p className="label-caps text-gold-on-brand">In the client&apos;s words</p>
-                <blockquote className="mt-5 text-xl leading-relaxed text-on-brand md:text-2xl">
-                  &ldquo;{study.clientQuote.text}&rdquo;
-                </blockquote>
-                <figcaption className="mt-6 text-on-brand">
-                  <span className="font-semibold">{study.clientQuote.name}</span>
-                  <span className="block text-sm opacity-80">{study.clientQuote.role}</span>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ) : null}
         </Container>
       </Section>
 

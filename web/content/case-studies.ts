@@ -82,12 +82,6 @@ export interface CaseStudy {
   solution: string[];
   differentiator: string;
   outcome?: string;
-  /**
-   * The client's own words, only where the client has approved this use (the Case Study Library
-   * says client quotes need consent for each new use). It names a person, so an anonymised study
-   * never shows it.
-   */
-  clientQuote?: { text: string; name: string; role: string };
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -458,8 +452,8 @@ export const caseStudies: CaseStudy[] = [
       "Landscape design, sizing and meticulous technical migration tailored to a national rail operator — streamlining operations and stakeholder reporting.",
   },
   {
-    // Case Study Library, Dec 2026 v5, FNB-04 (added 4 December 2026). The client quote was approved
-    // for use on the website on 4 December 2026.
+    // Case Study Library, Dec 2026 v5, FNB-04 (added 4 December 2026). The library's client quote is
+    // left out: it says client quotes need the client's consent for each new use.
     slug: "devyani-food-industries-kenya",
     heroImage: "/hero/case-study-food-and-dairy-business-kenya.webp",
     anonymous: {
@@ -498,11 +492,6 @@ export const caseStudies: CaseStudy[] = [
     ],
     differentiator:
       "Rapid, low-risk cloud migration, with functional depth in sales and distribution, logistics and planning alongside the technical move.",
-    clientQuote: {
-      text: "In our ECC 6.0 migration to Azure cloud, partnering with In2IT EBS enabled us to streamline our supply chain, gain the ability to manage a very large volume of data, and simplify our sales process. The entire digital transformation process was completed in an unbelievable timeframe of 8 weeks.",
-      name: "Varun Agarwal",
-      role: "SAP Project Manager, Devyani Food Industries (K) Ltd, Kenya",
-    },
   },
   {
     slug: "aptransco",
@@ -1192,5 +1181,5 @@ export const publicCaseStudies: CaseStudy[] = namedCaseStudiesApproved
       if (!study.anonymous) return [];
       // The diagram is dropped, not rewritten: r1-welspun-account.svg carries the client's name
       // inside the artwork, where no override can reach it.
-      return [{ ...study, ...study.anonymous, named: false, logo: null, diagram: undefined, clientQuote: undefined }];
+      return [{ ...study, ...study.anonymous, named: false, logo: null, diagram: undefined }];
     });
