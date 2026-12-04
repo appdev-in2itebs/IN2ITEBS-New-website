@@ -411,3 +411,14 @@ test("the job's answers go to Keka with the candidate", async () => {
   assert.equal(sent["notice-id"], "opt-serving");
   assert.deepEqual(sent.phone, ["+91", "9876543210"]);
 });
+
+test("API jobs show the job type code and the experience range as words", () => {
+  const at = new Date("2026-12-04T00:00:00Z");
+  assert.equal(mapJob(job({ jobType: "2" }), at).employment_type, "Full Time");
+  assert.equal(mapJob(job({ jobType: 2 }), at).employment_type, "Full Time");
+  assert.equal(mapJob(job({ jobType: "1" }), at).employment_type, "Part Time");
+  assert.equal(mapJob(job({ jobType: "9" }), at).employment_type, "Full Time");
+  assert.equal(mapJob(job({ experience: "5-8" }), at).experience, "5–8 years");
+  assert.equal(mapJob(job({ experience: "3" }), at).experience, "3 years");
+  assert.equal(mapJob(job({ experience: "4-7 years" }), at).experience, "4-7 years");
+});

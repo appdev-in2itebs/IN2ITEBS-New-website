@@ -1,4 +1,5 @@
 import type { KekaJob } from "./client";
+import { kekaExperience } from "@/lib/keka";
 
 /**
  * Turning a Keka Hire job into a row of job_openings, laid out the way the careers pages already
@@ -69,7 +70,7 @@ export function mapJob(job: KekaJob, now = new Date()): OpeningFromKeka {
     responsibilities: s.responsibilities.slice(0, 8000),
     requirements: s.requirements.slice(0, 8000),
     skills: (customSkills || s.skills).replace(/\n+/g, ", ").slice(0, 1000),
-    experience: clean(job.experience, 80),
+    experience: clean(kekaExperience({ id: String(job.id), title: "", experience: job.experience }), 80),
     posted_at: published,
     keka_url: /^https:\/\/[a-z0-9-]+\.keka(demo)?\.com\//.test(job.careerPortalUrl ?? "")
       ? (job.careerPortalUrl as string).slice(0, 500)
@@ -106,8 +107,15 @@ const JOB_TYPES: Record<string, string> = {
   freelance: "Freelance",
 };
 
+// Keka's API sends the job type as a code, a number or the same number as text ("2" on 3 Dec 2026).
+// Its docs do not name the codes; Keka's careers page shows 2 as Full Time and 1 as Part Time.
+const JOB_TYPE_CODES: Record<string, string> = { "1": "Part Time", "2": "Full Time" };
+
 function jobType(v: KekaJob["jobType"]): string {
-  if (typeof v !== "string") return "Full Time"; // numeric codes are not named in Keka's docs
+  if (v == null) return "Full Time";
+  const code = String(v).trim();
+  if (/^\d+$/.test(code)) return JOB_TYPE_CODES[code] ?? "Full Time";
+  if (typeof v !== "string") return "Full Time";
   const key = v.toLowerCase().replace(/[^a-z]/g, "");
   return JOB_TYPES[key] ?? (clean(v, 40) || "Full Time");
 }
