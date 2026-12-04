@@ -27,7 +27,7 @@ export function sampleKekaOpenings(): OpeningRow[] {
     {
       ...base,
       id: "5a3c1f00-0000-4000-8000-0000000000a1",
-      title: "SAP ABAP Developer (sample from Keka)",
+      title: "SAP ABAP Developer (sample)",
       location: "Bhubaneswar",
       employment_type: "Full Time",
       department: "SAP",
@@ -40,7 +40,7 @@ export function sampleKekaOpenings(): OpeningRow[] {
     {
       ...base,
       id: "5a3c1f00-0000-4000-8000-0000000000a2",
-      title: "SuccessFactors Consultant (sample from Keka)",
+      title: "SuccessFactors Consultant (sample)",
       location: "Bengaluru, Hyderabad",
       employment_type: "Full Time",
       department: "SAP HCM",
@@ -57,7 +57,7 @@ export function sampleClosedKekaOpening(): OpeningRow {
   return {
     ...base,
     id: "5a3c1f00-0000-4000-8000-0000000000c1",
-    title: "SAP MM Lead (sample, closed in Keka)",
+    title: "SAP MM Lead (sample, closed)",
     location: "Bengaluru",
     employment_type: "Full Time",
     department: "SAP",

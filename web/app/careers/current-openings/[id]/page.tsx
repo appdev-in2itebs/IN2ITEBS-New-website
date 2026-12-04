@@ -161,7 +161,7 @@ export default async function JobPage({ params }: Props) {
               ) : null}
               {o.keka_url && !o.description ? (
                 <Block title="Full job description">
-                  <p className="leading-relaxed">The complete description for this role is on our Keka careers page.</p>
+                  <p className="leading-relaxed">The complete description for this role is on our careers portal.</p>
                   <p className="mt-3">
                     <a
                       href={o.keka_url}
@@ -228,7 +228,7 @@ export default async function JobPage({ params }: Props) {
                 {kekaApply ? (
                   <>
                     Applications for <strong className="text-foreground">{o.title}</strong> go straight to our HR team
-                    in Keka, our recruitment system.
+                    through our careers portal.
                   </>
                 ) : (
                   <>
@@ -241,22 +241,21 @@ export default async function JobPage({ params }: Props) {
             <div className="lg:col-span-8">
               {kekaApply ? (
                 <div className="rounded-feature border border-border-subtle bg-surface p-7 shadow-glass">
-                  <h3 className="text-lg font-medium text-foreground">Apply on our Keka careers page</h3>
+                  <h3 className="text-lg font-medium text-foreground">Apply on our careers portal</h3>
                   <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-foreground-muted">
-                    <li>Select the button below. Keka&apos;s application form for this role opens in a new tab.</li>
+                    <li>Select the button below. The application form for this role opens in a new tab.</li>
                     <li>Fill in your details and upload your CV (PDF or Word).</li>
                     <li>
-                      Submit. Your application reaches our HR team in Keka, and they will contact you if your profile
-                      fits.
+                      Submit. Your application reaches our HR team, and they will contact you if your profile fits.
                     </li>
                   </ol>
                   <div className="mt-6">
                     <Button href={kekaApply} external variant="primary" withArrow>
-                      Apply on Keka
+                      Apply now
                     </Button>
                   </div>
                   <p className="mt-4 text-sm text-foreground-muted">
-                    Keka is the recruitment system our HR team uses. Your details are handled under our{" "}
+                    Your details are handled under our{" "}
                     <Link href="/legal/privacy-policy/" className="font-semibold text-action hover:underline">
                       Privacy Notice
                     </Link>

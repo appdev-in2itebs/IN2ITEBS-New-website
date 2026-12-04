@@ -155,8 +155,7 @@ export default async function CurrentOpeningsPage() {
           <div className="max-w-2xl rounded-feature border border-border-subtle bg-surface p-8">
             <p className="text-lg font-semibold text-foreground">No open roles right now.</p>
             <p className="mt-3 leading-relaxed text-foreground-muted">
-              This list is read live from our Keka careers portal, so new roles appear here as soon as HR publishes
-              them.
+              This list is read live from our careers portal, so new roles appear here as soon as HR publishes them.
             </p>
             {kekaPortalUrl() ? (
               <a
@@ -165,7 +164,7 @@ export default async function CurrentOpeningsPage() {
                 rel="noopener noreferrer"
                 className="mt-5 inline-flex min-h-6 items-center gap-2 font-semibold text-action hover:underline"
               >
-                Visit our careers portal on Keka
+                Visit our careers portal
               </a>
             ) : null}
           </div>
@@ -175,8 +174,8 @@ export default async function CurrentOpeningsPage() {
         {keka.ok && jobs.length > 0 ? (
           <p className="mt-6 text-sm text-foreground-muted">
             {viaFeed
-              ? "Live from Keka Hire. Selecting a role opens its post on our Keka careers portal, where you apply."
-              : "Live from Keka Hire. Select a role to read the full post and apply here."}
+              ? "Selecting a role opens its post on our careers portal, where you apply."
+              : "Select a role to read the full post and apply here."}
           </p>
         ) : null}
       </V2Section>

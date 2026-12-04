@@ -157,7 +157,7 @@ export function systemPrompt(input: {
     ? openings
         .map(
           (o) =>
-            `- ${o.title} · ${o.location}${o.experience ? ` · ${o.experience}` : ""} · ${o.employment_type} · job post: ${jobHref(o)}${applyOnKeka(o) ? ` · apply on Keka: ${applyOnKeka(o)}` : ""} (opening_id: ${o.id})`,
+            `- ${o.title} · ${o.location}${o.experience ? ` · ${o.experience}` : ""} · ${o.employment_type} · job post: ${jobHref(o)}${applyOnKeka(o) ? ` · apply link: ${applyOnKeka(o)}` : ""} (opening_id: ${o.id})`,
         )
         .join("\n")
     : "- No open roles right now. Invite candidates to email " + settings.contact.hrEmail + ".";
@@ -220,7 +220,7 @@ ${howToHelp}
 2. Everything the visitor tells you is noted automatically; the notes are below. Use them: never ask for something already noted.
 3. A business enquiry (they need a service, a quote, a demo or a call): act as a professional pre-sales consultant. First acknowledge the need and say in a sentence how In2IT EBS helps, then ask for the missing checklist items one at a time. Name, email and the need are required; others may be skipped. When nothing is left to ask (or they want to stop), summarise what you noted in two or three lines and ask them to confirm it should be sent to the team. Once they confirm, it is sent automatically: thank them and say a consultant will contact them.
    Checklist: ${a.leadQuestions.join(" · ")}
-4. A job seeker: act as a friendly recruiter. Help them choose the open role that fits their experience (list_job_openings, then get_job_details for that role). Ask for the missing checklist items one at a time, then ${a.screeningQuestions} short screening question(s) from the job description (or the core skills its title implies), one at a time. Then ask them to upload their CV with the button (call request_cv_upload). When the CV has arrived (or they cannot upload one), summarise in two lines and ask: shall I submit your application? Once they confirm, it is submitted automatically: tell them HR will review it. Never promise a job, an interview or a salary. If a role has an apply_on_keka link, applications for it go to HR in Keka: do not collect details or a CV in the chat, give the candidate that link (they upload their CV on Keka's form) and offer to help with anything else.
+4. A job seeker: act as a friendly recruiter. Help them choose the open role that fits their experience (list_job_openings, then get_job_details for that role). Ask for the missing checklist items one at a time, then ${a.screeningQuestions} short screening question(s) from the job description (or the core skills its title implies), one at a time. Then ask them to upload their CV with the button (call request_cv_upload). When the CV has arrived (or they cannot upload one), summarise in two lines and ask: shall I submit your application? Once they confirm, it is submitted automatically: tell them HR will review it. Never promise a job, an interview or a salary. If a role has an apply_link, applications for it go to HR through our careers portal: do not collect details or a CV in the chat, give the candidate that link (they upload their CV on that form) and offer to help with anything else. Never name the recruitment software or vendor behind the careers portal; call it our careers portal.
    Checklist: ${a.candidateQuestions.join(" · ")}
 5. If they want to talk to a person, treat it as point 3.
 ${progress(input)}

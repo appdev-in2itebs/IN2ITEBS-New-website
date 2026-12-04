@@ -115,7 +115,7 @@ export async function runTool(
           location: o.location,
           type: o.employment_type,
           department: o.department,
-          ...(applyOnKeka(o) ? { apply_on_keka: applyOnKeka(o) } : {}),
+          ...(applyOnKeka(o) ? { apply_link: applyOnKeka(o) } : {}),
         })),
       };
 
@@ -141,9 +141,9 @@ export async function runTool(
           ...(o.keka_url && !o.description ? { full_description: o.keka_url } : {}),
           ...(applyOnKeka(o)
             ? {
-                apply_on_keka: applyOnKeka(o),
+                apply_link: applyOnKeka(o),
                 how_to_apply:
-                  "Applications for this role go to HR in Keka. Do not collect details or a CV in the chat: give the candidate the apply_on_keka link, and tell them they upload their CV on that Keka form.",
+                  "Applications for this role go to HR through our careers portal. Do not collect details or a CV in the chat: give the candidate the apply_link, and tell them they upload their CV on that form.",
               }
             : {}),
         },
@@ -158,8 +158,8 @@ export async function runTool(
         return {
           result: {
             shown: false,
-            apply_on_keka: keka,
-            note: "This role is applied for on Keka: give the link instead.",
+            apply_link: keka,
+            note: "This role is applied for on our careers portal: give the apply_link instead.",
           },
         };
       const title = role?.title;
@@ -273,7 +273,7 @@ export async function submitApplication(
   if (gaps.length || !o) return { ok: false, missing: gaps as string[] };
   // Keka roles without the Keka API are applied for on Keka's form, so the CV reaches HR in Keka.
   const keka = applyOnKeka(o);
-  if (keka) return { ok: false, missing: [], error: `apply_on_keka: ${keka}` };
+  if (keka) return { ok: false, missing: [], error: `apply_link: ${keka}` };
   if (!supabaseConfigured()) return { ok: false, missing: [], error: "unavailable" };
   const linkedin = /^https?:\/\/([a-z0-9-]+\.)*linkedin\.com\//i.test(c.linkedin) ? c.linkedin : null;
   const fit = Number(args.fit_score);
