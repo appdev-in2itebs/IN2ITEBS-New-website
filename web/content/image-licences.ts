@@ -670,6 +670,17 @@ export const imageLicences: ImageLicence[] = [
     approvedBy: "Elisaya Nayak",
   },
   {
+    file: "public/hero/case-study-food-and-dairy-business-kenya.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-image5-2026-12-04-case-study-food-and-dairy-business-kenya (Firefly Upscaler 4x)",
+    acquired: "2026-12-04",
+    depicts:
+      "A short navy conveyor carrying a row of plain milk bottles and a crate, with a server block lifting toward a small cloud; no text, logos or people",
+    aiGenerated: true,
+    approvedBy: "Elisaya Nayak",
+  },
+  {
     file: "public/hero/case-study-state-port-operator-south-africa.webp",
     source: "licensed-generative",
     provider: "Adobe Firefly",

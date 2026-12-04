@@ -38,3 +38,12 @@ test("the Arabic UAE page is a draft until checked, and its English names keep t
       if (p.includes(name)) assert.ok(p.includes(`⁦${name}⁩`), name);
   }
 });
+
+test("UAE and Singapore show no case studies until they are approved", () => {
+  // Sudhansu, 4 Dec 2026: case studies for these regions go up only after internal approval.
+  for (const code of ["ae", "sg"]) {
+    const r = regionList.find((x) => x.code === code)!;
+    assert.equal(r.caseStudies, false, `${r.name}: case studies need internal approval first`);
+    assert.doesNotMatch(r.intro.join(" "), /delivered for/i, `${r.name}: names clients before approval`);
+  }
+});

@@ -452,6 +452,48 @@ export const caseStudies: CaseStudy[] = [
       "Landscape design, sizing and meticulous technical migration tailored to a national rail operator — streamlining operations and stakeholder reporting.",
   },
   {
+    // Case Study Library, Dec 2026 v5, FNB-04 (added 4 December 2026). The library's client quote is
+    // left out: it says client quotes need the client's consent for each new use.
+    slug: "devyani-food-industries-kenya",
+    heroImage: "/hero/case-study-food-and-dairy-business-kenya.webp",
+    anonymous: {
+      slug: "food-and-dairy-business-kenya",
+      metaTitle: "SAP ECC on Azure for a Kenyan food business",
+      client: "The Kenyan food and dairy business of a multinational beverage group",
+      scenario:
+        "A Kenyan food, beverage and dairy business, part of a multinational group, needed its on-premise SAP ECC 6.0 production system moved to the cloud under a tight deadline.",
+      summary:
+        "A Kenyan food and dairy business moved its SAP ECC 6.0 production system from on-premise to Microsoft Azure in eight weeks.",
+      region: "Kenya",
+    },
+    client: "Devyani Food Industries (K) Ltd",
+    named: true,
+    industry: "FMCG / Food & Beverages",
+    sapPath: "ECC",
+    featuredSolution: "Azure lift-and-shift of SAP ECC 6.0 · AMS",
+    region: "Kenya",
+    metaTitle: "SAP ECC on Azure for Devyani Food, Kenya",
+    scenario:
+      "Devyani Food Industries (K) Ltd is part of RJ Corp, with businesses in beverages, quick-service restaurants, ice cream and dairy, including the Daima dairy brand in Kenya. A critical on-premise SAP ECC 6.0 production system had to move to the cloud under a tight deadline, while products near their sell-by date needed to move faster and stock sat idle against non-moving orders.",
+    summary:
+      "Devyani Food Industries, Kenya, moved its SAP ECC 6.0 production system from on-premise to Microsoft Azure in eight weeks, with ongoing support.",
+    benefits: [
+      "End-to-end migration to Azure completed in 8 weeks",
+      "Higher reliability of IT systems",
+      "Faster product movement through FIFO",
+      "Ability to manage large data volumes and a simpler sales process",
+    ],
+    solution: [
+      "SAP ECC 6.0 lift-and-shift to Microsoft Azure",
+      "FIFO stock delivery to SAP standard",
+      "Optimised ATP across customers",
+      "Asset sale process in SD",
+      "Ongoing SD, logistics and planning support",
+    ],
+    differentiator:
+      "Rapid, low-risk cloud migration, with functional depth in sales and distribution, logistics and planning alongside the technical move.",
+  },
+  {
     slug: "aptransco",
     heroImage: "/hero/case-study-state-power-transmission-south-india.webp",
     anonymous: {

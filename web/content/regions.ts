@@ -10,6 +10,13 @@
  * residency, what we have delivered) or in content/offices.ts. Do not add figures, client names or
  * staff counts until the region's owner has confirmed them.
  *
+ * Case studies on the UAE and Singapore pages wait for internal approval (Sudhansu, 4 December
+ * 2026: "we will upload only after internal approval … let the page be created without case
+ * studies"). Those two carry `caseStudies: false`: no case-study section, no "What we have
+ * delivered" line and no client named in the text. Flip it to true once a region's studies are
+ * approved and added to content/case-studies.ts. Kenya and South Africa were confirmed the same day
+ * (Kenya Railways and Devyani Food; the South African port operator).
+ *
  * The Arabic UAE page is a DRAFT until a native speaker has checked it: while `arabicValidated` is
  * false it carries noindex, stays out of the sitemap and shows a "draft for review" note.
  */
@@ -32,6 +39,8 @@ export interface Region {
   delivery: string;
   residency: string;
   proof: string;
+  /** False until the region's case studies are approved: the page then shows none, and no proof line. */
+  caseStudies: boolean;
   /** Case studies whose `region` text names this market. */
   caseMatch: RegExp;
   /** Openings whose location names a city in this market. */
@@ -56,6 +65,7 @@ export const regionList: Region[] = [
       "MeitY-compliant hosting for government workloads, with data centre and disaster recovery inside Indian jurisdiction. Aligned to the DPDP Act and the IT Act 2000.",
     proof:
       "Public sector undertakings, state transmission and distribution utilities, Navratna mining and metals enterprises, listed manufacturers and hospital groups.",
+    caseStudies: true,
     caseMatch: /India|Odisha|Telangana|Andhra Pradesh|Delhi/i,
     jobMatch:
       /India|Bangalore|Bengaluru|Bhubaneswar|Hyderabad|Noida|Delhi|Gurgaon|Gurugram|Mumbai|Pune|Chennai|Kolkata/i,
@@ -75,6 +85,7 @@ export const regionList: Region[] = [
     delivery: "Dubai office, with delivery from our centres in India",
     residency: "Aligned to the UAE Personal Data Protection Law.",
     proof: "Middle East client coverage and regional delivery.",
+    caseStudies: false,
     caseMatch: /UAE|Emirates|Dubai|Abu Dhabi|Middle East|Saudi|KSA|Qatar|Oman|Bahrain|Kuwait/i,
     jobMatch: /UAE|Dubai|Abu Dhabi|Sharjah/i,
   },
@@ -87,13 +98,15 @@ export const regionList: Region[] = [
     lead: "SAP and enterprise platforms for organisations in Kenya and East Africa, from our office in Nairobi.",
     intro: [
       "In2IT Enterprise Business Services Kenya Limited is our company in Kenya, with an office in Nairobi. We work with organisations across Kenya and East Africa, with delivery from our centres in India.",
-      "In Kenya we have delivered for a state rail corporation and for the Kenyan food business of a multinational beverage group.",
+      "In Kenya we have delivered for a state rail corporation and for the Kenyan food and dairy business of a multinational beverage group.",
     ],
     entity: "In2IT Enterprise Business Services Kenya Limited",
     delivery: "Nairobi office, with delivery from our centres in India",
     residency: "Aligned to the Kenyan Data Protection Act.",
-    proof: "A state rail corporation, and the Kenyan food business of a multinational beverage group.",
-    caseMatch: /Kenya|East Africa/i,
+    proof: "A state rail corporation, and the Kenyan food and dairy business of a multinational beverage group.",
+    caseStudies: true,
+    // Only studies based in Kenya: a multi-country study that lists Kenya among others stays off.
+    caseMatch: /^Kenya/i,
     jobMatch: /Kenya|Nairobi|Mombasa/i,
   },
   {
@@ -111,6 +124,7 @@ export const regionList: Region[] = [
     delivery: "Germiston (Johannesburg) office, with delivery from our centres in India",
     residency: "Aligned to the Protection of Personal Information Act (POPIA).",
     proof: "A state-owned freight rail, port and pipeline operator of more than fifty-five thousand people.",
+    caseStudies: true,
     caseMatch: /South Africa/i,
     jobMatch: /South Africa|Johannesburg|Germiston|Pretoria|Cape Town|Durban/i,
   },
@@ -128,6 +142,7 @@ export const regionList: Region[] = [
     delivery: "Singapore office, with delivery from our centres in India",
     residency: "Aligned to the Personal Data Protection Act (PDPA).",
     proof: "Regional delivery and client coverage across Southeast Asia.",
+    caseStudies: false,
     caseMatch: /Singapore|South-?East Asia|Southeast Asia|Malaysia|Indonesia|Thailand|Vietnam|Philippines/i,
     jobMatch: /Singapore/i,
   },

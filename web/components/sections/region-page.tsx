@@ -46,22 +46,26 @@ export async function RegionPage({ code, lang = "en" }: { code: RegionCode; lang
   const ar = lang === "ar";
   const t = arabicUae.ui;
   const route = ar ? arabicUae.path : regionPath(code);
-  const studies = publicCaseStudies.filter((s) => s.markets?.includes(code) || r.caseMatch.test(s.region)).slice(0, 6);
+  const studies = !r.caseStudies
+    ? []
+    : publicCaseStudies.filter((s) => s.markets?.includes(code) || r.caseMatch.test(s.region)).slice(0, 6);
   const jobs = (await getListedOpenings().catch(() => [])).filter((o) => r.jobMatch.test(o.location)).slice(0, 6);
   const regionOffices = r.officeSlugs.map((slug) => offices.find((o) => o.slug === slug)).filter((o) => !!o);
   const serviceCards = services.filter((s, i, all) => all.findIndex((x) => x.name === s.name) === i);
   const facts: [string, string][] = ar
-    ? Object.values(arabicUae.facts).map(([k, v]) => [k, v] as [string, string])
+    ? Object.entries(arabicUae.facts)
+        .filter(([key]) => r.caseStudies || key !== "proof")
+        .map(([, [k, v]]) => [k, v] as [string, string])
     : [
         ["Legal entity", r.entity],
         ["Delivery", r.delivery],
         ["Data protection", r.residency],
-        ["What we have delivered", r.proof],
+        ...(r.caseStudies ? [["What we have delivered", r.proof] as [string, string]] : []),
       ];
   const anchors = [
     { id: "overview", label: ar ? t.overview : "Overview" },
     { id: "services", label: ar ? t.services : "What we do" },
-    { id: "work", label: ar ? t.cases : "Case studies" },
+    ...(r.caseStudies ? [{ id: "work", label: ar ? t.cases : "Case studies" }] : []),
     ...(jobs.length ? [{ id: "careers", label: ar ? t.jobs : "Careers" }] : []),
     { id: "office", label: ar ? t.office : "Our office" },
   ];
@@ -185,27 +189,30 @@ export async function RegionPage({ code, lang = "en" }: { code: RegionCode; lang
         </div>
       </V2Section>
 
-      <V2Section
-        id="work"
-        eyebrow={ar ? t.cases : "Case studies"}
-        heading={ar ? t.casesHeading : `Our work ${r.inName}`}
-        tone="canvas"
-      >
-        {studies.length && !ar ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {studies.map((s) => (
-              <CaseStudyCard key={s.slug} study={s} />
-            ))}
-          </div>
-        ) : (
-          <p className="max-w-2xl text-lg text-foreground-muted">
-            {ar ? t.casesEmpty : `Ask us for references from our clients ${r.inName}.`}{" "}
-            <Link href="/contact/" className="font-semibold text-action hover:underline">
-              {ar ? t.talk : "Talk to us"}
-            </Link>
-          </p>
-        )}
-      </V2Section>
+      {/* Case studies only where the region's studies are approved (content/regions.ts). */}
+      {r.caseStudies ? (
+        <V2Section
+          id="work"
+          eyebrow={ar ? t.cases : "Case studies"}
+          heading={ar ? t.casesHeading : `Our work ${r.inName}`}
+          tone="canvas"
+        >
+          {studies.length && !ar ? (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {studies.map((s) => (
+                <CaseStudyCard key={s.slug} study={s} />
+              ))}
+            </div>
+          ) : (
+            <p className="max-w-2xl text-lg text-foreground-muted">
+              {ar ? t.casesEmpty : `Ask us for references from our clients ${r.inName}.`}{" "}
+              <Link href="/contact/" className="font-semibold text-action hover:underline">
+                {ar ? t.talk : "Talk to us"}
+              </Link>
+            </p>
+          )}
+        </V2Section>
+      ) : null}
 
       {jobs.length ? (
         <V2Section
