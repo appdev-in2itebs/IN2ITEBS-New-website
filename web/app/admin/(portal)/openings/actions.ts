@@ -104,11 +104,11 @@ export async function bulkOpenings(form: FormData) {
   redirect(`/admin/openings/?saved=${ids.length}`);
 }
 
-/** "Sync now": pull Keka Hire jobs straight away instead of waiting for the 15-minute run. */
+/** "Sync now" on the dashboard's Keka card: pull Keka Hire jobs straight away instead of waiting for the scheduled run. */
 export async function syncKekaNow() {
   const admin = await requireAdmin("openings");
   const result = await runKekaSync({ db: supabaseAdmin(), trigger: "admin" });
   await audit(admin, "sync", "keka", undefined, { ok: result.ok, listed: result.listed, closed: result.closed });
   refresh();
-  redirect(`/admin/openings/?synced=${result.ok ? "1" : "0"}`);
+  redirect(`/admin/?synced=${result.ok ? "1" : "0"}`);
 }

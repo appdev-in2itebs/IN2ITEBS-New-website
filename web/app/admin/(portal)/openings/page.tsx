@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { supabaseAdmin } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/admin/session";
@@ -23,6 +24,7 @@ export default async function OpeningsPage({
   searchParams: Promise<{ saved?: string; none?: string; status?: string; synced?: string }>;
 }) {
   await requireAdmin("openings");
+  if (kekaEnabled()) redirect("/admin/"); // Keka Hire handles this while it is connected.
   const { saved, none, synced, status = "all" } = await searchParams;
   const db = supabaseAdmin();
   let query = db

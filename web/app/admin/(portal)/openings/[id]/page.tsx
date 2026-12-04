@@ -1,5 +1,6 @@
+import { kekaEnabled } from "@/lib/keka/config";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/admin/session";
 import { isUuid } from "@/lib/admin/query";
@@ -20,6 +21,7 @@ export default async function OpeningForm({
   searchParams: Promise<{ error?: string }>;
 }) {
   await requireAdmin("openings");
+  if (kekaEnabled()) redirect("/admin/"); // Keka Hire handles this while it is connected.
   const { id } = await params;
   const { error } = await searchParams;
   const isNew = id === "new";

@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { supabaseAdmin } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/admin/session";
@@ -26,6 +27,7 @@ type Search = { q?: string; status?: string; opening?: string; page?: string; de
 
 export default async function ApplicationsPage({ searchParams }: { searchParams: Promise<Search> }) {
   await requireAdmin("applications");
+  if (kekaEnabled()) redirect("/admin/"); // Keka Hire handles this while it is connected.
   const sp = await searchParams;
   const page = pageOf(sp.page);
   const q = searchTerm(sp.q);
