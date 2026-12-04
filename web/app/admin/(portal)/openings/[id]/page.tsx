@@ -1,11 +1,13 @@
+import { kekaEnabled } from "@/lib/keka/config";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/admin/session";
 import { isUuid } from "@/lib/admin/query";
 import { Card, Field, Notice, PageTitle, input, primaryBtn, secondaryBtn } from "@/components/admin/ui";
 import { ConfirmSubmit } from "@/components/admin/confirm-submit";
 import { deleteOpening, saveOpening } from "../actions";
+import { jobPath } from "@/lib/careers";
 
 /**
  * Create (/admin/openings/new/) or edit one opening. The fields follow the job posts on the
@@ -19,6 +21,7 @@ export default async function OpeningForm({
   searchParams: Promise<{ error?: string }>;
 }) {
   await requireAdmin("openings");
+  if (kekaEnabled()) redirect("/admin/"); // Keka Hire handles this while it is connected.
   const { id } = await params;
   const { error } = await searchParams;
   const isNew = id === "new";
@@ -38,7 +41,7 @@ export default async function OpeningForm({
         intro="Shown on the website under Career → Current Openings as a full job post with an Apply button. The AI assistant also screens candidates on these details."
         actions={
           !isNew && o!.status === "open" ? (
-            <Link href={`/careers/current-openings/${o!.id}/`} target="_blank" className={secondaryBtn}>
+            <Link href={jobPath(o!)} target="_blank" className={secondaryBtn}>
               View on the website
             </Link>
           ) : null

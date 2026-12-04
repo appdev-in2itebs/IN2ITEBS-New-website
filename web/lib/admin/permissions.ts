@@ -50,6 +50,9 @@ export const SECTIONS = {
 >;
 export type Section = keyof typeof SECTIONS;
 
+/** The parts Keka Hire takes over when it is connected: hidden from the menu and dashboard then. */
+export const KEKA_MANAGED: readonly Section[] = ["openings", "applications"];
+
 export function can(role: Role, section: Section) {
   return (SECTIONS[section].roles as readonly Role[]).includes(role);
 }

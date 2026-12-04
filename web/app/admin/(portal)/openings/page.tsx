@@ -1,10 +1,13 @@
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { supabaseAdmin } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/admin/session";
 import { Badge, Notice, PageTitle, Table, primaryBtn, secondaryBtn, td, when } from "@/components/admin/ui";
 import { ConfirmSubmit } from "@/components/admin/confirm-submit";
 import { SelectAll } from "@/components/admin/select-all";
-import { bulkOpenings, setOpeningStatus } from "./actions";
+import { kekaEnabled, kekaJobsEnabled } from "@/lib/keka/config";
+import { bulkOpenings, setOpeningStatus, syncKekaNow } from "./actions";
+import { jobPath } from "@/lib/careers";
 
 /** The form the ticked openings belong to (the checkboxes sit in the table, the buttons above it). */
 const BULK = "bulk-openings";
@@ -18,14 +21,16 @@ const FILTERS = [
 export default async function OpeningsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ saved?: string; none?: string; status?: string }>;
+  searchParams: Promise<{ saved?: string; none?: string; status?: string; synced?: string }>;
 }) {
   await requireAdmin("openings");
-  const { saved, none, status = "all" } = await searchParams;
+  if (kekaEnabled()) redirect("/admin/"); // Keka Hire handles this while it is connected.
+  const { saved, none, synced, status = "all" } = await searchParams;
   const db = supabaseAdmin();
   let query = db
     .from("job_openings")
-    .select("id, title, department, location, employment_type, status, sort_order, updated_at")
+    // "*" so the Keka column (source) is read when present, without failing on an older database.
+    .select("*")
     .order("status", { ascending: false })
     .order("sort_order");
   if (status === "open" || status === "closed") query = query.eq("status", status);
@@ -33,6 +38,18 @@ export default async function OpeningsPage({
     query,
     db.from("job_applications").select("opening_id"),
   ]);
+  const keka = kekaJobsEnabled();
+  const kekaApi = kekaEnabled();
+  const lastRun = keka
+    ? (
+        await db
+          .from("keka_sync_runs")
+          .select("started_at, finished_at, ok, trigger, stats, error")
+          .order("started_at", { ascending: false })
+          .limit(1)
+          .maybeSingle()
+      ).data
+    : null;
   const counts = new Map<string, number>();
   for (const a of apps ?? []) if (a.opening_id) counts.set(a.opening_id, (counts.get(a.opening_id) ?? 0) + 1);
   const link = "text-sm font-semibold text-action hover:underline";
@@ -54,6 +71,35 @@ export default async function OpeningsPage({
         </Notice>
       ) : null}
       {none ? <Notice tone="warn">Tick at least one opening first.</Notice> : null}
+      {synced ? (
+        <Notice tone={synced === "1" ? "ok" : "warn"}>
+          {synced === "1" ? "Synced with Keka." : "The Keka sync did not finish. The last good jobs are still shown."}
+        </Notice>
+      ) : null}
+      {keka ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border-subtle bg-surface-subtle px-4 py-3 text-sm">
+          <p className="text-foreground-muted">
+            <strong className="text-foreground">
+              {kekaApi ? "Keka Hire is connected." : "Keka careers page is connected (jobs only)."}
+            </strong>{" "}
+            Roles marked <span className="font-semibold">Keka</span> are edited in Keka; changes made here are replaced
+            at the next sync (every 15 minutes).{" "}
+            {lastRun ? (
+              <>
+                Last sync {when(lastRun.started_at as string)}
+                {lastRun.ok ? "." : `, which failed: ${String(lastRun.error ?? "unknown error")}`}
+              </>
+            ) : (
+              "No sync has run yet."
+            )}
+          </p>
+          <form action={syncKekaNow}>
+            <button type="submit" className={secondaryBtn}>
+              Sync now
+            </button>
+          </form>
+        </div>
+      ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav className="flex flex-wrap gap-2" aria-label="Show openings">
@@ -120,6 +166,11 @@ export default async function OpeningsPage({
               <Link href={`/admin/openings/${o.id}/`} className="font-semibold text-action hover:underline">
                 {o.title}
               </Link>
+              {o.source === "keka" ? (
+                <span className="ml-2 align-middle">
+                  <Badge>Keka</Badge>
+                </span>
+              ) : null}
             </td>
             <td className={td}>{o.department || "—"}</td>
             <td className={td}>{o.employment_type}</td>
@@ -143,7 +194,7 @@ export default async function OpeningsPage({
                   Edit
                 </Link>
                 {o.status === "open" ? (
-                  <Link href={`/careers/current-openings/${o.id}/`} target="_blank" className={link}>
+                  <Link href={jobPath(o)} target="_blank" className={link}>
                     View
                   </Link>
                 ) : null}

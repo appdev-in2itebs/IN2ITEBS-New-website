@@ -232,7 +232,10 @@ export const CONTENT_TYPES = {
   },
   homeHero: {
     label: "Homepage hero",
-    collection: "home-hero",
+    // New key 3 Dec 2026: copies saved under "home-hero" predate the current slides (old links,
+    // Oracle and Microsoft on slide 4) and replaced them on every site that had one. Those rows are
+    // left in place, unused; edits from now on save here. Keep in step with lib/cms/content.ts.
+    collection: "home-hero-2026-12",
     shape: "list",
     intro: "The big headline slides at the top of the homepage: label, headline, text and the two buttons on each.",
     fields: [
@@ -243,8 +246,8 @@ export const CONTENT_TYPES = {
         itemLabel: "slide",
         titleKey: "label",
         max: 5,
-        keep: ["id", "frames"],
-        hint: "Five slides, each over its own film. Drag to change the order.",
+        keep: ["id"],
+        hint: "Five slides of copy over the brand ground. Drag to change the order.",
         fields: [
           { key: "label", label: "Small label", kind: "text", max: 80, required: true },
           {
@@ -349,7 +352,9 @@ export function pathsToRefresh(type: ContentType, key: string): { path: string; 
     case "industries":
       return [{ path: `/industries/${key}/` }];
     case "partners":
-      return [{ path: `/partners/${key}/` }, { path: "/partners/" }];
+      // Partners no longer have a page each: the one page that lists them is what to revalidate,
+      // along with the homepage partner strip.
+      return [{ path: "/about/partnerships/" }, { path: "/" }];
     case "news":
       return [{ path: `/insights/${key}/` }, { path: "/insights/" }, { path: "/" }, { path: "/sitemap.xml" }];
     case "leadership":

@@ -1,5 +1,12 @@
 import { getCms, type Cms } from "@/lib/cms/content";
-import { getActiveFaqs, getOpenOpenings, getSettings, type OpeningRow } from "@/lib/cms/store";
+import {
+  getActiveFaqs,
+  getListedOpenings,
+  getRecentlyClosedOpenings,
+  getSettings,
+  type ClosedOpening,
+  type OpeningRow,
+} from "@/lib/cms/store";
 import type { Settings } from "@/lib/cms/settings";
 import type { Faq, SiteEntry } from "@/lib/chatbot/engine";
 import { siteIndex } from "@/lib/chatbot/site-index";
@@ -11,15 +18,34 @@ import { siteIndex } from "@/lib/chatbot/site-index";
  */
 export const CONTEXT_TTL_MS = 15_000;
 
-export type ChatContext = { settings: Settings; faqs: Faq[]; openings: OpeningRow[]; cms: Cms; index: SiteEntry[] };
+export type ChatContext = {
+  settings: Settings;
+  faqs: Faq[];
+  openings: OpeningRow[];
+  /** Roles closed in the last 60 days (synced from Keka), so the assistant can say a role has closed. */
+  closedOpenings: ClosedOpening[];
+  cms: Cms;
+  index: SiteEntry[];
+};
 
 let cached: { at: number; value: Promise<ChatContext> } | null = null;
 
 export function chatContext(): Promise<ChatContext> {
   if (cached && Date.now() - cached.at < CONTEXT_TTL_MS) return cached.value;
-  const value = Promise.all([getSettings(), getActiveFaqs(), getOpenOpenings(), getCms()]).then(
-    ([settings, faqs, openings, cms]) => ({ settings, faqs, openings, cms, index: siteIndex(cms) }),
-  );
+  const value = Promise.all([
+    getSettings(),
+    getActiveFaqs(),
+    getListedOpenings(),
+    getRecentlyClosedOpenings().catch(() => []),
+    getCms(),
+  ]).then(([settings, faqs, openings, closedOpenings, cms]) => ({
+    settings,
+    faqs,
+    openings,
+    closedOpenings,
+    cms,
+    index: siteIndex(cms),
+  }));
   cached = { at: Date.now(), value };
   // A failed load is not kept: the next message tries again.
   value.catch(() => {

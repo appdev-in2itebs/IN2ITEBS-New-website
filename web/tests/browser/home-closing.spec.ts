@@ -8,13 +8,17 @@ test("unapproved testimonials and client videos stay off the homepage", async ({
   await expect(page.locator("section[data-testimonials]")).toHaveCount(0);
   await expect(page.locator("section[data-youtube-ribbon]")).toHaveCount(0);
 });
-test("the article strip travels right to left on its own and can be moved by hand", async ({ page }) => {
+test("the article deck shows one card in front and moves only when asked", async ({ page }) => {
+  // A card deck since 1 December 2026 (components/sections/home-news.tsx): one article in front,
+  // the next two peeking out behind, Next/Previous buttons, swipes and the arrow keys. It replaced
+  // a strip that drifted on its own with cloned copies, so there are no clones and no drift.
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await page.locator(news).scrollIntoViewIfNeeded();
   await expect(page.locator(news).getByRole("heading", { level: 2 })).toHaveText("News & articles.");
 
-  // The archive is repeated so the strip never shows an end; only the first copy is real content.
+  const deck = page.locator(`${news} [data-news-track]`);
+  await expect(deck).toHaveAttribute("aria-roledescription", "carousel");
   const cards = page.locator(`${news} [data-news-article]`);
   await expect(cards).toHaveCount(insights.length);
   for (const [index, article] of insights.slice(0, 3).entries()) {
@@ -27,30 +31,42 @@ test("the article strip travels right to left on its own and can be moved by han
     await expect(card).toContainText(article.category);
   }
 
-  // The duplicates must never be reachable or announced, or the archive doubles for screen readers.
-  const clones = page.locator(`${news} .news-copy`);
-  expect(await clones.count()).toBeGreaterThan(0);
-  expect(await clones.first().getAttribute("aria-hidden")).toBe("true");
-  expect(
-    await clones.locator("a").evaluateAll((links) => links.every((a) => a.getAttribute("tabindex") === "-1")),
-  ).toBe(true);
+  // Each article appears once. Only the front card is exposed; the rest are hidden and inert.
+  await expect(page.locator(`${news} .news-copy`)).toHaveCount(0);
+  const slides = deck.locator('[aria-roledescription="slide"]');
+  await expect(slides).toHaveCount(insights.length);
+  const exposed = slides.and(page.locator(":not([aria-hidden])"));
+  await expect(exposed).toHaveCount(1);
+  expect(await slides.evaluateAll((els) => els.filter((el) => (el as HTMLElement).inert).length)).toBe(
+    insights.length - 1,
+  );
+  const front = () => exposed.locator("[data-news-article]").getAttribute("data-news-article");
+  expect(await front()).toBe(insights[0].slug);
 
-  const track = page.locator(`${news} [data-news-track]`);
-  expect(await track.evaluate((el) => getComputedStyle(el).overflowX)).toBe("auto");
-  // Snapping would fight the drift, dragging every frame back to the nearest card edge.
-  expect(await track.evaluate((el) => getComputedStyle(el).scrollSnapType)).toBe("none");
+  // Nothing moves on its own.
+  await page.waitForTimeout(2500);
+  expect(await front()).toBe(insights[0].slug);
 
-  // It travels on its own, with no control to press, at DRIFT px/s. The window allows for a loaded
-  // first paint; the drift itself covers ten pixels in well under a second once it is running.
-  await expect(page.getByRole("button", { name: /articles/ })).toHaveCount(0);
-  const started = await track.evaluate((el) => el.scrollLeft);
-  await expect.poll(() => track.evaluate((el) => el.scrollLeft), { timeout: 10000 }).toBeGreaterThan(started + 10);
+  // Next brings the card behind to the front; Previous takes it back. The counter follows.
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const counter = page.locator(`${news} [aria-live="polite"]`);
+  await expect(counter).toHaveText(`${pad(1)} / ${pad(insights.length)}`);
+  await page.getByRole("button", { name: "Next article" }).click();
+  await expect.poll(front).toBe(insights[1].slug);
+  await expect(counter).toHaveText(`${pad(2)} / ${pad(insights.length)}`);
+  // The deck ignores presses while a card is still settling, so wait out its short lock.
+  await page.waitForTimeout(500);
+  await page.getByRole("button", { name: "Previous article" }).click();
+  await expect.poll(front).toBe(insights[0].slug);
 
-  // A hand on the strip holds it, so a card is never pulled out from under a drag.
-  await track.dispatchEvent("pointerdown");
-  const held = await track.evaluate((el) => el.scrollLeft);
-  await page.waitForTimeout(1200);
-  expect(Math.abs((await track.evaluate((el) => el.scrollLeft)) - held)).toBeLessThan(4);
+  // The arrow keys work on the deck too, and Previous from the first card wraps to the last.
+  await page.waitForTimeout(500);
+  await deck.focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect.poll(front).toBe(insights[insights.length - 1].slug);
+  await page.waitForTimeout(500);
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(front).toBe(insights[0].slug);
 
   await expect(page.locator(news).getByRole("link", { name: "All insights" })).toHaveAttribute("href", "/insights/");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

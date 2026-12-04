@@ -69,7 +69,7 @@ export function AccreditationList() {
               <Card tone="white" className="flex h-full flex-col gap-4">
                 {/* Heading first, then the mark, then the text — the existing page's own order.
                     The badges are decorative: the heading beside each one already names it. */}
-                <h3 className="text-h3 font-bold leading-tight text-foreground">{item.name}</h3>
+                <h3 className="text-h3 font-medium leading-tight text-foreground">{item.name}</h3>
                 <span className="flex h-28 w-fit items-center justify-center overflow-hidden rounded-surface bg-logo-surface px-6 py-3.5 ring-1 ring-border-subtle">
                   <Image
                     src={item.logo}

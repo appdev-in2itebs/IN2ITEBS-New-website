@@ -2,23 +2,31 @@ import { Layers, Compass, Code2 } from "lucide-react";
 import { Container, Section } from "@/components/ui/container";
 import { Accent, SectionHeading } from "@/components/ui/typography";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
-import Link from "next/link";
-import { platformPractices } from "@/content/nav";
+import { PillarFlipCard } from "@/components/sections/pillar-flip-card";
+import { serviceGroups } from "@/content/legacy-services";
 
-const pillars = [
+const pillars: { Icon: typeof Layers; name: string; group: string; pick?: string[]; body: string }[] = [
   {
     Icon: Layers,
     name: "Platforms",
-    body: "SAP, SuccessFactors, Salesforce, Workday, Oracle and Microsoft: enterprise platforms connected to your business processes and supported across their lifecycle.",
+    group: "enterprise-platforms",
+    // Eleven services is too many for the back of a card; the platforms named in the sentence,
+    // plus the practice that runs them, and a link to the rest.
+    pick: ["SAP", "SuccessFactors", "Salesforce", "Workday", "Managed Services"],
+    // Oracle and Microsoft removed 19 November 2026 — see content/home-hero.ts for the reasoning.
+    // The register publishes both as "Ahead of us"; this sentence said we ran them.
+    body: "SAP, SuccessFactors, Salesforce and Workday: enterprise platforms connected to your business processes and supported across their lifecycle.",
   },
   {
     Icon: Compass,
     name: "Advisory",
+    group: "advisory",
     body: "Strategy, business case, process re-engineering and a board-ready roadmap that de-risks the decision before you commit.",
   },
   {
     Icon: Code2,
     name: "Digital Engineering",
+    group: "digital-data-ai",
     body: "Custom development, integration and 24×7 managed services across every stack — build, integrate and run.",
   },
 ];
@@ -37,31 +45,25 @@ export function PillarsSection({ tone = "white" as "white" | "light" }) {
           </SectionHeading>
         </Reveal>
         <Stagger className="grid gap-5 md:grid-cols-3">
-          {pillars.map(({ Icon, name, body }) => (
-            <StaggerItem key={name} className="h-full">
-              <div className="glass-card flex h-full flex-col gap-5 rounded-feature p-8 md:p-10">
-                <span className="icon-tile h-12 w-12 rounded-surface">
-                  <Icon size={22} strokeWidth={1.25} />
-                </span>
-                <h3 className="text-h3 font-bold text-foreground">{name}</h3>
-                <p className="text-[0.95rem] leading-relaxed text-foreground-muted">{body}</p>
-                {name === "Platforms" && (
-                  <ul className="flex flex-wrap gap-x-4 gap-y-1">
-                    {platformPractices.map((practice) => (
-                      <li key={practice.slug}>
-                        <Link
-                          href={practice.href}
-                          className="inline-flex min-h-11 items-center text-sm font-semibold text-action underline"
-                        >
-                          {practice.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </StaggerItem>
-          ))}
+          {pillars.map(({ Icon, name, body, group: slug, pick }) => {
+            // Each pillar turns over to the services of its group (owner's pick, 1 December 2026).
+            const group = serviceGroups.find((g) => g.slug === slug)!;
+            const links = (pick ? group.items.filter((i) => pick.includes(i.label)) : group.items).map((i) => ({
+              label: i.label,
+              href: i.href,
+            }));
+            return (
+              <StaggerItem key={name} className="h-full">
+                <PillarFlipCard
+                  icon={<Icon size={22} strokeWidth={1.25} />}
+                  name={name}
+                  body={body}
+                  links={links}
+                  all={{ label: `All of ${group.name}`, href: group.href }}
+                />
+              </StaggerItem>
+            );
+          })}
         </Stagger>
       </Container>
     </Section>

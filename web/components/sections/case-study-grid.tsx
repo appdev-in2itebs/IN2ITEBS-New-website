@@ -4,9 +4,10 @@ import { useMemo, useState } from "react";
 import type { CaseStudy, SapPath } from "@/content/case-studies";
 import { CaseStudyCard } from "@/components/sections/case-study-card";
 import { cn } from "@/lib/utils";
+import { PhoneMore } from "@/components/ui/phone-more";
 
 const ALL = "All" as const;
-const SAP_PATHS: SapPath[] = ["RISE", "GROW", "ECC", "AMS"];
+const SAP_PATHS: SapPath[] = ["RISE", "GROW", "S/4HANA", "ECC", "AMS", "SuccessFactors"];
 
 /** Filterable case-study grid — filter by industry and SAP path.
  *  Client component: holds filter state and renders CaseStudyCard. */
@@ -61,11 +62,14 @@ export function CaseStudyGrid({ studies }: { studies: CaseStudy[] }) {
         )}
       </div>
       {filtered.length ? (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((study) => (
-            <CaseStudyCard key={study.slug} study={study} />
-          ))}
-        </div>
+        // Four on a phone, then "Show all"; a new filter starts collapsed again.
+        <PhoneMore key={`${industry}|${sapPath}`} count={filtered.length} noun="case studies">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((study) => (
+              <CaseStudyCard key={study.slug} study={study} />
+            ))}
+          </div>
+        </PhoneMore>
       ) : (
         <p className="text-[0.95rem] leading-relaxed text-foreground-muted">No case studies match these filters yet.</p>
       )}

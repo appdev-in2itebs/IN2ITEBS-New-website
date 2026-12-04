@@ -13,6 +13,7 @@ import { PageLoader } from "@/components/layout/page-loader";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { Announcement } from "@/components/layout/announcement";
 import { ChatWidget } from "@/components/chat/chat-widget";
+import { CookieConsent } from "@/components/layout/cookie-consent";
 
 /**
  * IBM Plex Sans, bundled in the repository (app/fonts, SIL Open Font License) rather than fetched
@@ -27,6 +28,23 @@ const plex = localFont({
   display: "swap",
 });
 
+/**
+ * Newsreader — the brand's display face, and until now the largest unimplemented part of the
+ * brand system. globals.css aliased --font-display to --font-plex, so every heading on the site
+ * rendered in the body face and the italic accent rule was unexecutable.
+ *
+ * Variable weight and a real italic, because the accent phrase in a title needs both.
+ * `display: "swap"` so a slow font never blocks the headline.
+ */
+const newsreader = localFont({
+  src: [
+    { path: "./fonts/newsreader-latin-wght-normal.woff2", style: "normal", weight: "200 800" },
+    { path: "./fonts/newsreader-latin-wght-italic.woff2", style: "italic", weight: "200 800" },
+  ],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -34,13 +52,21 @@ export const metadata: Metadata = {
     template: "%s · In2IT EBS",
   },
   description:
-    "10+ years of enterprise transformation, delivered globally. SAP Gold Partner with adjacent strength across Salesforce, Workday, Oracle, Microsoft, cloud and application services.",
+    "An SAP Gold Partner with 380+ SAP consultants across eleven practices, delivering enterprise platforms, advisory and digital engineering in more than thirty countries.",
+  // Declared site-wide so aggregators and retrieval pipelines find the articles without scraping
+  // the listing page and guessing at dates. See app/insights/feed.xml/route.ts.
+  alternates: {
+    types: { "application/rss+xml": [{ url: "/insights/feed.xml", title: "In2IT EBS — Insights" }] },
+  },
+  // Preview builds (the demo host) also carry a noindex tag in the page, not only the server's
+  // X-Robots-Tag header: a reviewer reading the source should see it too (review, 1 Dec 2026).
+  ...(process.env.SITE_ENV === "preview" ? { robots: { index: false, follow: false } } : {}),
 };
 
 /** One theme since 2026-09-15 (dark mode and its cookie script were removed at the owner's request). */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={plex.variable}>
+    <html lang="en" className={`${plex.variable} ${newsreader.variable}`}>
       <body className="grain">
         <SiteChrome>
           <PageLoader />
@@ -64,6 +90,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ScrollDown />
             <Announcement />
             <ChatWidget />
+            {/* Analytics (Google Tag Manager) loads only after consent here. */}
+            <CookieConsent />
           </SiteChrome>
         </RegionProvider>
       </body>

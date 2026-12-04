@@ -8,12 +8,11 @@ import { Words } from "@/components/motion/words";
 import type { Stat } from "@/content/types";
 
 const statIcons: Record<string, LucideIcon> = {
-  "Years of experience": Award,
+  "Industry groups we publish pages for": Factory,
   Professionals: Users,
   "Global customers": Globe,
   "Countries delivered": MapPin,
   "Industry verticals": Factory,
-  "Industry groups we publish pages for": Factory,
   "Packaged accelerators": Zap,
   "Strategic partners": Handshake,
   "Proprietary accelerators": Cpu,
@@ -41,7 +40,7 @@ export function EcosystemMetrics({ stats }: { stats: Stat[] }) {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
             Proven Track Record &amp; Global Scale
           </p>
-          <h2 className="mt-3 text-[clamp(2.2rem,4vw,4rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-foreground">
+          <h2 className="mt-3 text-band font-medium text-foreground">
             <Words variant="blur">Enterprise capability, measured in real performance.</Words>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-foreground-muted">

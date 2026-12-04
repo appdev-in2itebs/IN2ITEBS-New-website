@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { HeroFigure } from "@/components/sections/hero-figure";
+import { heroPicture } from "@/components/sections/hero-override";
+import { sapLogoClass, sapLogoSize } from "@/content/sap-logos";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
@@ -104,10 +106,7 @@ export function HomeServices() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">What we deliver</p>
           </StaggerItem>
           <StaggerItem>
-            <h2
-              id="home-services-title"
-              className="mx-auto mt-5 max-w-[16ch] text-[clamp(2.65rem,5vw,5rem)] font-semibold leading-[0.97] tracking-[-0.05em]"
-            >
+            <h2 id="home-services-title" className="mx-auto mt-5 max-w-[16ch] text-band font-medium">
               <Words>Services we offer.</Words>
             </h2>
           </StaggerItem>
@@ -148,20 +147,37 @@ export function HomeServices() {
                   tabIndex={copy > 0 ? -1 : undefined}
                   className="service-card glass-card group flex h-full w-full flex-col overflow-hidden rounded-feature focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                 >
-                  <span className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-brand">
-                    <Image
-                      src={service.image}
-                      alt={copy === 0 ? service.imageAlt : ""}
-                      fill
-                      sizes="(min-width: 640px) 17.5rem, 82vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045] motion-reduce:transition-none"
-                    />
+                  <span className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-surface p-3">
+                    {heroPicture(
+                      service.heroImage,
+                      <HeroFigure figureKey={`services/${service.slug}`} className="absolute inset-0" />,
+                      service.name,
+                    )}
+                    {service.brand ? (
+                      <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-2 rounded-md border border-border-subtle bg-logo-surface px-2.5 py-1.5 shadow-sm">
+                        {service.brand.lockup && service.brand.logo ? (
+                          // SAP's own font treatment, as supplied (content/sap-logos.ts).
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={service.brand.logo}
+                            alt={service.brand.product}
+                            {...sapLogoSize(service.brand.logo, 32)}
+                            className={sapLogoClass(service.brand.logo, "card")}
+                          />
+                        ) : (
+                          // No SAP logo exists for this product: its name, in our own type.
+                          <span className="text-[0.78rem] font-semibold leading-none tracking-[-0.01em] text-logo-foreground">
+                            {service.brand.product}
+                          </span>
+                        )}
+                      </span>
+                    ) : null}
                   </span>
 
                   <span className="flex flex-1 flex-col p-5">
                     {/* A fixed line budget for the name: the longest one (ADMS) must not push its own
                         blurb below every neighbour's. */}
-                    <h3 className="line-clamp-2 min-h-[2.75rem] text-lg font-semibold leading-tight tracking-[-0.02em] text-foreground transition-colors duration-200 group-hover:text-action">
+                    <h3 className="line-clamp-2 min-h-[2.75rem] text-lg font-medium leading-tight tracking-[-0.01em] text-foreground transition-colors duration-200 group-hover:text-action">
                       {service.name}
                     </h3>
                     <p className="mt-3 line-clamp-4 flex-1 text-sm leading-relaxed text-foreground-muted">

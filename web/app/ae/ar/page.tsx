@@ -1,0 +1,9 @@
+import { RegionPage, arabicMetadata } from "@/components/sections/region-page";
+
+/** The UAE page in Arabic: a draft until a native speaker has checked it (content/regions.ts). */
+export const metadata = arabicMetadata();
+export const revalidate = 300;
+
+export default function Page() {
+  return <RegionPage code="ae" lang="ar" />;
+}

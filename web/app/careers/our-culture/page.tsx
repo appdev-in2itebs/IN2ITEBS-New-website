@@ -1,7 +1,9 @@
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { HeroObject } from "@/components/sections/hero-media";
-import { V2Hero, V2StickyNav, V2Overview, V2Section, V2Bento, V2Rail, V2Closing } from "@/components/sections/v2";
+import { heroPicture } from "@/components/sections/hero-override";
+import { HeroFigure } from "@/components/sections/hero-figure";
+import { V2Hero, V2StickyNav, V2Overview, V2Section, V2Closing } from "@/components/sections/v2";
+import { CultureReasons, CultureRail } from "@/components/sections/culture-sections";
 
 export const metadata = pageMetadata("/careers/our-culture/", {
   title: "Our Culture",
@@ -31,10 +33,14 @@ export default function OurCulturePage() {
       <BreadcrumbJsonLd path="/careers/our-culture/" name="Our Culture" />
       <V2Hero
         route="/careers/our-culture/"
-        path={[{ label: "Career", href: "/careers/" }, { label: "Our Culture" }]}
+        path={[{ label: "Careers", href: "/careers/" }, { label: "Our culture" }]}
         title="Our Culture"
         lead="At In2IT EBS, our performance-oriented culture and responsible approach are the foundations of our success. We strive to maintain a fun and positive work environment, encouraging our employees to enjoy themselves at work and think outside the box."
-        media={<HeroObject name="careers/our-culture" />}
+        media={heroPicture(
+          "/hero/careers-our-culture-illus.webp",
+          <HeroFigure figureKey="careers/our-culture" />,
+          "Illustration of a friendly team in a bright open office collaborating at a standing desk and a board of sticky notes",
+        )}
       />
       <V2StickyNav
         anchors={[
@@ -64,14 +70,14 @@ export default function OurCulturePage() {
         ]}
       />
       <V2Section id="success" eyebrow="Why we succeed" heading="Reasons of Success for In2IT EBS" tone="canvas">
-        <V2Bento items={reasons} />
+        <CultureReasons items={reasons} />
       </V2Section>
-      <V2Rail
+      <CultureRail
         eyebrow="Career"
         heading="Join our team."
         items={[
-          { label: "Events & Celebrations", href: "/careers/events-celebrations/" },
-          { label: "Current Openings", href: "/careers/current-openings/" },
+          { label: "Events and celebrations", href: "/careers/events-celebrations/" },
+          { label: "Current openings", href: "/careers/current-openings/" },
           { label: "Careers at In2IT EBS", href: "/careers/" },
         ]}
       />

@@ -1,6 +1,8 @@
 import { pageMetadata } from "@/lib/metadata";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import Link from "next/link";
+import { PackageScope } from "@/components/sections/package-scope";
 import { notFound } from "next/navigation";
 import { Container, Section } from "@/components/ui/container";
 import { Eyebrow, Headline } from "@/components/ui/typography";
@@ -60,6 +62,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
       <section className="bg-surface-subtle pt-36 pb-16 md:pt-44 md:pb-20">
         <Container>
           <Reveal className="mx-auto flex max-w-3xl flex-col gap-6">
+            <Breadcrumb items={[{ label: "Insights", href: "/insights/" }, { label: article.title }]} />
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Eyebrow>{article.category}</Eyebrow>
               {article.date ? (
@@ -89,7 +92,11 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
             )}
             <div className="flex flex-col gap-5 text-lg leading-relaxed text-foreground-muted">
               {body.blocks.map((block, index) =>
-                block.type === "image" ? (
+                block.type === "scope" ? (
+                  // Expanded from content/qpps.ts, so the article and the practice page cannot
+                  // disagree about what a fixed-price package contains.
+                  <PackageScope key={index} packageName={block.package} />
+                ) : block.type === "image" ? (
                   // The live article prints these inline, at this point in the copy.
                   <figure key={index} className="my-2 overflow-hidden rounded-feature">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -110,7 +117,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
                     </Link>
                   </p>
                 ) : block.type === "heading" ? (
-                  <h2 key={index} className="heading-plain mt-4 text-h3 font-semibold text-foreground first:mt-0">
+                  <h2 key={index} className="heading-plain mt-4 text-h3 font-medium text-foreground first:mt-0">
                     {block.text}
                   </h2>
                 ) : block.type === "listItem" ? (
@@ -135,7 +142,10 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
               </p>
             )}
             <div className="mt-10">
-              <Link href="/insights/" className="inline-flex items-center gap-2 text-sm font-semibold text-action">
+              <Link
+                href="/insights/"
+                className="inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-action"
+              >
                 ← All insights
               </Link>
             </div>

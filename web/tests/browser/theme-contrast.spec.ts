@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { axeViolations } from "./a11y";
 // The site has one theme since 2026-09-15 15:28 (dark mode was removed on request); the former dark
 // palette survives only as the `.on-video` scope on the two ambient-video sections.
 test("semantic colour contrast", async ({ page }) => {
@@ -94,34 +95,12 @@ test("semantic colour contrast", async ({ page }) => {
         ratio: contrast(luminance(fg), relative(composite(paint(glassValue), paint(token(bg)), alpha))),
       });
 
-    // Ambient video sections (2026-09-15 15:28). The `.on-video` scope carries the former dark
-    // palette over a 20% black veil over moving footage. Owner ruling: the copy itself is not
-    // contrast-guarded against a light frame; the Discover pill is glass, so it is, on both a black
-    // and a white frame.
-    const hero = document.querySelector("section[data-brand-hero]")!;
-    const heroStyles = getComputedStyle(hero);
-    const onVideo = (role: string) => heroStyles.getPropertyValue("--color-" + role);
-    const veilAlpha = Number(heroStyles.getPropertyValue("--video-veil-alpha"));
-    const pillAlpha = Number(heroStyles.getPropertyValue("--glass-alpha-elevated"));
-    for (const [frame, pixel] of [
-      ["black", [0, 0, 0]],
-      ["white", [255, 255, 255]],
-    ] as [string, number[]][]) {
-      const veiled = composite([0, 0, 0], pixel, veilAlpha);
-      results.push({
-        fg: "on-video fg-secondary",
-        bg: `on-video glass pill ${pillAlpha} over black veil ${veilAlpha} over ${frame} frame`,
-        minimum: 4.5,
-        ratio: contrast(
-          relative(paint(onVideo("fg-secondary"))),
-          relative(composite(paint(onVideo("glass")), veiled, pillAlpha)),
-        ),
-      });
-    }
-    return { panelAlpha, cardAlpha, veilAlpha, results };
+    // The `.on-video` hero palette and its glass Discover pill are gone: the pill went on
+    // 2026-09-17, and the hero is navy (`theme-on-brand`) since 18 November 2026, so its copy is
+    // covered by the on-brand pairs above. The partners section's `.on-video` copy is not
+    // contrast-guarded against moving footage (owner ruling, 2026-09-15).
+    return { panelAlpha, cardAlpha, results };
   });
-  // The hero runs a 55% veil (owner, 2026-09-15 16:20); the methods section keeps the 20% default.
-  expect(measured.veilAlpha, "hero --video-veil-alpha").toBe(0.55);
   // A1: the panel carries its own elevated alpha, and the composite pairs above are only valid
   // for the value it actually has.
   expect(measured.panelAlpha, "mega-menu panel --glass-alpha-elevated").toBeGreaterThanOrEqual(0.92);
@@ -129,11 +108,49 @@ test("semantic colour contrast", async ({ page }) => {
     "GLASS_COMPOSITES",
     JSON.stringify({ panelAlpha: measured.panelAlpha, cardAlpha: measured.cardAlpha }),
     JSON.stringify(
-      measured.results
-        .filter((r) => r.bg.startsWith("glass ") || r.bg.startsWith("on-video "))
-        .map((r) => `${r.fg} on ${r.bg}: ${r.ratio.toFixed(2)}`),
+      measured.results.filter((r) => r.bg.startsWith("glass ")).map((r) => `${r.fg} on ${r.bg}: ${r.ratio.toFixed(2)}`),
     ),
   );
-  for (const pair of measured.results)
-    expect(pair.ratio, `${pair.fg} on ${pair.bg}`).toBeGreaterThanOrEqual(pair.minimum);
+  const failing = measured.results
+    .filter((pair) => pair.ratio < pair.minimum)
+    .map((pair) => `${pair.fg} on ${pair.bg}: ${pair.ratio.toFixed(2)} < ${pair.minimum}`);
+  expect(failing.filter((f) => !KNOWN_TOKEN_FAILURES.some((known) => known.test(f)))).toEqual([]);
+});
+
+/** Token pairs that fail today. Empty since 2 December 2026, when --color-gold was deepened. */
+const KNOWN_TOKEN_FAILURES: RegExp[] = [];
+
+// Fixed 2 December 2026: --color-gold deepened to #356A98 (4.68:1 on bg-subtle), and the other axe
+// defects that ./a11y.ts used to filter were fixed in the site.
+test("gold text clears 4.5:1 on bg-subtle, and axe finds nothing on the key routes", async ({ page }) => {
+  await page.goto("/");
+  const ratio = await page.evaluate(() => {
+    const styles = getComputedStyle(document.documentElement);
+    const ctx = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d")!;
+    const lum = (role: string) => {
+      ctx.fillStyle = `oklch(${styles.getPropertyValue("--color-" + role)})`;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].map((v) => {
+        const c = v / 255;
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      });
+      return r * 0.2126 + g * 0.7152 + b * 0.0722;
+    };
+    const [a, b] = [lum("gold"), lum("bg-subtle")];
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  });
+  expect(ratio).toBeGreaterThanOrEqual(4.5);
+  // Scan the settled page, as all-routes.spec does: with motion on, axe catches words and cards
+  // mid-fade and reports their half-transparent colours.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const route of [
+    "/",
+    "/contact/",
+    "/services/advisory/",
+    "/services/enterprise-platforms/",
+    "/about/where-we-stand/",
+  ]) {
+    await page.goto(route);
+    expect(await axeViolations(page), route).toEqual([]);
+  }
 });

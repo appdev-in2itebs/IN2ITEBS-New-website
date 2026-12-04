@@ -28,7 +28,8 @@ export type SiteEntry = {
   aliases?: string[];
 };
 
-export type Opening = { id: string; title: string; location: string; employment_type: string };
+/** `href` is set when the role's page is elsewhere (a Keka job page), otherwise its page here is used. */
+export type Opening = { id: string; title: string; location: string; employment_type: string; href?: string };
 
 export type BotLink = { label: string; url: string };
 

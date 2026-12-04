@@ -25,7 +25,7 @@ export default async function ThankYouPage() {
       <Container>
         <Reveal className="flex max-w-3xl flex-col gap-7">
           <Eyebrow onDark>{accepted ? "Request accepted" : "Enquiry confirmation"}</Eyebrow>
-          <h1 className="text-display font-bold leading-[1.03]">
+          <h1 className="text-display font-medium">
             {accepted ? (
               <>
                 Thank you. Your request has been <Accent>accepted</Accent>.
