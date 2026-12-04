@@ -5,10 +5,10 @@
  * the SAP ECC Landscape Audit & Optimisation Competency deck (January 2026), with project status and
  * duration confirmed by the MD Office. The wording follows that document.
  *
- * The savings figure: the document gives "₹2.5 Cr+ two-year potential" but marks it as pending
- * Delivery sign-off for publication, and supplies a line to use until then. This file uses that
- * line. When Delivery approves the figure, change `result` and `proofLine` below to the document's
- * alternative ("₹2.5 Cr+ savings identified"); the report pages already show it.
+ * MD decisions of 4 December 2026: the savings figure is published as USD 260K+ (the document's
+ * ₹2.5 Cr+ two-year potential, in dollars); the engagement took 6 weeks, not 6 months; and no price
+ * or price band is shown anywhere for ECC Prism ("We show none"). "Fixed price" stays: it says how
+ * it is priced, not how much.
  */
 
 export type ProofFact = { label: string; value: string };
@@ -17,16 +17,16 @@ export const eccPrismProof = {
   eyebrow: "Proven on a live estate",
   heading: "A completed engagement for a large mining PSU",
   /** The document's suggested website line. */
-  proofLine: "Large mining PSU · 2,000+ users · 7 modules · savings exceeding audit cost · 6 months",
+  proofLine: "Large mining PSU · 2,000+ users · 7 modules · USD 260K+ savings identified · 6 weeks",
   summary:
-    "A completed ECC Prism engagement for a large mining PSU, delivered in 6 months, found savings larger than the audit fee and a 2–3 year plan to keep ECC running without an immediate S/4HANA move.",
+    "A completed ECC Prism engagement for a large mining PSU, delivered in 6 weeks, identified USD 260K+ in two-year savings and a 2–3 year plan to keep ECC running without an immediate S/4HANA move.",
   facts: [
     { label: "Sector", value: "Public sector (PSU), mining" },
     { label: "System", value: "SAP ECC 6.0, on-premise" },
     { label: "Users", value: "2,000+" },
     { label: "Modules", value: "7 — FI/CO, MM, SD, PS, PM, PP, HCM" },
-    { label: "Duration", value: "6 months (completed)" },
-    { label: "Result", value: "Savings identified exceed the cost of the audit" },
+    { label: "Duration", value: "6 weeks (completed)" },
+    { label: "Result", value: "USD 260K+ two-year savings identified" },
   ] satisfies ProofFact[],
   challenge: "Budget limits blocked an S/4HANA move; gaps in performance, cost, audit readiness and reporting.",
   scope:
@@ -65,7 +65,7 @@ export const eccPrismBrief = {
     "Cost–benefit stated in money terms",
     "No analytics vendor lock-in",
   ],
-  proven: "A large mining PSU — 2,000+ users, 7 modules, 6 months — found savings larger than the audit cost.",
+  proven: "A large mining PSU — 2,000+ users, 7 modules, 6 weeks — identified USD 260K+ in two-year savings.",
 };
 
 /** The sample report: two pages from the competency deck, showing no client name. */
@@ -99,7 +99,7 @@ export const eccPrismSampleReport = {
       finding: "65% supported by standard ECC, 25% with minor enhancements, 10% limited by architecture",
     },
     { area: "Reporting", finding: "Moving analytics to Power BI cuts ECC reporting load from 80% to 30%" },
-    { area: "Roadmap", finding: "₹2.5 Cr+ two-year savings potential; 85% risk reduction" },
+    { area: "Roadmap", finding: "USD 260K+ (₹2.5 Cr+) two-year savings potential; 85% risk reduction" },
     { area: "Health scorecard", finding: "Overall “Needs attention” — 3 of 5 areas critical" },
   ],
 };
