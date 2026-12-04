@@ -13,7 +13,7 @@ import { PageLoader } from "@/components/layout/page-loader";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { Announcement } from "@/components/layout/announcement";
 import { ChatWidget } from "@/components/chat/chat-widget";
-import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/layout/google-tag-manager";
+import { CookieConsent } from "@/components/layout/cookie-consent";
 
 /**
  * IBM Plex Sans, bundled in the repository (app/fonts, SIL Open Font License) rather than fetched
@@ -67,9 +67,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${plex.variable} ${newsreader.variable}`}>
-      <GoogleTagManager />
       <body className="grain">
-        <GoogleTagManagerNoScript />
         <SiteChrome>
           <PageLoader />
         </SiteChrome>
@@ -92,6 +90,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ScrollDown />
             <Announcement />
             <ChatWidget />
+            {/* Analytics (Google Tag Manager) loads only after consent here. */}
+            <CookieConsent />
           </SiteChrome>
         </RegionProvider>
       </body>

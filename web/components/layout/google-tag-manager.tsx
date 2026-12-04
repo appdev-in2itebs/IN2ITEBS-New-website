@@ -1,38 +1,28 @@
-import Script from "next/script";
-
 /**
  * Google Tag Manager — container GTM-PWV2BPZH.
  *
- * Loaded with strategy="afterInteractive" so it never blocks first paint. The <noscript> iframe
- * belongs immediately after <body> opens and is rendered by GoogleTagManagerNoScript below.
+ * Since 4 Dec 2026 it loads only after the visitor accepts analytics cookies in the cookie banner
+ * (components/layout/cookie-consent.tsx), as the Privacy Notice says. There is no <noscript>
+ * fallback any more: a visitor without JavaScript cannot give consent, so they are not tracked.
  *
  * The container id is read from NEXT_PUBLIC_GTM_ID where it is set, so a preview deployment can
  * point at a different container (or at none) without a code change. It falls back to the live
  * container. Set NEXT_PUBLIC_GTM_ID to an empty string to disable tagging entirely — which is what
  * a local development machine should do.
  */
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-PWV2BPZH";
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-PWV2BPZH";
 
-export function GoogleTagManager() {
-  if (!GTM_ID) return null;
-  return (
-    <Script id="gtm-base" strategy="afterInteractive">
-      {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
-    </Script>
-  );
-}
+let loaded = false;
 
-export function GoogleTagManagerNoScript() {
-  if (!GTM_ID) return null;
-  return (
-    <noscript>
-      <iframe
-        src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-        height="0"
-        width="0"
-        style={{ display: "none", visibility: "hidden" }}
-        title="Google Tag Manager"
-      />
-    </noscript>
-  );
+/** Adds the GTM script once. Call only after the visitor has accepted analytics cookies. */
+export function loadGoogleTagManager() {
+  if (loaded || !GTM_ID || typeof window === "undefined") return;
+  loaded = true;
+  const w = window as unknown as { dataLayer: unknown[] };
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(GTM_ID)}`;
+  document.head.appendChild(script);
 }

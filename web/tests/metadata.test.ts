@@ -86,7 +86,7 @@ test("breadcrumbs skip intermediate levels that are not pages", () => {
   const legal = breadcrumbItems("/legal/privacy-policy/", undefined, isKnownPage);
   assert.deepEqual(
     legal.map((i) => i.name),
-    ["Home", "Privacy Policy"],
+    ["Home", "Privacy Notice"],
   );
   assert.equal(legal[1].item, "https://www.in2itebs.com/legal/privacy-policy/");
   // Flat service URLs: the pillar groups the page in the menu but is not a path segment, so a

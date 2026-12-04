@@ -215,7 +215,7 @@ export const footerNav = {
     { label: "Digital, Data & AI", href: "/services/digital-data-ai/" },
   ],
   legal: [
-    { label: "Privacy Policy", href: "/legal/privacy-policy/" },
+    { label: "Privacy Notice", href: "/legal/privacy-policy/" },
     { label: "Disclaimer", href: "/legal/disclaimer/" },
   ],
 };

@@ -8,6 +8,7 @@ import { footerCertifications, site, social } from "@/content/site";
 import { Logo } from "@/components/ui/logo";
 import { SAP_LOGOS, SAP_TRADEMARK_NOTICE, sapLogoSize } from "@/content/sap-logos";
 import { SAP_PROFILE_URL } from "@/content/qpps";
+import { CookieSettingsButton } from "@/components/layout/cookie-consent";
 
 const socials = [
   {
@@ -53,7 +54,7 @@ const cine = (ms: number) => ({ "--cine-d": `${ms}ms` }) as CSSProperties;
 
 /**
  * Footer wording where it differs from the page's own name. Empty since 2 December 2026, when Legal
- * merged the short privacy notice into the one Privacy Policy.
+ * merged the short privacy notice into one privacy page (the Privacy Notice since 4 Dec 2026).
  */
 const footerLabel: Record<string, string> = {};
 
@@ -167,7 +168,8 @@ export function Footer() {
 
         <div className="flex flex-col justify-between gap-5 pt-7 text-xs text-on-brand/[0.52] md:flex-row md:items-center">
           <p>
-            © {site.copyrightYear} {site.legalName}. CIN: {site.cin}. All rights reserved.
+            © {site.copyrightYear} {site.legalName}. CIN: {site.cin}. All rights reserved.{" "}
+            <CookieSettingsButton className="underline-offset-4 hover:text-on-brand hover:underline" />
           </p>
           <p className="max-w-[60ch] md:text-right">{SAP_TRADEMARK_NOTICE}</p>
         </div>

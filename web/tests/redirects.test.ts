@@ -222,11 +222,33 @@ test("displayed contact and lead delivery are separate settings", async () => {
   assert.equal(unique.size, 4, "one mailbox, one job");
 });
 
-test("the legal pages send enquiries to legal@, not to info@", async () => {
+test("the disclaimer sends enquiries to legal@, not to info@", async () => {
   const { readFile } = await import("node:fs/promises");
-  for (const page of ["privacy-policy", "disclaimer"]) {
-    const source = await readFile(new URL(`../app/legal/${page}/page.tsx`, import.meta.url), "utf8");
-    assert.match(source, /mailto:legal@in2itebs\.com/, `${page} should contact legal@`);
-    assert.doesNotMatch(source, /mailto:info@in2itebs\.com/, `${page} should not contact info@`);
-  }
+  const source = await readFile(new URL(`../app/legal/disclaimer/page.tsx`, import.meta.url), "utf8");
+  assert.match(source, /mailto:legal@in2itebs\.com/, "the disclaimer should contact legal@");
+  assert.doesNotMatch(source, /mailto:info@in2itebs\.com/, "the disclaimer should not contact info@");
+});
+
+/**
+ * The Privacy Notice (Legal, 4 Dec 2026) names a Grievance Officer at info@ and asks for "Privacy
+ * request" in the subject, so DPDP requests can be picked out of the shared inbox. Pinned so the
+ * address and the subject line stay as the approved notice says.
+ */
+test("the privacy notice sends requests to the Grievance Officer as the notice says", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL(`../app/legal/privacy-policy/page.tsx`, import.meta.url), "utf8");
+  assert.match(source, /PRIVACY_EMAIL = "info@in2itebs\.com"/);
+  assert.match(source, /encodeURIComponent\("Privacy request"\)/);
+  assert.match(source, /Grievance Officer/);
+  assert.match(source, /Raveena Choube/);
+});
+
+/** Analytics only after consent, as the Privacy Notice promises. */
+test("Google Tag Manager loads only from the cookie banner, after consent", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const layout = await readFile(new URL(`../app/layout.tsx`, import.meta.url), "utf8");
+  assert.doesNotMatch(layout, /GoogleTagManager/, "the layout must not load GTM unconditionally");
+  assert.match(layout, /<CookieConsent \/>/);
+  const banner = await readFile(new URL(`../components/layout/cookie-consent.tsx`, import.meta.url), "utf8");
+  assert.match(banner, /if \(consent === "analytics"\) loadGoogleTagManager\(\)/);
 });

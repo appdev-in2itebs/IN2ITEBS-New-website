@@ -943,7 +943,7 @@ export function ChatWidget() {
             {ai ? "AI assistant: answers may contain mistakes. " : ""}Conversations are stored to improve our answers.
             See our{" "}
             <Link href="/legal/privacy-policy/" className="underline">
-              Privacy Policy
+              Privacy Notice
             </Link>
             .
           </p>

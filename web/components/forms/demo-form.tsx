@@ -177,7 +177,7 @@ export function DemoForm() {
       <p className="text-sm text-foreground-muted">
         We use these details to respond to your enquiry. Read our{" "}
         <Link href="/legal/privacy-policy/" className="text-action underline">
-          Privacy Policy
+          Privacy Notice
         </Link>
         . Submitting a request does not book an appointment or subscribe you to marketing.
       </p>
