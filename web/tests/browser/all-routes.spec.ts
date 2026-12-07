@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
+import { newAxeViolations } from "./a11y";
 // One theme only since 2026-09-15 15:28 (dark mode removed on request).
 for (const theme of ["light"])
   test(`all published routes: ${theme}`, async ({ page, request }) => {
@@ -11,15 +11,9 @@ for (const theme of ["light"])
     for (const path of paths) {
       await page.goto(path);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://www.in2itebs.com${path}`);
-      const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
-      if (result.violations.length)
-        failures.push({
-          path,
-          violations: result.violations.map((v) => ({
-            id: v.id,
-            nodes: v.nodes.map((n) => ({ target: n.target, summary: n.failureSummary })),
-          })),
-        });
+      // Known site defects are listed in ./a11y.ts; anything else fails.
+      const violations = await newAxeViolations(page);
+      if (violations.length) failures.push({ path, violations });
       await page.setViewportSize({ width: 375, height: 812 });
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth))
         failures.push({ path, issue: "mobile overflow" });

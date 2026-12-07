@@ -1,10 +1,12 @@
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { HeroObject } from "@/components/sections/hero-media";
+import { heroPicture } from "@/components/sections/hero-override";
+import { HeroFigure } from "@/components/sections/hero-figure";
 import { V2Hero, V2StickyNav, V2Overview, V2Section, V2Rail, V2Closing } from "@/components/sections/v2";
-import { getOpenOpenings } from "@/lib/cms/store";
+import { getListedOpenings, kekaListing, type OpeningRow } from "@/lib/cms/store";
 import { OpeningsBrowser, type JobCard } from "@/components/sections/openings-browser";
 import { daysSince } from "@/lib/careers";
+import { kekaPortalUrl } from "@/lib/keka";
 
 /** Openings come from /admin (HR edits them there), so the list is read on every visit. */
 export const dynamic = "force-dynamic";
@@ -81,10 +83,15 @@ const fallbackOpenings: Job[] = [
 ];
 
 export default async function CurrentOpeningsPage() {
-  const live = await getOpenOpenings().catch(() => []);
+  // The roles the whole site lists (lib/cms/store.ts getListedOpenings): Keka Hire when it is
+  // connected (API sync or careers feed), the /admin openings otherwise.
+  const [roles, fromKeka] = await Promise.all([
+    getListedOpenings().catch(() => [] as OpeningRow[]),
+    kekaListing().catch(() => false),
+  ]);
   const now = Date.now();
-  const jobs: JobCard[] = live.length
-    ? live.map((o) => ({
+  const jobs: JobCard[] = roles.length
+    ? roles.map((o) => ({
         id: o.id,
         title: o.title,
         department: o.department,
@@ -93,34 +100,44 @@ export default async function CurrentOpeningsPage() {
         type: o.employment_type,
         days: daysSince(o.posted_at, now),
         skills: o.skills,
+        // Feed roles have no page here and open on Keka; synced and /admin roles open their page here.
+        href: o.href,
       }))
-    : fallbackOpenings.map((j) => ({
-        id: j.href + j.title,
-        title: j.title,
-        department: null,
-        location: j.location,
-        experience: "",
-        type: j.type,
-        days: 0,
-        skills: "",
-        href: j.href,
-      }));
+    : fromKeka
+      ? []
+      : fallbackOpenings.map((j) => ({
+          id: j.href + j.title,
+          title: j.title,
+          department: null,
+          location: j.location,
+          experience: "",
+          type: j.type,
+          days: 0,
+          skills: "",
+          href: j.href,
+        }));
+  const keka = { ok: fromKeka };
+  const viaFeed = roles.some((o) => Boolean(o.href));
   return (
     <>
       <BreadcrumbJsonLd path="/careers/current-openings/" name="Current Openings" />
       <V2Hero
         route="/careers/current-openings/"
-        path={[{ label: "Career", href: "/careers/" }, { label: "Current Openings" }]}
+        path={[{ label: "Careers", href: "/careers/" }, { label: "Current openings" }]}
         title="Build a career with endless opportunities"
         lead="Are you prepared to excel in a welcoming, diverse, and open environment where you can continuously learn, develop, and make a lasting impact?"
-        media={<HeroObject name="careers/current-openings" />}
+        media={heroPicture(
+          "/hero/careers-current-openings-illus.webp",
+          <HeroFigure figureKey="careers/current-openings" />,
+          "Illustration of a job seeker with a backpack walking through an open doorway as a colleague welcomes them in",
+        )}
         cta={false}
         exploreId="openings"
       />
       <V2StickyNav
         anchors={[
           { id: "overview", label: "Join Our Team" },
-          { id: "openings", label: "Current Openings" },
+          { id: "openings", label: "Current openings" },
           { id: "related", label: "Career" },
           { id: "talk", label: "Talk to us" },
         ]}
@@ -134,14 +151,40 @@ export default async function CurrentOpeningsPage() {
         ]}
       />
       <V2Section id="openings" eyebrow="Current Openings" heading="Open roles.">
-        <OpeningsBrowser jobs={jobs} />
+        {keka.ok && jobs.length === 0 ? (
+          <div className="max-w-2xl rounded-feature border border-border-subtle bg-surface p-8">
+            <p className="text-lg font-semibold text-foreground">No open roles right now.</p>
+            <p className="mt-3 leading-relaxed text-foreground-muted">
+              This list is read live from our careers portal, so new roles appear here as soon as HR publishes them.
+            </p>
+            {kekaPortalUrl() ? (
+              <a
+                href={kekaPortalUrl()!}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-6 items-center gap-2 font-semibold text-action hover:underline"
+              >
+                Visit our careers portal
+              </a>
+            ) : null}
+          </div>
+        ) : (
+          <OpeningsBrowser jobs={jobs} />
+        )}
+        {keka.ok && jobs.length > 0 ? (
+          <p className="mt-6 text-sm text-foreground-muted">
+            {viaFeed
+              ? "Selecting a role opens its post on our careers portal, where you apply."
+              : "Select a role to read the full post and apply here."}
+          </p>
+        ) : null}
       </V2Section>
       <V2Rail
         eyebrow="Career"
         heading="Life at In2IT EBS."
         items={[
-          { label: "Our Culture", href: "/careers/our-culture/" },
-          { label: "Events & Celebrations", href: "/careers/events-celebrations/" },
+          { label: "Our culture", href: "/careers/our-culture/" },
+          { label: "Events and celebrations", href: "/careers/events-celebrations/" },
           { label: "Careers at In2IT EBS", href: "/careers/" },
         ]}
       />

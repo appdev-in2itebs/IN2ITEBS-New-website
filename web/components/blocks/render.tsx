@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, ChevronDown, Quote } from "lucide-react";
-import heroImages from "@/content/hero-images.json";
+import heroImages from "@/content/hero-images";
 import { clients } from "@/content/clients";
 import { site } from "@/content/site";
 import type { Testimonial } from "@/content/types";
@@ -557,7 +557,7 @@ function NavyCta({ p }: { p: P }) {
         <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             {s(p.eyebrow) ? <span className="label-caps text-gold-on-brand">{s(p.eyebrow)}</span> : null}
-            <h2 className="heading-plain mt-6 text-[clamp(2.6rem,5vw,4.8rem)] font-bold leading-[0.98] tracking-[-0.045em]">
+            <h2 className="heading-plain mt-6 text-band font-medium">
               <Words variant="rise">{s(p.heading) || "Talk to us."}</Words>
             </h2>
           </div>
@@ -569,7 +569,7 @@ function NavyCta({ p }: { p: P }) {
               </Button>
               <a
                 href={`mailto:${site.primaryEmail}`}
-                className="text-sm font-semibold text-on-brand underline decoration-gold-on-brand/50 underline-offset-4"
+                className="inline-block min-h-6 text-sm font-semibold text-on-brand underline decoration-gold-on-brand/50 underline-offset-4"
               >
                 {site.primaryEmail}
               </a>

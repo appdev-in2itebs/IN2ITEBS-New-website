@@ -10,7 +10,7 @@ import { useAutoplay } from "@/components/motion/use-autoplay";
 import { ClientLogo } from "@/components/sections/client-logo";
 import { clients } from "@/content/clients";
 import { testimonials as shippedTestimonials } from "@/content/testimonials";
-import { clientEvidenceApproved } from "@/content/compliance";
+import { clientTestimonialsApproved } from "@/content/compliance";
 import type { Testimonial } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -112,7 +112,7 @@ export function Testimonials({ testimonials = shippedTestimonials }: { testimoni
     element.scrollTo({ left: index * step, behavior: "smooth" });
   };
 
-  if (!clientEvidenceApproved || !testimonials.length) return null;
+  if (!clientTestimonialsApproved || !testimonials.length) return null;
 
   return (
     <section
@@ -137,7 +137,7 @@ export function Testimonials({ testimonials = shippedTestimonials }: { testimoni
               id="testimonials-title"
               /* `heading-plain` is required by the `type` variant: the clip only bites if a single
                  element paints the glyphs, and that element is the span, not this h2. */
-              className="heading-plain mx-auto mt-5 max-w-[18ch] text-[clamp(2.4rem,4.4vw,4rem)] font-semibold leading-[0.98] tracking-[-0.05em]"
+              className="heading-plain mx-auto mt-5 max-w-[18ch] text-band font-medium"
             >
               <Words variant="type">What people say.</Words>
             </h2>

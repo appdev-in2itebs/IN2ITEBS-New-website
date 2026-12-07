@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, RotateCcw, Search } from "lucide-react";
-import { places } from "@/lib/careers";
+import { jobPath, places } from "@/lib/careers";
 import { cn } from "@/lib/utils";
 
 export type JobCard = {
@@ -108,7 +108,7 @@ export function OpeningsBrowser({ jobs }: { jobs: JobCard[] }) {
         <div className="mt-4 space-y-12">
           {ordered.map(([name, list]) => (
             <section key={name} aria-label={name}>
-              <h3 className="text-h3 font-bold text-foreground">{name}</h3>
+              <h3 className="text-h3 font-medium text-foreground">{name}</h3>
               <ul className="mt-5 grid gap-4 md:grid-cols-2">
                 {list.map((j) => (
                   <li key={j.id}>
@@ -197,7 +197,7 @@ function JobLink({ job }: { job: JobCard }) {
       {body}
     </a>
   ) : (
-    <Link href={`/careers/current-openings/${job.id}/`} className={cls}>
+    <Link href={jobPath(job)} className={cls}>
       {body}
     </Link>
   );

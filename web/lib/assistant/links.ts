@@ -33,7 +33,7 @@ export const SECTIONS: { ask: RegExp; links: Page[] }[] = [
     ask: /\b((about|meet|know) (your|the) team|team members|who is (on|in) (your|the) team|leadership|leaders?|management team|founders?|md|ceo|coo|cro|cto|cfo|managing director|directors?|chairman|who (runs|leads|owns|manages|founded))\b|प्रबंध निदेशक|टीम/i,
     links: [
       { title: "Meet our team", url: "/#team" },
-      { title: "Leadership", url: "/about/#leadership" },
+      { title: "Leadership", url: "/about/our-leadership/" },
     ],
   },
   {
@@ -139,7 +139,7 @@ export function addLinks(
   for (const page of pages) {
     // Whole words; names of two or more words in any case ("digital services").
     const re = new RegExp(`(^|[^\\w/])(${escape(page.title)})(?!\\w)`, page.title.includes(" ") ? "gi" : "g");
-    // Several people share one section of a page (/about/#leadership): each name gets its link.
+    // Several people share one page (/about/our-leadership/#…): each name gets its link.
     const key = page.url.includes("#") ? `${page.url} ${page.title}` : page.url;
     out = out.replace(re, (_m, pre: string, name: string) => {
       if (linked.has(key) || added >= max) return pre + mask(name);

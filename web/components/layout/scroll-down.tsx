@@ -58,7 +58,8 @@ export function ScrollDown() {
       className={cn(
         "group fixed bottom-24 right-6 z-30 h-12 w-12 items-center justify-center rounded-full border shadow-glass backdrop-blur-md transition-[background-color,border-color,color,transform,box-shadow] duration-300 ease-out hover:-translate-y-px hover:shadow-glass-hover motion-reduce:transition-none",
         // The display class must not override the `hidden` attribute, so it only applies while shown.
-        nearFooter && !focused ? "hidden" : "inline-flex",
+        // Off below the large breakpoint: on a phone it sat over buttons beside the chat button.
+        nearFooter && !focused ? "hidden" : "hidden lg:inline-flex",
         overHero
           ? "border-on-brand/30 bg-on-brand/10 text-on-brand hover:bg-on-brand/20"
           : "border-glass-line/60 bg-glass/85 text-foreground hover:border-action/40 hover:text-action",

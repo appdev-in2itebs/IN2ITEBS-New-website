@@ -87,7 +87,6 @@ export const clients: Client[] = [
     sectors: ["Health & Pharma"],
     logo: "/logos/deck-clients/natural-remedies.png",
   },
-  { slug: "bata", name: "Bata", sectors: ["Apparel & Fashion"], logo: "/logos/clients/bata.svg" },
   {
     slug: "rasasi",
     name: "Rasasi Perfumes",

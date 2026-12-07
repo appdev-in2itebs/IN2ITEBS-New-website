@@ -4,7 +4,8 @@ import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { Words } from "@/components/motion/words";
-import { HeroObject } from "@/components/sections/hero-media";
+import { HeroFigure } from "@/components/sections/hero-figure";
+import { heroPicture } from "@/components/sections/hero-override";
 import { V2Hero, V2StickyNav, V2Overview, V2Rail, V2Closing } from "@/components/sections/v2";
 
 export const metadata = pageMetadata("/careers/events-celebrations/", {
@@ -118,10 +119,14 @@ export default function EventsCelebrationsPage() {
       <BreadcrumbJsonLd path="/careers/events-celebrations/" name="Events & Celebrations" />
       <V2Hero
         route="/careers/events-celebrations/"
-        path={[{ label: "Career", href: "/careers/" }, { label: "Events & Celebrations" }]}
+        path={[{ label: "Careers", href: "/careers/" }, { label: "Events & Celebrations" }]}
         title="Events & Celebrations"
         lead="Our offices reflect our brand that we live every day. Our employees are provided with a relaxing and creative workspace to help them get the job done!"
-        media={<HeroObject name="careers/events-celebrations" />}
+        media={heroPicture(
+          "/hero/careers-events-celebrations-illus.webp",
+          <HeroFigure figureKey="careers/events-celebrations" />,
+          "Illustration of colleagues celebrating under bunting with a cake, balloons, a raised trophy and a toast",
+        )}
       />
       <V2StickyNav
         anchors={[
@@ -149,7 +154,7 @@ export default function EventsCelebrationsPage() {
             <Reveal className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
               <div>
                 <span className="label-caps text-gold">Gallery</span>
-                <h2 className="mt-3 text-h2 font-bold">
+                <h2 className="mt-3 text-h2 font-medium">
                   <Words variant="bloom">{gallery.title}</Words>
                 </h2>
               </div>
@@ -179,8 +184,8 @@ export default function EventsCelebrationsPage() {
         eyebrow="Career"
         heading="Life at In2IT EBS."
         items={[
-          { label: "Our Culture", href: "/careers/our-culture/" },
-          { label: "Current Openings", href: "/careers/current-openings/" },
+          { label: "Our culture", href: "/careers/our-culture/" },
+          { label: "Current openings", href: "/careers/current-openings/" },
           { label: "Careers at In2IT EBS", href: "/careers/" },
         ]}
       />

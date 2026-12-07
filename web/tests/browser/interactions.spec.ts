@@ -32,6 +32,12 @@ test("filter changes announce results and reset", async ({ page }) => {
   await expect(page.getByRole("status")).toHaveText(initial!);
 });
 test("offer, result and region are carried into the preview form", async ({ page }) => {
+  // The form asks /api/health/ whether enquiries can be delivered (Supabase or the webhook). Pin
+  // the answer to "no" so this checks the preview state whatever the machine's environment holds.
+  await page.route("**/api/health/", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, json: { ...(await response.json()), leadDeliveryConfigured: false } });
+  });
   await page.goto("/contact/?offer=pathway&assessment=RISE&interest=SAP");
   await expect(page.locator('select[name="offer"]')).toHaveValue("pathway");
   await expect(page.locator('input[name="assessment"]')).toHaveValue("RISE");
@@ -42,29 +48,37 @@ test("offer, result and region are carried into the preview form", async ({ page
   await expect(page.getByRole("status")).toContainText("Online enquiries are not enabled");
   await expect(page.getByRole("button", { name: "Send enquiry" })).toBeDisabled();
 });
-test("comparison remains scrollable at 320px", async ({ page }) => {
+test("wide diagrams scroll sideways at 320px without widening the page", async ({ page }) => {
+  // The RISE vs GROW comparison table went with the content restructure (its URL now redirects to
+  // /services/rise-s4hana/). The advisory diagrams are the wide figures now: on a phone they keep
+  // a 760px minimum and scroll inside their own frame rather than shrinking or widening the page.
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/sap-enterprise-solutions/rise-vs-grow/");
-  const table = page.getByRole("region", { name: /comparison, scroll horizontally/ });
-  await table.focus();
-  await page.keyboard.press("ArrowRight");
-  await expect.poll(() => table.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  await page.goto("/services/advisory/");
+  const frame = page.locator("main figure > .overflow-x-auto").first();
+  await frame.scrollIntoViewIfNeeded();
+  expect(await frame.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  await frame.evaluate((el) => el.scrollBy({ left: 200 }));
+  await expect.poll(() => frame.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
-test("reduced motion never hides the hero or exposes withheld client marks", async ({ page }) => {
+test("reduced motion never hides the hero and stills the client band", async ({ page }) => {
   // The visible pause controls went on 2026-09-15 pm; `prefers-reduced-motion` is the pause now.
+  // Client logos are approved (content/compliance.ts, 12 Nov 2026), so the band is present; under
+  // reduced motion its marquee duplicate is not displayed and nothing travels.
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.getByRole("button", { name: /page animation|client ribbon|client entries/ })).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("opacity", "1");
   await expect(page.getByRole("heading", { level: 2 }).first()).toHaveCSS("opacity", "1");
-  await expect(page.locator(".client-ribbon-copy")).toHaveCount(0);
-  await expect(page.locator(".client-ribbon-list")).toHaveCount(0);
+  await expect(page.locator(".client-ribbon-list")).toHaveCount(1);
+  await expect(page.locator(".client-ribbon-copy")).toBeHidden();
+  await expect(page.locator(".client-ribbon-track")).toHaveCSS("animation-name", "none");
 });
 test("unconfirmed direct visits never claim lead delivery", async ({ page }) => {
   await page.goto("/thank-you/");
   await expect(page.locator("main")).toContainText("There is no recent enquiry confirmation");
 });
-test("heading scale is intact while client marks are withheld", async ({ page }) => {
+test("heading scale is intact and the client marks carry their names", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   // The services directory that used to carry the display-scale h2 went on 2026-09-17, so the
@@ -73,7 +87,9 @@ test("heading scale is intact while client marks are withheld", async ({ page })
     await page.locator("section[data-brand-hero] h1").evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
   ).toBeGreaterThan(32);
   await expect(page.getByRole("button", { name: /client ribbon|client entries/ })).toHaveCount(0);
-  await expect(page.locator(".client-ribbon-list img")).toHaveCount(0);
+  const marks = page.locator(".client-ribbon-list img");
+  expect(await marks.count()).toBeGreaterThan(0);
+  expect(await marks.evaluateAll((imgs) => imgs.every((img) => Boolean(img.getAttribute("alt"))))).toBe(true);
 });
 test("the scroll-down button hides while the footer is in view", async ({ page }) => {
   await page.goto("/about/");

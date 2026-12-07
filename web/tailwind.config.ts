@@ -6,11 +6,7 @@ import typography from "@tailwindcss/typography";
  * Navy is the dominant brand colour (60–70% of visual weight).
  */
 const config: Config = {
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./content/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./content/**/*.{ts,tsx}"],
   theme: {
     container: {
       center: true,
@@ -59,13 +55,15 @@ const config: Config = {
       },
       fontSize: {
         // fluid sizes — balanced hierarchy (reduced heading↔subhead disparity)
-        display: ["clamp(2.75rem, 5.8vw, 5.25rem)", { lineHeight: "0.97", letterSpacing: "-0.05em" }],
-        h1: ["clamp(2.25rem, 4vw, 3.75rem)", { lineHeight: "1.02", letterSpacing: "-0.04em" }],
-        h2: ["clamp(1.75rem, 3vw, 2.75rem)", { lineHeight: "1.08", letterSpacing: "-0.03em" }],
+        // Serif Medium headings, chosen by the owner on 2026-11-30 (option 1 of the heading review).
+        display: ["clamp(2.25rem, 3.8vw, 3.5rem)", { lineHeight: "1.08", letterSpacing: "-0.015em" }],
+        band: ["clamp(2rem, 3.2vw, 3rem)", { lineHeight: "1.08", letterSpacing: "-0.015em" }],
+        h1: ["clamp(2rem, 3.2vw, 3rem)", { lineHeight: "1.1", letterSpacing: "-0.015em" }],
+        h2: ["clamp(1.75rem, 2.5vw, 2.375rem)", { lineHeight: "1.15", letterSpacing: "-0.01em" }],
         h3: ["clamp(1.25rem, 1.5vw, 1.5rem)", { lineHeight: "1.25", letterSpacing: "0" }],
       },
       letterSpacing: { label: "0.14em" },
-      maxWidth: { measure: "72ch" },
+      maxWidth: { measure: "68ch" },
       boxShadow: {
         // soft, navy-tinted elevation — no harsh dark shadows
         soft: "0 1px 2px rgba(18,30,59,.06), 0 12px 32px rgba(18,30,59,.08)",

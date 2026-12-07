@@ -6,6 +6,9 @@ import { LinkedInMark } from "@/components/ui/linkedin-mark";
 import { footerNav } from "@/content/nav";
 import { footerCertifications, site, social } from "@/content/site";
 import { Logo } from "@/components/ui/logo";
+import { SAP_LOGOS, SAP_TRADEMARK_NOTICE, sapLogoSize } from "@/content/sap-logos";
+import { SAP_PROFILE_URL } from "@/content/qpps";
+import { CookieSettingsButton } from "@/components/layout/cookie-consent";
 
 const socials = [
   {
@@ -49,22 +52,28 @@ const socials = [
 /** Entrance order within a footer block (globals.css, "Cinematic entrances"): milliseconds after it. */
 const cine = (ms: number) => ({ "--cine-d": `${ms}ms` }) as CSSProperties;
 
+/**
+ * Footer wording where it differs from the page's own name. Empty since 2 December 2026, when Legal
+ * merged the short privacy notice into one privacy page (the Privacy Notice since 4 Dec 2026).
+ */
+const footerLabel: Record<string, string> = {};
+
 function LinkColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <div className="cine">
       <h3 style={cine(0)} className="cine-slide text-xs font-semibold uppercase tracking-[0.18em] text-gold-on-brand">
         {title}
       </h3>
-      <ul className="mt-5 space-y-2">
+      <ul className="mt-5 lg:space-y-2">
         {links.map((link, index) => (
           <li key={link.href} style={cine(160 + index * 70)} className="cine-item cine-left">
-            {/* `inline-flex` plus a minimum height gives each link a 24px tap target on a phone
-                (WCAG 2.2 SC 2.5.8); the text itself is only 18px tall. */}
+            {/* A 44px tap area on phones and tablets, 24px with a pointer (WCAG 2.2 SC 2.5.8); the
+                text itself is only 18px tall, so the links look the same and are easier to hit. */}
             <Link
               href={link.href}
-              className="inline-flex min-h-6 items-center text-sm text-on-brand/70 transition-colors hover:text-on-brand"
+              className="inline-flex min-h-11 items-center text-sm text-on-brand/70 transition-colors hover:text-on-brand lg:min-h-6"
             >
-              {link.label}
+              {footerLabel[link.href] ?? link.label}
             </Link>
           </li>
         ))}
@@ -108,15 +117,34 @@ export function Footer() {
         </div>
 
         <div className="grid gap-8 border-b border-on-brand/20 py-7 lg:grid-cols-[1fr_auto] lg:items-center">
-          <Reveal className="flex flex-wrap gap-x-5 gap-y-2">
+          <Reveal className="flex flex-wrap items-center gap-x-5">
+            {/* SAP's rules: the Gold Partner logo links to our sap.com profile, is at least 92px
+                wide, and is never animated, so it sits outside the footer's entrance motion. */}
+            <a
+              href={SAP_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mr-3 inline-flex min-h-11 items-center py-2"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={SAP_LOGOS.goldPartner}
+                alt="SAP Gold Partner: our profile on sap.com (opens in a new tab)"
+                {...sapLogoSize(SAP_LOGOS.goldPartner, 56)}
+                loading="lazy"
+                className="h-14 w-auto"
+              />
+            </a>
+            {/* Each credential opens the page that names who issued it (review, 1 Dec 2026). */}
             {footerCertifications.map((certification, index) => (
-              <span
+              <Link
                 key={certification}
+                href="/about/credentials/"
                 style={cine(index * 90)}
-                className="cine-item text-xs font-semibold uppercase tracking-[0.14em] text-gold-on-brand"
+                className="cine-item inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.14em] text-gold-on-brand underline-offset-4 hover:underline"
               >
                 {certification}
-              </span>
+              </Link>
             ))}
           </Reveal>
 
@@ -140,8 +168,10 @@ export function Footer() {
 
         <div className="flex flex-col justify-between gap-5 pt-7 text-xs text-on-brand/[0.52] md:flex-row md:items-center">
           <p>
-            © {site.copyrightYear} {site.legalName}. CIN: {site.cin}. All rights reserved.
+            © {site.copyrightYear} {site.legalName}. CIN: {site.cin}. All rights reserved.{" "}
+            <CookieSettingsButton className="underline-offset-4 hover:text-on-brand hover:underline" />
           </p>
+          <p className="max-w-[60ch] md:text-right">{SAP_TRADEMARK_NOTICE}</p>
         </div>
       </div>
     </footer>

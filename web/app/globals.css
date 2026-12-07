@@ -27,6 +27,7 @@ html:not([data-motion-ready]) .hero-media {
   opacity: 1 !important;
   transform: none !important;
   filter: none !important;
+  clip-path: none !important;
 }
 html[data-motion-paused="true"] *,
 html[data-motion-paused="true"] *::before,
@@ -35,9 +36,14 @@ html[data-motion-paused="true"] *::after {
 }
 /* Pausing decorative loops must never freeze essential entrance content. */
 html[data-motion-paused="true"] .hero-enter,
-html[data-motion-paused="true"] .reveal {
+html[data-motion-paused="true"] .reveal,
+html[data-motion-paused="true"] .hero-media,
+html[data-motion-paused="true"] .hero-lines .hl-in,
+html[data-motion-paused="true"] .hero-rule,
+html[data-motion-paused="true"] .hero-fade {
   opacity: 1 !important;
   transform: none !important;
+  clip-path: none !important;
   animation: none !important;
 }
 /* The office-map pins arrive with a transform that also centres them on their coordinate, so they
@@ -174,7 +180,11 @@ html:not([data-motion-ready]) .client-ribbon {
 @layer base {
   :root {
     color-scheme: light;
-    --font-display: var(--font-plex), "Helvetica Neue", Arial, sans-serif;
+    /* Newsreader is the brand's display face. This line previously aliased it to --font-plex,
+       which meant every heading on the site rendered in the body face and the italic accent rule
+       could not be executed at all. Georgia is the fallback because it ships with Office and macOS
+       and is the nearest serif in colour and warmth. */
+    --font-display: var(--font-newsreader), Georgia, Cambria, serif;
     --font-plex: "IBM Plex Sans", Calibri, system-ui, sans-serif;
 
     /* Semantic theme roles. Values are OKLCH channels so Tailwind opacity modifiers remain available. */
@@ -197,13 +207,26 @@ html:not([data-motion-ready]) .client-ribbon {
     --color-feedback-success: 39% 0.09 155;
     --color-feedback-error: 46% 0.13 19;
 
-    /* Accent roles. Gold/amber was dropped on 2026-09-17 at the owner's request — the accent is a
-       deep teal that reads clearly on white, on the navy brand ground and over video. The token
-       names still say "gold" so the swap stays one edit; only these values decide the colour. */
-    --color-gold: 48% 0.12 196;
-    --color-gold-display: 54% 0.13 196;
-    --color-gold-on-brand: 80% 0.13 196;
-    --color-gold-soft: 72% 0.1 196;
+    /* Accent roles.
+       2026-09-17: gold/amber was dropped at the owner's request in favour of a deep teal.
+       2026-11-12: returned to the brand palette at the owner's request, after an audit found the
+       teal (#007174) appeared in no brand book and had become the de facto accent on every
+       eyebrow on the site.
+
+       Two values, because one accent cannot serve both surfaces. Steel Blue is 4.90:1 on white
+       and 3.36:1 on navy — it fails on navy. Muted Sand is 9.73:1 on navy and 1.69:1 on white —
+       it fails on white. So light surfaces take Steel Blue and navy takes Sand, which is the rule
+       brand book v2.0 sets.
+
+       The token names still say "gold" so the swap stays one edit, exactly as the previous note
+       intended. Only these values decide the colour. */
+    /* Steel Blue, deepened from the brand book's #3F75A3 (54.57%) to #356A98 (2 December 2026): the
+       book's value measured 4.01:1 as eyebrow text on --color-bg-subtle, under the 4.5:1 floor. Same
+       hue and chroma; 4.68:1 on bg-subtle, 5.70:1 on white. Diagrams keep the book's #3F75A3. */
+    --color-gold: 51% 0.092 246.3;
+    --color-gold-display: 51% 0.092 246.3;
+    --color-gold-on-brand: 82.77% 0.047 100.6; /* Muted Sand #CDC8A5 — on navy */
+    --color-gold-soft: 82.77% 0.047 100.6;
     --color-glass: 99.2% 0.003 255;
     --color-glass-line: 100% 0 0;
     --shadow-glass: 0 1px 2px rgb(21 33 61 / 0.04), 0 20px 50px -24px rgb(21 33 61 / 0.28);
@@ -275,10 +298,11 @@ html:not([data-motion-ready]) .client-ribbon {
     --color-feedback-success: 82% 0.1 160;
     --color-feedback-error: 80% 0.115 13;
 
-    --color-gold: 82% 0.13 196;
-    --color-gold-display: 88% 0.1 196;
-    --color-gold-on-brand: 82% 0.13 196;
-    --color-gold-soft: 88% 0.1 196;
+    /* Dark theme: both surfaces are dark, so both take Muted Sand. */
+    --color-gold: 82.77% 0.047 100.6;
+    --color-gold-display: 82.77% 0.047 100.6;
+    --color-gold-on-brand: 82.77% 0.047 100.6;
+    --color-gold-soft: 82.77% 0.047 100.6;
     --color-glass: 17.9% 0.019 270.1;
     --color-glass-line: 100% 0 0;
     --shadow-glass: 0 20px 50px -15px rgb(0 0 0 / 0.7);
@@ -324,6 +348,8 @@ html:not([data-motion-ready]) .client-ribbon {
   h3,
   h4 {
     @apply font-display;
+    /* Serif Medium (2026-11-30): Newsreader is drawn for 400-500; at Bold it turns heavy. */
+    font-weight: 500;
     text-wrap: balance;
   }
 
@@ -366,12 +392,14 @@ html:not([data-motion-ready]) .client-ribbon {
      over any `color` set here, so an `<Accent>` word takes the gradient's gold tail as its accent
      rather than a second colour of its own. That is the intended reading, not a defect. */
   .accent {
-    @apply font-display not-italic text-action;
-    font-weight: 650;
-  }
-
-  .theme-on-brand .accent {
-    color: oklch(var(--color-fg-brand-muted));
+    /* Owner's ruling of 2026-11-30 (heading review, option 1 "Serif Medium"): a heading reads in ONE
+       style, so the accent phrase no longer switches to italic, a heavier weight or a second colour.
+       It takes the heading's own face, weight and colour. The <Accent> markup stays in place, so
+       the brand-book treatment (Newsreader italic in Steel Blue / Muted Sand) can come back by
+       restoring this rule alone. */
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
   }
 
   /* Inverse surfaces keep their foreground contract in every root theme. */
@@ -592,17 +620,20 @@ html:not([data-motion-ready]) .client-ribbon {
   .text-gold {
     color: oklch(var(--color-gold));
   }
-  .text-gradient-heading,
-  main h1,
-  main h2 {
+  /* Headings are solid colour, not gradient-clipped.
+     Every h1 and h2 in main used to be painted with a gradient and clipped to the text, which made
+     the computed colour rgba(0,0,0,0). Three consequences: the accent phrase could not take a
+     colour of its own, because the inherited transparent fill won; the heading degraded badly in
+     forced-colours and high-contrast modes; and it printed unpredictably. The brand book asks for
+     navy headings with one accent phrase, which is what this now does. */
+  .text-gradient-heading {
     background-image: var(--gradient-heading);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
   }
-  main .theme-on-brand h1,
-  main .theme-on-brand h2 {
+  .theme-on-brand .text-gradient-heading {
     background-image: var(--gradient-heading-on-brand);
   }
   .text-gradient-numeral {
@@ -935,28 +966,232 @@ html:not([data-motion-ready]) .client-ribbon {
      never quite sits still. Entrance and drift are two elements, one animation each, so neither
      overrides the other. Reduced motion and the pre-hydration state are handled above with
      `.hero-enter`. */
+  /* Hero choreography, option 2 of "Hero Choreography Options" (owner's choice, 2026-11-30):
+     "Masked lines and a curtain reveal". A short rule draws across, the breadcrumb fades in, each
+     headline LINE slides up from behind a mask (components/motion/masked-lines.tsx), the picture
+     opens from the centre outward like a curtain parting, and the lead and buttons fade in last.
+     About 1.3 seconds, played once as the splash clears (or as the page mounts after it).
+
+     Visible-first: nothing is hidden before hydration (`data-motion-ready`), while motion is paused,
+     or under reduced motion (see the block below and the guard at the top of this file). */
   .hero-media {
     opacity: 0;
-    transform: translateY(28px) scale(0.94);
-    filter: blur(14px);
+    clip-path: inset(-25% 50% -25% 50%);
   }
-  /* The splash (components/layout/page-loader.tsx) covers the hero for its first 700ms and flags
-     `data-splash="done"` as it starts to fade; the picture waits for that, so it arrives as the
-     splash clears rather than finishing behind it. Before hydration there is no splash and no flag,
-     and the guard near the top of this file (`html:not([data-motion-ready]) .hero-media`) keeps the
-     picture simply in place. */
   html[data-splash="done"] .hero-media {
-    animation: hero-media-in 1150ms cubic-bezier(0.16, 1, 0.3, 1) 120ms forwards;
+    /* The open state reaches past the box so the picture's soft shadow is never cut off. */
+    animation: hero-curtain 800ms cubic-bezier(0.65, 0, 0.35, 1) 80ms forwards;
   }
-  .hero-media-float {
-    animation: hero-media-float 9s ease-in-out 1400ms infinite;
+  @keyframes hero-curtain {
+    0% {
+      clip-path: inset(-25% 50% -25% 50%);
+      opacity: 0.7;
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      clip-path: inset(-25% -25% -25% -25%);
+      opacity: 1;
+    }
   }
-  @keyframes hero-media-in {
+  .hl-word {
+    display: inline-block;
+    vertical-align: bottom;
+    overflow: hidden;
+  }
+  .hl-in {
+    display: inline-block;
+  }
+  .hero-rule {
+    display: block;
+    height: 2px;
+    width: 3rem;
+    background: oklch(var(--color-gold));
+    transform-origin: left;
+  }
+  html[data-motion-ready]:not([data-motion-paused="true"]):not([data-splash="done"]) .hero-lines .hl-in {
+    /* 112% clears descenders before the mask cuts them off. */
+    transform: translateY(112%);
+  }
+  html[data-motion-ready]:not([data-motion-paused="true"]):not([data-splash="done"]) .hero-rule {
+    transform: scaleX(0);
+  }
+  html[data-motion-ready]:not([data-motion-paused="true"]):not([data-splash="done"]) .hero-fade {
+    opacity: 0;
+  }
+  html[data-splash="done"]:not([data-motion-paused="true"]) .hero-lines .hl-in {
+    animation: hero-line-up 700ms cubic-bezier(0.16, 1, 0.3, 1) calc(120ms + var(--line, 0) * 110ms) both;
+  }
+  html[data-splash="done"]:not([data-motion-paused="true"]) .hero-rule {
+    animation: hero-rule-draw 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  html[data-splash="done"]:not([data-motion-paused="true"]) .hero-fade {
+    animation: hero-fade-in 600ms ease-out var(--hero-fade-delay, 650ms) both;
+  }
+  @keyframes hero-line-up {
+    from {
+      transform: translateY(112%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes hero-rule-draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes hero-fade-in {
+    from {
+      opacity: 0;
+    }
     to {
       opacity: 1;
-      transform: none;
-      filter: blur(0);
     }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media {
+      opacity: 1 !important;
+      clip-path: none !important;
+    }
+    .hero-lines .hl-in,
+    .hero-rule,
+    .hero-fade {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+    }
+  }
+  /* "Two things you can work out yourself" (components/sections/tools-band.tsx; owner, 1 Dec 2026):
+     the heading's line draws out from its middle, then a gold line grows down between the cards and
+     each card is revealed outward from it. Hidden pre-states apply only once motion is ready, so the
+     finished section shows before hydration, without JavaScript and with motion off or paused. The
+     two groups opt out of the generic reveal fade so only this entrance plays. */
+  html[data-motion-ready]:not([data-motion-paused="true"]) .reveal.tools-wipe:not([data-reveal="in"]) {
+    opacity: 1;
+    transform: none;
+  }
+  html[data-motion-ready]:not([data-motion-paused="true"]) .tools-head:not([data-reveal="in"]) .tools-rule {
+    transform: scaleX(0);
+  }
+  .tools-head[data-reveal="in"] .tools-rule {
+    animation: tools-rule 550ms cubic-bezier(0.6, 0, 0.2, 1) 350ms both;
+  }
+  .tools-seam {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: oklch(var(--color-gold-soft));
+    opacity: 0;
+    transform-origin: center;
+    pointer-events: none;
+  }
+  html[data-motion-ready]:not([data-motion-paused="true"]) .tools-wipe:not([data-reveal="in"]) .tools-card {
+    clip-path: inset(0 0 0 100% round var(--radius-feature));
+  }
+  html[data-motion-ready]:not([data-motion-paused="true"])
+    .tools-wipe:not([data-reveal="in"])
+    .tools-card:nth-of-type(2) {
+    clip-path: inset(0 100% 0 0 round var(--radius-feature));
+  }
+  .tools-wipe[data-reveal="in"] .tools-seam {
+    animation: tools-seam 1500ms cubic-bezier(0.6, 0, 0.2, 1) 100ms both;
+  }
+  .tools-wipe[data-reveal="in"] .tools-card {
+    animation: tools-wipe-left 700ms cubic-bezier(0.6, 0, 0.2, 1) 550ms both;
+  }
+  .tools-wipe[data-reveal="in"] .tools-card:nth-of-type(2) {
+    animation-name: tools-wipe-right;
+  }
+  @keyframes tools-rule {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes tools-seam {
+    0% {
+      opacity: 1;
+      transform: scaleY(0);
+    }
+    35% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: scaleY(1);
+    }
+  }
+  @keyframes tools-wipe-left {
+    from {
+      clip-path: inset(0 0 0 100% round var(--radius-feature));
+    }
+    to {
+      clip-path: inset(0 0 0 0 round var(--radius-feature));
+    }
+  }
+  @keyframes tools-wipe-right {
+    from {
+      clip-path: inset(0 100% 0 0 round var(--radius-feature));
+    }
+    to {
+      clip-path: inset(0 0 0 0 round var(--radius-feature));
+    }
+  }
+  /* Stacked on a phone (or a single tool) there is no middle to grow from: each card wipes in from
+     its left edge, one after the other, and the seam stays hidden. */
+  @media (max-width: 767px) {
+    .tools-seam {
+      display: none;
+    }
+    html[data-motion-ready]:not([data-motion-paused="true"])
+      .tools-wipe:not([data-reveal="in"])
+      .tools-card:nth-of-type(2) {
+      clip-path: inset(0 100% 0 0 round var(--radius-feature));
+    }
+    .tools-wipe[data-reveal="in"] .tools-card,
+    .tools-wipe[data-reveal="in"] .tools-card:nth-of-type(2) {
+      animation-name: tools-wipe-right;
+      animation-delay: 150ms;
+    }
+    .tools-wipe[data-reveal="in"] .tools-card:nth-of-type(2) {
+      animation-delay: 300ms;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tools-card,
+    .tools-rule,
+    .tools-seam {
+      animation: none !important;
+      clip-path: none !important;
+      transform: none !important;
+    }
+    .tools-seam {
+      opacity: 0 !important;
+    }
+  }
+  html[data-motion-paused="true"] .tools-card,
+  html[data-motion-paused="true"] .tools-rule {
+    animation: none !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .hero-media-float {
+    animation: hero-media-float 9s ease-in-out 1400ms infinite;
   }
   @keyframes hero-media-float {
     0%,
@@ -1258,6 +1493,20 @@ html:not([data-motion-ready]) .client-ribbon {
   /* The hero carousel runs the heavier veil; it is the only video section left on the homepage. */
   [data-brand-hero] {
     --video-veil-alpha: var(--video-veil-alpha-hero);
+  }
+  /* Homepage hero motion (hero-videos.tsx): each slide's animation fades in over the last one. */
+  .hero-motion-layer {
+    animation: hero-motion-in 1s ease-out both;
+  }
+  @keyframes hero-motion-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-motion-layer {
+      animation: none;
+    }
   }
   .hero-ambient {
     background-image:
@@ -1604,4 +1853,789 @@ html:not([data-motion-ready]) .client-ribbon {
   to {
     stroke-dashoffset: 0;
   }
+}
+
+/*
+ * Section redesigns chosen by the owner on 1 December 2026 (round 2 of the section review):
+ * the News & articles card deck, the Services index's expanding panels and the turn-over pillar
+ * cards on About. The figure flip card lives with the explainers in explainer.css.
+ */
+
+/* News & articles: a stack with the next two cards peeking out on the right. */
+.news-deck {
+  --peek: 2.25rem;
+  display: grid;
+  touch-action: pan-y;
+}
+@media (max-width: 767px) {
+  .news-deck {
+    --peek: 0.75rem;
+  }
+}
+.news-deck-card {
+  grid-area: 1 / 1;
+  width: calc(100% - 2 * var(--peek));
+  transform-origin: 100% 50%;
+  transform: translateX(calc(var(--p) * var(--peek))) scale(calc(1 - var(--p) * 0.07));
+  opacity: calc(1 - var(--p) * 0.28);
+  transition:
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.news-deck-card[data-depth="far"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.news-deck-card[data-fly] {
+  transform: translateX(-75%) rotate(-7deg) scale(0.96);
+  opacity: 0;
+}
+.news-deck-card[data-instant] {
+  transition: none;
+}
+.news-deck-body {
+  transition: opacity 500ms;
+}
+/* The cards behind show only their picture edge, never half a headline. */
+.news-deck-card:not([data-p="0"]) .news-deck-body {
+  opacity: 0;
+}
+.news-deck-button {
+  transition:
+    background-color 300ms,
+    color 300ms,
+    border-color 300ms,
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.news-deck-button:hover {
+  background-color: oklch(var(--color-bg-brand));
+  border-color: oklch(var(--color-bg-brand));
+  color: oklch(var(--color-fg-on-brand));
+}
+.news-deck-button:active {
+  transform: scale(0.92);
+}
+
+/* Services index: the panel in focus opens wide in navy, the other two narrow to name and count. */
+.group-panels {
+  display: flex;
+  gap: 0.875rem;
+  min-height: 30rem;
+}
+.group-panel {
+  flex: 1 1 0;
+  min-width: 0;
+  transition:
+    flex-grow 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 500ms,
+    border-color 500ms,
+    color 500ms;
+}
+.group-panel[data-active] {
+  flex-grow: 2.6;
+}
+.group-panel-glow {
+  background: radial-gradient(90% 70% at 85% 0%, oklch(55% 0.09 246 / 0.35), transparent 60%);
+  opacity: 0;
+  transition: opacity 600ms;
+}
+.group-panel[data-active] .group-panel-glow {
+  opacity: 1;
+}
+.group-panel-big {
+  transition:
+    opacity 400ms,
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group-panel[data-active] .group-panel-big {
+  opacity: 0;
+  transform: translateY(1.25rem);
+}
+.group-panel-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group-panel[data-active] .group-panel-wrap {
+  grid-template-rows: 1fr;
+}
+.group-panel-intro {
+  opacity: 0;
+  transition: opacity 400ms;
+}
+.group-panel-list li {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 350ms,
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group-panel[data-active] .group-panel-intro {
+  opacity: 1;
+  transition-delay: 300ms;
+}
+.group-panel[data-active] .group-panel-list li {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(350ms + var(--i) * 45ms);
+}
+@media (max-width: 1023px) {
+  .group-panels {
+    flex-direction: column;
+    min-height: 0;
+  }
+  .group-panel {
+    flex: none;
+  }
+}
+
+/* About, "Who we are": each pillar turns over to the services inside it. */
+.pillar-flip {
+  perspective: 1600px;
+}
+.pillar-flip__card {
+  display: grid;
+  height: 100%;
+  min-height: 21rem;
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pillar-flip[data-flipped] .pillar-flip__card {
+  transform: rotateY(180deg);
+}
+.pillar-flip__face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.pillar-flip__back {
+  transform: rotateY(180deg);
+  background-image: radial-gradient(120% 140% at 75% -10%, oklch(38% 0.07 258), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-deck-card,
+  .news-deck-body,
+  .group-panel,
+  .group-panel-wrap,
+  .group-panel-intro,
+  .group-panel-list li,
+  .group-panel-big,
+  .pillar-flip__card {
+    transition: none !important;
+  }
+}
+
+/*
+ * Round 3 of the section review, chosen by the owner on 1 December 2026: sector pills, the
+ * Careers culture mosaic, the About converging cycle and credential seals, the Industries sector
+ * index and outline numerals, the navy closing band and the hub pages' delivery panels.
+ *
+ * Same visible-first contract as `.reveal`: a pre-state hides anything only once
+ * `data-motion-ready` is set and motion is not paused, so every section is complete before
+ * hydration, without JavaScript and with motion reduced or paused.
+ */
+@keyframes r3-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7) translateY(10px);
+  }
+}
+@keyframes r3-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes r3-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes r3-fill {
+  from {
+    background-size: 100% 0;
+  }
+}
+@keyframes r3-beam {
+  to {
+    transform: translateX(330%);
+  }
+}
+@keyframes r3-beam-back {
+  to {
+    transform: translateX(-330%);
+  }
+}
+html[data-motion-ready]:not([data-motion-paused="true"]) .reveal.r3-own:not([data-reveal="in"]) {
+  opacity: 1;
+  transform: none;
+}
+html[data-motion-paused="true"] .r3-own * {
+  animation: none !important;
+}
+
+/* Find your sector: pills that pop in as a wave and fill navy when pointed at. */
+.sector-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  border: 1px solid oklch(var(--color-border-subtle));
+  background: oklch(var(--color-bg-surface));
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: oklch(var(--color-fg-primary));
+  transition:
+    color 400ms,
+    border-color 400ms;
+}
+.sector-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: oklch(var(--color-bg-brand));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sector-pill__arrow {
+  width: 0;
+  opacity: 0;
+  transition:
+    width 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    margin 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 300ms;
+}
+.sector-pill:hover,
+.sector-pill:focus-visible {
+  color: oklch(var(--color-fg-on-brand));
+  border-color: oklch(var(--color-bg-brand));
+}
+.sector-pill:hover::before,
+.sector-pill:focus-visible::before {
+  transform: scaleX(1);
+}
+.sector-pill:hover .sector-pill__arrow,
+.sector-pill:focus-visible .sector-pill__arrow,
+.sector-pill--all .sector-pill__arrow {
+  width: 15px;
+  margin-left: 0.5rem;
+  opacity: 1;
+}
+.sector-pill--all {
+  background: oklch(var(--color-bg-brand));
+  border-color: oklch(var(--color-bg-brand));
+  color: oklch(var(--color-fg-on-brand));
+}
+.sector-pill--all::before {
+  background: oklch(var(--color-action));
+}
+html[data-motion-ready]:not([data-motion-paused="true"]) .pill-wave:not([data-reveal="in"]) li {
+  opacity: 0;
+}
+.pill-wave[data-reveal="in"] li {
+  animation: r3-pop 550ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 55ms) both;
+}
+
+/* Careers culture mosaic: the navy panel carries a slow light behind it. */
+.culture-light::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    oklch(var(--color-gold) / 0.28),
+    transparent 30%,
+    oklch(var(--color-gold) / 0.18),
+    transparent 60%
+  );
+  animation: r3-spin 18s linear infinite;
+}
+.culture-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, oklch(var(--color-gold)), oklch(var(--color-gold-soft)));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.culture-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* About, "One structure": lines from the four reasons into the core. */
+.cycle-link {
+  fill: none;
+  stroke: oklch(var(--color-border-strong) / 0.55);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  transition:
+    stroke 300ms,
+    stroke-width 300ms;
+}
+.cycle-link[data-hot] {
+  stroke: oklch(var(--color-gold));
+  stroke-width: 2.5;
+}
+.cycle-core::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1.5px dashed oklch(var(--color-border-strong) / 0.5);
+  animation: r3-spin 30s linear infinite;
+}
+html[data-motion-ready]:not([data-motion-paused="true"]) .cycle-in:not([data-reveal="in"]) .cycle-link {
+  stroke-dashoffset: 1;
+}
+html[data-motion-ready]:not([data-motion-paused="true"])
+  .cycle-in:not([data-reveal="in"])
+  :is(.cycle-core, .cycle-card) {
+  opacity: 0;
+}
+.cycle-in[data-reveal="in"] .cycle-core {
+  animation: r3-pop 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.cycle-in[data-reveal="in"] .cycle-link {
+  animation: r3-draw 1s cubic-bezier(0.16, 1, 0.3, 1) calc(400ms + var(--i) * 120ms) both;
+}
+.cycle-in[data-reveal="in"] .cycle-card {
+  animation: r3-pop 800ms cubic-bezier(0.16, 1, 0.3, 1) calc(600ms + var(--i) * 120ms) both;
+}
+
+/* About, credentials: round seals whose ring draws itself, then a tick lands. */
+.seal-ring {
+  fill: oklch(var(--color-bg-surface));
+  stroke: oklch(var(--color-gold));
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+}
+.seal-orbit {
+  fill: none;
+  stroke: oklch(var(--color-border-strong) / 0.45);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  transform-origin: center;
+  transition: stroke 400ms;
+}
+.seal:hover .seal-orbit {
+  stroke: oklch(var(--color-gold));
+  animation: r3-spin 8s linear infinite;
+}
+html[data-motion-ready]:not([data-motion-paused="true"]) .seals-in:not([data-reveal="in"]) .seal-ring {
+  stroke-dashoffset: 1;
+}
+html[data-motion-ready]:not([data-motion-paused="true"]) .seals-in:not([data-reveal="in"]) :is(.seal-tick, .seal-text) {
+  opacity: 0;
+}
+.seals-in[data-reveal="in"] .seal-ring {
+  animation: r3-draw 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 150ms) both;
+}
+.seals-in[data-reveal="in"] .seal-text {
+  animation: r3-pop 600ms ease-out calc(600ms + var(--i) * 150ms) both;
+}
+.seals-in[data-reveal="in"] .seal-tick {
+  animation: r3-pop 500ms cubic-bezier(0.16, 1, 0.3, 1) calc(1s + var(--i) * 150ms) both;
+}
+
+/* Industries, "A consistent view": outlined numerals that fill with colour. */
+.outline-numeral {
+  display: inline-block;
+  font-size: 5.5rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px oklch(var(--color-border-strong) / 0.6);
+  background: linear-gradient(oklch(var(--color-gold)), oklch(var(--color-gold))) no-repeat 0 100% / 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: -webkit-text-stroke-color 400ms;
+}
+html[data-motion-ready]:not([data-motion-paused="true"]) .numerals-in:not([data-reveal="in"]) .outline-numeral {
+  background-size: 100% 0;
+}
+.numerals-in[data-reveal="in"] .outline-numeral {
+  animation: r3-fill 1s cubic-bezier(0.16, 1, 0.3, 1) calc(200ms + var(--i) * 350ms) both;
+}
+.numeral-card:hover .outline-numeral {
+  -webkit-text-stroke-color: oklch(var(--color-gold));
+}
+
+/* Closing band: fine beams of light crossing the navy panel. */
+.cta-beams i {
+  position: absolute;
+  height: 1px;
+  width: 45%;
+  left: -45%;
+  background: linear-gradient(90deg, transparent, oklch(var(--color-gold-soft) / 0.8), transparent);
+  opacity: 0.4;
+  animation: r3-beam 6s linear infinite;
+}
+.cta-beams i:nth-child(1) {
+  top: 22%;
+}
+.cta-beams i:nth-child(2) {
+  top: 48%;
+  animation-delay: 1.6s;
+  animation-duration: 7s;
+}
+.cta-beams i:nth-child(3) {
+  top: 72%;
+  animation-delay: 3.2s;
+  animation-duration: 5.5s;
+}
+.cta-beams i:nth-child(4) {
+  top: 35%;
+  left: auto;
+  right: -45%;
+  animation-name: r3-beam-back;
+  animation-delay: 0.8s;
+}
+.cta-beams i:nth-child(5) {
+  top: 62%;
+  left: auto;
+  right: -45%;
+  animation-name: r3-beam-back;
+  animation-delay: 2.6s;
+  animation-duration: 6.5s;
+}
+
+/* Hub pages, "What we deliver here": expanding panels, the same motion as the Services index. */
+.deliver-panels {
+  display: flex;
+  gap: 0.75rem;
+  min-height: 26rem;
+}
+.deliver-panel {
+  flex: 1 1 0;
+  min-width: 0;
+  transition:
+    flex-grow 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 500ms,
+    border-color 500ms,
+    color 500ms;
+}
+.deliver-panel[data-active] {
+  flex-grow: 2.8;
+}
+.deliver-panel-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.deliver-panel[data-active] .deliver-panel-wrap {
+  grid-template-rows: 1fr;
+}
+.deliver-panel-text {
+  opacity: 0;
+  transition: opacity 400ms;
+}
+.deliver-panel[data-active] .deliver-panel-text {
+  opacity: 1;
+  transition-delay: 300ms;
+}
+.deliver-panel-num {
+  transition: opacity 400ms;
+}
+.deliver-panel[data-active] .deliver-panel-num {
+  opacity: 0;
+}
+@media (max-width: 1023px) {
+  .deliver-panels {
+    flex-direction: column;
+    min-height: 0;
+  }
+  .deliver-panel {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .culture-light::before,
+  .cycle-core::before,
+  .seal:hover .seal-orbit,
+  .cta-beams i {
+    animation: none !important;
+  }
+  .cta-beams {
+    display: none;
+  }
+  .sector-pill,
+  .sector-pill::before,
+  .sector-pill__arrow,
+  .deliver-panel,
+  .deliver-panel-wrap,
+  .deliver-panel-text,
+  .deliver-panel-num {
+    transition: none !important;
+  }
+}
+
+/*
+ * The first-visit logo splash (components/layout/page-loader.tsx): timed here, not by script, so
+ * it clears at 450ms and is gone by 750ms however slowly the page hydrates (1 December 2026; it
+ * had been covering pages for up to 6.8 seconds). Not shown at all under reduced motion.
+ */
+@keyframes page-splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes page-splash-logo-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+.page-splash {
+  animation: page-splash-out 300ms ease-out 450ms forwards;
+}
+.page-splash-logo {
+  animation: page-splash-logo-in 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-splash {
+    display: none;
+  }
+}
+html[data-motion-paused="true"] .page-splash {
+  display: none;
+}
+
+/* Long lists on a phone show four items and a "Show all" button (components/ui/phone-more.tsx). */
+@media (max-width: 767px) {
+  .phone-more[data-collapsed] > :first-child > :nth-child(n + 5) {
+    display: none;
+  }
+}
+
+/* Pages marked data-print-page (the ECC Prism brief) print clean: no header, footer, chat or floating buttons. */
+@media print {
+  body:has([data-print-page]) header,
+  body:has([data-print-page]) footer,
+  body:has([data-print-page]) [data-scroll-down],
+  body:has([data-print-page]) .page-splash,
+  body:has([data-print-page]) [aria-label*="chat" i],
+  body:has([data-print-page]) [aria-label*="assistant" i] {
+    display: none !important;
+  }
+  body:has([data-print-page]) .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/*
+ * Arabic pages (/ae/ar/). The brand fonts have no Arabic letters, so Arabic text uses the
+ * system's Arabic face; and the label style's letter-spacing and capitals are switched off,
+ * because spacing letters apart breaks how Arabic letters join.
+ */
+html .arabic,
+html .arabic * {
+  font-family: "Segoe UI", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", Tahoma, var(--font-plex), sans-serif;
+}
+html .arabic *:not([lang="en"]) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/*
+ * Contact page (3 Dec 2026): the form's border spins while you type in it; office cards get a
+ * light that follows the cursor, a border that runs round on hover, and a landmark picture
+ * that twinkles with stars when it is night at that office.
+ */
+@property --cd-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes cd-spin {
+  to {
+    --cd-a: 360deg;
+  }
+}
+@keyframes cd-sheen {
+  0%,
+  100% {
+    background-position: 0% 0;
+  }
+  50% {
+    background-position: 100% 0;
+  }
+}
+@keyframes oc-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+.cd-accent {
+  background: linear-gradient(100deg, oklch(var(--color-action)), oklch(62% 0.12 235), oklch(var(--color-action)));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cd-sheen 6s ease-in-out infinite;
+  /* Upright, not italic (owner, 7 Dec 2026): the accent keeps its blue but reads at the same angle as the rest. */
+  font-style: normal;
+}
+.cd-form {
+  background: oklch(var(--color-border-subtle) / 0.7);
+  transition: background 0.4s;
+}
+.cd-form:focus-within {
+  background: conic-gradient(
+    from var(--cd-a, 0deg),
+    oklch(var(--color-action)),
+    oklch(var(--color-gold-soft)),
+    oklch(var(--color-action) / 0.2),
+    oklch(var(--color-action))
+  );
+  animation: cd-spin 4s linear infinite;
+}
+.oc-spot {
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 0%),
+    oklch(var(--color-action) / 0.1),
+    transparent 65%
+  );
+}
+.oc-ring {
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--cd-a, 0deg),
+    transparent 0deg,
+    oklch(var(--color-action)) 80deg,
+    oklch(var(--color-gold-soft)) 150deg,
+    transparent 210deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.oc:hover .oc-ring {
+  animation: cd-spin 3.2s linear infinite;
+}
+.oc-btn:hover .oc-arrow {
+  transform: translate(2px, -2px);
+}
+.oc-moon {
+  background: #f3efd9;
+  box-shadow:
+    0 0 24px 6px rgba(243, 239, 217, 0.35),
+    inset -6px -3px 0 0 #d9d3b4;
+}
+.oc-star {
+  animation: oc-twinkle 2.4s ease-in-out infinite;
+}
+.oc-art {
+  transform-origin: 50% 100%;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.oc:hover .oc-art {
+  transform: scale(1.06);
+}
+.oc-scene::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, oklch(var(--color-border-subtle)), transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-accent,
+  .cd-form:focus-within,
+  .oc:hover .oc-ring,
+  .oc-star {
+    animation: none;
+  }
+  .oc:hover .oc-art {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Legal pages (3 Dec 2026): numbered sections beside a sticky contents list. Sub-questions get a
+ * gold rule so the long General information section reads as a set of answers, short lists run in
+ * two columns, and the India rights sit in a boxed callout.
+ * --------------------------------------------------------------------------------------------- */
+.legal-prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.legal-prose > :first-child {
+  margin-top: 0;
+}
+.legal-prose h3 {
+  position: relative;
+  margin-top: 2.5em;
+  margin-bottom: 0.75em;
+  padding-left: 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.legal-prose h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 3px;
+  border-radius: 999px;
+  background: oklch(var(--color-gold));
+}
+.legal-prose > h3:first-child {
+  margin-top: 0;
+}
+.legal-prose ul > li::marker {
+  color: oklch(var(--color-gold));
+}
+@media (min-width: 640px) {
+  .legal-prose ul.legal-columns {
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+  .legal-prose ul.legal-columns > li {
+    break-inside: avoid;
+  }
+}
+.legal-callout {
+  margin-top: 2.5em;
+  border-radius: 1rem;
+  border: 1px solid oklch(var(--color-border-subtle));
+  border-left: 3px solid oklch(var(--color-gold));
+  background: oklch(var(--color-bg-subtle));
+  padding: 1.25rem 1.5rem;
+}
+.legal-callout h4 {
+  margin-top: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.legal-callout > :last-child {
+  margin-bottom: 0;
 }
