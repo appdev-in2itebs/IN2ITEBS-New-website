@@ -2495,7 +2495,8 @@ html .arabic *:not([lang="en"]) {
   background-clip: text;
   color: transparent;
   animation: cd-sheen 6s ease-in-out infinite;
-  font-style: italic;
+  /* Upright, not italic (owner, 7 Dec 2026): the accent keeps its blue but reads at the same angle as the rest. */
+  font-style: normal;
 }
 .cd-form {
   background: oklch(var(--color-border-subtle) / 0.7);

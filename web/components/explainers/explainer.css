@@ -52,7 +52,8 @@
   color: var(--ex-ink);
 }
 .ex__title em {
-  font-style: italic;
+  /* Upright, not italic (owner, 7 Dec 2026): the accent keeps its blue but reads at the same angle as the rest. */
+  font-style: normal;
   font-weight: 500;
   color: var(--ex-steel);
 }
