@@ -16,7 +16,7 @@ export type GlancePillar = {
 
 export const glance = {
   label: "Our services at a glance",
-  // "steady state" carries the italic accent (suggested in the brief; owner to confirm).
+  // Round 2: the italic accent is kept only in the hero and the closing line.
   heading: { before: "From strategy to ", accent: "steady state", after: "." },
   lede: "We support organisations across the full life of their technology, from planning and implementation to long-term operation and support.",
   pillars: [
@@ -66,10 +66,30 @@ export const glance = {
 
 /** DRAFT — heading for the client logo grid, for the owner's review. */
 export const clientGrid = {
-  label: "Our clients",
-  heading: { before: "Organisations we ", accent: "work", after: " with." },
-  /** How many marks the grid shows: four full rows at six across, three at four, eight at three. */
+  heading: "Organisations we work with.",
+  /** How many marks the grid shows: six rows of four. */
   count: 24,
+  /**
+   * Marks left out of the grid: in one navy tint they still read as a filled box or badge
+   * (round 2, December 2026). They stay on the case-study pages in their own colours.
+   */
+  boxed: [
+    "bhel",
+    "english-oven",
+    "human-health",
+    "mcpi",
+    "mrs-bectors",
+    "natural-remedies",
+    "panchshil",
+    "shyam-steel",
+    "st-johns",
+  ],
+};
+
+/** DRAFT — the industries photo grid. Names are the industry pages' own. */
+export const industriesBand = {
+  heading: "Find your sector.",
+  lede: "Nine industries, each with a page written for the people who run them.",
 };
 
 /** Section 5 — brought together from the existing claims band and partner row; edited later. */
@@ -88,4 +108,50 @@ export const insightsBand = {
 /** DRAFT — closing band. */
 export const closing = {
   heading: { before: "Plan your next ", accent: "change", after: "." },
+};
+
+/**
+ * The pulsing diagrams in the services chapters, as specs for taste-skill's diagram.js
+ * (public/assets/diagrams). Icons: interface glyphs drawn from lucide into public/assets/icons,
+ * and the partners' own marks already on the site (public/logos).
+ */
+export const pillarDiagrams: Record<GlancePillar["slug"], Record<string, unknown>> = {
+  advisory: {
+    layout: "hub",
+    alt: "Advisory at the centre, with transformation strategy and governance, enterprise architecture, data protection and DPDP, and AI governance around it.",
+    ground: "dots",
+    center: { label: "Advisory", icon: "ui:compass" },
+    spokes: [
+      { label: "Strategy and governance", icon: "ui:landmark" },
+      { label: "Enterprise architecture", icon: "ui:layers" },
+      { label: "Data protection and DPDP", icon: "ui:shield-check" },
+      { label: "AI governance", icon: "ui:scale" },
+    ],
+  },
+  "enterprise-platforms": {
+    layout: "fanin",
+    alt: "SAP, SuccessFactors, Salesforce and Workday, implemented and migrated, then run under Managed Services.",
+    ground: "dots",
+    sources: [
+      { label: "SAP", icon: "/logos/sap/rise-with-sap.svg", sub: "RISE and S/4HANA" },
+      { label: "SuccessFactors", icon: "text:SF", sub: "HR" },
+      { label: "Salesforce", icon: "/logos/partners/salesforce.svg", sub: "CRM" },
+      { label: "Workday", icon: "/logos/partners/workday.svg", sub: "HR and finance" },
+    ],
+    target: { label: "Your core platforms", icon: "ui:server" },
+    then: { label: "Managed Services", icon: "ui:wrench" },
+  },
+  "digital-data-ai": {
+    layout: "lanes",
+    alt: "Core systems feed a data platform, which serves applications, analytics and applied AI.",
+    ground: "dots",
+    curve: "curve",
+    input: { label: "Core systems", icon: "ui:server" },
+    core: { label: "Data platform", icon: "ui:database" },
+    lanes: [
+      { label: "Applications", icon: "ui:app-window" },
+      { label: "Analytics", icon: "ui:chart-column" },
+      { label: "Applied AI", icon: "ui:sparkles" },
+    ],
+  },
 };

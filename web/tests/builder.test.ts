@@ -69,6 +69,7 @@ test("the shipped homepage order names real sections, and no section twice", () 
   assert.deepEqual(held.sort(), [
     "clients",
     "heroVideo",
+    "industries",
     "manifesto",
     "map",
     "metrics",

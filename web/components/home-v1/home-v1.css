@@ -1,10 +1,17 @@
 /*
- * v1 homepage (December 2026 redesign). Self-contained: exact brand hex values from the In2IT EBS
- * brand skill, so nothing here depends on the older oklch approximations in globals.css.
+ * v1 homepage (December 2026 redesign, round 2). Self-contained: exact brand hex values from the
+ * In2IT EBS brand skill, so nothing here depends on the older oklch approximations in globals.css.
  *
  * Palette: Navy #121E3B · White #FFFFFF · Light Blue #94B8D0 · Accent Blue #3F75A3 ·
  * Pale Blue #A3CBE6 · Muted Grey #5A6478 · Off-White #F7F8FA · Sand #C1BC9C.
- * Motion: transform and opacity only; everything rests under prefers-reduced-motion.
+ *
+ * Grounds alternate on purpose: navy hero → white chapters → off-white logos → white photos →
+ * navy statements → off-white insights → navy close. Compositions differ band to band (12-column
+ * splits at 5/7, 4/8, 7/5), separated by hairlines rather than boxes.
+ *
+ * Motion: ease-out cubic-bezier(.22,1,.36,1); UI responses 150-250ms; transform and opacity only.
+ * One hero entrance, two authored moments (the pinned chapters and the closing letters), hover
+ * answers gated to fine pointers; everything rests under prefers-reduced-motion.
  */
 
 .v1 {
@@ -16,30 +23,64 @@
   --v1-grey: #5a6478;
   --v1-off-white: #f7f8fa;
   --v1-sand: #c1bc9c;
-  --v1-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --v1-hair: rgb(18 30 59 / 0.14);
+  --v1-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --v1-display: var(--font-newsreader), Georgia, Cambria, serif;
   --v1-sans: var(--font-plex), Calibri, Arial, sans-serif;
 
   font-family: var(--v1-sans);
   color: var(--v1-navy);
   background: var(--v1-white);
-  padding-block: clamp(4rem, 9vw, 7rem);
+  padding-block: clamp(5rem, 10vw, 9rem);
 }
 .v1--off-white {
   background: var(--v1-off-white);
 }
 .v1--navy {
+  --v1-hair: rgb(148 184 208 / 0.28);
   background: var(--v1-navy);
   color: var(--v1-white);
 }
 
+/* ---------------------------------------------------------------- the 12-column splits */
+.v1-split {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .v1-split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .v1-split--4-8 > :first-child {
+    grid-column: 1 / span 4;
+  }
+  .v1-split--4-8 > :last-child {
+    grid-column: 5 / span 8;
+  }
+  .v1-split--5-7 > :first-child {
+    grid-column: 1 / span 5;
+  }
+  .v1-split--5-7 > :last-child {
+    grid-column: 6 / span 7;
+  }
+  .v1-split--7-5 > :first-child {
+    grid-column: 1 / span 7;
+  }
+  .v1-split--7-5 > :last-child {
+    grid-column: 8 / span 5;
+  }
+}
+
 /* ---------------------------------------------------------------- type */
+/* The page's eyebrows: two, on the services chapters and the trust statements. */
 .v1-label {
   display: block;
+  margin-bottom: 1.25rem;
   font-family: var(--v1-sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--v1-accent);
 }
@@ -49,52 +90,43 @@
 
 main .v1 .v1-h1,
 main .v1 .v1-h2,
-main .v1 .v1-h3 {
+main .v1 .v1-closing__type {
   font-family: var(--v1-display);
   font-weight: 700;
   color: var(--v1-navy);
   -webkit-text-fill-color: currentColor;
   background-image: none;
-  text-wrap: balance;
 }
 main .v1--navy .v1-h1,
-main .v1--navy .v1-h2 {
+main .v1--navy .v1-h2,
+main .v1--navy .v1-closing__type {
   color: var(--v1-white);
 }
 main .v1 .v1-h2 {
-  margin-top: 1rem;
-  font-size: clamp(2rem, 3.4vw, 3rem);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  max-width: 22ch;
-}
-main .v1 .v1-h3 {
-  font-size: clamp(1.375rem, 1.8vw, 1.625rem);
-  line-height: 1.2;
-  font-weight: 600;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-/* The one italic accent word: Accent Blue on light grounds, Light Blue on navy. */
-main .v1 em.v1-accent {
+/* The one italic accent word, kept in the hero h1 and the closing line only. */
+main .v1 em.v1-accent,
+main .v1 .v1-ch--accent {
   font-family: var(--v1-display);
   font-style: italic;
   font-weight: inherit;
-  color: var(--v1-accent);
-  -webkit-text-fill-color: currentColor;
-}
-main .v1--navy em.v1-accent {
   color: var(--v1-light-blue);
+  -webkit-text-fill-color: currentColor;
 }
 
 .v1-lede {
-  margin-top: 1.25rem;
-  max-width: 60ch;
-  font-size: clamp(1rem, 1.2vw, 1.125rem);
-  line-height: 1.65;
+  max-width: 54ch;
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  line-height: 1.6;
   color: var(--v1-grey);
 }
 .v1--navy .v1-lede {
-  color: var(--v1-off-white);
+  color: rgb(247 248 250 / 0.82);
 }
 
 /* ---------------------------------------------------------------- links, buttons, focus */
@@ -109,73 +141,76 @@ main .v1--navy em.v1-accent {
   outline-color: var(--v1-light-blue);
 }
 
-/* Links draw an underline from the left. */
-.v1-link {
+/* One link look: an underlined word, no arrow. The line sits faint and draws to full ink on
+   hover, from the left. */
+.v1-u {
   position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   font-weight: 600;
-  color: var(--v1-accent);
+  color: var(--v1-navy);
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--v1-hair), var(--v1-hair));
+  background-repeat: no-repeat;
+  background-size:
+    0% 1px,
+    100% 1px;
+  background-position:
+    0 calc(50% + 0.8em),
+    0 calc(50% + 0.8em);
+  transition: background-size 220ms var(--v1-ease);
 }
-.v1-link > span {
-  position: relative;
-}
-.v1-link > span::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 200ms var(--v1-ease);
+.v1--navy .v1-u {
+  color: var(--v1-white);
 }
 @media (hover: hover) and (pointer: fine) {
-  .v1-link:hover > span::after {
-    transform: scaleX(1);
+  .v1-u:hover {
+    background-size:
+      100% 1px,
+      100% 1px;
   }
 }
-.v1-link:focus-visible > span::after {
-  transform: scaleX(1);
-}
-.v1--navy .v1-link {
-  color: var(--v1-light-blue);
+.v1-u:focus-visible {
+  background-size:
+    100% 1px,
+    100% 1px;
 }
 
 .v1-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.75rem 1.5rem;
+  min-height: 52px;
+  padding: 0.875rem 1.75rem;
   border-radius: 9999px;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.005em;
   transition:
     transform 160ms var(--v1-ease),
-    background-color 180ms ease,
-    color 180ms ease,
-    border-color 180ms ease;
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
 }
 .v1-btn:active {
   transform: scale(0.97);
 }
-/* On navy: white fill, steps to Pale Blue. */
 .v1-btn--primary {
   background: var(--v1-white);
   color: var(--v1-navy);
 }
-/* On navy: outline in Light Blue, steps to a faint Light Blue wash. */
 .v1-btn--secondary {
   border: 1px solid rgb(148 184 208 / 0.7);
   color: var(--v1-white);
 }
 @media (hover: hover) and (pointer: fine) {
+  /* the step: a lighter fill, lifted a pixel */
+  .v1-btn:hover {
+    transform: translateY(-1px);
+  }
+  .v1-btn:hover:active {
+    transform: scale(0.97);
+  }
   .v1-btn--primary:hover {
     background: var(--v1-pale);
   }
@@ -185,65 +220,68 @@ main .v1--navy em.v1-accent {
   }
 }
 
-/* ---------------------------------------------------------------- linked cards lift 2px */
-.v1-lift {
-  position: relative;
-  transition: transform 180ms var(--v1-ease);
-}
-.v1-lift::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 14px 32px -12px rgb(18 30 59 / 0.22);
-  opacity: 0;
-  transition: opacity 180ms var(--v1-ease);
-  pointer-events: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .v1-lift:hover,
-  .v1-lift:focus-within {
-    transform: translateY(-2px);
-  }
-  .v1-lift:hover::after,
-  .v1-lift:focus-within::after {
-    opacity: 1;
-  }
-}
-
-/* ---------------------------------------------------------------- 1. hero */
+/* ================================================================ 1. hero */
 .v1-hero {
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: max(34rem, 100svh);
-  padding-block: 7rem 5rem;
+  min-height: max(40rem, 100svh);
+  padding-block: 8rem 5rem;
   overflow: hidden;
 }
-.v1-hero__pattern {
+.v1-globe {
   position: absolute;
   inset: 0;
   z-index: -1;
+  pointer-events: none;
+  animation: v1-globe-in 1400ms var(--v1-ease) both;
+  animation-delay: 1050ms;
+  transform-origin: 80% 66%;
+}
+@keyframes v1-globe-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.v1-hero__inner {
   width: 100%;
-  height: 100%;
-  color: var(--v1-light-blue);
-  /* Quiet behind the copy, a little more present toward the right. */
-  -webkit-mask-image: linear-gradient(100deg, transparent 20%, #000 75%);
-  mask-image: linear-gradient(100deg, transparent 20%, #000 75%);
 }
 main .v1 .v1-h1 {
-  font-size: clamp(2.5rem, 6vw, 5rem);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-  max-width: 24ch; /* two lines on desktop, one per sentence */
+  font-size: clamp(3.5rem, 7vw, 7.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  max-width: 11ch;
+}
+@media (max-width: 639px) {
+  main .v1 .v1-h1 {
+    font-size: clamp(2.75rem, 12.5vw, 3.5rem);
+  }
+}
+/* Each headline line rises out of its own mask, 80ms apart. */
+.v1-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em; /* room for descenders inside the mask */
+  margin-bottom: -0.1em;
+}
+.v1-line__in {
+  display: block;
+  animation: v1-line-up 1000ms var(--v1-ease) both;
+  animation-delay: calc(480ms + var(--v1-step, 0) * 80ms);
+}
+@keyframes v1-line-up {
+  from {
+    transform: translateY(108%);
+  }
 }
 .v1-hero__sub {
-  margin-top: 1.5rem;
-  max-width: 50ch;
-  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  margin-top: 2rem;
+  max-width: 40ch;
+  font-size: clamp(1.0625rem, 1.35vw, 1.3125rem);
   line-height: 1.55;
-  color: var(--v1-off-white);
+  color: rgb(247 248 250 / 0.86);
 }
 .v1-hero__actions {
   margin-top: 2.5rem;
@@ -251,314 +289,757 @@ main .v1 .v1-h1 {
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
 }
-
-/* Entrance, once: after the site's 450ms splash, h1 → subhead → buttons. */
+@media (max-width: 479px) {
+  .v1-hero__actions .v1-btn {
+    width: 100%;
+  }
+}
+/* then the sub-line and the buttons */
 @keyframes v1-rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
 }
 .v1-enter {
-  animation: v1-rise 500ms var(--v1-ease) both;
-  animation-delay: calc(450ms + var(--v1-step, 0) * 80ms);
+  animation: v1-rise 700ms var(--v1-ease) both;
+  animation-delay: calc(480ms + var(--v1-step, 0) * 80ms);
 }
-
-/* ---------------------------------------------------------------- 2. services at a glance */
-.v1-glance__grid {
-  margin-top: 3.5rem;
-  display: grid;
-  gap: 1.25rem;
-}
-@media (min-width: 1024px) {
-  .v1-glance__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+/* On a phone or tablet the globe rises from the foot of the screen under the copy. */
+@media (max-width: 1023px) {
+  .v1-hero {
+    align-items: flex-start;
+    padding-top: 7.5rem;
+  }
+  .v1-globe {
+    transform-origin: 50% 100%;
   }
 }
-.v1-pillar {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 2rem 1.75rem 1.5rem;
-  border-radius: 12px;
-  background: var(--v1-off-white);
+
+/* ================================================================ 2. services: pinned chapters */
+.v1-chapters {
+  padding-block: 0;
 }
-.v1-pillar__body {
-  margin-top: 0.75rem;
-  font-size: 1rem;
+.v1-chapters__stage {
+  padding-block: clamp(5rem, 10vw, 8rem);
+}
+.v1-chapters__grid {
+  display: grid;
+  gap: 3rem;
+}
+main .v1-chapters .v1-h2 {
+  max-width: 12ch;
+}
+.v1-chapters .v1-lede {
+  margin-top: 1.5rem;
+}
+.v1-chapters__steps {
+  position: relative;
+  margin-top: 3rem;
+}
+.v1-chapters__rail {
+  display: none;
+}
+.v1-chapter + .v1-chapter {
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--v1-hair);
+}
+.v1-chapter__title {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-family: var(--v1-display);
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.v1-chapter__title a {
+  color: inherit;
+}
+.v1-chapter__num {
+  font-family: var(--v1-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--v1-accent);
+}
+.v1-chapter__body {
+  margin-top: 1rem;
+  max-width: 48ch;
+  font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--v1-grey);
 }
-.v1-pillar__links {
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-.v1-pillar__links li + li {
-  border-top: 1px solid rgb(193 188 156 / 0.55);
-}
-.v1-pillar__links a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--v1-navy);
-  transition: color 160ms ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .v1-pillar__links a:hover {
-    color: var(--v1-accent);
-  }
-}
-.v1-pillar__cta {
-  margin-top: auto;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--v1-sand);
-}
-
-/* ---------------------------------------------------------------- 3. client logos */
-.v1-head-row {
+.v1-chapter__links {
+  margin-top: 0.75rem;
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem 2rem;
+  column-gap: 1.5rem;
+}
+.v1-chapter__links .v1-u {
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+.v1-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.25rem;
+  font-weight: 600;
+  color: var(--v1-accent);
+  transition: color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v1-more:hover {
+    color: var(--v1-navy);
+  }
+}
+
+/* the navy frame the diagrams draw in (the page's tech ground) */
+.v1-dgframe {
+  --bg: var(--v1-navy);
+  --card: var(--v1-navy);
+  --ink: #ffffff;
+  --muted: var(--v1-light-blue);
+  --accent: var(--v1-pale);
+  --accent-ink: var(--v1-navy);
+  --frag: #1c2b50;
+  --font-text: var(--v1-sans);
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--v1-navy);
+}
+.v1-dgframe--inline {
+  margin-top: 1.5rem;
+  height: clamp(320px, 62vw, 440px);
+}
+.v1-dgframe .dg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+/* the partners' own marks keep their colours on small white plates */
+.v1-dgframe .dg-logo {
+  background: var(--v1-white);
+}
+.v1-dgframe .dg-logo .dg-ic {
+  color: var(--v1-navy);
+}
+.v1-chapters__frame {
+  display: none;
+}
+
+/* Not pinned on a wide screen (reduced motion, a short window): each pillar is a 5/7 row with its
+   still diagram beside it. */
+@media (min-width: 1024px) {
+  .v1-chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .v1-chapter > :not(.v1-dgframe) {
+    grid-column: 1;
+  }
+  .v1-chapter > .v1-dgframe--inline {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    height: 380px;
+  }
+}
+
+/* Pinned, from 1024px with room and motion: the stage holds for two more screens of scroll. */
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .v1-chapters {
+    height: 300svh;
+  }
+  .v1-chapters__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: 6.5rem 2rem; /* clear of the header, which slides in once the page scrolls */
+    overflow: hidden;
+  }
+  .v1-chapters__grid {
+    width: 100%;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: center;
+  }
+  .v1-chapters__text {
+    grid-column: 1 / span 5;
+  }
+  .v1-chapters__frame {
+    display: block;
+    grid-column: 6 / span 7;
+    height: min(calc(100svh - 9rem), 44rem);
+  }
+  main .v1-chapters .v1-h2 {
+    font-size: clamp(2.5rem, 4vw, 4.25rem);
+  }
+  .v1-chapters .v1-lede {
+    font-size: 1.0625rem;
+  }
+  .v1-chapters__steps {
+    margin-top: 2.25rem;
+    padding-left: 1.5rem;
+  }
+  /* the thin progress line beside the step names */
+  .v1-chapters__rail {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    height: 8.75rem;
+    width: 2px;
+    background: var(--v1-hair);
+  }
+  .v1-chapters__rail-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--v1-accent);
+    transform: scaleY(var(--v1-p, 0));
+    transform-origin: top;
+  }
+  /* names in rows 1-3; every pillar's details share row 4 and crossfade in place */
+  .v1-chapters__steps ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v1-chapter {
+    display: contents;
+  }
+  .v1-chapter + .v1-chapter {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .v1-chapter__title {
+    font-size: clamp(1.5rem, 2.1vw, 2rem);
+    min-height: 3.25rem;
+    align-items: center;
+    opacity: 0.3;
+    transition: opacity 250ms var(--v1-ease);
+  }
+  .v1-chapter:nth-child(1) .v1-chapter__title {
+    grid-row: 1;
+  }
+  .v1-chapter:nth-child(2) .v1-chapter__title {
+    grid-row: 2;
+  }
+  .v1-chapter:nth-child(3) .v1-chapter__title {
+    grid-row: 3;
+  }
+  .v1-chapter__more {
+    grid-row: 4;
+    grid-column: 1;
+    padding-top: 1.25rem;
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--v1-hair);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+      opacity 250ms var(--v1-ease),
+      transform 250ms var(--v1-ease),
+      visibility 0s linear 250ms;
+  }
+  .v1-chapter__body {
+    margin-top: 0;
+    font-size: 1rem;
+  }
+  .v1-chapter[data-active] .v1-chapter__title {
+    opacity: 1;
+  }
+  .v1-chapter[data-active] .v1-chapter__more {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 250ms var(--v1-ease) 80ms,
+      transform 250ms var(--v1-ease) 80ms,
+      visibility 0s;
+  }
+  .v1-chapter .v1-dgframe--inline {
+    display: none;
+  }
+  /* the frame crossfades to the active pillar's diagram */
+  .v1-chapters__pic {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(0.985);
+    transition:
+      opacity 420ms var(--v1-ease),
+      transform 420ms var(--v1-ease);
+  }
+  .v1-chapters__pic[data-active] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* a shorter screen: the same content, set tighter, so the stage still fits under the header */
+@media (min-width: 1024px) and (min-height: 700px) and (max-height: 860px) and (prefers-reduced-motion: no-preference) {
+  .v1-chapters .v1-label {
+    margin-bottom: 0.75rem;
+  }
+  main .v1-chapters .v1-h2 {
+    font-size: clamp(2.25rem, 3.4vw, 3rem);
+  }
+  .v1-chapters .v1-lede {
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .v1-chapters__steps {
+    margin-top: 1.5rem;
+  }
+  .v1-chapters__rail {
+    height: 7.5rem;
+  }
+  .v1-chapter__title {
+    font-size: 1.5rem;
+    min-height: 2.75rem;
+  }
+  .v1-chapter__more {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+  }
+  .v1-chapter__body {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .v1-chapter__links .v1-u,
+  .v1-chapters .v1-more {
+    min-height: 36px;
+  }
+}
+
+/* ================================================================ 3. client logos */
+.v1-clients .v1-split {
+  align-items: start;
+}
+main .v1-clients__head .v1-h2 {
+  max-width: 9ch;
+}
+@media (min-width: 1024px) {
+  main .v1-clients__head .v1-h2 {
+    font-size: clamp(2.5rem, 4.2vw, 4rem);
+  }
+}
+.v1-clients__more {
+  margin-top: 1.75rem;
 }
 .v1-logos {
-  margin-top: 3rem;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: rgb(193 188 156 / 0.45); /* the 1px gaps read as Sand hairlines */
-  border: 1px solid rgb(193 188 156 / 0.45);
-  border-radius: 12px;
-  overflow: hidden;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 3rem);
 }
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .v1-logos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (min-width: 1024px) {
   .v1-logos {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 .v1-logos li {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 6.5rem; /* fixed box: nothing moves as the marks arrive */
-  padding: 1rem;
-  background: var(--v1-off-white);
+  height: 6.25rem; /* fixed: nothing moves as the marks arrive */
 }
-@media (max-width: 479px) {
+@media (max-width: 639px) {
   .v1-logos li {
     height: 5rem;
-    padding: 0.75rem;
   }
 }
-/* One tint for every mark: greyscale, darkened a step so light marks still read. */
 .v1-logo {
   display: block;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  filter: grayscale(1) contrast(1.15) brightness(0.9);
-  opacity: 0.82;
-  mix-blend-mode: multiply; /* near-white backgrounds inside a file melt into the tile */
-}
-.v1-logo--partner {
-  width: 112px;
-  height: 36px;
-}
-@media (max-width: 767px) {
-  .v1-logos .v1-logo {
-    transform: scale(0.8);
-  }
-}
-
-/* ---------------------------------------------------------------- 5. why clients trust us */
-.v1-claims {
-  margin-top: 3.5rem;
-  display: grid;
-  gap: 1.25rem;
-}
-@media (min-width: 768px) {
-  .v1-claims {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-}
-.v1-claim {
-  display: flex;
-  flex-direction: column;
-  padding: 1.75rem 1.5rem 1.25rem;
-  border-left: 2px solid var(--v1-accent);
-  background: var(--v1-off-white);
-  border-radius: 0 12px 12px 0;
-}
-.v1-claim p {
-  margin-top: 0.75rem;
-  margin-bottom: 1rem;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--v1-grey);
-}
-.v1-claim .v1-link {
-  margin-top: auto;
-}
-.v1-proof {
-  margin-top: 3.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--v1-sand);
-  display: grid;
-  gap: 2rem;
-}
-@media (min-width: 1024px) {
-  .v1-proof {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: 3rem;
-  }
-}
-.v1-certs {
-  margin-top: 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.v1-certs li {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0.375rem 0.875rem;
-  border: 1px solid rgb(148 184 208 / 0.8);
-  border-radius: 9999px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--v1-navy);
-}
-.v1-partners {
-  margin-top: 1rem;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-@media (min-width: 640px) {
-  .v1-partners {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1280px) {
-  .v1-partners {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-}
-.v1-partners li {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 5rem; /* fits SAP's Gold Partner mark at its 56px minimum */
-  padding: 0.75rem;
-  border-radius: 8px;
-  background: var(--v1-off-white);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--v1-navy);
-  text-align: center;
-}
-
-/* ---------------------------------------------------------------- 6. insights */
-.v1-insights {
-  margin-top: 3rem;
-  display: grid;
-  gap: 1.25rem;
-}
-@media (min-width: 768px) {
-  .v1-insights {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-}
-.v1-insight {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 1.75rem 1.5rem 1.5rem;
-  border-radius: 12px;
-  background: var(--v1-white);
-}
-.v1-insight__meta {
-  display: flex;
-  gap: 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--v1-accent);
-}
-.v1-insight__meta time {
-  color: var(--v1-grey);
-}
-.v1-insight .v1-h3 {
-  margin-top: 1rem;
-  font-size: 1.3125rem;
-}
-.v1-insight p {
-  margin-top: 0.75rem;
-  margin-bottom: 1.25rem;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--v1-grey);
-}
-.v1-insight .v1-link {
-  margin-top: auto;
-}
-
-/* ---------------------------------------------------------------- 7. closing CTA */
-.v1-closing {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-}
-.v1-closing__links {
-  margin-top: 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-  font-size: 0.9375rem;
-}
-
-/* ---------------------------------------------------------------- reduced motion: everything rests */
-@media (prefers-reduced-motion: reduce) {
-  .v1-enter {
-    animation: none;
-  }
-  .v1-lift,
-  .v1-lift::after,
-  .v1-btn,
-  .v1-link > span::after {
-    transition: none;
-  }
-  .v1-lift:hover,
-  .v1-lift:focus-within,
-  .v1-btn:active {
-    transform: none;
-  }
-}
-
-/* Insight cards are whole links: the "Read" cue underlines with the card. */
-.v1-insight {
-  color: var(--v1-navy);
+  opacity: 0.55;
+  transition: opacity 200ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .v1-insight:hover .v1-link > span::after {
-    transform: scaleX(1);
+  .v1-logo:hover {
+    opacity: 1;
   }
 }
-.v1-insight:focus-visible .v1-link > span::after {
-  transform: scaleX(1);
+@media (max-width: 639px) {
+  .v1-logos .v1-logo {
+    transform: scale(0.82);
+  }
+}
+
+/* ================================================================ 4. industries */
+.v1-industries__head {
+  align-items: end;
+}
+.v1-industries__head .v1-lede .v1-u {
+  display: inline;
+  min-height: 0;
+  background-position:
+    0 100%,
+    0 100%;
+}
+.v1-tiles {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+}
+@media (min-width: 640px) {
+  .v1-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v1-tile {
+    aspect-ratio: 16 / 10;
+  }
+}
+@media (min-width: 1024px) {
+  .v1-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.v1-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 1; /* a phone: shorter tiles, so nine stay within reach */
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1c2b50;
+  color: var(--v1-white);
+  transition: transform 200ms var(--v1-ease);
+}
+.v1-tile__frame {
+  position: absolute;
+  inset: 0;
+}
+.v1-tile__img {
+  object-fit: cover;
+  transition: transform 500ms var(--v1-ease);
+}
+/* the solid navy label bar at the foot, taller than it shows so it can step up without a gap */
+.v1-tile__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.5rem;
+  display: flex;
+  align-items: center;
+  min-height: 3.75rem;
+  padding: 0.875rem 1.25rem 1.375rem;
+  background: var(--v1-navy);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: transform 220ms var(--v1-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .v1-tile:hover {
+    transform: translateY(-2px);
+  }
+  .v1-tile:hover .v1-tile__img {
+    transform: scale(1.03);
+  }
+  .v1-tile:hover .v1-tile__bar {
+    transform: translateY(-0.5rem);
+  }
+}
+.v1-tile:focus-visible .v1-tile__bar {
+  transform: translateY(-0.5rem);
+}
+
+/* ================================================================ 5. why clients trust us */
+.v1-trust .v1-split {
+  align-items: end;
+}
+main .v1-trust .v1-h2 {
+  max-width: 11ch;
+}
+.v1-trust__lede {
+  max-width: 40ch;
+}
+.v1-claims {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--v1-hair);
+}
+.v1-claim {
+  display: grid;
+  gap: 0.75rem 1.5rem;
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--v1-hair);
+}
+@media (min-width: 1024px) {
+  .v1-claim {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: baseline;
+  }
+  .v1-claim__num {
+    grid-column: 1 / span 1;
+  }
+  .v1-claim__title {
+    grid-column: 2 / span 5;
+  }
+  .v1-claim__body {
+    grid-column: 8 / span 5;
+  }
+}
+.v1-claim__num {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--v1-light-blue);
+}
+.v1-claim__title {
+  font-family: var(--v1-display);
+  font-size: clamp(2rem, 2.8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.v1-claim__body p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgb(247 248 250 / 0.78);
+}
+.v1-claim__body .v1-u {
+  margin-top: 0.5rem;
+}
+/* certifications and partner marks in one row */
+.v1-proof {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2.5rem;
+}
+.v1-proof__certs,
+.v1-proof__partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+}
+.v1-proof__certs li {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--v1-light-blue);
+}
+.v1-proof__certs li + li {
+  padding-left: 2rem;
+  border-left: 1px solid var(--v1-hair);
+}
+.v1-partner {
+  display: block;
+  width: 104px;
+  height: 32px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.7;
+  transition: opacity 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v1-partner:hover {
+    opacity: 1;
+  }
+}
+/* SAP's marks keep SAP's colours, so they sit on a small white plate */
+.v1-proof__sap {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: var(--v1-white);
+}
+.v1-proof__name {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.v1-proof__more {
+  margin-left: auto;
+}
+
+/* ================================================================ 6. insights */
+.v1-insights__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--v1-hair);
+}
+.v1-insights__grid {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.v1-story {
+  display: block;
+  color: var(--v1-navy);
+}
+.v1-story__frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e6ebf1;
+}
+.v1-story--lead .v1-story__frame {
+  aspect-ratio: 16 / 10;
+}
+.v1-story__img {
+  object-fit: cover;
+  transition: transform 500ms var(--v1-ease);
+}
+.v1-story__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--v1-accent);
+}
+.v1-story__meta time {
+  font-weight: 500;
+  color: var(--v1-grey);
+}
+.v1-story__title {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--v1-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.v1-story--lead .v1-story__title {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.08;
+}
+.v1-story__excerpt {
+  margin-top: 0.75rem;
+  max-width: 56ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--v1-grey);
+}
+.v1-insights__rest li + li {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--v1-hair);
+}
+.v1-story--row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.v1-story--row .v1-story__frame {
+  aspect-ratio: 4 / 3;
+}
+.v1-story--row .v1-story__meta {
+  margin-top: 0;
+}
+.v1-story--row .v1-story__title {
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+}
+@media (max-width: 1023px) {
+  .v1-insights__rest {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--v1-hair);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .v1-story:hover .v1-story__img {
+    transform: scale(1.03);
+  }
+  .v1-story:hover .v1-story__title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+}
+.v1-story:focus-visible .v1-story__title {
+  text-decoration: underline;
+}
+
+/* ================================================================ 7. closing: letters assemble */
+.v1-closing {
+  display: flex;
+  align-items: center;
+  min-height: min(100svh, 60rem); /* one whole screen: the line is the section */
+  padding-block: clamp(6rem, 14vw, 12rem);
+  overflow: hidden;
+}
+.v1-closing > .container {
+  width: 100%;
+}
+main .v1 .v1-closing__type {
+  font-size: clamp(3rem, 9.5vw, 10rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.v1-closing__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.v1-ch {
+  display: inline-block;
+}
+.v1-closing__actions {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+/* armed by the script only when the line is still below the screen and motion is allowed */
+.v1-closing[data-armed] .v1-ch {
+  opacity: 0.08;
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+}
+.v1-closing[data-armed][data-go] .v1-ch {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 1100ms var(--v1-ease),
+    opacity 700ms var(--v1-ease);
+  transition-delay: calc(var(--i) * 28ms);
+}
+
+/* ================================================================ reduced motion: everything rests */
+@media (prefers-reduced-motion: reduce) {
+  .v1-enter,
+  .v1-line__in,
+  .v1-globe {
+    animation: none;
+  }
+  .v1 *,
+  .v1 *::before,
+  .v1 *::after {
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+  }
+  .v1-btn:active,
+  .v1-tile:hover,
+  .v1-tile:hover .v1-tile__img,
+  .v1-story:hover .v1-story__img {
+    transform: none;
+  }
 }

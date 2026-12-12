@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { clients as allClients } from "@/content/clients";
@@ -8,82 +9,33 @@ import { capabilities, capabilityExpires, capabilityReviewed, longDate } from "@
 import { qualifiedPackages, SAP_PROFILE_URL } from "@/content/qpps";
 import { certifications } from "@/content/site";
 import { homeEcosystem } from "@/content/partner-ecosystem";
+import { industries } from "@/content/industries";
 import { SAP_LOGOS, isSapLogo, sapLogoClass, sapLogoSize } from "@/content/sap-logos";
-import { glance, clientGrid, trust, insightsBand, closing } from "@/content/home-v1";
+import { clientGrid, industriesBand, trust, insightsBand } from "@/content/home-v1";
 import type { Insight } from "@/content/types";
 
 /**
- * The v1 homepage bands below the hero (December 2026 redesign). Static: no carousels, no
- * marquees, no scroll-triggered reveals. Hover feedback only, on transform and opacity.
+ * The v1 homepage bands below the services chapters (December 2026 redesign, round 2).
+ *
+ * Each band has its own composition and ground: an open logo field (Off-White, 4/8), a photo
+ * grid (White), numbered statements on hairlines (Navy), an editorial 7/5 split (Off-White).
+ * Nothing fades in on scroll; hover answers on transform and opacity only.
  */
-
-type Heading = { before: string; accent: string; after: string };
-
-function Title({ id, heading, as: As = "h2" }: { id: string; heading: Heading; as?: "h2" }) {
-  return (
-    <As id={id} className="v1-h2">
-      {heading.before}
-      <em className="v1-accent">{heading.accent}</em>
-      {heading.after}
-    </As>
-  );
-}
-
-function LinkText({ children }: { children: React.ReactNode }) {
-  return <span>{children}</span>;
-}
-
-// ------------------------------------------------------------------------------------------ 2
-export function ServicesAtAGlance() {
-  return (
-    <section id="services-at-a-glance" aria-labelledby="glance-title" className="v1">
-      <Container>
-        <span className="v1-label">{glance.label}</span>
-        <Title id="glance-title" heading={glance.heading} />
-        <p className="v1-lede">{glance.lede}</p>
-        <ul className="v1-glance__grid">
-          {glance.pillars.map((pillar) => (
-            <li key={pillar.slug}>
-              <article className="v1-pillar v1-lift" aria-labelledby={`pillar-${pillar.slug}`}>
-                <h3 id={`pillar-${pillar.slug}`} className="v1-h3">
-                  {pillar.name}
-                </h3>
-                <p className="v1-pillar__body">{pillar.body}</p>
-                <ul className="v1-pillar__links">
-                  {pillar.links.map((link) => (
-                    <li key={link.href}>
-                      <Link href={link.href}>{link.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-                <div className="v1-pillar__cta">
-                  <Link href={pillar.href} className="v1-link">
-                    <LinkText>Explore {pillar.name} →</LinkText>
-                  </Link>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
-  );
-}
 
 // ------------------------------------------------------------------------------------------ 3
 /**
- * Every mark in one tint: greyscale through a CSS filter (several files carry white lettering
- * inside a solid shape, which a mask would flatten). Optical sizing evens out their weight, and
- * the fixed box around each one means nothing moves as they load.
+ * Every mark as one navy silhouette (public/logos/ribbon-navy: the client's own file with its
+ * light parts cut out and the rest set in Navy), at 55% and full ink on hover. Marks that still
+ * read as a filled box in one tint are left out (content/home-v1.ts, clientGrid.boxed).
  */
 function ClientMark({ slug, name }: { slug: string; name: string }) {
   const art = ribbonLogos[slug];
-  if (!art) return <span className="text-sm font-semibold">{name}</span>;
+  if (!art) return null;
   const size = opticalSize(art.w, art.h, art.ink, art.native);
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={art.src}
+      src={art.src.replace("/logos/ribbon/", "/logos/ribbon-navy/")}
       alt={name}
       width={size.width}
       height={size.height}
@@ -96,23 +48,66 @@ function ClientMark({ slug, name }: { slug: string; name: string }) {
 
 export function ClientLogoGrid() {
   if (!clientIdentityApproved) return null;
-  const shown = allClients.filter((c) => ribbonLogos[c.slug]).slice(0, clientGrid.count);
+  const boxed = new Set(clientGrid.boxed);
+  const shown = allClients.filter((c) => ribbonLogos[c.slug] && !boxed.has(c.slug)).slice(0, clientGrid.count);
   return (
-    <section aria-labelledby="client-grid-title" className="v1 v1--off-white">
-      <Container>
-        <div className="v1-head-row">
-          <div>
-            <span className="v1-label">{clientGrid.label}</span>
-            <Title id="client-grid-title" heading={clientGrid.heading} />
-          </div>
-          <Link href="/case-studies/" className="v1-link">
-            <LinkText>Our clients and their stories →</LinkText>
+    <section aria-labelledby="client-grid-title" className="v1 v1--off-white v1-clients">
+      <Container className="v1-split v1-split--4-8">
+        <div className="v1-clients__head">
+          <h2 id="client-grid-title" className="v1-h2">
+            {clientGrid.heading}
+          </h2>
+          <Link href="/case-studies/" className="v1-u v1-clients__more">
+            Our clients and their stories
           </Link>
         </div>
         <ul className="v1-logos">
           {shown.map((client) => (
             <li key={client.slug}>
               <ClientMark slug={client.slug} name={client.name} />
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  );
+}
+
+// ------------------------------------------------------------------------------------------ 4
+/**
+ * Nine industries as a 3×3 photo grid, each tile a link to its page. The photographs are the
+ * site's own Adobe Firefly frames (content/image-licences.ts), cropped into fixed 4:3 boxes.
+ */
+export function IndustryGrid() {
+  return (
+    <section aria-labelledby="industries-title" className="v1 v1-industries">
+      <Container>
+        <div className="v1-split v1-split--5-7 v1-industries__head">
+          <h2 id="industries-title" className="v1-h2">
+            {industriesBand.heading}
+          </h2>
+          <p className="v1-lede">
+            {industriesBand.lede}{" "}
+            <Link href="/industries/" className="v1-u">
+              All industries
+            </Link>
+          </p>
+        </div>
+        <ul className="v1-tiles">
+          {industries.map((industry) => (
+            <li key={industry.slug}>
+              <Link href={`/industries/${industry.slug}/`} className="v1-tile">
+                <span className="v1-tile__frame">
+                  <Image
+                    src={`/hero/photos/industries-${industry.slug}.webp`}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                    className="v1-tile__img"
+                  />
+                </span>
+                <span className="v1-tile__bar">{industry.name}</span>
+              </Link>
             </li>
           ))}
         </ul>
@@ -149,152 +144,162 @@ export function WhyClientsTrustUs() {
   ];
 
   return (
-    <section aria-labelledby="trust-title" className="v1">
+    <section aria-labelledby="trust-title" className="v1 v1--navy v1-trust">
       <Container>
-        <span className="v1-label">{trust.label}</span>
-        <Title id="trust-title" heading={trust.heading} />
-        <p className="v1-lede">{trust.lede}</p>
+        <div className="v1-split v1-split--5-7">
+          <div>
+            <span className="v1-label">{trust.label}</span>
+            <h2 id="trust-title" className="v1-h2">
+              {trust.heading.before}
+              {trust.heading.accent}
+              {trust.heading.after}
+            </h2>
+          </div>
+          <p className="v1-lede v1-trust__lede">{trust.lede}</p>
+        </div>
 
-        <ul className="v1-claims">
-          {claims.map((c) => (
+        <ol className="v1-claims">
+          {claims.map((c, i) => (
             <li key={c.claim} className="v1-claim">
-              <h3 className="v1-h3">{c.claim}</h3>
-              <p>{c.body}</p>
-              {c.external ? (
-                <a href={c.href} target="_blank" rel="noopener noreferrer" className="v1-link">
-                  <LinkText>
-                    {c.label} ↗<span className="sr-only"> (opens in a new tab)</span>
-                  </LinkText>
-                </a>
-              ) : (
-                <Link href={c.href} className="v1-link">
-                  <LinkText>{c.label} →</LinkText>
-                </Link>
-              )}
+              <span className="v1-claim__num" aria-hidden>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="v1-claim__title">{c.claim}</h3>
+              <div className="v1-claim__body">
+                <p>{c.body}</p>
+                {c.external ? (
+                  <a href={c.href} target="_blank" rel="noopener noreferrer" className="v1-u">
+                    {c.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <Link href={c.href} className="v1-u">
+                    {c.label}
+                  </Link>
+                )}
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
 
         <div className="v1-proof">
-          <div>
-            <h3 className="v1-label">Certifications</h3>
-            <ul className="v1-certs">
-              {certifications.map((c) => (
-                <li key={c.name}>{c.name}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-6">
-              <h3 className="v1-label">Technology partners</h3>
-              <Link href="/about/partnerships/" className="v1-link text-sm">
-                <LinkText>Full ecosystem →</LinkText>
-              </Link>
-            </div>
-            <ul className="v1-partners">
-              {homeEcosystem.map((partner) => (
-                <li key={partner.name}>
-                  <PartnerMark name={partner.name} logo={partner.logo} />
-                </li>
-              ))}
-            </ul>
-          </div>
+          <h3 className="sr-only">Certifications and technology partners</h3>
+          <ul className="v1-proof__certs" aria-label="Certifications">
+            {certifications.map((c) => (
+              <li key={c.name}>{c.name}</li>
+            ))}
+          </ul>
+          <ul className="v1-proof__partners" aria-label="Technology partners">
+            {homeEcosystem.map((partner) => (
+              <li key={partner.name}>
+                <PartnerMark name={partner.name} logo={partner.logo} />
+              </li>
+            ))}
+          </ul>
+          <Link href="/about/partnerships/" className="v1-u v1-proof__more">
+            Full ecosystem
+          </Link>
         </div>
       </Container>
     </section>
   );
 }
 
-/** SAP's marks keep SAP's own colours and sizing rules; every other mark takes the Navy tint. */
+/**
+ * On navy every partner mark is shown in white, except SAP's, which keep SAP's own colours and
+ * sizing rules on a white plate (content/sap-logos.ts).
+ */
 function PartnerMark({ name, logo }: { name: string; logo: string | null }) {
-  if (!logo) return <span>{name}</span>;
+  if (!logo) return <span className="v1-proof__name">{name}</span>;
   if (isSapLogo(logo)) {
-    // eslint-disable-next-line @next/next/no-img-element
     const img = (
+      // eslint-disable-next-line @next/next/no-img-element
       <img src={logo} alt={name} {...sapLogoSize(logo, 56)} loading="lazy" className={sapLogoClass(logo, "row")} />
     );
     // SAP asks that its partner logo, on screen, links to our profile on sap.com.
-    return logo === SAP_LOGOS.goldPartner ? (
-      <a
-        href={SAP_PROFILE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="SAP Gold Partner: our profile on sap.com (opens in a new tab)"
-      >
-        {img}
-      </a>
-    ) : (
-      img
+    return (
+      <span className="v1-proof__sap">
+        {logo === SAP_LOGOS.goldPartner ? (
+          <a
+            href={SAP_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="SAP Gold Partner: our profile on sap.com (opens in a new tab)"
+          >
+            {img}
+          </a>
+        ) : (
+          img
+        )}
+      </span>
     );
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={logo}
-      alt={name}
-      width={112}
-      height={36}
-      loading="lazy"
-      decoding="async"
-      className="v1-logo v1-logo--partner"
-    />
+    <img src={logo} alt={name} width={112} height={36} loading="lazy" decoding="async" className="v1-partner" />
   );
 }
 
 // ------------------------------------------------------------------------------------------ 6
-export function InsightsBand({ insights }: { insights: Insight[] }) {
-  const shown = insights.slice(0, insightsBand.count);
-  if (!shown.length) return null;
+function StoryMeta({ a }: { a: Insight }) {
   return (
-    <section aria-labelledby="insights-title" className="v1 v1--off-white">
-      <Container>
-        <div className="v1-head-row">
-          <h2 id="insights-title" className="v1-h2">
-            {insightsBand.heading}
-          </h2>
-          <Link href="/insights/" className="v1-link">
-            <LinkText>All insights →</LinkText>
-          </Link>
-        </div>
-        <ul className="v1-insights">
-          {shown.map((article) => (
-            <li key={article.slug}>
-              <Link href={article.href ?? `/insights/${article.slug}/`} className="v1-insight v1-lift">
-                <span className="v1-insight__meta">
-                  {article.category ? <span>{article.category}</span> : null}
-                  {article.dateLabel ? <time dateTime={article.date || undefined}>{article.dateLabel}</time> : null}
-                </span>
-                <h3 className="v1-h3">{article.title}</h3>
-                {article.excerpt ? <p>{article.excerpt}</p> : null}
-                <span className="v1-link" aria-hidden>
-                  <LinkText>Read →</LinkText>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
+    <span className="v1-story__meta">
+      {a.category ? <span>{a.category}</span> : null}
+      {a.dateLabel ? <time dateTime={a.date || undefined}>{a.dateLabel}</time> : null}
+    </span>
   );
 }
 
-// ------------------------------------------------------------------------------------------ 7
-export function ClosingCta() {
+export function InsightsBand({ insights }: { insights: Insight[] }) {
+  const shown = insights.slice(0, insightsBand.count);
+  if (!shown.length) return null;
+  const [lead, ...rest] = shown;
+  const href = (a: Insight) => a.href ?? `/insights/${a.slug}/`;
   return (
-    <section aria-labelledby="closing-title" className="v1 v1--navy">
+    <section aria-labelledby="insights-title" className="v1 v1--off-white v1-insights">
       <Container>
-        <div className="v1-closing">
-          <div>
-            <Title id="closing-title" heading={closing.heading} />
-            <div className="v1-closing__links">
-              <Link href="/careers/" className="v1-link">
-                <LinkText>Careers →</LinkText>
-              </Link>
-            </div>
-          </div>
-          <Link href="/contact/" className="v1-btn v1-btn--primary">
-            Contact us
+        <div className="v1-insights__head">
+          <h2 id="insights-title" className="v1-h2">
+            {insightsBand.heading}
+          </h2>
+          <Link href="/insights/" className="v1-u">
+            All insights
           </Link>
+        </div>
+        <div className="v1-split v1-split--7-5 v1-insights__grid">
+          <Link href={href(lead)} className="v1-story v1-story--lead">
+            {lead.image ? (
+              <span className="v1-story__frame">
+                <Image src={lead.image} alt="" fill sizes="(min-width: 1024px) 56vw, 100vw" className="v1-story__img" />
+              </span>
+            ) : null}
+            <StoryMeta a={lead} />
+            <h3 className="v1-story__title">{lead.title}</h3>
+            {lead.excerpt ? <p className="v1-story__excerpt">{lead.excerpt}</p> : null}
+          </Link>
+          <ul className="v1-insights__rest">
+            {rest.map((a) => (
+              <li key={a.slug}>
+                <Link href={href(a)} className="v1-story v1-story--row">
+                  {a.image ? (
+                    <span className="v1-story__frame">
+                      <Image
+                        src={a.image}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1024px) 16vw, 40vw"
+                        className="v1-story__img"
+                      />
+                    </span>
+                  ) : null}
+                  <span className="v1-story__text">
+                    <StoryMeta a={a} />
+                    <h3 className="v1-story__title">{a.title}</h3>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>
