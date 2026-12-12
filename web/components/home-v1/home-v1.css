@@ -250,6 +250,27 @@ main .v1 .v1-ch--accent {
     radial-gradient(55% 60% at 62% 58%, rgb(61 143 224 / 0.26), rgb(61 143 224 / 0) 70%),
     radial-gradient(40% 45% at 8% 0%, rgb(148 184 208 / 0.14), rgb(148 184 208 / 0) 70%);
 }
+/* Round 6: the services section's background art, a muted blue dot grid (CSS only), a touch
+   stronger behind the photo frame and fading to the edges; sheet-scroll.tsx brings it up as the
+   globe fades out. Static. */
+.v1-hero__dots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgb(148 184 208 / 0.5) 0 1px, rgb(148 184 208 / 0) 1.6px);
+  background-size: 24px 24px;
+  background-position: 12px 12px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 66% 55%, #000 0, rgb(0 0 0 / 0.55) 45%, transparent 85%);
+  mask-image: radial-gradient(ellipse 70% 75% at 66% 55%, #000 0, rgb(0 0 0 / 0.55) 45%, transparent 85%);
+}
+@media (max-width: 1023px) {
+  .v1-hero__dots {
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 50%, #000 0, transparent 85%);
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 50%, #000 0, transparent 85%);
+  }
+}
 .v1-globe-lift {
   position: absolute;
   inset: 0;
@@ -543,7 +564,7 @@ main .v1-chapters .v1-h2 {
 /* Pinned, from 1024px with room and motion: the stage holds for two more screens of scroll. */
 @media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .v1-chapters {
-    height: 370svh; /* the stage, two screens of pillars and 0.7 of halftone (HALFTONE) */
+    height: 300svh; /* the stage and two screens of pillars */
   }
   .v1-chapters__stage {
     position: sticky;
@@ -1212,47 +1233,67 @@ main .v1 .v1-closing__type {
   }
 }
 
-/* ---------------------------------------------------------------- the halftone (round 5) */
-/* Navy to white into the logos band. Pinned: over the section's last screen, white dots on the
-   globe's own pitch grow from below until they merge into a solid white field (a canvas-2D layer
-   drawn by sheet-scroll.tsx; no second WebGL context). The navy turns white through dots, never
-   through grey. Elsewhere (phones, tablets, short screens): the section's foot brightens to
-   white through the pale blue. */
-.v1-halftone {
-  display: none;
+/* ---------------------------------------------------------------- navy to off-white (round 6) */
+/* A long, still gradient at the head of the logos band: the visitor's scroll is the transition.
+   It runs through the blues, never a grey, with long dark and light ends and a quick middle, and
+   a faint grain so it never bands. The band's own off-white follows with no edge. */
+/* The band lies behind the head of the section; the heading arrives on its lighter part (about
+   60% down, where navy type still reads at well over AA), so no screen is ever only gradient. */
+.v1-clients {
+  --v1-band: clamp(22rem, 90svh, 62rem);
+  position: relative;
+  isolation: isolate;
+  padding-top: calc(var(--v1-band) * 0.6);
 }
-.v1-dawn-foot {
-  display: block;
-  height: clamp(10rem, 50svh, 26rem);
-  background: linear-gradient(to bottom, rgb(247 248 250 / 0), rgb(163 203 230 / 0.3) 45%, #f7f8fa);
+.v1-band {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: -1;
+  height: var(--v1-band);
+  background: linear-gradient(
+    to bottom,
+    #121e3b 0%,
+    #16243f 12%,
+    #1b2c4e 24%,
+    #3a5579 42%,
+    #7c98b8 56%,
+    #c3d3e3 70%,
+    #e6edf3 84%,
+    #f7f8fa 100%
+  );
+  background: linear-gradient(
+    in oklch to bottom,
+    #121e3b 0%,
+    #16243f 12%,
+    #1b2c4e 24%,
+    #3a5579 42%,
+    #7c98b8 56%,
+    #c3d3e3 70%,
+    #e6edf3 84%,
+    #f7f8fa 100%
+  );
 }
-@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
-  .v1-halftone {
-    display: block;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-  .v1-chapters__grid {
-    position: relative;
-    z-index: 1;
-  }
-  .v1-dawn-foot {
-    display: none;
+.v1-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (max-width: 1023px) {
+  .v1-clients {
+    --v1-band: clamp(16rem, 65svh, 34rem);
   }
 }
-
-/* The logos band lies under the end of the halftone: pulled up by a full screen and see-through
-   there (the finished off-white field is behind it), so the moment the dots have finished it is
-   already in place and comes up with the dots (sheet-scroll.tsx, scrubbed from about 50% to 80%); the
-   screen is never a blank field. Pinned layout with the script only. */
-@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
-  html[data-sheet="live"] .v1-chapters + .v1-clients {
-    position: relative;
-    z-index: 5;
-    margin-top: -100svh;
-    background: linear-gradient(to bottom, transparent 0, transparent 100svh, var(--v1-off-white) 100svh);
+/* the logos band's heading and grid fade up once as they arrive on the light end */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-sheet="live"] .v1-clients > .v1-split {
+    transition:
+      opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html[data-sheet="live"] .v1-clients > .v1-split:not([data-in]) {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
   }
 }

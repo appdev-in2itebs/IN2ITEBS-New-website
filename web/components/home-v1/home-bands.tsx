@@ -51,7 +51,10 @@ export function ClientLogoGrid() {
   const boxed = new Set(clientGrid.boxed);
   const shown = allClients.filter((c) => ribbonLogos[c.slug] && !boxed.has(c.slug)).slice(0, clientGrid.count);
   return (
-    <section aria-labelledby="client-grid-title" className="v1 v1--off-white v1-clients">
+    <section aria-labelledby="client-grid-title" className="v1 v1--off-white v1-clients" data-theme="dark">
+      {/* The way from the navy above to this band's off-white: a long, still gradient through the
+          blues; the visitor's own scroll is the transition (round 6). */}
+      <div aria-hidden className="v1-band" />
       <Container className="v1-split v1-split--4-8">
         <div className="v1-clients__head">
           <h2 id="client-grid-title" className="v1-h2">
