@@ -46,7 +46,7 @@ export function RegionMenu() {
         aria-controls="region-menu"
         aria-label={`Region: ${current ? getRegion(current).name : "Global"}. Choose a region`}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold uppercase tracking-wide text-foreground transition-colors hover:text-action"
+        className="region-trigger inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold uppercase tracking-wide text-foreground transition-colors hover:text-action"
       >
         <Globe aria-hidden size={18} />
         {current ? getRegion(current).name : "Global"}

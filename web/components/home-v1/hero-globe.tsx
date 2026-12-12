@@ -14,7 +14,9 @@ import { useEffect, useRef } from "react";
  * - Under prefers-reduced-motion it draws one still frame; without WebGL it paints its CSS still.
  * - Loaded from /public as a plain ES module, so none of it lands in the page's JS bundle.
  */
-type Mounted = { destroy: () => void };
+type Mounted = { destroy: () => void; pause: () => void; resume: () => void };
+/** sheet-scroll.tsx sends this when the globe has faded out (false) or comes back (true) */
+export const GLOBE_RUN = "v1-globe-run";
 
 const PALETTE = { bg: "#121E3B", ink: "#94B8D0", accent: "#A3CBE6" };
 const MODULE_URL = "/assets/fx/in2it-globe.js";
@@ -62,7 +64,15 @@ export function HeroGlobe() {
       ? window.requestIdleCallback(() => void start(), { timeout: 1200 })
       : window.setTimeout(() => void start(), 300);
 
+    // once the scroll has faded the globe out, stop drawing it; resume when it comes back
+    const onRun = (event: Event) => {
+      if ((event as CustomEvent<boolean>).detail) mounted?.resume();
+      else mounted?.pause();
+    };
+    window.addEventListener(GLOBE_RUN, onRun);
+
     return () => {
+      window.removeEventListener(GLOBE_RUN, onRun);
       cancelled = true;
       if (ric) window.cancelIdleCallback(idle);
       else window.clearTimeout(idle);
@@ -70,7 +80,7 @@ export function HeroGlobe() {
     };
   }, []);
 
-  // the outer layer is moved by the sheet transition (sheet-scroll.tsx); the inner one carries the
+  // the outer layer is moved by the scroll transition (sheet-scroll.tsx); the inner one carries the
   // entrance animation, so the two never fight over one transform
   return (
     <div aria-hidden className="v1-globe-lift">

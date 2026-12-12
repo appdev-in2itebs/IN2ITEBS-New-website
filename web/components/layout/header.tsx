@@ -177,7 +177,28 @@ export function Header() {
       });
     });
     window.addEventListener("scroll", update, { passive: true });
+    // Over a dark section (data-theme="dark": the v1 homepage's navy bands) the bar turns
+    // dark-transparent with the white logo; over everything else it is the white bar. The observer
+    // watches a thin band where the bar sits.
+    const dark = new Set<Element>();
+    const themed = document.querySelectorAll("main [data-theme]");
+    const io = themed.length
+      ? new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              const isDark = (e.target as HTMLElement).dataset.theme === "dark";
+              if (e.isIntersecting && isDark) dark.add(e.target);
+              else dark.delete(e.target);
+            }
+            if (dark.size) el.dataset.theme = "dark";
+            else delete el.dataset.theme;
+          },
+          { rootMargin: "-40px 0px -95% 0px" },
+        )
+      : null;
+    themed.forEach((t) => io?.observe(t));
     return () => {
+      io?.disconnect();
       cancelAnimationFrame(arm);
       cancelAnimationFrame(ready);
       window.removeEventListener("scroll", update);
@@ -223,7 +244,11 @@ export function Header() {
           </button>
           {/* The logo is the only "home" affordance now, so it carries the accessible name. */}
           <Link href="/" aria-label="In2IT EBS home" className="shrink-0 rounded-sm">
-            <Logo priority asLink={false} variant="navy" className="h-8 w-auto sm:h-11" />
+            {/* Both marks share one box, so the swap over dark sections moves nothing. */}
+            <span className="site-logo">
+              <Logo priority asLink={false} variant="navy" className="site-logo__navy h-8 w-auto sm:h-11" />
+              <Logo asLink={false} variant="white" className="site-logo__white h-8 w-auto sm:h-11" />
+            </span>
           </Link>
         </div>
 

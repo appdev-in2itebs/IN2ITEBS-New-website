@@ -86,7 +86,7 @@ export function ClosingAssemble() {
   }, []);
 
   return (
-    <section ref={root} aria-labelledby="closing-title" className="v1 v1--navy v1-closing" data-sheet>
+    <section ref={root} aria-labelledby="closing-title" className="v1 v1--navy v1-closing" data-theme="dark">
       <Container>
         <h2 id="closing-title" className="v1-closing__type" aria-label={label}>
           {words.map((word, w) => (

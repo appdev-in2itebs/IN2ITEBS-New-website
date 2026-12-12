@@ -1,112 +1,146 @@
 "use client";
 
 import { useEffect } from "react";
+import { GLOBE_RUN } from "@/components/home-v1/hero-globe";
 
 /**
- * The homepage's signature transition (round 3): the white services section rises over the pinned
- * navy hero like a sheet, and later navy bands arrive the same way, with their top corners
- * flattening as they reach the top of the screen.
+ * The hero-to-services scene (round 4; owner, 12 December 2026: "more seamless and smooth, look
+ * at how Apple does it"). The technique of Apple's product pages, none of their code or assets:
  *
- * Driven by scroll position, so it scrubs both ways. One passive scroll listener, at most one
- * write per animation frame, and only transform, opacity and clip-path are written, straight onto
- * the few elements that move (no custom properties cascading through the page, nothing that
- * causes layout).
+ * - One ground. The hero and the services section share the same navy, so there is no seam, edge
+ *   or sheet between them. The services section is laid over the pinned hero's second screen, and
+ *   its top screen is see-through (CSS), so the hero itself is that ground.
+ * - The hero's object carries on. Over the first screen of scroll the copy lifts 80px and fades
+ *   (gone by 45%), while the globe stays put, glides from the right towards the centre, grows to
+ *   1.25 and dims to about a fifth: the quiet backdrop behind the services heading. It fades out as
+ *   the pillar chapters start, and then stops drawing (GLOBE_RUN).
+ * - Content arrives with one soft fade-up, once: the services label, the heading's two lines, the
+ *   lede and the steps, 40px and 1s on a long ease, about 120ms apart (CSS, triggered here).
+ * - Big media scales in with the scroll: the photo frame grows from 0.9 to 1, its opacity from
+ *   0.5 to 1, as it comes up.
  *
- * Why script and not CSS scroll-driven animations: the hero's timeline is the first screen of
- * scroll while it is pinned, which a view() timeline cannot express on a sticky element, and
- * Safari before 26 has no scroll timelines at all. The rAF loop is a few dozen lines and runs only
- * while one of these pieces is on screen.
+ * Scrubbed parts follow the scroll position, so they run both ways. One passive scroll listener,
+ * at most one write per frame, transform and opacity only, written straight onto the few elements
+ * that move (no custom properties cascading, nothing that causes layout).
  *
- * Reduced motion: nothing here runs, the CSS drops the pin and every section simply follows the
- * one before it with its content shown at once.
+ * Why script and not CSS scroll-driven animations: the timeline is the first screen of scroll
+ * while the hero is pinned, which a view() timeline cannot express on a sticky element, and Safari
+ * before 26 has no scroll timelines. The loop works only while the scene is on screen.
+ *
+ * Phones and tablets: the same continuity, lighter. The globe lifts and fades with the copy
+ * instead of gliding to the centre, and the pillar photographs stand above their text, still.
+ *
+ * Reduced motion: nothing here runs; the CSS drops the pin and every section simply follows the
+ * one before it, with its content shown at once.
  */
-const RADIUS = 40;
-const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
+// scrubbed values ease at both ends, so nothing starts or stops abruptly under the finger
+const smooth = (a: number, b: number, v: number) => {
+  const t = clamp((v - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
+const STAGGER = [0, 110, 220, 340, 480];
 
 export function SheetScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const track = document.querySelector<HTMLElement>("[data-hero-track]");
-    const sheet = document.getElementById("services-at-a-glance");
-    if (!track || !sheet) return;
-    const hero = track.querySelector<HTMLElement>(".v1-hero");
+    const services = document.getElementById("services-at-a-glance");
+    if (!track || !services) return;
     const inner = track.querySelector<HTMLElement>(".v1-hero__inner");
-    const dim = track.querySelector<HTMLElement>(".v1-hero__dim");
     const globe = track.querySelector<HTMLElement>(".v1-globe-lift");
-    const shadow = track.querySelector<HTMLElement>(".v1-sheet-shadow");
-    const chrome = hero?.querySelector<HTMLElement>(":scope > div:not(.v1-globe-lift)") ?? null;
-    // the services content, in the order it arrives: [element, start of its window, mask line?]
-    const risers = [...sheet.querySelectorAll<HTMLElement>("[data-rise]")].map((el) => ({
-      el,
-      at: Number(el.dataset.rise) || 0,
-      line: el.classList.contains("v1-line__rise"),
-    }));
-    // the later navy sheets (trust, closing): only their corners move
-    const others = [...document.querySelectorAll<HTMLElement>("[data-sheet]")];
+    const chrome = track.querySelector<HTMLElement>(".v1-hero > div:not(.v1-globe-lift)");
+    const frameEl = services.querySelector<HTMLElement>("[data-frame]");
+    const wide = window.matchMedia("(min-width: 1024px)");
     document.documentElement.dataset.sheet = "live";
+
+    // the services heading block fades up once, as it comes into view
+    const text = services.querySelector<HTMLElement>(".v1-chapters__text");
+    const risers = [...services.querySelectorAll<HTMLElement>("[data-rise]")];
+    risers.forEach((el) => {
+      el.style.transitionDelay = `${STAGGER[Number(el.dataset.rise)] ?? 0}ms`;
+    });
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        risers.forEach((el) => el.setAttribute("data-in", ""));
+      },
+      { rootMargin: "0px 0px -22% 0px" },
+    );
+    if (text) io.observe(text);
 
     let frame = 0;
     let last = -1;
+    let running = true;
     const draw = () => {
       frame = 0;
       const vh = window.innerHeight;
-      // every read before any write, so the frame never forces a layout
-      const tops = others.map((el) => el.getBoundingClientRect().top);
-      const p = clamp(window.scrollY / vh);
-      if (p !== last && !(p === 1 && last === 1)) {
-        last = p;
-        const e = ease(p);
-        // the hero recedes under the sheet
-        if (hero) hero.style.transform = p ? `scale(${(1 - 0.07 * e).toFixed(4)})` : "";
-        if (inner) {
-          inner.style.transform = p ? `translateY(${(-0.1 * vh * p).toFixed(1)}px)` : "";
-          // faint before it can slide under the logo row
-          inner.style.opacity = p ? Math.max(0, 1 - 1.4 * p).toFixed(3) : "";
-        }
-        if (chrome) {
-          chrome.style.opacity = p ? Math.max(0, 1 - 1.6 * p).toFixed(3) : "";
-          chrome.style.visibility = p > 0.62 ? "hidden" : "";
-        }
-        if (dim) dim.style.opacity = (0.4 * p).toFixed(3);
-        if (globe) {
+      // 0 to 1 across the pinned screen, on to 1.4 as the chapters start
+      const p = Math.min(1.4, Math.max(0, window.scrollY / vh));
+      if (p === last) return;
+      last = p;
+      // the hero's copy lifts and fades, gone by 45%
+      const out = smooth(0, 0.45, p);
+      if (inner) {
+        inner.style.transform = p ? `translate3d(0, ${(-80 * out).toFixed(1)}px, 0)` : "";
+        inner.style.opacity = p ? (1 - out).toFixed(3) : "";
+        inner.style.visibility = out >= 1 ? "hidden" : "";
+      }
+      if (chrome) {
+        const c = smooth(0, 0.3, p);
+        chrome.style.opacity = p ? (1 - c).toFixed(3) : "";
+        chrome.style.visibility = c >= 1 ? "hidden" : "";
+      }
+      // the globe: the carried object
+      if (globe) {
+        let opacity: number;
+        if (wide.matches) {
+          const g = smooth(0, 0.9, p);
+          // its centre sits at about 80% across and 66% down: glide it towards the middle
+          const x = -0.28 * window.innerWidth * g;
+          const y = -0.12 * vh * g;
           globe.style.transform = p
-            ? `translateY(${(-0.22 * vh * e).toFixed(1)}px) scale(${(1 + 0.04 * e).toFixed(4)})`
+            ? `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(1 + 0.25 * g).toFixed(4)})`
             : "";
-          globe.style.opacity = p ? (1 - 0.35 * p).toFixed(3) : "";
+          opacity = (1 - 0.78 * g) * (1 - smooth(1.0, 1.35, p));
+        } else {
+          const g = smooth(0, 0.6, p);
+          globe.style.transform = p ? `translate3d(0, ${(-0.12 * vh * g).toFixed(1)}px, 0)` : "";
+          opacity = 1 - g;
         }
-        if (shadow) shadow.style.opacity = (1 - p).toFixed(3);
-        // the sheet's corners flatten over the last stretch, so the pinned chapters start flush
-        const r = RADIUS * clamp((1 - p) / 0.3);
-        sheet.style.clipPath = r > 0.5 ? `inset(0 round ${r.toFixed(1)}px ${r.toFixed(1)}px 0 0)` : "";
-        // its content arrives as the top edge passes about 70% of the screen
-        for (const { el, at, line } of risers) {
-          const t = ease(clamp((p - at) / 0.3));
-          if (line) el.style.transform = t < 1 ? `translateY(${((1 - t) * 105).toFixed(1)}%)` : "";
-          else {
-            el.style.transform = t < 1 ? `translateY(${((1 - t) * 48).toFixed(1)}px)` : "";
-            el.style.opacity = t < 1 ? t.toFixed(3) : "";
-          }
+        globe.style.opacity = p ? opacity.toFixed(3) : "";
+        const run = opacity > 0.01;
+        if (run !== running) {
+          running = run;
+          window.dispatchEvent(new CustomEvent(GLOBE_RUN, { detail: run }));
         }
       }
-      others.forEach((el, i) => {
-        const top = tops[i];
-        if (top > vh || top < -vh) return;
-        // full corners while the band's top is in the lower part of the screen, flat by 40%
-        const r = RADIUS * clamp((top - vh * 0.4) / (vh * 0.5));
-        el.style.clipPath = r > 0.5 ? `inset(0 round ${r.toFixed(1)}px ${r.toFixed(1)}px 0 0)` : "";
-      });
+      // the photo frame scales in as it comes up (pinned layout only)
+      if (frameEl && wide.matches) {
+        const f = smooth(0.35, 1, p);
+        frameEl.style.transform = f < 1 ? `scale(${(0.9 + 0.1 * f).toFixed(4)})` : "";
+        frameEl.style.opacity = f < 1 ? (0.5 + 0.5 * f).toFixed(3) : "";
+      } else if (frameEl) {
+        frameEl.style.transform = "";
+        frameEl.style.opacity = "";
+      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(draw);
     };
+    const onResize = () => {
+      last = -1;
+      onScroll();
+    };
     draw();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
+      io.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       delete document.documentElement.dataset.sheet;
     };
   }, []);

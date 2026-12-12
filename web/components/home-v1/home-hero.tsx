@@ -13,7 +13,8 @@ import { SheetScroll } from "@/components/home-v1/sheet-scroll";
  * between the five office cities. On a phone the globe rises from the foot of the screen under
  * the copy.
  *
- * Below it, the services section rises over the pinned hero like a sheet (sheet-scroll.tsx).
+ * Scrolling on, the hero and the services section are one navy scene: the copy lifts away and
+ * the globe glides to the centre as the quiet backdrop of the services heading (sheet-scroll.tsx).
  *
  * Entrance, once, CSS only so it runs before hydration: the h1's lines rise out of their own masks
  * 80ms apart, then the sub-line and the buttons, then the globe settles in. Under
@@ -23,11 +24,10 @@ const step = (n: number) => ({ "--v1-step": n }) as CSSProperties;
 
 export function HomeHero() {
   return (
-    // The track holds the hero pinned while the services sheet rises over it (sheet-scroll.tsx).
-    <div className="v1-hero-track" data-hero-track>
+    // The track holds the hero pinned for one screen of scroll (sheet-scroll.tsx).
+    <div className="v1-hero-track" data-hero-track data-theme="dark">
       <section aria-labelledby="home-hero-title" className="v1 v1--navy v1-hero">
         <HeroGlobe />
-        <span aria-hidden className="v1-hero__dim" />
         <HeroChrome logo="white" flat />
         <Container className="v1-hero__inner">
           <h1 id="home-hero-title" className="v1-h1">
@@ -65,7 +65,6 @@ export function HomeHero() {
           </div>
         </Container>
       </section>
-      <span aria-hidden className="v1-sheet-shadow" />
       <SheetScroll />
     </div>
   );

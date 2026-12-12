@@ -1811,6 +1811,44 @@ html:not([data-motion-ready]) .client-ribbon {
   pointer-events: none;
   box-shadow: none;
 }
+/* The bar over a dark section (the v1 homepage's navy bands, header.tsx): dark-transparent with
+   the white logo. Both logos share one box; only their opacity changes, so nothing shifts. */
+.site-logo {
+  position: relative;
+  display: inline-flex;
+}
+.site-logo__white {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.site-logo__navy,
+.site-logo__white {
+  transition: opacity 250ms ease-out;
+}
+.site-header[data-theme="dark"] .site-logo__navy {
+  opacity: 0;
+}
+.site-header[data-theme="dark"] .site-logo__white {
+  opacity: 1;
+}
+.site-header[data-theme="dark"] {
+  background-color: rgb(10 18 38 / 0.72);
+  color: #fff;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+.site-header[data-theme="dark"] .nav-link,
+.site-header[data-theme="dark"] .region-trigger {
+  color: #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-header[data-theme="dark"] .nav-link:hover,
+  .site-header[data-theme="dark"] .region-trigger:hover {
+    color: #a3cbe6;
+  }
+}
 .site-header dialog {
   pointer-events: auto;
 }
@@ -1819,7 +1857,9 @@ html:not([data-motion-ready]) .client-ribbon {
   transition:
     transform 500ms ease-out,
     opacity 500ms ease-out,
-    box-shadow 300ms ease-out;
+    box-shadow 300ms ease-out,
+    background-color 250ms ease-out,
+    color 250ms ease-out;
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header[data-ready="true"] {

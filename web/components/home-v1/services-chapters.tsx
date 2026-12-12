@@ -9,21 +9,20 @@ import { glance, pillarPhotos } from "@/content/home-v1";
 const PINNED = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
 
 /**
- * "Our services at a glance" as pinned chapters (taste-skill moment `pinned-chapters`, one of the
- * page's two moments).
+ * "Our services at a glance" as pinned chapters, on the hero's own navy (round 4: hero and
+ * services read as one scene, in the manner of Apple's product pages).
  *
  * From 1024px, with motion allowed, the section holds for about two screens of scroll. At the left:
- * the heading, the lede and the three pillars as numbered steps; the one being read is at full ink
- * with its description and links, the others are dimmed to their names, and a thin line fills with
- * the scroll. At the right: one frame with a photograph of the kind of work each pillar covers
- * (round 3: the node diagrams read as odd, owner, 12 December 2026). The next photograph is
- * uncovered by a wipe from the bottom and settles from 1.06 to 1; a navy gradient at the foot
- * carries the pillar's number. No caption on the photograph.
+ * the heading, the lede and the three pillars as numbered steps; the one being read is at full
+ * white with its description and links, the others dimmed to their names, and a thin line fills
+ * with the scroll. At the right: one frame with a photograph of the kind of work each pillar covers;
+ * the next photograph crossfades in and settles from 1.04 to 1, and a navy foot carries the
+ * pillar's number. No caption on the photograph.
  *
  * Whether it pins is CSS alone (the PINNED query), so the server's markup never changes shape after
  * hydration. Everywhere else, every pillar stands open with its photograph above its text. Every
- * link goes to the existing service pages. The section's content rises in as the sheet covers the
- * hero (data-rise, read by sheet-scroll.tsx).
+ * link goes to the existing service pages. The heading block fades up once as it arrives and the
+ * frame scales in with the scroll (data-rise and data-frame, read by sheet-scroll.tsx).
  */
 export function ServicesChapters() {
   const section = useRef<HTMLElement>(null);
@@ -61,33 +60,39 @@ export function ServicesChapters() {
   }, []);
 
   return (
-    <section ref={section} id="services-at-a-glance" aria-labelledby="glance-title" className="v1 v1-chapters">
+    <section
+      ref={section}
+      id="services-at-a-glance"
+      aria-labelledby="glance-title"
+      className="v1 v1--navy v1-chapters"
+      data-theme="dark"
+    >
       <div className="v1-chapters__stage">
         <Container className="v1-chapters__grid">
           <div className="v1-chapters__text">
             <span className="v1-label v1-mask">
-              <span className="v1-line__rise" data-rise="0.3">
+              <span className="v1-line__rise" data-rise="0">
                 {glance.label}
               </span>
             </span>
             {/* the heading's two lines rise out of their own masks, 70ms of scroll apart */}
             <h2 id="glance-title" className="v1-h2">
               <span className="v1-mask">
-                <span className="v1-line__rise" data-rise="0.33">
+                <span className="v1-line__rise" data-rise="1">
                   From strategy
                 </span>
               </span>{" "}
               <span className="v1-mask">
-                <span className="v1-line__rise" data-rise="0.37">
+                <span className="v1-line__rise" data-rise="2">
                   to steady state.
                 </span>
               </span>
             </h2>
-            <p className="v1-lede" data-rise="0.43">
+            <p className="v1-lede" data-rise="3">
               {glance.lede}
             </p>
 
-            <div className="v1-chapters__steps" data-rise="0.5">
+            <div className="v1-chapters__steps" data-rise="4">
               <span aria-hidden className="v1-chapters__rail">
                 <span className="v1-chapters__rail-fill" />
               </span>
@@ -130,7 +135,7 @@ export function ServicesChapters() {
             </div>
           </div>
 
-          <div className="v1-chapters__frame" data-rise="0.4" aria-hidden>
+          <div className="v1-chapters__frame" data-frame aria-hidden>
             {glance.pillars.map((pillar, i) => (
               <div key={pillar.slug} className="v1-chapters__pic" data-active={i === active ? "true" : undefined}>
                 <Image

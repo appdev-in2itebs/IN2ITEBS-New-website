@@ -235,15 +235,6 @@ main .v1 .v1-ch--accent {
   overflow: hidden;
   transform-origin: 50% 0;
 }
-/* the dim the sheet brings as it covers the hero (sheet-scroll.tsx writes its opacity) */
-.v1-hero__dim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: var(--v1-navy-deep);
-  opacity: 0;
-  pointer-events: none;
-}
 .v1-hero__inner {
   position: relative;
   z-index: 2;
@@ -253,54 +244,58 @@ main .v1 .v1-ch--accent {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  transform-origin: 78% 66%; /* the globe's own centre on a wide screen */
 }
 
-/* The pin: the hero sticks for one screen while the services section, pulled up by that screen,
-   rises over it as a sheet. With reduced motion the sections simply follow each other. */
+/* Round 4, the hero and services as one navy scene (sheet-scroll.tsx, after Apple's product
+   pages): the hero holds for one screen and the services section is laid over that screen's
+   second half, see-through at its top, so the hero's own navy is its ground and there is never a
+   seam. All of it waits for the script (html[data-sheet="live"]): without it, or with reduced
+   motion, the sections simply follow each other. */
 .v1-hero-track {
   position: relative;
-  /* the dark the receding hero sinks into, edge to edge: no page ground shows round it */
-  background: #0a1226;
-}
-.v1-sheet-shadow {
-  display: none;
+  background: var(--v1-navy, #121e3b);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .v1-hero-track {
+  html[data-sheet="live"] .v1-hero-track {
     height: 200svh;
   }
-  .v1-hero-track > .v1-hero {
+  html[data-sheet="live"] .v1-hero-track > .v1-hero {
     position: sticky;
     top: 0;
     height: 100svh;
     min-height: 0;
   }
-  .v1-hero-track + .v1-chapters {
-    position: relative;
-    z-index: 3;
-    margin-top: -100svh;
-    border-radius: 40px 40px 0 0; /* until the script takes over the corners */
-  }
-  /* the soft shadow on the sheet's leading edge, riding just above it */
-  .v1-sheet-shadow {
-    display: block;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(100svh - 56px);
-    z-index: 2;
-    height: 56px;
-    background: linear-gradient(to bottom, rgb(5 10 24 / 0), rgb(5 10 24 / 0.35));
-    pointer-events: none;
-  }
   html[data-sheet="live"] .v1-hero-track + .v1-chapters {
-    border-radius: 0;
+    position: relative;
+    z-index: 4;
+    margin-top: -100svh;
+    background: linear-gradient(to bottom, transparent 0, transparent 100svh, var(--v1-navy) 100svh);
+  }
+  /* one soft fade-up, once: the services heading block (sheet-scroll.tsx sets the stagger) */
+  html[data-sheet="live"] .v1-chapters [data-rise] {
+    transition:
+      opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html[data-sheet="live"] .v1-chapters [data-rise]:not([data-in]) {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+  html[data-sheet="live"] .v1-chapters .v1-line__rise[data-rise]:not([data-in]) {
+    transform: translate3d(0, 100%, 0);
   }
 }
 .v1-globe {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  /* soft right and bottom edges, so the canvas's own edge never shows as the scroll carries the
+     globe towards the centre */
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 12%), linear-gradient(to top, transparent, #000 12%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, transparent, #000 12%), linear-gradient(to top, transparent, #000 12%);
+  mask-composite: intersect;
   animation: v1-globe-in 1400ms var(--v1-ease) both;
   animation-delay: 1050ms;
   transform-origin: 80% 66%;
@@ -646,27 +641,27 @@ main .v1-chapters .v1-h2 {
     border-radius: 16px;
     background: var(--v1-navy);
   }
-  /* The next photograph is uncovered by a wipe from the bottom and settles from 1.06 to 1. The
-     one it covers stays put underneath until the wipe is done, then hides. */
+  /* The next photograph crossfades in and settles from 1.04 to 1. The one it replaces stays
+     underneath, whole, until the fade is done, then hides: no dip to the ground between them. */
   .v1-chapters__pic {
     position: absolute;
     inset: 0;
     z-index: 1;
-    clip-path: inset(100% 0 0 0);
-    transition: clip-path 0s linear 700ms;
+    opacity: 0;
+    transition: opacity 0s linear 800ms;
   }
   .v1-chapters__pic .v1-photo__img {
-    transform: scale(1.06);
-    transition: transform 0s linear 700ms;
+    transform: scale(1.04);
+    transition: transform 0s linear 800ms;
   }
   .v1-chapters__pic[data-active] {
     z-index: 2;
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 700ms cubic-bezier(0.77, 0, 0.175, 1);
+    opacity: 1;
+    transition: opacity 800ms cubic-bezier(0.25, 0.1, 0.25, 1);
   }
   .v1-chapters__pic[data-active] .v1-photo__img {
     transform: none;
-    transition: transform 1200ms var(--v1-ease);
+    transition: transform 1400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   /* a navy gradient at the foot carries the pillar's number */
   .v1-chapters__pic::after {
@@ -1146,5 +1141,48 @@ main .v1 .v1-closing__type {
   .v1-tile:hover .v1-tile__img,
   .v1-story:hover .v1-story__img {
     transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- services on navy (round 4) */
+.v1-chapters.v1--navy {
+  --v1-bright: #5aa9f2; /* the active blue, lifted for the dark ground */
+}
+.v1-chapters.v1--navy .v1-chapter__title {
+  color: var(--v1-white);
+}
+.v1-chapters.v1--navy .v1-chapter__num {
+  color: var(--v1-light-blue);
+}
+.v1-chapters.v1--navy .v1-chapter__body {
+  color: rgb(247 248 250 / 0.78);
+}
+.v1-chapters.v1--navy .v1-chapter + .v1-chapter {
+  border-color: var(--v1-hair);
+}
+.v1-chapters.v1--navy .v1-more {
+  color: var(--v1-pale);
+}
+@media (hover: hover) and (pointer: fine) {
+  .v1-chapters.v1--navy .v1-more:hover {
+    color: var(--v1-white);
+  }
+}
+.v1-chapters.v1--navy .v1-photo {
+  background: #0a1226;
+}
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .v1-chapters.v1--navy .v1-chapter__title {
+    opacity: 0.4;
+  }
+  .v1-chapters.v1--navy .v1-chapter[data-active] .v1-chapter__title {
+    opacity: 1;
+  }
+  .v1-chapters.v1--navy .v1-chapters__rail-fill {
+    background: linear-gradient(to bottom, var(--v1-light-blue), var(--v1-bright));
+  }
+  .v1-chapters.v1--navy .v1-chapters__frame {
+    background: #0a1226;
+    transform-origin: 50% 60%;
   }
 }

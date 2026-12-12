@@ -144,7 +144,7 @@ export function WhyClientsTrustUs() {
   ];
 
   return (
-    <section aria-labelledby="trust-title" className="v1 v1--navy v1-trust" data-sheet>
+    <section aria-labelledby="trust-title" className="v1 v1--navy v1-trust" data-theme="dark">
       <Container>
         <div className="v1-split v1-split--5-7">
           <div>
