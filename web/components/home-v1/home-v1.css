@@ -239,6 +239,17 @@ main .v1 .v1-ch--accent {
   position: relative;
   z-index: 2;
 }
+/* a soft blue light behind the globe, brought up as the services section takes the screen */
+.v1-hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 60% at 62% 58%, rgb(61 143 224 / 0.26), rgb(61 143 224 / 0) 70%),
+    radial-gradient(40% 45% at 8% 0%, rgb(148 184 208 / 0.14), rgb(148 184 208 / 0) 70%);
+}
 .v1-globe-lift {
   position: absolute;
   inset: 0;
@@ -266,11 +277,14 @@ main .v1 .v1-ch--accent {
     height: 100svh;
     min-height: 0;
   }
+  /* Round 5: the hero stays pinned behind the whole services section (sheet-scroll.tsx sizes the
+     track to it), so the globe carries on as the section's background art and the section itself
+     is see-through. */
   html[data-sheet="live"] .v1-hero-track + .v1-chapters {
     position: relative;
     z-index: 4;
     margin-top: -100svh;
-    background: linear-gradient(to bottom, transparent 0, transparent 100svh, var(--v1-navy) 100svh);
+    background: transparent;
   }
   /* one soft fade-up, once: the services heading block (sheet-scroll.tsx sets the stagger) */
   html[data-sheet="live"] .v1-chapters [data-rise] {
@@ -308,14 +322,20 @@ main .v1 .v1-ch--accent {
 }
 .v1-hero__inner {
   width: 100%;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
-@media (min-width: 1024px) and (min-height: 800px) {
+@media (min-width: 1024px) {
   .v1-hero {
-    padding-top: 8.25rem;
+    padding-block: clamp(5.5rem, 12svh, 6.75rem) 18svh; /* the headline ~40px under the logo */
   }
 }
+/* Round 5 (owner's marked screenshot): a tighter headline in the top-left, the sub-line straight
+   under it, and the buttons set apart lower down, on the hero's lower third. */
 main .v1 .v1-h1 {
-  font-size: clamp(3.5rem, 7vw, 7.5rem);
+  font-size: clamp(2.75rem, 4.6vw, 4.75rem);
   line-height: 0.98;
   letter-spacing: -0.035em;
   max-width: 11ch;
@@ -343,14 +363,16 @@ main .v1 .v1-h1 {
   }
 }
 .v1-hero__sub {
-  margin-top: 2rem;
-  max-width: 40ch;
-  font-size: clamp(1.0625rem, 1.35vw, 1.3125rem);
+  margin-top: clamp(1.5rem, 3.5svh, 2rem);
+  margin-bottom: 2rem; /* the least room above the buttons on a short screen */
+  max-width: 31ch;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
   line-height: 1.55;
   color: rgb(247 248 250 / 0.86);
 }
+/* the buttons sit low, on the hero's lower quarter, not hung off the sub-line */
 .v1-hero__actions {
-  margin-top: 2.5rem;
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
@@ -375,6 +397,9 @@ main .v1 .v1-h1 {
 @media (max-width: 1023px) {
   .v1-hero {
     padding-top: 7.5rem;
+  }
+  .v1-hero__actions {
+    margin-top: 2.5rem;
   }
   .v1-globe {
     transform-origin: 50% 100%;
@@ -518,7 +543,7 @@ main .v1-chapters .v1-h2 {
 /* Pinned, from 1024px with room and motion: the stage holds for two more screens of scroll. */
 @media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .v1-chapters {
-    height: 300svh;
+    height: 370svh; /* the stage, two screens of pillars and 0.7 of halftone (HALFTONE) */
   }
   .v1-chapters__stage {
     position: sticky;
@@ -1184,5 +1209,37 @@ main .v1 .v1-closing__type {
   .v1-chapters.v1--navy .v1-chapters__frame {
     background: #0a1226;
     transform-origin: 50% 60%;
+  }
+}
+
+/* ---------------------------------------------------------------- the halftone (round 5) */
+/* Navy to white into the logos band. Pinned: over the section's last screen, white dots on the
+   globe's own pitch grow from below until they merge into a solid white field (a canvas-2D layer
+   drawn by sheet-scroll.tsx; no second WebGL context). The navy turns white through dots, never
+   through grey. Elsewhere (phones, tablets, short screens): the section's foot brightens to
+   white through the pale blue. */
+.v1-halftone {
+  display: none;
+}
+.v1-dawn-foot {
+  display: block;
+  height: clamp(10rem, 50svh, 26rem);
+  background: linear-gradient(to bottom, rgb(247 248 250 / 0), rgb(163 203 230 / 0.3) 45%, #f7f8fa);
+}
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .v1-halftone {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .v1-chapters__grid {
+    position: relative;
+    z-index: 1;
+  }
+  .v1-dawn-foot {
+    display: none;
   }
 }

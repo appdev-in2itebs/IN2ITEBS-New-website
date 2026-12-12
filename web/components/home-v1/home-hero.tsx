@@ -27,6 +27,7 @@ export function HomeHero() {
     // The track holds the hero pinned for one screen of scroll (sheet-scroll.tsx).
     <div className="v1-hero-track" data-hero-track data-theme="dark">
       <section aria-labelledby="home-hero-title" className="v1 v1--navy v1-hero">
+        <span aria-hidden className="v1-hero__glow" />
         <HeroGlobe />
         <HeroChrome logo="white" flat />
         <Container className="v1-hero__inner">

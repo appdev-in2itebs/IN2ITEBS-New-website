@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/container";
 import { glance, pillarPhotos } from "@/content/home-v1";
+import { HALFTONE } from "@/components/home-v1/sheet-scroll";
 
 const PINNED = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
 
@@ -12,7 +13,9 @@ const PINNED = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced
  * "Our services at a glance" as pinned chapters, on the hero's own navy (round 4: hero and
  * services read as one scene, in the manner of Apple's product pages).
  *
- * From 1024px, with motion allowed, the section holds for about two screens of scroll. At the left:
+ * From 1024px, with motion allowed, the section holds for about 2.7 screens of scroll: two for
+ * the pillars, 0.7 for the halftone, where white dots grow from below until the screen is white
+ * and the logos band carries on with no seam (sheet-scroll.tsx). At the left:
  * the heading, the lede and the three pillars as numbered steps; the one being read is at full
  * white with its description and links, the others dimmed to their names, and a thin line fills
  * with the scroll. At the right: one frame with a photograph of the kind of work each pillar covers;
@@ -38,7 +41,8 @@ export function ServicesChapters() {
       frame = 0;
       if (!pinned.matches) return;
       const rect = el.getBoundingClientRect();
-      const run = rect.height - window.innerHeight;
+      // the last screen of the held section is the halftone into the white logos band (sheet-scroll.tsx)
+      const run = rect.height - (1 + HALFTONE) * window.innerHeight;
       const p = run > 0 ? Math.min(1, Math.max(0, -rect.top / run)) : 0;
       // the rail reads the progress straight from a custom property on itself: no re-render
       el.querySelector<HTMLElement>(".v1-chapters__rail")?.style.setProperty("--v1-p", p.toFixed(4));
@@ -68,13 +72,9 @@ export function ServicesChapters() {
       data-theme="dark"
     >
       <div className="v1-chapters__stage">
+        <canvas aria-hidden className="v1-halftone" />
         <Container className="v1-chapters__grid">
           <div className="v1-chapters__text">
-            <span className="v1-label v1-mask">
-              <span className="v1-line__rise" data-rise="0">
-                {glance.label}
-              </span>
-            </span>
             {/* the heading's two lines rise out of their own masks, 70ms of scroll apart */}
             <h2 id="glance-title" className="v1-h2">
               <span className="v1-mask">
@@ -151,6 +151,8 @@ export function ServicesChapters() {
           </div>
         </Container>
       </div>
+      {/* on a phone or tablet, the ground simply brightens to white over the section's foot */}
+      <span aria-hidden className="v1-dawn-foot" />
     </section>
   );
 }

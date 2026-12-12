@@ -180,25 +180,42 @@ export function Header() {
     // Over a dark section (data-theme="dark": the v1 homepage's navy bands) the bar turns
     // dark-transparent with the white logo; over everything else it is the white bar. The observer
     // watches a thin band where the bar sits.
-    const dark = new Set<Element>();
-    const themed = document.querySelectorAll("main [data-theme]");
+    // A section may change its own theme as it scrolls (the homepage's halftone turns the services
+    // section white); it says so with a "v1-theme" event.
+    const under = new Set<HTMLElement>();
+    // where themed sections overlap (the homepage's services section lies over the pinned hero),
+    // the one that starts lowest is the one on top
+    const paint = () => {
+      let top: HTMLElement | null = null;
+      let at = -Infinity;
+      for (const t of under) {
+        const y = t.getBoundingClientRect().top;
+        if (y > at) {
+          at = y;
+          top = t;
+        }
+      }
+      if (top?.dataset.theme === "dark") el.dataset.theme = "dark";
+      else delete el.dataset.theme;
+    };
+    const themed = document.querySelectorAll<HTMLElement>("main [data-theme]");
     const io = themed.length
       ? new IntersectionObserver(
           (entries) => {
             for (const e of entries) {
-              const isDark = (e.target as HTMLElement).dataset.theme === "dark";
-              if (e.isIntersecting && isDark) dark.add(e.target);
-              else dark.delete(e.target);
+              if (e.isIntersecting) under.add(e.target as HTMLElement);
+              else under.delete(e.target as HTMLElement);
             }
-            if (dark.size) el.dataset.theme = "dark";
-            else delete el.dataset.theme;
+            paint();
           },
           { rootMargin: "-40px 0px -95% 0px" },
         )
       : null;
     themed.forEach((t) => io?.observe(t));
+    window.addEventListener("v1-theme", paint);
     return () => {
       io?.disconnect();
+      window.removeEventListener("v1-theme", paint);
       cancelAnimationFrame(arm);
       cancelAnimationFrame(ready);
       window.removeEventListener("scroll", update);
