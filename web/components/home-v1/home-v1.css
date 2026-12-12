@@ -259,6 +259,8 @@ main .v1 .v1-ch--accent {
    rises over it as a sheet. With reduced motion the sections simply follow each other. */
 .v1-hero-track {
   position: relative;
+  /* the dark the receding hero sinks into, edge to edge: no page ground shows round it */
+  background: #0a1226;
 }
 .v1-sheet-shadow {
   display: none;
@@ -494,6 +496,10 @@ main .v1-chapters .v1-h2 {
 .v1-line__rise {
   display: block;
 }
+/* the masked label keeps its room above the heading (the mask's own negative margin must not eat it) */
+.v1-label.v1-mask {
+  margin-bottom: clamp(0.875rem, 1.4vw, 1.25rem);
+}
 
 /* Not pinned on a wide screen (reduced motion, a short window): each pillar is a 5/7 row with its
    photograph beside it. */
@@ -687,8 +693,8 @@ main .v1-chapters .v1-h2 {
 
 /* a shorter screen: the same content, set tighter, so the stage still fits under the header */
 @media (min-width: 1024px) and (min-height: 700px) and (max-height: 860px) and (prefers-reduced-motion: no-preference) {
-  .v1-chapters .v1-label {
-    margin-bottom: 0.75rem;
+  .v1-chapters .v1-label.v1-mask {
+    margin-bottom: 1rem;
   }
   main .v1-chapters .v1-h2 {
     font-size: clamp(2.25rem, 3.4vw, 3rem);
