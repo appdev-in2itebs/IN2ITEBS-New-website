@@ -150,14 +150,17 @@ export function Header() {
     const el = header.current;
     if (!el) return;
     const update = () => {
+      // On the v1 homepage the bar waits until the services sheet has nearly covered the hero, so
+      // the white bar never sits over the navy hero mid-transition.
+      const edge = document.querySelector("[data-hero-track]") ? window.innerHeight * 0.85 : 20;
       el.dataset.scrolled = String(window.scrollY > 20);
       // On the homepage the header stays out of the hero's way until the first scroll, then slides
       // in. `data-at-top` drives that; the CSS keeps it visible whenever something inside has focus,
       // so the keyboard can always reach the navigation.
-      el.dataset.atTop = String(window.scrollY <= 20);
+      el.dataset.atTop = String(window.scrollY <= edge);
       // Once the visitor scrolls, the bar is in on its own terms; the call-in is over, so coming
       // back to the top hides it again as usual.
-      if (window.scrollY > 20) setPinned(false);
+      if (window.scrollY > edge) setPinned(false);
     };
     update();
     // The first application must not animate, or the bar paints and then slides away in front of

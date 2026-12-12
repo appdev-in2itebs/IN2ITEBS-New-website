@@ -70,5 +70,11 @@ export function HeroGlobe() {
     };
   }, []);
 
-  return <div ref={host} aria-hidden className="v1-globe" />;
+  // the outer layer is moved by the sheet transition (sheet-scroll.tsx); the inner one carries the
+  // entrance animation, so the two never fight over one transform
+  return (
+    <div aria-hidden className="v1-globe-lift">
+      <div ref={host} className="v1-globe" />
+    </div>
+  );
 }

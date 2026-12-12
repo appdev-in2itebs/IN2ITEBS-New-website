@@ -1,12 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/container";
-import { glance, pillarDiagrams } from "@/content/home-v1";
+import { glance, pillarPhotos } from "@/content/home-v1";
 
-type Diagram = { destroy: () => void };
-const DIAGRAM_URL = "/assets/diagrams/diagram.js";
 const PINNED = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
 
 /**
@@ -16,12 +15,15 @@ const PINNED = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced
  * From 1024px, with motion allowed, the section holds for about two screens of scroll. At the left:
  * the heading, the lede and the three pillars as numbered steps; the one being read is at full ink
  * with its description and links, the others are dimmed to their names, and a thin line fills with
- * the scroll. At the right: one navy frame that crossfades to the pillar's pulsing diagram
- * (taste-skill diagram.js, loaded from /public so it stays out of the bundle).
+ * the scroll. At the right: one frame with a photograph of the kind of work each pillar covers
+ * (round 3: the node diagrams read as odd, owner, 12 December 2026). The next photograph is
+ * uncovered by a wipe from the bottom and settles from 1.06 to 1; a navy gradient at the foot
+ * carries the pillar's number. No caption on the photograph.
  *
  * Whether it pins is CSS alone (the PINNED query), so the server's markup never changes shape after
- * hydration. Everywhere else, every pillar stands open with its still diagram under it. Every link
- * goes to the existing service pages.
+ * hydration. Everywhere else, every pillar stands open with its photograph above its text. Every
+ * link goes to the existing service pages. The section's content rises in as the sheet covers the
+ * hero (data-rise, read by sheet-scroll.tsx).
  */
 export function ServicesChapters() {
   const section = useRef<HTMLElement>(null);
@@ -58,76 +60,49 @@ export function ServicesChapters() {
     };
   }, []);
 
-  // the diagrams: drawn into the frame when pinned, under each step otherwise
-  useEffect(() => {
-    const el = section.current;
-    if (!el) return;
-    const pinned = window.matchMedia(PINNED);
-    let mounted: Diagram[] = [];
-    let cancelled = false;
-    let api: { mount: (el: Element, spec: unknown) => Diagram } | null = null;
-
-    const draw = () => {
-      mounted.forEach((d) => d.destroy());
-      mounted = [];
-      if (!api) return;
-      const where = pinned.matches ? "frame" : "inline";
-      el.querySelectorAll<HTMLElement>(`[data-dg-slot="${where}"]`).forEach((slot) => {
-        const slug = slot.dataset.pillar as keyof typeof pillarDiagrams;
-        mounted.push(api!.mount(slot, pillarDiagrams[slug]));
-      });
-    };
-    const start = async () => {
-      try {
-        const url = DIAGRAM_URL;
-        const mod = await import(/* webpackIgnore: true */ url);
-        if (cancelled) return;
-        api = mod.default;
-        draw();
-      } catch {
-        // without the module each frame keeps its navy ground
-      }
-    };
-    // the diagrams sit below the first screen: draw them once the section is near
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          void start();
-        }
-      },
-      { rootMargin: "50% 0px" },
-    );
-    io.observe(el);
-    pinned.addEventListener("change", draw);
-    return () => {
-      cancelled = true;
-      io.disconnect();
-      pinned.removeEventListener("change", draw);
-      mounted.forEach((d) => d.destroy());
-    };
-  }, []);
-
   return (
     <section ref={section} id="services-at-a-glance" aria-labelledby="glance-title" className="v1 v1-chapters">
       <div className="v1-chapters__stage">
         <Container className="v1-chapters__grid">
           <div className="v1-chapters__text">
-            <span className="v1-label">{glance.label}</span>
+            <span className="v1-label v1-mask">
+              <span className="v1-line__rise" data-rise="0.3">
+                {glance.label}
+              </span>
+            </span>
+            {/* the heading's two lines rise out of their own masks, 70ms of scroll apart */}
             <h2 id="glance-title" className="v1-h2">
-              {glance.heading.before}
-              {glance.heading.accent}
-              {glance.heading.after}
+              <span className="v1-mask">
+                <span className="v1-line__rise" data-rise="0.33">
+                  From strategy
+                </span>
+              </span>{" "}
+              <span className="v1-mask">
+                <span className="v1-line__rise" data-rise="0.37">
+                  to steady state.
+                </span>
+              </span>
             </h2>
-            <p className="v1-lede">{glance.lede}</p>
+            <p className="v1-lede" data-rise="0.43">
+              {glance.lede}
+            </p>
 
-            <div className="v1-chapters__steps">
+            <div className="v1-chapters__steps" data-rise="0.5">
               <span aria-hidden className="v1-chapters__rail">
                 <span className="v1-chapters__rail-fill" />
               </span>
               <ol>
                 {glance.pillars.map((pillar, i) => (
                   <li key={pillar.slug} className="v1-chapter" data-active={i === active ? "true" : undefined}>
+                    <span className="v1-photo v1-photo--inline">
+                      <Image
+                        src={pillarPhotos[pillar.slug]}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1024px) 50vw, 100vw"
+                        className="v1-photo__img"
+                      />
+                    </span>
                     <h3 className="v1-chapter__title">
                       <span className="v1-chapter__num" aria-hidden>
                         {String(i + 1).padStart(2, "0")}
@@ -149,19 +124,23 @@ export function ServicesChapters() {
                         Explore {pillar.name}
                       </Link>
                     </div>
-                    <div className="v1-dgframe v1-dgframe--inline">
-                      <div className="dg" data-dg-slot="inline" data-pillar={pillar.slug} />
-                    </div>
                   </li>
                 ))}
               </ol>
             </div>
           </div>
 
-          <div className="v1-chapters__frame v1-dgframe">
+          <div className="v1-chapters__frame" data-rise="0.4" aria-hidden>
             {glance.pillars.map((pillar, i) => (
               <div key={pillar.slug} className="v1-chapters__pic" data-active={i === active ? "true" : undefined}>
-                <div className="dg" data-dg-slot="frame" data-pillar={pillar.slug} />
+                <Image
+                  src={pillarPhotos[pillar.slug]}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 56vw, 1px"
+                  className="v1-photo__img"
+                />
+                <span className="v1-chapters__num">{String(i + 1).padStart(2, "0")}</span>
               </div>
             ))}
           </div>

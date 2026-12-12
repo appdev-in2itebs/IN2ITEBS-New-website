@@ -11,13 +11,21 @@ import { OPEN_MENU } from "@/components/layout/header";
  * its dropdowns (see OPEN_MENU in components/layout/header.tsx). The scroll cue is the site-wide
  * floating button in components/layout/scroll-down.tsx, not part of the hero.
  */
-export function HeroChrome({ logo = "white" }: { logo?: "white" | "light-blue" }) {
+export function HeroChrome({
+  logo = "white",
+  flat = false,
+}: {
+  logo?: "white" | "light-blue";
+  /** On flat navy (the v1 hero): the logo sits on the content edge, with no drop shadow. */
+  flat?: boolean;
+}) {
+  const onEdge = flat || logo === "light-blue";
   return (
     // The v1 hero lines the logo up with the page's content edge (the container); the footage hero
     // keeps it near the screen edge.
     <div
       className={
-        logo === "white"
+        !onEdge
           ? "absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7"
           : "container absolute inset-x-0 top-0 z-20 flex items-center justify-between pt-5 sm:pt-7"
       }
@@ -27,9 +35,7 @@ export function HeroChrome({ logo = "white" }: { logo?: "white" | "light-blue" }
       <Logo
         variant={logo}
         priority
-        className={
-          logo === "white" ? "h-9 w-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:h-11" : "h-9 w-auto sm:h-11"
-        }
+        className={!onEdge ? "h-9 w-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:h-11" : "h-9 w-auto sm:h-11"}
       />
       <button
         type="button"

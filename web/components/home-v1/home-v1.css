@@ -24,6 +24,10 @@
   --v1-off-white: #f7f8fa;
   --v1-sand: #c1bc9c;
   --v1-hair: rgb(18 30 59 / 0.14);
+  /* round 3, outside the brand's eight: a deeper navy for layering and a brighter blue for
+     active states (owner, 12 December 2026: only the fonts are strict) */
+  --v1-navy-deep: #0a1226;
+  --v1-bright: #3d8fe0;
   --v1-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --v1-display: var(--font-newsreader), Georgia, Cambria, serif;
   --v1-sans: var(--font-plex), Calibri, Arial, sans-serif;
@@ -225,15 +229,75 @@ main .v1 .v1-ch--accent {
   position: relative;
   isolation: isolate;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   min-height: max(40rem, 100svh);
-  padding-block: 8rem 5rem;
+  padding-block: clamp(7rem, 15svh, 8.5rem) 4rem; /* the h1 starts just under the logo row */
   overflow: hidden;
+  transform-origin: 50% 0;
+}
+/* the dim the sheet brings as it covers the hero (sheet-scroll.tsx writes its opacity) */
+.v1-hero__dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--v1-navy-deep);
+  opacity: 0;
+  pointer-events: none;
+}
+.v1-hero__inner {
+  position: relative;
+  z-index: 2;
+}
+.v1-globe-lift {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* The pin: the hero sticks for one screen while the services section, pulled up by that screen,
+   rises over it as a sheet. With reduced motion the sections simply follow each other. */
+.v1-hero-track {
+  position: relative;
+}
+.v1-sheet-shadow {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v1-hero-track {
+    height: 200svh;
+  }
+  .v1-hero-track > .v1-hero {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+  }
+  .v1-hero-track + .v1-chapters {
+    position: relative;
+    z-index: 3;
+    margin-top: -100svh;
+    border-radius: 40px 40px 0 0; /* until the script takes over the corners */
+  }
+  /* the soft shadow on the sheet's leading edge, riding just above it */
+  .v1-sheet-shadow {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100svh - 56px);
+    z-index: 2;
+    height: 56px;
+    background: linear-gradient(to bottom, rgb(5 10 24 / 0), rgb(5 10 24 / 0.35));
+    pointer-events: none;
+  }
+  html[data-sheet="live"] .v1-hero-track + .v1-chapters {
+    border-radius: 0;
+  }
 }
 .v1-globe {
   position: absolute;
   inset: 0;
-  z-index: -1;
   pointer-events: none;
   animation: v1-globe-in 1400ms var(--v1-ease) both;
   animation-delay: 1050ms;
@@ -247,6 +311,11 @@ main .v1 .v1-ch--accent {
 }
 .v1-hero__inner {
   width: 100%;
+}
+@media (min-width: 1024px) and (min-height: 800px) {
+  .v1-hero {
+    padding-top: 8.25rem;
+  }
 }
 main .v1 .v1-h1 {
   font-size: clamp(3.5rem, 7vw, 7.5rem);
@@ -308,7 +377,6 @@ main .v1 .v1-h1 {
 /* On a phone or tablet the globe rises from the foot of the screen under the copy. */
 @media (max-width: 1023px) {
   .v1-hero {
-    align-items: flex-start;
     padding-top: 7.5rem;
   }
   .v1-globe {
@@ -398,43 +466,37 @@ main .v1-chapters .v1-h2 {
   }
 }
 
-/* the navy frame the diagrams draw in (the page's tech ground) */
-.v1-dgframe {
-  --bg: var(--v1-navy);
-  --card: var(--v1-navy);
-  --ink: #ffffff;
-  --muted: var(--v1-light-blue);
-  --accent: var(--v1-pale);
-  --accent-ink: var(--v1-navy);
-  --frag: #1c2b50;
-  --font-text: var(--v1-sans);
+/* the pillar photographs: above each pillar's text when not pinned, in the frame when pinned */
+.v1-photo {
   position: relative;
+  display: block;
   overflow: hidden;
   border-radius: 16px;
-  background: var(--v1-navy);
+  background: #1c2b50;
 }
-.v1-dgframe--inline {
-  margin-top: 1.5rem;
-  height: clamp(320px, 62vw, 440px);
+.v1-photo--inline {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1.5rem;
 }
-.v1-dgframe .dg {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-}
-/* the partners' own marks keep their colours on small white plates */
-.v1-dgframe .dg-logo {
-  background: var(--v1-white);
-}
-.v1-dgframe .dg-logo .dg-ic {
-  color: var(--v1-navy);
+.v1-photo__img {
+  object-fit: cover;
 }
 .v1-chapters__frame {
   display: none;
 }
+/* the services heading's lines and label rise out of masks as the sheet arrives */
+.v1-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.v1-line__rise {
+  display: block;
+}
 
 /* Not pinned on a wide screen (reduced motion, a short window): each pillar is a 5/7 row with its
-   still diagram beside it. */
+   photograph beside it. */
 @media (min-width: 1024px) {
   .v1-chapter {
     display: grid;
@@ -442,14 +504,13 @@ main .v1-chapters .v1-h2 {
     column-gap: clamp(1.5rem, 3vw, 3rem);
     align-items: start;
   }
-  .v1-chapter > :not(.v1-dgframe) {
+  .v1-chapter > :not(.v1-photo) {
     grid-column: 1;
   }
-  .v1-chapter > .v1-dgframe--inline {
+  .v1-chapter > .v1-photo--inline {
     grid-column: 2;
     grid-row: 1 / span 2;
-    margin-top: 0;
-    height: 380px;
+    margin: 0;
   }
 }
 
@@ -504,7 +565,7 @@ main .v1-chapters .v1-h2 {
   .v1-chapters__rail-fill {
     position: absolute;
     inset: 0;
-    background: var(--v1-accent);
+    background: linear-gradient(to bottom, var(--v1-accent), var(--v1-bright));
     transform: scaleY(var(--v1-p, 0));
     transform-origin: top;
   }
@@ -558,6 +619,9 @@ main .v1-chapters .v1-h2 {
   .v1-chapter[data-active] .v1-chapter__title {
     opacity: 1;
   }
+  .v1-chapter[data-active] .v1-chapter__num {
+    color: var(--v1-bright);
+  }
   .v1-chapter[data-active] .v1-chapter__more {
     opacity: 1;
     visibility: visible;
@@ -567,22 +631,57 @@ main .v1-chapters .v1-h2 {
       transform 250ms var(--v1-ease) 80ms,
       visibility 0s;
   }
-  .v1-chapter .v1-dgframe--inline {
+  .v1-chapter .v1-photo--inline {
     display: none;
   }
-  /* the frame crossfades to the active pillar's diagram */
+  .v1-chapters__frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--v1-navy);
+  }
+  /* The next photograph is uncovered by a wipe from the bottom and settles from 1.06 to 1. The
+     one it covers stays put underneath until the wipe is done, then hides. */
   .v1-chapters__pic {
     position: absolute;
     inset: 0;
-    opacity: 0;
-    transform: scale(0.985);
-    transition:
-      opacity 420ms var(--v1-ease),
-      transform 420ms var(--v1-ease);
+    z-index: 1;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0s linear 700ms;
+  }
+  .v1-chapters__pic .v1-photo__img {
+    transform: scale(1.06);
+    transition: transform 0s linear 700ms;
   }
   .v1-chapters__pic[data-active] {
-    opacity: 1;
+    z-index: 2;
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 700ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .v1-chapters__pic[data-active] .v1-photo__img {
     transform: none;
+    transition: transform 1200ms var(--v1-ease);
+  }
+  /* a navy gradient at the foot carries the pillar's number */
+  .v1-chapters__pic::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 40%;
+    background: linear-gradient(to top, rgb(10 18 38 / 0.9), rgb(29 58 107 / 0.35) 60%, rgb(29 58 107 / 0));
+  }
+  .v1-chapters__num {
+    position: absolute;
+    left: 2rem;
+    bottom: 1.25rem;
+    z-index: 1;
+    font-family: var(--v1-display);
+    font-size: clamp(4rem, 7vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--v1-white);
+    font-variant-numeric: lining-nums;
   }
 }
 

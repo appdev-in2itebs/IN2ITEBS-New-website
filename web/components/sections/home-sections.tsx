@@ -20,7 +20,6 @@ import { HomeHero } from "@/components/home-v1/home-hero";
 import { ClientLogoGrid, IndustryGrid, WhyClientsTrustUs, InsightsBand } from "@/components/home-v1/home-bands";
 import { ServicesChapters } from "@/components/home-v1/services-chapters";
 import { ClosingAssemble } from "@/components/home-v1/closing-assemble";
-import "@/components/home-v1/kit-diagram.css";
 import "@/components/home-v1/home-v1.css";
 import { clientIdentityApproved } from "@/content/compliance";
 import type { Cms } from "@/lib/cms/content";

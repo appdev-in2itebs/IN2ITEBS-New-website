@@ -111,47 +111,17 @@ export const closing = {
 };
 
 /**
- * The pulsing diagrams in the services chapters, as specs for taste-skill's diagram.js
- * (public/assets/diagrams). Icons: interface glyphs drawn from lucide into public/assets/icons,
- * and the partners' own marks already on the site (public/logos).
+ * One photograph a pillar in the services chapters (round 3, replacing the node diagrams). The
+ * site's own Adobe Firefly frames (content/image-licences.ts), the closest fit in the repo:
+ * - Advisory: a glass-walled office of people at their screens, the nearest the set has to a
+ *   consulting team at work;
+ * - Enterprise Platforms: an operator working beside automated production, the enterprise systems
+ *   running the floor;
+ * - Digital, Data & AI: an engineer working in a data centre.
+ * They also appear in the industries grid below; purpose-made photographs would replace them.
  */
-export const pillarDiagrams: Record<GlancePillar["slug"], Record<string, unknown>> = {
-  advisory: {
-    layout: "hub",
-    alt: "Advisory at the centre, with transformation strategy and governance, enterprise architecture, data protection and DPDP, and AI governance around it.",
-    ground: "dots",
-    center: { label: "Advisory", icon: "ui:compass" },
-    spokes: [
-      { label: "Strategy and governance", icon: "ui:landmark" },
-      { label: "Enterprise architecture", icon: "ui:layers" },
-      { label: "Data protection and DPDP", icon: "ui:shield-check" },
-      { label: "AI governance", icon: "ui:scale" },
-    ],
-  },
-  "enterprise-platforms": {
-    layout: "fanin",
-    alt: "SAP, SuccessFactors, Salesforce and Workday, implemented and migrated, then run under Managed Services.",
-    ground: "dots",
-    sources: [
-      { label: "SAP", icon: "/logos/sap/rise-with-sap.svg", sub: "RISE and S/4HANA" },
-      { label: "SuccessFactors", icon: "text:SF", sub: "HR" },
-      { label: "Salesforce", icon: "/logos/partners/salesforce.svg", sub: "CRM" },
-      { label: "Workday", icon: "/logos/partners/workday.svg", sub: "HR and finance" },
-    ],
-    target: { label: "Your core platforms", icon: "ui:server" },
-    then: { label: "Managed Services", icon: "ui:wrench" },
-  },
-  "digital-data-ai": {
-    layout: "lanes",
-    alt: "Core systems feed a data platform, which serves applications, analytics and applied AI.",
-    ground: "dots",
-    curve: "curve",
-    input: { label: "Core systems", icon: "ui:server" },
-    core: { label: "Data platform", icon: "ui:database" },
-    lanes: [
-      { label: "Applications", icon: "ui:app-window" },
-      { label: "Analytics", icon: "ui:chart-column" },
-      { label: "Applied AI", icon: "ui:sparkles" },
-    ],
-  },
+export const pillarPhotos: Record<GlancePillar["slug"], string> = {
+  advisory: "/hero/photos/industries-banking-financial-services.webp",
+  "enterprise-platforms": "/hero/photos/industries-manufacturing.webp",
+  "digital-data-ai": "/hero/photos/industries-technology-digital-natives.webp",
 };
