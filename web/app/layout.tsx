@@ -43,6 +43,8 @@ const newsreader = localFont({
   ],
   variable: "--font-newsreader",
   display: "swap",
+  // A serif fallback with matched metrics, so the headline does not reflow when Newsreader lands.
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {

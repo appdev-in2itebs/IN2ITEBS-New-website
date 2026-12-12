@@ -429,7 +429,13 @@ export const isBlockType = (t: unknown): t is BlockType => typeof t === "string"
  * list stays available to add from the builder's panel.
  */
 export const HOME_SECTIONS = {
-  hero: "Hero (video)",
+  hero: "Hero",
+  heroVideo: "Hero (video carousel, retired)",
+  glance: "Our services at a glance",
+  clientGrid: "Client logo grid",
+  trust: "Why clients trust us",
+  insights: "Insights",
+  closing: "Closing call to action",
   clients: "Client logos",
   manifesto: "What only we can say",
   industries: "Industry strip",
@@ -472,16 +478,20 @@ export const HOME_KEY = "home";
  * homepage needed a band that makes a claim rather than describing a capability.
  * ─────────────────────────────────────────────────────────────────────────────────────────────
  */
+/**
+ * v1 REDESIGN (December 2026, owner-approved order): hero, services at a glance, client logos,
+ * industries, why clients trust us, insights, closing call to action. The bands that came off
+ * (the logo ribbon, the claims band, the old services grid, the tools band, the partner band,
+ * testimonials and the news carousel) all stay in HOME_SECTIONS and the codebase.
+ */
 export const DEFAULT_HOME_ORDER = [
   "hero",
-  "clients",
-  "manifesto",
-  "services",
+  "glance",
+  "clientGrid",
   "industries",
-  "tools",
-  "partners",
-  "testimonials",
-  "news",
+  "trust",
+  "insights",
+  "closing",
 ] as const satisfies readonly HomeSection[];
 
 export const defaultHomeBlocks = (): Block[] =>

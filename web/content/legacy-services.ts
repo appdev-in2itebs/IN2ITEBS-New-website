@@ -200,6 +200,22 @@ const svc = (slug: string) => `/services/${slug}/`;
 /** Three pillars. Categories, not vendors — each absorbs a new platform without renaming. */
 export const serviceGroups: ServiceGroup[] = [
   {
+    slug: "advisory",
+    name: "Advisory",
+    href: svc("advisory"),
+    icon: "lightbulb",
+    blurb: "Transformation strategy, enterprise architecture, governance, risk and data protection.",
+    items: [
+      {
+        label: "Transformation strategy and governance",
+        href: "/services/advisory/transformation-strategy-and-governance/",
+      },
+      { label: "Enterprise architecture", href: "/services/advisory/enterprise-architecture/" },
+      { label: "Data protection and DPDP", href: "/services/advisory/data-protection-and-privacy/" },
+      { label: "AI governance", href: "/services/advisory/ai-governance/" },
+    ],
+  },
+  {
     slug: "enterprise-platforms",
     name: "Enterprise Platforms",
     href: svc("enterprise-platforms"),
@@ -217,22 +233,6 @@ export const serviceGroups: ServiceGroup[] = [
       { label: "Managed Services", href: svc("managed-services") },
       { label: "Salesforce", href: svc("salesforce") },
       { label: "Workday", href: svc("workday") },
-    ],
-  },
-  {
-    slug: "advisory",
-    name: "Advisory",
-    href: svc("advisory"),
-    icon: "lightbulb",
-    blurb: "Transformation strategy, enterprise architecture, governance, risk and data protection.",
-    items: [
-      {
-        label: "Transformation strategy and governance",
-        href: "/services/advisory/transformation-strategy-and-governance/",
-      },
-      { label: "Enterprise architecture", href: "/services/advisory/enterprise-architecture/" },
-      { label: "Data protection and DPDP", href: "/services/advisory/data-protection-and-privacy/" },
-      { label: "AI governance", href: "/services/advisory/ai-governance/" },
     ],
   },
   {

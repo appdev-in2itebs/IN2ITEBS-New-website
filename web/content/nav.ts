@@ -18,17 +18,17 @@ import { servicesMenu } from "./legacy-services";
 /** The three service pillars. Categories, not vendors — each absorbs new platforms without renaming. */
 export const pillars: PracticeSummary[] = [
   {
+    slug: "advisory",
+    name: "Advisory",
+    tagline: "Transformation strategy, enterprise architecture, governance, risk and data protection.",
+    href: "/services/advisory/",
+  },
+  {
     slug: "enterprise-platforms",
     name: "Enterprise Platforms",
     tagline:
       "SAP, Salesforce and Workday — implementing, migrating, extending and running the packaged platforms that carry your core business processes.",
     href: "/services/enterprise-platforms/",
-  },
-  {
-    slug: "advisory",
-    name: "Advisory",
-    tagline: "Transformation strategy, enterprise architecture, governance, risk and data protection.",
-    href: "/services/advisory/",
   },
   {
     slug: "digital-data-ai",
@@ -128,8 +128,8 @@ export const servicesMenuPractices = {
 
 /** The Services mega-menu, grouped by pillar. */
 export const whatWeDoMenu: NavItem[] = [
-  { label: "Enterprise Platforms", href: "/services/enterprise-platforms/", children: enterprisePlatformsChildren },
   { label: "Advisory", href: "/services/advisory/", children: advisoryChildren },
+  { label: "Enterprise Platforms", href: "/services/enterprise-platforms/", children: enterprisePlatformsChildren },
   { label: "Digital, Data & AI", href: "/services/digital-data-ai/", children: digitalDataAiChildren },
 ];
 

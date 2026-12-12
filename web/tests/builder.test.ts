@@ -50,7 +50,7 @@ test("a save keeps known blocks and fields only", () => {
 });
 
 test("homepage sections are kept only on the homepage, once each", () => {
-  const blocks = [...defaultHomeBlocks(), { id: "x", type: "section", props: { section: "services" } }];
+  const blocks = [...defaultHomeBlocks(), { id: "x", type: "section", props: { section: "hero" } }];
   assert.equal(sanitizeBlocks(blocks, anyPicture, true).length, defaultHomeBlocks().length);
   assert.equal(sanitizeBlocks(blocks, anyPicture, false).length, 0);
   assert.equal(sanitizeBlocks([{ id: "y", type: "section", props: { section: "evil" } }], anyPicture, true).length, 0);
@@ -66,7 +66,20 @@ test("the shipped homepage order names real sections, and no section twice", () 
   const held = (Object.keys(HOME_SECTIONS) as (keyof typeof HOME_SECTIONS)[]).filter(
     (s) => !(DEFAULT_HOME_ORDER as readonly string[]).includes(s),
   );
-  assert.deepEqual(held.sort(), ["map", "metrics", "team", "youtube"]);
+  assert.deepEqual(held.sort(), [
+    "clients",
+    "heroVideo",
+    "manifesto",
+    "map",
+    "metrics",
+    "news",
+    "partners",
+    "services",
+    "team",
+    "testimonials",
+    "tools",
+    "youtube",
+  ]);
 });
 
 test("publishing names the first required field left empty", () => {

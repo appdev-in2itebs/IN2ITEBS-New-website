@@ -16,6 +16,15 @@ import { YoutubeRibbon } from "@/components/sections/youtube-ribbon";
 import { HomeNews } from "@/components/sections/home-news";
 import { OfficeMap } from "@/components/sections/office-map";
 import { BrandHero } from "@/components/sections/brand-hero";
+import { HomeHero } from "@/components/home-v1/home-hero";
+import {
+  ServicesAtAGlance,
+  ClientLogoGrid,
+  WhyClientsTrustUs,
+  InsightsBand,
+  ClosingCta,
+} from "@/components/home-v1/home-bands";
+import "@/components/home-v1/home-v1.css";
 import { clientIdentityApproved } from "@/content/compliance";
 import type { Cms } from "@/lib/cms/content";
 import type { HomeSection } from "@/lib/builder/blocks";
@@ -26,7 +35,15 @@ import type { HomeSection } from "@/lib/builder/blocks";
  */
 export function homeSections(cms: Cms): Record<HomeSection, ReactNode> {
   return {
-    hero: <BrandHero slides={cms.homeHero} />,
+    // v1 redesign (December 2026): a static navy hero. The video carousel is kept as `heroVideo`
+    // for the builder but no longer ships on the homepage.
+    hero: <HomeHero />,
+    heroVideo: <BrandHero slides={cms.homeHero} />,
+    glance: <ServicesAtAGlance />,
+    clientGrid: <ClientLogoGrid />,
+    trust: <WhyClientsTrustUs />,
+    insights: <InsightsBand insights={cms.articles} />,
+    closing: <ClosingCta />,
     // Restored 12 November 2026 with the identity flag. The remediation commits hardcoded this to
     // null as an emergency brake; now that client names and logos are approved, the block comes
     // back and LogoMarquee itself honours content/compliance.ts.

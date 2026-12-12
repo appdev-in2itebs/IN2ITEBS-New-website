@@ -21,7 +21,7 @@ const MAX_W = 184;
  *  little (within 16%), so a black plate and a pale wordmark feel equally present. */
 const MEDIAN_INK = 0.19;
 
-function opticalSize(w: number, h: number, ink: number, native: number) {
+export function opticalSize(w: number, h: number, ink: number, native: number) {
   const ratio = w / h;
   const weight = Math.min(1.15, Math.max(0.84, Math.pow(MEDIAN_INK / Math.max(ink, 0.01), 0.22)));
   let height = Math.sqrt(AREA / ratio) * weight;
