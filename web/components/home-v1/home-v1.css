@@ -1246,7 +1246,7 @@ main .v1 .v1-closing__type {
 
 /* The logos band lies under the end of the halftone: pulled up by a full screen and see-through
    there (the finished off-white field is behind it), so the moment the dots have finished it is
-   already in place and simply fades up (sheet-scroll.tsx sets data-in at about 85% coverage); the
+   already in place and comes up with the dots (sheet-scroll.tsx, scrubbed from about 50% to 80%); the
    screen is never a blank field. Pinned layout with the script only. */
 @media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   html[data-sheet="live"] .v1-chapters + .v1-clients {
@@ -1254,17 +1254,5 @@ main .v1 .v1-closing__type {
     z-index: 5;
     margin-top: -100svh;
     background: linear-gradient(to bottom, transparent 0, transparent 100svh, var(--v1-off-white) 100svh);
-  }
-  html[data-sheet="live"] .v1-chapters + .v1-clients > * {
-    transition:
-      opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  html[data-sheet="live"] .v1-chapters + .v1-clients:not([data-in]) > * {
-    opacity: 0;
-    transform: translate3d(0, 40px, 0);
-    transition-duration: 300ms;
-    visibility: hidden;
-    transition-property: opacity, transform, visibility;
   }
 }

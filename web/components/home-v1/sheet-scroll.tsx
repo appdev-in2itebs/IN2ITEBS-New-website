@@ -61,6 +61,8 @@ export function SheetScroll() {
     const frameEl = services.querySelector<HTMLElement>("[data-frame]");
     const grid = services.querySelector<HTMLElement>(".v1-chapters__grid");
     const canvas = services.querySelector<HTMLCanvasElement>(".v1-halftone");
+    const foot = services.querySelector<HTMLElement>(".v1-dawn-foot");
+    let footH = foot?.offsetHeight ?? 0;
     const clients = services.nextElementSibling?.classList.contains("v1-clients")
       ? (services.nextElementSibling as HTMLElement)
       : null;
@@ -208,13 +210,16 @@ export function SheetScroll() {
         grid.style.opacity = e ? (1 - out).toFixed(3) : "";
       }
       halftone(e);
-      // the logos band, already in place under the field, fades up once the dots have nearly
-      // finished, and back out if the visitor scrolls back into the navy
-      if (clients && pinned.matches) {
-        if (e >= 0.85 && !clients.hasAttribute("data-in")) clients.setAttribute("data-in", "");
-        else if (e < 0.6 && clients.hasAttribute("data-in")) clients.removeAttribute("data-in");
+      // the logos band, already in place over the field, comes up with the dots: scrubbed, so it
+      // shows as soon as the field behind it is mostly off-white, and goes back with them
+      if (clients) {
+        const c = pinned.matches ? smooth(0.5, 0.8, e) : 1;
+        clients.style.opacity = c < 1 ? c.toFixed(3) : "";
+        clients.style.transform = c < 1 ? `translate3d(0, ${(40 * (1 - c)).toFixed(1)}px, 0)` : "";
+        clients.style.visibility = c <= 0 ? "hidden" : "";
       }
-      const next = e > 0.6 ? "light" : "dark";
+      // pinned: in step with the dots; otherwise once the section's brightening foot is under the bar
+      const next = (pinned.matches ? e > 0.6 : rect.bottom < footH * 0.6 + 48) ? "light" : "dark";
       if (next !== theme) {
         theme = next;
         services.dataset.theme = next;
@@ -234,6 +239,7 @@ export function SheetScroll() {
       if (!frame) frame = requestAnimationFrame(draw);
     };
     const onResize = () => {
+      footH = foot?.offsetHeight ?? 0;
       last = -1;
       onScroll();
     };
