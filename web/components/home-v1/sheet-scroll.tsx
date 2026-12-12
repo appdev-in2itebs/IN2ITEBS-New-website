@@ -61,6 +61,9 @@ export function SheetScroll() {
     const frameEl = services.querySelector<HTMLElement>("[data-frame]");
     const grid = services.querySelector<HTMLElement>(".v1-chapters__grid");
     const canvas = services.querySelector<HTMLCanvasElement>(".v1-halftone");
+    const clients = services.nextElementSibling?.classList.contains("v1-clients")
+      ? (services.nextElementSibling as HTMLElement)
+      : null;
     const ctx = canvas?.getContext("2d") ?? null;
     const wide = window.matchMedia("(min-width: 1024px)");
     const pinned = window.matchMedia(PINNED);
@@ -205,7 +208,13 @@ export function SheetScroll() {
         grid.style.opacity = e ? (1 - out).toFixed(3) : "";
       }
       halftone(e);
-      const next = e > 0.55 ? "light" : "dark";
+      // the logos band, already in place under the field, fades up once the dots have nearly
+      // finished, and back out if the visitor scrolls back into the navy
+      if (clients && pinned.matches) {
+        if (e >= 0.85 && !clients.hasAttribute("data-in")) clients.setAttribute("data-in", "");
+        else if (e < 0.6 && clients.hasAttribute("data-in")) clients.removeAttribute("data-in");
+      }
+      const next = e > 0.6 ? "light" : "dark";
       if (next !== theme) {
         theme = next;
         services.dataset.theme = next;
