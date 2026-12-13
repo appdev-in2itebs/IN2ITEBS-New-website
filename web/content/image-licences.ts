@@ -190,6 +190,18 @@ export const imageLicences: ImageLicence[] = [
   // public/hero: the 26 November 2026 set from docs/In2IT EBS - Image Specification - 60 Hero Figures.docx
   // (abstract instrument objects, no people), generated in Firefly Image 5 and cut out by
   // scripts/spec63-hero.mjs; chosen downloads and selections are in assets/firefly/spec63/_sources/.
+  // public/hero/objects: cut-out objects that float on a navy hero in place of a photograph.
+  {
+    file: "public/hero/objects/advisory-dial.webp",
+    source: "licensed-generative",
+    provider: "Adobe Firefly",
+    reference: "firefly-2026-12-13-advisory-dial (master: project files mockups/advisory-dial/dial-cutout.png)",
+    acquired: "2026-12-13",
+    depicts:
+      "A navy and cream navigation dial with tick marks and a curved needle trace, seen from above at an angle; an abstract object, no people, no text, no logos",
+    aiGenerated: true,
+    approvedBy: "Rudra Shatapathy",
+  },
   // public/hero/photos: the nine industry pages switched to real-world industry photographs at the
   // owner's request (26 Nov 2026), generated in Firefly Image 5 with generic, non-identifiable
   // workers; sources in assets/firefly/industry-photos/. The abstract industry versions were removed from

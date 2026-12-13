@@ -12,6 +12,11 @@ export type PillarPage = {
   metaTitle: string;
   metaDescription: string;
   photo: string;
+  /**
+   * A cut-out object that floats on the navy hero in place of the photograph (transparent
+   * background). When set, the photograph is not shown.
+   */
+  heroObject?: { src: string; width: number; height: number };
   h1: string;
   /** Words of the h1 set in the italic accent. */
   accent?: string;

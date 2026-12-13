@@ -23,6 +23,7 @@ export function PillarPageV1({ page }: { page: Pillar }) {
         accent={page.accent}
         sub={page.sub}
         photo={page.photo}
+        object={page.heroObject}
         actions={
           <>
             <Link href="/contact/" className="sv-btn sv-btn--primary">

@@ -342,6 +342,63 @@ main .sv--navy em.sv-accent {
   mix-blend-mode: multiply;
 }
 
+/* ---------------------------------------------------------------- hero, object variant
+   A cut-out object floats on the navy, snug beside the text: no frame, a soft light behind it and
+   a shadow under it (owner, 13 Dec 2026: "a tid bit smaller, snug next to the text panel"). */
+.sv-hero__object {
+  position: relative;
+  width: min(80vw, 30rem);
+  margin: 1rem auto 0;
+  animation: sv-object-in 1400ms var(--sv-ease) both;
+  animation-delay: 350ms;
+}
+.sv-hero__object-glow {
+  position: absolute;
+  inset: -12% -6% -18%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 55%, rgb(148 184 208 / 0.28), transparent 70%);
+}
+.sv-hero__object-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 40px 50px rgb(2 8 24 / 0.65)) drop-shadow(0 0 1px rgb(163 203 230 / 0.6));
+  animation: sv-float 7s ease-in-out 1800ms infinite;
+}
+@keyframes sv-object-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.94);
+  }
+}
+@keyframes sv-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@media (min-width: 1024px) {
+  .sv-hero--object .sv-hero__grid {
+    grid-template-columns: fit-content(min(44rem, 54vw)) min(36vw, 560px);
+    column-gap: 3.5rem;
+    align-items: center;
+    justify-content: start;
+  }
+  .sv-hero--object .sv-hero__text {
+    max-width: none;
+    min-height: 0;
+  }
+  .sv-hero--object .sv-hero__actions {
+    margin-top: 2.5rem;
+    padding-top: 0;
+  }
+  /* Centre the dial on the headline-to-buttons block, not the breadcrumb. */
+  .sv-hero__object {
+    width: 100%;
+    margin: calc(1.3125rem + clamp(2.25rem, 7svh, 4rem)) 0 0;
+  }
+}
+
 /* ================================================================ reveal (only with sv-motion) */
 .sv-motion [data-sv-reveal] {
   transition:
@@ -1255,7 +1312,9 @@ main .sv .sv-closing__line {
   .sv-word__in,
   .sv-enter,
   .sv-hero__photo,
-  .sv-hero__img {
+  .sv-hero__img,
+  .sv-hero__object,
+  .sv-hero__object-img {
     animation: none !important;
   }
   .sv *,

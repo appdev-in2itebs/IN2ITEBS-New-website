@@ -70,6 +70,7 @@ export function SvHero({
   accent,
   sub,
   photo,
+  object,
   actions,
 }: {
   crumbs: Crumb[];
@@ -77,11 +78,17 @@ export function SvHero({
   accent?: string;
   sub: string;
   photo: string;
+  /** A cut-out object floated on the navy in place of the photograph. */
+  object?: { src: string; width: number; height: number };
   actions: ReactNode;
 }) {
   const words = h1.split(" ").length;
   return (
-    <section aria-labelledby="sv-hero-title" className="sv sv--navy sv-hero" data-theme="dark">
+    <section
+      aria-labelledby="sv-hero-title"
+      className={object ? "sv sv--navy sv-hero sv-hero--object" : "sv sv--navy sv-hero"}
+      data-theme="dark"
+    >
       <span aria-hidden className="sv-hero__glow" />
       <span aria-hidden className="sv-hero__dots" />
       <Container className="sv-hero__grid">
@@ -109,9 +116,24 @@ export function SvHero({
             {actions}
           </div>
         </div>
-        <figure className="sv-hero__photo" aria-hidden>
-          <Image src={photo} alt="" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="sv-hero__img" />
-        </figure>
+        {object ? (
+          <figure className="sv-hero__object" aria-hidden>
+            <span className="sv-hero__object-glow" />
+            <Image
+              src={object.src}
+              alt=""
+              width={object.width}
+              height={object.height}
+              priority
+              sizes="(min-width: 1024px) 36vw, 80vw"
+              className="sv-hero__object-img"
+            />
+          </figure>
+        ) : (
+          <figure className="sv-hero__photo" aria-hidden>
+            <Image src={photo} alt="" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="sv-hero__img" />
+          </figure>
+        )}
       </Container>
     </section>
   );
