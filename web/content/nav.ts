@@ -80,21 +80,17 @@ export const digitalDataAiChildren: NavItem[] = [
 ];
 
 /**
- * The Services mega-menu as the owner asked for it on 27 Nov 2026 ("Three practices. One accountable
- * team."): Advisory, Enterprise Platforms and Digital, Data & AI, each with its line, a short
- * description, every page in the pillar (the same lists the menu has always carried) and a way into
- * the pillar page, and the named fixed-scope offers underneath.
+ * The Services dropdown (redesigned 13 Dec 2026, after the owner found the 27 Nov version
+ * cluttered). One job: get to the right page in one move. Three columns, one per pillar, each the
+ * pillar's name and the same pages its homepage card links to, so the site says one thing one way.
+ * The named, fixed-scope offers sit together in one quiet card on the right instead of being mixed
+ * into the platform list. No heading, intro, taglines or repeated "Explore" links: the pillar name
+ * is the way in, and the pillar page does the explaining.
  */
 export const servicesMenuPractices = {
-  eyebrow: "What we do",
-  heading: "Three practices. One accountable team.",
-  intro:
-    "Independent at the advisory layer, deep at the delivery layer. The same people who recommend the platform are the ones answerable when it goes live.",
   practices: [
     {
       name: "Advisory",
-      tagline: "What to build, what to buy, what to leave alone.",
-      body: "Platform selection, business cases and programme assurance — including the recommendations that don't need us.",
       href: "/services/advisory/",
       links: [
         {
@@ -108,23 +104,39 @@ export const servicesMenuPractices = {
     },
     {
       name: "Enterprise Platforms",
-      tagline: "SAP is our deepest practice, not our only one.",
-      body: "Implementation, migration and managed service across SAP, with Salesforce and Workday alongside.",
       href: "/services/enterprise-platforms/",
-      links: enterprisePlatformsChildren,
+      links: [
+        { label: "SAP", href: "/services/sap/" },
+        { label: "RISE and S/4HANA", href: "/services/rise-s4hana/" },
+        { label: "SuccessFactors", href: "/services/successfactors/" },
+        { label: "Salesforce", href: "/services/salesforce/" },
+        { label: "Workday", href: "/services/workday/" },
+        { label: "Managed Services", href: "/services/managed-services/" },
+      ],
     },
     {
       name: "Digital, Data & AI",
-      tagline: "The applications and data either side of the core.",
-      body: "Build, integrate and modernise the applications that have to agree with the ledger — and put AI to work where a person still decides.",
       href: "/services/digital-data-ai/",
-      links: digitalDataAiChildren,
+      links: [
+        { label: "Application Engineering", href: "/services/application-engineering/" },
+        { label: "Data Engineering and Analytics", href: "/services/data-engineering-analytics/" },
+        { label: "Enterprise Data Management", href: "/services/enterprise-data-management/" },
+        { label: "Applied AI", href: "/services/applied-ai/" },
+      ],
     },
   ],
   offers: {
-    heading: "Named offers, fixed scope.",
-    body: "ECC Prism · GROW Fast · Smart Meter to Cash · The Application Estate Review — each with its scope, duration and price shape stated before you sign.",
-    link: { label: "See the offers", href: "/services/how-we-price/" },
+    heading: "Fast tracks",
+    body: "Scope, duration and price set out before you sign.",
+    links: [
+      { label: "ECC Prism", href: "/services/ecc-prism/" },
+      { label: "The Application Estate Review", href: "/services/application-estate-review/" },
+      { label: "Converged Pulse", href: "/services/converged-pulse/" },
+      { label: "Converged Flow", href: "/services/converged-flow/" },
+      { label: "Converged Momentum", href: "/services/converged-momentum/" },
+      { label: "Smart Meter to Cash", href: "/services/smart-meter-to-cash/" },
+    ],
+    more: { label: "How we price", href: "/services/how-we-price/" },
   },
 };
 

@@ -502,78 +502,62 @@ function LinkGrid({ items, columns, onNavigate }: { items: NavItem[]; columns: 3
 }
 
 /**
- * The Services mega-menu in the owner's "Three practices. One accountable team." layout (27 Nov
- * 2026, content/nav.ts): a heading row, the three pillars side by side (line, description, every
- * page, a way into the pillar) and the named fixed-scope offers underneath. Neutral throughout:
- * ink for names, grey for supporting text, no accent blue.
+ * The Services dropdown (content/nav.ts, redesigned 13 Dec 2026): three pillar columns, each its
+ * name and its pages, and the fixed-scope offers in one tinted card on the right. Names in the
+ * display serif, links in the sans, nothing else: no heading row, no taglines, no dividers, no
+ * repeated "Explore" links. Space does the separating.
  */
 function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
   const menu = servicesMenuPractices;
   return (
-    <div>
-      <div className="grid gap-6 pb-6 lg:grid-cols-12 lg:items-end">
-        <p className="font-display text-[1.65rem] font-medium leading-tight tracking-[-0.015em] text-foreground lg:col-span-6">
-          {menu.heading}
-        </p>
-        <p className="text-sm leading-relaxed text-foreground-muted lg:col-span-6">{menu.intro}</p>
-      </div>
-      <div className="panel-rule grid grid-cols-[1fr_1.7fr_1fr] border-t">
-        {menu.practices.map((practice, i) => (
-          <div
-            key={practice.name}
-            className={cn("flex flex-col pt-5", i === 0 ? "pr-7" : "panel-rule border-l px-7", i === 2 && "pr-0")}
+    <div className="grid grid-cols-[1fr_1fr_1fr_minmax(0,0.95fr)] gap-x-10">
+      {menu.practices.map((practice) => (
+        <div key={practice.name} className="flex flex-col">
+          <Link
+            onClick={onNavigate}
+            href={practice.href}
+            className="panel-title group inline-flex items-center gap-2 self-start font-display text-[1.375rem] font-medium leading-tight text-foreground"
           >
-            <Link
-              onClick={onNavigate}
-              href={practice.href}
-              className="panel-title font-display text-xl font-medium text-foreground"
-            >
-              {practice.name}
-            </Link>
-            <p className="mt-1 font-display text-[0.95rem] italic leading-snug text-foreground-muted">
-              {practice.tagline}
-            </p>
-            <p className="mt-2 text-[0.82rem] leading-relaxed text-foreground-muted">{practice.body}</p>
-            <ul
-              className={cn("-mx-3 mt-3", practice.links.length > 6 && "grid grid-flow-col grid-cols-2 gap-x-2")}
-              style={
-                practice.links.length > 6
-                  ? { gridTemplateRows: `repeat(${Math.ceil(practice.links.length / 2)}, auto)` }
-                  : undefined
-              }
-            >
-              {practice.links.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    onClick={onNavigate}
-                    href={link.href}
-                    className="panel-link group flex min-h-9 items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-[0.88rem] font-medium"
-                  >
-                    {link.label}
-                    <ArrowRight aria-hidden size={13} className="panel-arrow shrink-0" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Link
-              onClick={onNavigate}
-              href={practice.href}
-              className="panel-more mt-auto inline-flex items-center gap-1.5 self-start pt-4 text-[0.85rem] font-semibold text-foreground"
-            >
-              Explore {practice.name} <ArrowRight aria-hidden size={14} />
-            </Link>
-          </div>
-        ))}
-      </div>
-      <div className="panel-well mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 rounded-2xl px-6 py-4">
-        <p className="font-display text-lg font-medium text-foreground">{menu.offers.heading}</p>
-        <p className="min-w-[18rem] flex-1 text-[0.82rem] leading-relaxed text-foreground-muted">{menu.offers.body}</p>
+            {practice.name}
+            <ArrowRight aria-hidden size={16} className="panel-arrow shrink-0" />
+          </Link>
+          <ul className="-mx-3 mt-3">
+            {practice.links.map((link) => (
+              <li key={link.href}>
+                <Link
+                  onClick={onNavigate}
+                  href={link.href}
+                  className="panel-link flex min-h-10 items-center rounded-lg px-3 py-2 text-[0.9375rem]"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div className="panel-well flex flex-col rounded-2xl p-5">
+        <p className="font-display text-lg font-medium leading-tight text-foreground">{menu.offers.heading}</p>
+        <p className="mt-1 text-[0.8125rem] leading-snug text-foreground-muted">{menu.offers.body}</p>
+        <ul className="-mx-2 mt-3">
+          {menu.offers.links.map((link) => (
+            <li key={link.href}>
+              <Link
+                onClick={onNavigate}
+                href={link.href}
+                className="panel-link flex min-h-9 items-center rounded-lg px-2 py-1.5 text-[0.875rem]"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <Link
           onClick={onNavigate}
-          href={menu.offers.link.href}
-          className="panel-more inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-foreground"
+          href={menu.offers.more.href}
+          className="panel-more mt-auto inline-flex items-center gap-1.5 self-start pt-3 text-[0.8125rem] font-semibold text-foreground"
         >
-          {menu.offers.link.label} <ArrowRight aria-hidden size={14} />
+          {menu.offers.more.label} <ArrowRight aria-hidden size={13} />
         </Link>
       </div>
     </div>

@@ -2004,7 +2004,8 @@ html:not([data-motion-ready]) .client-ribbon {
     opacity 150ms ease,
     transform 200ms var(--ease-out-ui);
 }
-.panel-link:focus-visible .panel-arrow {
+.panel-link:focus-visible .panel-arrow,
+.panel-title:focus-visible .panel-arrow {
   opacity: 1;
   transform: none;
 }
@@ -2026,7 +2027,8 @@ html:not([data-motion-ready]) .client-ribbon {
     color: var(--panel-ink);
     background-color: rgb(18 30 59 / 0.05);
   }
-  .panel-link:hover .panel-arrow {
+  .panel-link:hover .panel-arrow,
+  .panel-title:hover .panel-arrow {
     opacity: 1;
     transform: none;
   }
