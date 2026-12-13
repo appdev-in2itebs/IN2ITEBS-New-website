@@ -51,7 +51,12 @@ export function RegionMenu() {
       >
         <Globe aria-hidden size={16} strokeWidth={1.75} />
         {current ? getRegion(current).name : "Global"}
-        <ChevronDown aria-hidden size={14} strokeWidth={2.25} className={cn("pill-chevron opacity-60", open && "rotate-180")} />
+        <ChevronDown
+          aria-hidden
+          size={14}
+          strokeWidth={2.25}
+          className={cn("pill-chevron opacity-60", open && "rotate-180")}
+        />
       </button>
       <div
         id="region-menu"

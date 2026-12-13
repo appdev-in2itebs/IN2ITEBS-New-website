@@ -338,10 +338,7 @@ export function Header() {
                     <div
                       id={id}
                       hidden={expanded !== item.href}
-                      className={cn(
-                        "nav-drop absolute top-full pt-2.5",
-                        kind === "list" ? "left-0 w-72" : "inset-x-0",
-                      )}
+                      className={cn("nav-drop absolute top-full pt-2.5", kind === "list" ? "left-0 w-72" : "inset-x-0")}
                     >
                       <div
                         className={cn(
@@ -441,7 +438,10 @@ export function Header() {
         <div className="mt-6 flex flex-col gap-4 border-t border-border-subtle pt-5">
           <div className="flex flex-col gap-0.5">
             <span className="text-xs text-foreground-muted">Direct Email</span>
-            <a href="mailto:info@in2itebs.com" className="text-sm font-semibold text-foreground underline-offset-4 hover:underline">
+            <a
+              href="mailto:info@in2itebs.com"
+              className="text-sm font-semibold text-foreground underline-offset-4 hover:underline"
+            >
               info@in2itebs.com
             </a>
           </div>
@@ -588,7 +588,11 @@ function MobileLinks({ items, onNavigate, level = 0 }: { items: NavItem[]; onNav
           {item.children ? (
             <details className="group py-1" open={level === 0}>
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between py-2 text-base font-semibold text-foreground">
-                <Link href={item.href} onClick={onNavigate} className="font-semibold text-foreground underline-offset-4 hover:underline">
+                <Link
+                  href={item.href}
+                  onClick={onNavigate}
+                  className="font-semibold text-foreground underline-offset-4 hover:underline"
+                >
                   {item.label}
                 </Link>
                 <ChevronDown
