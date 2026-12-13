@@ -66,7 +66,7 @@ export default async function OurLeadershipPage() {
         items={[
           { label: "Who we are", href: "/about/who-we-are/" },
           { label: "Credentials", href: "/about/credentials/" },
-          { label: "Client work", href: "/case-studies/" },
+          { label: "Our work", href: "/case-studies/" },
         ]}
       />
       <V2Closing body="Tell us where you want to go. We will bring the platforms, the people and the proof, and map your first move in a single conversation." />

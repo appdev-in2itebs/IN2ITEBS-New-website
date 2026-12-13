@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, ChevronRight, Menu, X } from "lucide-react";
-import { primaryNav, servicesMenuPractices } from "@/content/nav";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { primaryNav, primaryCta, servicesMenuPractices } from "@/content/nav";
 import type { NavItem } from "@/content/types";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
@@ -86,23 +86,53 @@ export function Header() {
     return () => mq.removeEventListener("change", resize);
   }, [pinned]);
   const triggers = useRef<Record<string, HTMLAnchorElement | null>>({});
-  // Hover-open menus: the trigger wrapper is stretched to the header row so the vertical path into
-  // the panel never leaves it, and a diagonal path that does leave it gets a short grace timer;
-  // re-entering the trigger or its panel cancels the close.
+  // Hover-open menus: the trigger wrapper is stretched to the pill's height and each panel hangs
+  // from it with a transparent bridge, so the path into the panel never leaves the hover area; a
+  // diagonal path that does leave it gets a short grace timer. The first panel opens after a short
+  // intent delay so a pointer crossing the bar does not flash menus; once one is open, the next
+  // word swaps it at once and without the drop-in (data-swap), the way a menu bar behaves.
   const closeTimer = useRef<number | null>(null);
+  const openTimer = useRef<number | null>(null);
+  const current = useRef<string | null>(null);
+  const [swap, setSwap] = useState(false);
+  useEffect(() => {
+    current.current = expanded;
+  }, [expanded]);
+  const show = (href: string | null) => {
+    setSwap(current.current !== null && href !== null && current.current !== href);
+    current.current = href;
+    setExpanded(href);
+  };
   const cancelClose = () => {
     if (closeTimer.current !== null) {
       window.clearTimeout(closeTimer.current);
       closeTimer.current = null;
     }
   };
+  const cancelOpen = () => {
+    if (openTimer.current !== null) {
+      window.clearTimeout(openTimer.current);
+      openTimer.current = null;
+    }
+  };
   const scheduleClose = () => {
     cancelClose();
-    closeTimer.current = window.setTimeout(() => setExpanded(null), 160);
+    cancelOpen();
+    closeTimer.current = window.setTimeout(() => show(null), 160);
+  };
+  const scheduleOpen = (href: string) => {
+    cancelClose();
+    cancelOpen();
+    if (current.current !== null) {
+      show(href);
+      return;
+    }
+    openTimer.current = window.setTimeout(() => show(href), 120);
   };
   useEffect(
     () => () => {
       if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+      if (openTimer.current !== null) window.clearTimeout(openTimer.current);
     },
     [],
   );
@@ -227,7 +257,8 @@ export function Header() {
       data-over-hero={pathname === "/" ? "true" : undefined}
       data-hero-menu={heroMenu && mobileOpen ? "true" : undefined}
       data-pinned={pinned ? "true" : undefined}
-      className="site-header fixed inset-x-0 top-0 z-40 bg-surface text-foreground shadow-sm data-[scrolled=true]:shadow-glass"
+      data-swap={swap ? "true" : undefined}
+      className="site-header pointer-events-none fixed inset-x-0 top-0 z-40 text-foreground"
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
         if (expanded) {
@@ -243,38 +274,25 @@ export function Header() {
         if (!event.currentTarget.contains(event.relatedTarget as Node)) setExpanded(null);
       }}
     >
-      {/* Main Transparent Header Row */}
-      <div className="container relative flex h-20 items-center justify-between gap-2 sm:gap-4 md:h-24">
-        {/* Left Side: Circular Menu Button (Mobile/Tablet Only) + In2IT EBS Logo */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <button
-            ref={opener}
-            type="button"
-            aria-label="Open menu"
-            aria-haspopup="dialog"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setMobileOpen(true)}
-            className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-[#F8FAFD] text-foreground shadow-md transition-transform hover:scale-105 xl:hidden"
-          >
-            <Menu size={20} className="sm:w-[22px] sm:h-[22px]" aria-hidden />
-          </button>
-          {/* The logo is the only "home" affordance now, so it carries the accessible name. */}
-          <Link href="/" aria-label="In2IT EBS home" className="shrink-0 rounded-sm">
-            {/* Both marks share one box, so the swap over dark sections moves nothing. */}
-            <span className="site-logo">
-              <Logo priority asLink={false} variant="navy" className="site-logo__navy h-8 w-auto sm:h-11" />
-              <Logo asLink={false} variant="white" className="site-logo__white h-8 w-auto sm:h-11" />
-            </span>
-          </Link>
-        </div>
+      {/* The row keeps the old bar's height (80 / 96px), so no page below moves. The bar itself is a
+          floating pill inside it: its outer edge sits a few pixels outside the page's content
+          lines, so the logo and the button land exactly on them. */}
+      <div className="container flex h-20 items-center md:h-24">
+        <div className="site-pill pointer-events-auto relative -mx-2 flex h-14 flex-1 items-center justify-between gap-2 rounded-full pl-2 pr-2 sm:gap-4 lg:-mx-3 lg:pl-3 xl:h-[3.75rem]">
+          {/* Left: the logo */}
+          <div className="flex shrink-0 items-center pl-1 lg:pl-0">
+            {/* The logo is the only "home" affordance, so it carries the accessible name. */}
+            <Link href="/" aria-label="In2IT EBS home" className="shrink-0 rounded-md">
+              {/* Both marks share one box, so the swap over dark sections moves nothing. */}
+              <span className="site-logo">
+                <Logo priority asLink={false} variant="navy" className="site-logo__navy h-8 w-auto xl:h-9" />
+                <Logo asLink={false} variant="white" className="site-logo__white h-8 w-auto xl:h-9" />
+              </span>
+            </Link>
+          </div>
 
-        {/* Center: the flat navigation (Desktop Only) */}
-        <div className="hidden items-center gap-4 self-stretch xl:flex">
-          {/* Flat on the header's own white — no pill, no panel, nothing behind the links. The nav
-              still spans the full row height so each trigger's hover area reaches the bottom of the
-              header and a pointer travelling into the mega-menu never crosses dead space. */}
-          <nav aria-label="Primary" className="flex h-full items-center gap-1.5">
+          {/* Centre: the flat navigation (desktop only) */}
+          <nav aria-label="Primary" className="hidden h-full items-center gap-0.5 xl:flex">
             {desktopNav.map((item, index) => {
               const id = `desktop-nav-${index}`;
               const kind: MenuKind = menuKind[item.label] ?? "list";
@@ -283,12 +301,8 @@ export function Header() {
               return (
                 <div
                   key={item.label}
-                  className={cn("flex items-center self-stretch", kind === "list" && "relative")}
-                  onMouseEnter={() => {
-                    if (!item.children) return;
-                    cancelClose();
-                    setExpanded(item.href);
-                  }}
+                  className={cn("flex h-full items-center", kind === "list" && "relative")}
+                  onMouseEnter={() => (item.children ? scheduleOpen(item.href) : scheduleClose())}
                   onMouseLeave={() => item.children && scheduleClose()}
                 >
                   <Link
@@ -300,24 +314,23 @@ export function Header() {
                     aria-haspopup={item.children ? "true" : undefined}
                     aria-expanded={item.children ? expanded === item.href : undefined}
                     aria-controls={item.children ? id : undefined}
-                    onFocus={() => setExpanded(item.children ? item.href : null)}
+                    data-open={expanded === item.href ? "true" : undefined}
+                    onFocus={() => show(item.children ? item.href : null)}
                     onKeyDown={(event) => {
                       if (!item.children || event.key !== "ArrowDown") return;
                       event.preventDefault();
-                      setExpanded(item.href);
+                      show(item.href);
                       requestAnimationFrame(() => document.querySelector<HTMLElement>(`#${id} a[href]`)?.focus());
                     }}
-                    className={cn(
-                      "nav-link inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold transition-colors hover:text-action",
-                      active && "text-action",
-                    )}
+                    className="pill-link inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[0.9375rem] font-medium"
                   >
                     {item.label}
                     {item.children ? (
                       <ChevronDown
                         aria-hidden
-                        size={15}
-                        className={`transition-transform ${expanded === item.href ? "rotate-180" : ""}`}
+                        size={14}
+                        strokeWidth={2.25}
+                        className={cn("pill-chevron opacity-60", expanded === item.href && "rotate-180")}
                       />
                     ) : null}
                   </Link>
@@ -326,36 +339,54 @@ export function Header() {
                       id={id}
                       hidden={expanded !== item.href}
                       className={cn(
-                        "glass-elevated absolute top-full max-h-[calc(100dvh-6.5rem)] overflow-y-auto border-t-0 [--glass-alpha-elevated:0.94]",
-                        kind === "list"
-                          ? "left-0 w-72 rounded-b-feature p-4"
-                          : "inset-x-0 rounded-b-feature px-8 py-6 md:px-10",
+                        "nav-drop absolute top-full pt-2.5",
+                        kind === "list" ? "left-0 w-72" : "inset-x-0",
                       )}
                     >
-                      {kind === "mega" ? (
-                        <MegaMenu onNavigate={close} />
-                      ) : kind === "list" ? (
-                        <LinkList items={item.children} onNavigate={close} />
-                      ) : (
-                        <LinkGrid items={item.children} columns={kind === "grid-4" ? 4 : 3} onNavigate={close} />
-                      )}
+                      <div
+                        className={cn(
+                          "nav-panel max-h-[calc(100dvh-7rem)] overflow-y-auto",
+                          kind === "list" ? "rounded-[1.25rem] p-2" : "rounded-[1.75rem] px-8 py-7",
+                        )}
+                      >
+                        {kind === "mega" ? (
+                          <MegaMenu onNavigate={close} />
+                        ) : kind === "list" ? (
+                          <LinkList items={item.children} onNavigate={close} />
+                        ) : (
+                          <LinkGrid items={item.children} columns={kind === "grid-4" ? 4 : 3} onNavigate={close} />
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>
               );
             })}
           </nav>
-        </div>
 
-        {/* Right: the region menu (desktop), then the one call to action, in the site's action blue. */}
-        <div className="flex items-center gap-3 self-stretch">
-          <RegionMenu />
-          <Link
-            href="/contact/"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-action px-4 py-2 text-xs font-semibold text-on-action transition-colors hover:bg-action-hover sm:px-5 sm:text-sm"
-          >
-            Talk to us <span aria-hidden>↗</span>
-          </Link>
+          {/* Right: the region menu (desktop), the one call to action, and the menu button below the
+              desktop breakpoint, where a thumb expects it */}
+          <div className="flex h-full items-center gap-1.5">
+            <RegionMenu />
+            <Link
+              href={primaryCta.href}
+              className="pill-cta hidden h-10 shrink-0 items-center rounded-full px-5 text-[0.9375rem] font-semibold sm:inline-flex xl:h-11"
+            >
+              {primaryCta.label}
+            </Link>
+            <button
+              ref={opener}
+              type="button"
+              aria-label="Open menu"
+              aria-haspopup="dialog"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMobileOpen(true)}
+              className="pill-icon inline-flex h-10 w-10 items-center justify-center rounded-full xl:hidden"
+            >
+              <Menu size={20} aria-hidden />
+            </button>
+          </div>
         </div>
       </div>
       <dialog
@@ -398,9 +429,9 @@ export function Header() {
             type="button"
             onClick={close}
             aria-label="Close menu"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-control hover:bg-surface-subtle"
+            className="pill-icon inline-flex h-11 w-11 items-center justify-center rounded-full"
           >
-            <X size={24} aria-hidden />
+            <X size={22} aria-hidden />
           </button>
         </div>
         <nav aria-label="Mobile">
@@ -410,85 +441,60 @@ export function Header() {
         <div className="mt-6 flex flex-col gap-4 border-t border-border-subtle pt-5">
           <div className="flex flex-col gap-0.5">
             <span className="text-xs text-foreground-muted">Direct Email</span>
-            <a href="mailto:info@in2itebs.com" className="text-sm font-bold text-action hover:underline">
+            <a href="mailto:info@in2itebs.com" className="text-sm font-semibold text-foreground underline-offset-4 hover:underline">
               info@in2itebs.com
             </a>
           </div>
-          <div className="flex items-center justify-between gap-4">
-            <Link
-              href="/contact/"
-              onClick={close}
-              className="glass-gold inline-flex items-center gap-1.5 px-5 py-2 text-sm font-bold rounded-full shadow-md hover:scale-105 transition-transform"
-            >
-              Talk to us <span aria-hidden>↗</span>
-            </Link>
-          </div>
+          <Link
+            href={primaryCta.href}
+            onClick={close}
+            className="pill-cta inline-flex h-12 w-full items-center justify-center rounded-full px-6 text-base font-semibold"
+          >
+            {primaryCta.label}
+          </Link>
         </div>
       </dialog>
     </header>
   );
 }
 
-/** One link row with the hairline the existing site draws under every dropdown item. */
+/** One row in a dropdown: a neutral chip that fills on hover, no hairlines inside the floating panel. */
 function MenuLink({ item, onNavigate, className }: { item: NavItem; onNavigate: () => void; className?: string }) {
   return (
     <Link
       onClick={onNavigate}
       href={item.href}
       className={cn(
-        "flex min-h-11 items-center justify-between gap-3 border-b border-border-subtle/70 py-2.5 text-[0.95rem] text-foreground-muted transition-colors hover:text-action",
+        "panel-link group flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 py-2 text-[0.95rem]",
         className,
       )}
     >
       {item.label}
+      <ArrowRight aria-hidden size={14} className="panel-arrow shrink-0" />
     </Link>
   );
 }
 
-/** The narrow About / Career panel: one column of hairlined links. */
+/** The narrow About / Careers panel: one column of links. */
 function LinkList({ items, onNavigate }: { items: NavItem[]; onNavigate: () => void }) {
   return (
     <ul>
       {items.map((item) => (
         <li key={item.label}>
-          <MenuLink item={item} onNavigate={onNavigate} className="last:border-b-0" />
+          <MenuLink item={item} onNavigate={onNavigate} />
         </li>
       ))}
     </ul>
   );
 }
 
-/** The Industries (three-up) and Partners (four-up) panels: a full-width grid of hairlined links. */
+/** The Industries (three-up) panel: a grid of links across the pill's width. */
 function LinkGrid({ items, columns, onNavigate }: { items: NavItem[]; columns: 3 | 4; onNavigate: () => void }) {
   return (
-    <ul className={cn("grid gap-x-8", columns === 4 ? "grid-cols-4" : "grid-cols-3")}>
+    <ul className={cn("grid gap-x-4 gap-y-0.5", columns === 4 ? "grid-cols-4" : "grid-cols-3")}>
       {items.map((item) => (
         <li key={item.label}>
-          <MenuLink item={item} onNavigate={onNavigate} className="text-base text-foreground" />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Items inside a Services group; a nested item (Microsoft, Data Analytics & AI) indents its children. */
-function GroupItems({ items, onNavigate, level = 0 }: { items: NavItem[]; onNavigate: () => void; level?: number }) {
-  return (
-    <ul className={cn(level > 0 && "ml-4")}>
-      {items.map((item) => (
-        <li key={item.label}>
-          <Link
-            onClick={onNavigate}
-            href={item.href}
-            className={cn(
-              "flex min-h-9 items-center justify-between gap-3 py-1.5 text-[0.92rem] leading-snug transition-colors hover:text-action",
-              item.children ? "font-semibold text-foreground" : "text-foreground-muted",
-            )}
-          >
-            {item.label}
-            {item.children ? <ChevronRight aria-hidden size={16} className="shrink-0 text-foreground-muted" /> : null}
-          </Link>
-          {item.children ? <GroupItems items={item.children} onNavigate={onNavigate} level={level + 1} /> : null}
+          <MenuLink item={item} onNavigate={onNavigate} className="text-base" />
         </li>
       ))}
     </ul>
@@ -497,49 +503,39 @@ function GroupItems({ items, onNavigate, level = 0 }: { items: NavItem[]; onNavi
 
 /**
  * The Services mega-menu in the owner's "Three practices. One accountable team." layout (27 Nov
- * 2026, content/nav.ts): a heading row, three numbered practice columns ruled off from it — line,
- * description, main pages, a way into the pillar — and the named fixed-scope offers underneath.
+ * 2026, content/nav.ts): a heading row, the three pillars side by side (line, description, every
+ * page, a way into the pillar) and the named fixed-scope offers underneath. Neutral throughout:
+ * ink for names, grey for supporting text, no accent blue.
  */
 function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
   const menu = servicesMenuPractices;
   return (
     <div>
-      <div className="grid gap-6 border-b border-border-strong/60 pb-6 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-6">
-          <p className="label-caps text-gold">{menu.eyebrow}</p>
-          <p className="mt-2 font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.02em] text-foreground">
-            {menu.heading}
-          </p>
-        </div>
+      <div className="grid gap-6 pb-6 lg:grid-cols-12 lg:items-end">
+        <p className="font-display text-[1.65rem] font-medium leading-tight tracking-[-0.015em] text-foreground lg:col-span-6">
+          {menu.heading}
+        </p>
         <p className="text-sm leading-relaxed text-foreground-muted lg:col-span-6">{menu.intro}</p>
       </div>
-      <div className="grid grid-cols-[1fr_1.7fr_1fr]">
+      <div className="panel-rule grid grid-cols-[1fr_1.7fr_1fr] border-t">
         {menu.practices.map((practice, i) => (
           <div
             key={practice.name}
-            className={cn(
-              "flex flex-col pt-5",
-              i === 0 ? "pr-8" : "border-l border-border-subtle px-8",
-              i === 2 && "pr-0",
-            )}
+            className={cn("flex flex-col pt-5", i === 0 ? "pr-7" : "panel-rule border-l px-7", i === 2 && "pr-0")}
           >
-            <span className="label-caps text-gold">{String(i + 1).padStart(2, "0")}</span>
             <Link
               onClick={onNavigate}
               href={practice.href}
-              className="mt-1.5 font-display text-xl font-semibold text-foreground transition-colors hover:text-action"
+              className="panel-title font-display text-xl font-medium text-foreground"
             >
               {practice.name}
             </Link>
-            <p className="mt-1.5 font-display text-[0.92rem] italic leading-snug text-foreground-muted">
+            <p className="mt-1 font-display text-[0.95rem] italic leading-snug text-foreground-muted">
               {practice.tagline}
             </p>
             <p className="mt-2 text-[0.82rem] leading-relaxed text-foreground-muted">{practice.body}</p>
             <ul
-              className={cn(
-                "mt-3 border-t border-border-subtle",
-                practice.links.length > 6 && "grid grid-flow-col grid-cols-2 gap-x-6",
-              )}
+              className={cn("-mx-3 mt-3", practice.links.length > 6 && "grid grid-flow-col grid-cols-2 gap-x-2")}
               style={
                 practice.links.length > 6
                   ? { gridTemplateRows: `repeat(${Math.ceil(practice.links.length / 2)}, auto)` }
@@ -551,14 +547,10 @@ function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
                   <Link
                     onClick={onNavigate}
                     href={link.href}
-                    className="group flex min-h-9 items-center justify-between gap-3 border-b border-border-subtle py-1.5 text-[0.88rem] font-medium text-foreground transition-colors hover:text-action"
+                    className="panel-link group flex min-h-9 items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-[0.88rem] font-medium"
                   >
                     {link.label}
-                    <ArrowRight
-                      aria-hidden
-                      size={14}
-                      className="shrink-0 text-foreground-muted group-hover:text-action"
-                    />
+                    <ArrowRight aria-hidden size={13} className="panel-arrow shrink-0" />
                   </Link>
                 </li>
               ))}
@@ -566,20 +558,20 @@ function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
             <Link
               onClick={onNavigate}
               href={practice.href}
-              className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[0.85rem] font-semibold text-gold hover:underline"
+              className="panel-more mt-auto inline-flex items-center gap-1.5 self-start pt-4 text-[0.85rem] font-semibold text-foreground"
             >
               Explore {practice.name} <ArrowRight aria-hidden size={14} />
             </Link>
           </div>
         ))}
       </div>
-      <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 border-l-2 border-gold bg-surface-subtle px-6 py-4">
-        <p className="font-display text-lg font-semibold text-foreground">{menu.offers.heading}</p>
+      <div className="panel-well mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 rounded-2xl px-6 py-4">
+        <p className="font-display text-lg font-medium text-foreground">{menu.offers.heading}</p>
         <p className="min-w-[18rem] flex-1 text-[0.82rem] leading-relaxed text-foreground-muted">{menu.offers.body}</p>
         <Link
           onClick={onNavigate}
           href={menu.offers.link.href}
-          className="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-gold hover:underline"
+          className="panel-more inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-foreground"
         >
           {menu.offers.link.label} <ArrowRight aria-hidden size={14} />
         </Link>
@@ -590,22 +582,18 @@ function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
 
 function MobileLinks({ items, onNavigate, level = 0 }: { items: NavItem[]; onNavigate: () => void; level?: number }) {
   return (
-    <ul className={cn("space-y-1", level > 0 && "ml-3 border-l border-border-subtle/60 pl-3.5 my-1.5 space-y-1")}>
+    <ul className={cn("space-y-1", level > 0 && "my-1.5 ml-3 space-y-1 border-l border-border-subtle/60 pl-3.5")}>
       {items.map((item) => (
         <li key={item.label}>
           {item.children ? (
             <details className="group py-1" open={level === 0}>
-              <summary className="flex min-h-11 cursor-pointer items-center justify-between py-2 text-base font-semibold text-foreground hover:text-action transition-colors list-none">
-                <Link
-                  href={item.href}
-                  onClick={onNavigate}
-                  className="hover:text-action transition-colors text-foreground font-semibold"
-                >
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between py-2 text-base font-semibold text-foreground">
+                <Link href={item.href} onClick={onNavigate} className="font-semibold text-foreground underline-offset-4 hover:underline">
                   {item.label}
                 </Link>
                 <ChevronDown
                   size={16}
-                  className="text-foreground-muted group-open:rotate-180 transition-transform ml-2 shrink-0"
+                  className="ml-2 shrink-0 text-foreground-muted transition-transform [details[open]>summary>&]:rotate-180"
                 />
               </summary>
               <div className="pb-1">
@@ -616,7 +604,10 @@ function MobileLinks({ items, onNavigate, level = 0 }: { items: NavItem[]; onNav
             <Link
               href={item.href}
               onClick={onNavigate}
-              className="inline-flex min-h-10 items-center text-sm font-medium text-foreground-muted hover:text-action transition-colors py-1"
+              className={cn(
+                "inline-flex min-h-11 items-center py-1 underline-offset-4 hover:underline",
+                level === 0 ? "text-base font-semibold text-foreground" : "text-sm font-medium text-foreground-muted",
+              )}
             >
               {item.label}
             </Link>

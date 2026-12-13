@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronRight, Globe } from "lucide-react";
+import { ArrowRight, ChevronDown, Globe } from "lucide-react";
 import { regionList, regionOfPath, regionPath, getRegion } from "@/content/regions";
 import { useRegion } from "./region-preference";
 import { cn } from "@/lib/utils";
@@ -46,16 +46,17 @@ export function RegionMenu() {
         aria-controls="region-menu"
         aria-label={`Region: ${current ? getRegion(current).name : "Global"}. Choose a region`}
         onClick={() => setOpen((v) => !v)}
-        className="region-trigger inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold uppercase tracking-wide text-foreground transition-colors hover:text-action"
+        data-open={open ? "true" : undefined}
+        className="region-trigger pill-link inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[0.8125rem] font-medium uppercase tracking-[0.06em]"
       >
-        <Globe aria-hidden size={18} />
+        <Globe aria-hidden size={16} strokeWidth={1.75} />
         {current ? getRegion(current).name : "Global"}
-        <ChevronDown aria-hidden size={15} className={cn("transition-transform", open && "rotate-180")} />
+        <ChevronDown aria-hidden size={14} strokeWidth={2.25} className={cn("pill-chevron opacity-60", open && "rotate-180")} />
       </button>
       <div
         id="region-menu"
         hidden={!open}
-        className="glass-elevated absolute right-0 top-full w-72 rounded-b-feature border-t-0 p-3 [--glass-alpha-elevated:0.96]"
+        className="nav-panel absolute right-0 top-full mt-2.5 w-72 rounded-[1.25rem] p-2"
       >
         <ul>
           {regionList.map((r) => (
@@ -65,19 +66,18 @@ export function RegionMenu() {
                 aria-current={current === r.code ? "page" : undefined}
                 onClick={() => r.formRegion && choose(r.formRegion)}
                 className={cn(
-                  "flex min-h-11 items-center justify-between rounded-control px-4 text-[0.95rem] font-semibold text-foreground hover:bg-surface-subtle hover:text-action",
-                  current === r.code && "text-action",
+                  "panel-link flex min-h-11 items-center justify-between rounded-xl px-3 text-[0.95rem] font-medium",
                 )}
               >
                 {r.name}
-                <ChevronRight aria-hidden size={16} />
+                <ArrowRight aria-hidden size={14} className="panel-arrow shrink-0" />
               </Link>
             </li>
           ))}
         </ul>
         <Link
           href="/about/markets/"
-          className="mt-2 flex min-h-11 items-center border-t border-border-subtle px-4 pt-2 text-sm font-semibold text-action hover:underline"
+          className="panel-more panel-rule mx-1 mt-1 flex min-h-11 items-center border-t px-2 pt-1 text-sm font-semibold text-foreground"
         >
           All locations
         </Link>
@@ -106,8 +106,8 @@ export function MobileRegionLinks({ onNavigate }: { onNavigate: () => void }) {
                 onNavigate();
               }}
               className={cn(
-                "flex min-h-11 items-center text-[0.95rem] font-semibold text-foreground hover:text-action",
-                current === r.code && "text-action",
+                "flex min-h-11 items-center text-[0.95rem] font-semibold text-foreground underline-offset-4 hover:underline",
+                current === r.code && "underline",
               )}
             >
               {r.name}

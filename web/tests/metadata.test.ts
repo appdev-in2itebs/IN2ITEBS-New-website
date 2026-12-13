@@ -103,7 +103,7 @@ test("breadcrumbs skip intermediate levels that are not pages", () => {
   );
   assert.deepEqual(
     study.map((i) => i.name),
-    ["Home", "Client work", "Wipro Infrastructure Engineering"],
+    ["Home", "Our work", "Wipro Infrastructure Engineering"],
   );
 });
 test("nav labels do not depend on collection order", () => {

@@ -4,7 +4,9 @@ import { servicesMenu } from "./legacy-services";
 /**
  * NAVIGATION — the approved architecture, November 2026.
  *
- * Seven top-level items plus a persistent "Talk to us". Every item resolves to a real hub page.
+ * Six top-level items plus one persistent button, "Plan your next change" (the sections review,
+ * 13 Dec 2026: Client work became "Our work" to match the hero's "See our work", and Contact left
+ * the list to become the button). Every item resolves to a real hub page.
  * None points at a dropdown only, and none points at "#".
  *
  * Three rules this file enforces:
@@ -160,11 +162,14 @@ export const industriesMenu: NavItem[] = [
  */
 export const partnersMenu: NavItem[] = [];
 
-/** Primary navigation — seven items. "Talk to us" is rendered separately as the persistent CTA. */
+/** The header's one button, the same words as the hero's primary action. */
+export const primaryCta: NavItem = { label: "Plan your next change", href: "/contact/" };
+
+/** Primary navigation — six items. The button above is rendered separately, after them. */
 export const primaryNav: NavItem[] = [
   { label: "Services", href: "/services/", children: whatWeDoMenu },
   { label: "Industries", href: "/industries/", children: industriesMenu },
-  { label: "Client work", href: "/case-studies/" },
+  { label: "Our work", href: "/case-studies/" },
   { label: "Insights", href: "/insights/" },
   {
     label: "About",
@@ -186,7 +191,6 @@ export const primaryNav: NavItem[] = [
       { label: "Current openings", href: "/careers/current-openings/" },
     ],
   },
-  { label: "Contact", href: "/contact/" },
 ];
 
 /** Back-compat: some components import `platformPractices` / `practices`. */
@@ -203,9 +207,10 @@ export const footerNav = {
     { label: "Partnerships", href: "/about/partnerships/" },
     { label: "Where we operate", href: "/about/markets/" },
     { label: "Industries", href: "/industries/" },
-    { label: "Client work", href: "/case-studies/" },
+    { label: "Our work", href: "/case-studies/" },
     { label: "Insights", href: "/insights/" },
     { label: "Careers", href: "/careers/" },
+    { label: "Contact", href: "/contact/" },
   ],
   practices: [
     { label: "Enterprise Platforms", href: "/services/enterprise-platforms/" },

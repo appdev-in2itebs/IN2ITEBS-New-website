@@ -103,7 +103,7 @@ test("desktop navigation uses unified hover and focus disclosures", async ({ pag
   await services.hover();
   await expect(page.locator("#desktop-nav-0")).toBeVisible();
 
-  // Panel ids follow content/nav.ts (primaryNav, Home filtered out), so About is the fifth trigger:
+  // Services 0, Industries 1, Our work 2, Insights 3, About 4, Careers 5, then the "Plan your next change" button.
   // Services 0, Industries 1, Client work 2, Insights 3, About 4, Careers 5, Contact 6.
   const about = header.getByRole("link", { name: "About", exact: true });
   await expect(about).toHaveAttribute("aria-controls", "desktop-nav-4");
