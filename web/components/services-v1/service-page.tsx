@@ -214,13 +214,19 @@ export function ServicePageV1({ page }: { page: Service }) {
                     </li>
                   ))}
                 </ul>
+                {page.story.href ? (
+                  <Link href={page.story.href} className="sv-story__more">
+                    Read the full case study
+                    <Arrow />
+                  </Link>
+                ) : null}
               </div>
             </div>
           </Container>
         </section>
       ) : null}
 
-      <section aria-labelledby="sv-faq" className="sv sv--off">
+      <section aria-labelledby="sv-faq" className={page.story ? "sv sv--off" : "sv"}>
         <Container className="sv-split sv-split--4-8">
           <div className="sv-sticky" data-sv-reveal>
             <h2 id="sv-faq" className="sv-h2">
@@ -241,7 +247,7 @@ export function ServicePageV1({ page }: { page: Service }) {
         </Container>
       </section>
 
-      <section aria-labelledby="sv-related" className="sv">
+      <section aria-labelledby="sv-related" className={page.story ? "sv" : "sv sv--off"}>
         <Container>
           <div className="sv-head" data-sv-reveal>
             <h2 id="sv-related" className="sv-h2">

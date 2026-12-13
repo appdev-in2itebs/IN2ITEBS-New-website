@@ -2,7 +2,10 @@ import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/json-ld";
 import { ServicePageV2 } from "@/components/sections/service-page-v2";
+import { PillarPageV1 } from "@/components/services-v1/pillar-page";
+import { ServicePageV1 } from "@/components/services-v1/service-page";
 import { servicePages } from "@/content/legacy-services";
+import { enterprisePlatformsPillar, getEnterprisePlatformsService } from "@/content/services-v1/enterprise-platforms";
 import { getService } from "@/lib/cms/content";
 
 export async function generateStaticParams() {
@@ -10,8 +13,26 @@ export async function generateStaticParams() {
   return servicePages.filter((page) => page.slug !== "advisory").map((page) => ({ slug: page.slug }));
 }
 
+/**
+ * The pages already moved onto the v1 services templates (December 2026). Their copy lives in
+ * content/services-v1/ and is not overlaid by /admin/content edits.
+ */
+function v1Page(slug: string) {
+  if (slug === enterprisePlatformsPillar.slug) return { kind: "pillar" as const, page: enterprisePlatformsPillar };
+  const service = getEnterprisePlatformsService(slug);
+  if (service) return { kind: "service" as const, page: service };
+  return null;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const v1 = v1Page(slug);
+  if (v1) {
+    return pageMetadata(`/services/${v1.page.slug}/`, {
+      title: { absolute: v1.page.metaTitle },
+      description: v1.page.metaDescription,
+    });
+  }
   const page = await getService(slug);
   if (!page) return pageMetadata(`/services/${slug}/`, { title: "Service" });
   return pageMetadata(`/services/${page.slug}/`, {
@@ -23,10 +44,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 /**
  * One template for every service the existing site's menu lists. The copy is the existing page's
  * own (content/legacy-services.ts) with any edit saved in /admin/content laid over it; the design is
- * the one approved on 2026-09-20 (v2.tsx).
+ * the one approved on 2026-09-20 (v2.tsx). Pages already on the v1 templates render those instead.
  */
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const v1 = v1Page(slug);
+  if (v1) {
+    return (
+      <>
+        <BreadcrumbJsonLd path={`/services/${v1.page.slug}/`} name={v1.page.name} />
+        {v1.kind === "pillar" ? <PillarPageV1 page={v1.page} /> : <ServicePageV1 page={v1.page} />}
+      </>
+    );
+  }
   const page = await getService(slug);
   if (!page) notFound();
   return (

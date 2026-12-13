@@ -67,6 +67,8 @@ export type ServicePageV1 = {
     results: { figure: string; detail: string }[];
     situation: string;
     whatWeDid: { title: string; body: string }[];
+    /** The full case study, where one is published. */
+    href?: string;
   };
   faqs: { q: string; a: string }[];
   related: (Link & { pillar: string })[];

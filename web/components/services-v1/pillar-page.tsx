@@ -89,12 +89,14 @@ export function PillarPageV1({ page }: { page: Pillar }) {
                     key={row.href}
                     href={row.href}
                     className={row.strong ? "sv-fit__bar sv-fit__bar--strong" : "sv-fit__bar"}
-                    style={{ gridColumn: `${row.from + 1} / ${row.to + 1}`, "--i": n } as CSSProperties}
+                    style={{ gridColumn: `${row.from + 1} / ${row.to + 1}`, gridRow: n + 2, "--i": n } as CSSProperties}
                   >
                     <span className="sv-fit__label">
                       {row.label}
                       <span className="sv-fit__range">
-                        {page.fit!.phases[row.from]} to {page.fit!.phases[row.to - 1]}
+                        {row.to - row.from === 1
+                          ? page.fit!.phases[row.from]
+                          : `${page.fit!.phases[row.from]} to ${page.fit!.phases[row.to - 1]}`}
                       </span>
                     </span>
                     <Arrow />
