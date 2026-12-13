@@ -18,9 +18,7 @@ import { GLOBE_RUN } from "@/components/home-v1/hero-globe";
  * - Content arrives with one soft fade-up, once: the heading's two lines, the lede and the steps,
  *   40px and 1s on a long ease, about 120ms apart (CSS, triggered here); the logos band's heading
  *   and grid the same way. The photo frame grows from 0.9 to 1 with the scroll as it comes up.
- * - Navy to off-white is a long, still gradient at the head of the logos band (CSS); the
- *   visitor's own scroll is the transition. This script only turns the header light once the
- *   gradient under it is past its middle.
+ * - The services end and the off-white logos band begins with a clean edge (round 7).
  *
  * Scrubbed parts follow the scroll position, so everything runs both ways. One passive scroll
  * listener, at most one update per frame; elements get transform and opacity only, written
@@ -68,8 +66,6 @@ export function SheetScroll() {
     });
     ro.observe(services);
 
-    let theme = "dark";
-
     // the services heading block fades up once, as it comes into view
     const text = services.querySelector<HTMLElement>(".v1-chapters__text");
     const risers = [...services.querySelectorAll<HTMLElement>("[data-rise]")];
@@ -85,7 +81,7 @@ export function SheetScroll() {
       { rootMargin: "0px 0px -22% 0px" },
     );
     if (text) io.observe(text);
-    // the logos band's heading and grid, once, as they arrive on the gradient's light end
+    // the logos band's heading and grid, once, as they come into view
     const head = clients?.querySelector<HTMLElement>(":scope > .v1-split") ?? null;
     const io2 = new IntersectionObserver(
       (entries) => {
@@ -96,7 +92,6 @@ export function SheetScroll() {
       { rootMargin: "0px 0px -12% 0px" },
     );
     if (head) io2.observe(head);
-    const band = clients?.querySelector<HTMLElement>(".v1-band") ?? null;
 
     let frame = 0;
     let last = -1;
@@ -107,8 +102,6 @@ export function SheetScroll() {
       const y = window.scrollY;
       if (y === last) return;
       last = y;
-      // the reads, before any write: where the gradient band sits under the header
-      const bandRect = band?.getBoundingClientRect();
       // 0 to 1 across the hero's pinned screen
       const p = clamp(y / vh);
       // the hero's copy lifts and fades, gone by 45%
@@ -150,15 +143,6 @@ export function SheetScroll() {
       // the dot pattern and a soft light come up in its place
       if (dots) dots.style.opacity = smooth(0.35, 1, p).toFixed(3);
       if (glow) glow.style.opacity = smooth(0.2, 1, p).toFixed(3);
-      // the header turns light once the gradient under it is past its middle
-      if (clients && bandRect) {
-        const next = 48 > bandRect.top + bandRect.height * 0.52 ? "light" : "dark";
-        if (next !== theme) {
-          theme = next;
-          clients.dataset.theme = next;
-          window.dispatchEvent(new Event("v1-theme"));
-        }
-      }
       // the photo frame scales in as it comes up (pinned layout only)
       if (frameEl && wide.matches) {
         const f = smooth(0.35, 1, p);

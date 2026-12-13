@@ -27,6 +27,9 @@
   /* round 3, outside the brand's eight: a deeper navy for layering and a brighter blue for
      active states (owner, 12 December 2026: only the fonts are strict) */
   --v1-navy-deep: #0a1226;
+  /* round 7: the hero and services scene, one richer deep navy (trust and closing keep --v1-navy) */
+  --v1-scene: #0d2149;
+  --v1-scene-glow: #1e4a8c;
   --v1-bright: #3d8fe0;
   --v1-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --v1-display: var(--font-newsreader), Georgia, Cambria, serif;
@@ -286,7 +289,19 @@ main .v1 .v1-ch--accent {
    motion, the sections simply follow each other. */
 .v1-hero-track {
   position: relative;
-  background: var(--v1-navy, #121e3b);
+  background: var(--v1-scene);
+}
+/* one ground for the hero and the services: the scene navy and a soft brighter blue behind the
+   globe, which the pinned services section sees through to behind its photo */
+.v1-hero.v1--navy {
+  background: radial-gradient(48% 62% at 74% 62%, rgb(30 74 140 / 0.42), rgb(30 74 140 / 0) 72%), var(--v1-scene);
+}
+.v1-chapters.v1--navy {
+  background: radial-gradient(50% 45% at 70% 40%, rgb(30 74 140 / 0.3), rgb(30 74 140 / 0) 72%), var(--v1-scene);
+}
+/* the globe draws straight onto that ground: no grey film of grain over the navy */
+.v1-globe [style*="feTurbulence"] {
+  display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   html[data-sheet="live"] .v1-hero-track {
@@ -1233,58 +1248,6 @@ main .v1 .v1-closing__type {
   }
 }
 
-/* ---------------------------------------------------------------- navy to off-white (round 6) */
-/* A long, still gradient at the head of the logos band: the visitor's scroll is the transition.
-   It runs through the blues, never a grey, with long dark and light ends and a quick middle, and
-   a faint grain so it never bands. The band's own off-white follows with no edge. */
-/* The band lies behind the head of the section; the heading arrives on its lighter part (about
-   60% down, where navy type still reads at well over AA), so no screen is ever only gradient. */
-.v1-clients {
-  --v1-band: clamp(22rem, 90svh, 62rem);
-  position: relative;
-  isolation: isolate;
-  padding-top: calc(var(--v1-band) * 0.6);
-}
-.v1-band {
-  position: absolute;
-  inset: 0 0 auto 0;
-  z-index: -1;
-  height: var(--v1-band);
-  background: linear-gradient(
-    to bottom,
-    #121e3b 0%,
-    #16243f 12%,
-    #1b2c4e 24%,
-    #3a5579 42%,
-    #7c98b8 56%,
-    #c3d3e3 70%,
-    #e6edf3 84%,
-    #f7f8fa 100%
-  );
-  background: linear-gradient(
-    in oklch to bottom,
-    #121e3b 0%,
-    #16243f 12%,
-    #1b2c4e 24%,
-    #3a5579 42%,
-    #7c98b8 56%,
-    #c3d3e3 70%,
-    #e6edf3 84%,
-    #f7f8fa 100%
-  );
-}
-.v1-band::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@media (max-width: 1023px) {
-  .v1-clients {
-    --v1-band: clamp(16rem, 65svh, 34rem);
-  }
-}
 /* the logos band's heading and grid fade up once as they arrive on the light end */
 @media (prefers-reduced-motion: no-preference) {
   html[data-sheet="live"] .v1-clients > .v1-split {

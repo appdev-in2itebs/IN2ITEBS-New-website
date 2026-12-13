@@ -18,7 +18,7 @@ type Mounted = { destroy: () => void; pause: () => void; resume: () => void };
 /** sheet-scroll.tsx sends this when the globe has faded out (false) or comes back (true) */
 export const GLOBE_RUN = "v1-globe-run";
 
-const PALETTE = { bg: "#121E3B", ink: "#94B8D0", accent: "#A3CBE6" };
+const PALETTE = { bg: "#0D2149", ink: "#94B8D0", accent: "#A3CBE6" };
 const MODULE_URL = "/assets/fx/in2it-globe.js";
 
 export function HeroGlobe() {
