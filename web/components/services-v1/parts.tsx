@@ -1,0 +1,124 @@
+import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Container } from "@/components/ui/container";
+
+/** A headline split into words, each rising out of its own mask (CSS only, before hydration). */
+export function Words({ text, start = 0 }: { text: string; start?: number }) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((word, i) => (
+        <span key={i}>
+          <span className="sv-word" aria-hidden>
+            <span className="sv-word__in" style={{ "--i": start + i } as CSSProperties}>
+              {word}
+            </span>
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </span>
+      ))}
+    </>
+  );
+}
+
+export function Arrow() {
+  return (
+    <span className="sv-arrow" aria-hidden>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+        <path d="M4 10h12M11 5l5 5-5 5" />
+      </svg>
+    </span>
+  );
+}
+
+export function DocIcon() {
+  return (
+    <svg className="sv-doc__icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
+      <path d="M9 4h13l7 7v21H9z" strokeLinejoin="round" />
+      <path d="M22 4v7h7M13 18h12M13 23h12M13 28h7" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+type Crumb = { label: string; href?: string };
+
+export function SvHero({
+  crumbs,
+  kicker,
+  h1,
+  sub,
+  photo,
+  actions,
+}: {
+  crumbs: Crumb[];
+  kicker: ReactNode;
+  h1: string;
+  sub: string;
+  photo: string;
+  actions: ReactNode;
+}) {
+  const words = h1.split(" ").length;
+  return (
+    <section aria-labelledby="sv-hero-title" className="sv sv--navy sv-hero" data-theme="dark">
+      <span aria-hidden className="sv-hero__glow" />
+      <span aria-hidden className="sv-hero__dots" />
+      <Container className="sv-hero__grid">
+        <div className="sv-hero__text">
+          <nav aria-label="Breadcrumb" className="sv-enter" style={{ "--d": "150ms" } as CSSProperties}>
+            <ol className="sv-crumbs">
+              {crumbs.map((crumb) => (
+                <li key={crumb.label}>
+                  {crumb.href ? (
+                    <Link href={crumb.href}>{crumb.label}</Link>
+                  ) : (
+                    <span aria-current="page">{crumb.label}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <p className="sv-kicker sv-enter" style={{ "--d": "200ms" } as CSSProperties}>
+            {kicker}
+          </p>
+          <h1 id="sv-hero-title" className="sv-h1" aria-label={h1}>
+            <Words text={h1} />
+          </h1>
+          <p className="sv-hero__sub sv-enter" style={{ "--d": `${400 + words * 55}ms` } as CSSProperties}>
+            {sub}
+          </p>
+          <div className="sv-hero__actions sv-enter" style={{ "--d": `${520 + words * 55}ms` } as CSSProperties}>
+            {actions}
+          </div>
+        </div>
+        <figure className="sv-hero__photo" aria-hidden>
+          <Image src={photo} alt="" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="sv-hero__img" />
+        </figure>
+      </Container>
+    </section>
+  );
+}
+
+export function SvClosing({ heading, body }: { heading: string; body: string }) {
+  return (
+    <section aria-labelledby="sv-closing-title" className="sv sv--navy sv-closing" data-theme="dark">
+      <span aria-hidden className="sv-closing__dots" />
+      <Container>
+        <h2 id="sv-closing-title" className="sv-closing__line" aria-label={heading} data-sv-watch>
+          <Words text={heading} />
+        </h2>
+        <p className="sv-closing__body">{body}</p>
+        <div className="sv-closing__actions">
+          <Link href="/contact/" className="sv-btn sv-btn--primary">
+            Plan your next change
+          </Link>
+          <Link href="/case-studies/" className="sv-btn sv-btn--secondary">
+            See our work
+          </Link>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export const two = (n: number) => String(n).padStart(2, "0");

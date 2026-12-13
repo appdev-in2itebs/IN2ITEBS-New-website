@@ -1,19 +1,19 @@
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { AdvisoryServicePage } from "@/components/sections/advisory-page";
-import { advisoryPages, getAdvisoryPage } from "@/content/advisory";
+import { ServicePageV1 } from "@/components/services-v1/service-page";
+import { advisoryServices, getAdvisoryService } from "@/content/services-v1/advisory";
 
-/** The four Advisory service pages (owner's production brief, 27 Nov 2026). */
+/** The four Advisory service pages on the v1 services template (December 2026). */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return advisoryPages.map((page) => ({ slug: page.slug }));
+  return advisoryServices.map((page) => ({ slug: page.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const page = getAdvisoryPage(slug);
+  const page = getAdvisoryService(slug);
   if (!page) return pageMetadata(`/services/advisory/${slug}/`, { title: "Advisory" });
   return pageMetadata(`/services/advisory/${page.slug}/`, {
     title: { absolute: page.metaTitle },
@@ -23,12 +23,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function AdvisoryService({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const page = getAdvisoryPage(slug);
+  const page = getAdvisoryService(slug);
   if (!page) notFound();
   return (
     <>
       <BreadcrumbJsonLd path={`/services/advisory/${page.slug}/`} name={page.name} />
-      <AdvisoryServicePage page={page} />
+      <ServicePageV1 page={page} />
     </>
   );
 }

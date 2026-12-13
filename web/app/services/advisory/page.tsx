@@ -1,25 +1,22 @@
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { AdvisoryHubPage } from "@/components/sections/advisory-page";
-import { advisoryHub } from "@/content/advisory";
-import { getService } from "@/lib/cms/content";
+import { PillarPageV1 } from "@/components/services-v1/pillar-page";
+import { advisoryPillar } from "@/content/services-v1/advisory";
 
 /**
- * The Advisory hub, rebuilt from the owner's production brief of 27 Nov 2026 (content/advisory.ts).
- * A static route, so it takes precedence over app/services/[slug]/ for this one address; the
- * [slug] route no longer prerenders "advisory".
+ * The Advisory pillar page on the v1 services template (December 2026). A static route, so it
+ * takes precedence over app/services/[slug]/ for this one address.
  */
 export const metadata = pageMetadata("/services/advisory/", {
-  title: { absolute: advisoryHub.metaTitle },
-  description: advisoryHub.metaDescription,
+  title: { absolute: advisoryPillar.metaTitle },
+  description: advisoryPillar.metaDescription,
 });
 
-export default async function AdvisoryHub() {
-  const page = await getService("advisory");
+export default function AdvisoryHub() {
   return (
     <>
       <BreadcrumbJsonLd path="/services/advisory/" name="Advisory" />
-      <AdvisoryHubPage heroImage={page?.heroImage} />
+      <PillarPageV1 page={advisoryPillar} />
     </>
   );
 }
