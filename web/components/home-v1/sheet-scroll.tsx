@@ -140,9 +140,10 @@ export function SheetScroll() {
           window.dispatchEvent(new CustomEvent(GLOBE_RUN, { detail: run }));
         }
       }
-      // the dot pattern and a soft light come up in its place
+      // the dot pattern comes up in its place; the hero's glow goes with the globe, so the
+      // services ground is one solid navy
       if (dots) dots.style.opacity = smooth(0.35, 1, p).toFixed(3);
-      if (glow) glow.style.opacity = smooth(0.2, 1, p).toFixed(3);
+      if (glow) glow.style.opacity = p ? (1 - smooth(0, 0.8, p)).toFixed(3) : "";
       // the photo frame scales in as it comes up (pinned layout only)
       if (frameEl && wide.matches) {
         const f = smooth(0.35, 1, p);

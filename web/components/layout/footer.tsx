@@ -84,7 +84,7 @@ function LinkColumn({ title, links }: { title: string; links: { label: string; h
 
 export function Footer() {
   return (
-    <footer className="theme-on-brand relative bg-brand pb-20 text-on-brand">
+    <footer className="theme-on-brand relative bg-[#0d2149] pb-20 text-on-brand">
       <div aria-hidden className="rule-gold absolute inset-x-0 top-0" />
       <div className="container py-16 md:py-20">
         <div className="grid gap-12 border-b border-on-brand/20 pb-14 lg:grid-cols-12">
