@@ -19,8 +19,8 @@ export function PillarPageV1({ page }: { page: Pillar }) {
       <SvMotion />
       <SvHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services/" }, { label: page.name }]}
-        kicker={page.name}
         h1={page.h1}
+        accent={page.accent}
         sub={page.sub}
         photo={page.photo}
         actions={
@@ -155,7 +155,7 @@ export function PillarPageV1({ page }: { page: Pillar }) {
         </section>
       ) : null}
 
-      <SvClosing heading={page.closing.heading} body={page.closing.body} />
+      <SvClosing heading={page.closing.heading} accent={page.closing.accent} body={page.closing.body} />
     </>
   );
 }

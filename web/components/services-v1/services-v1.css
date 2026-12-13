@@ -68,6 +68,17 @@ main .sv .sv-h3 {
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
+/* the italic accent word: the hero headline and the closing line */
+main .sv em.sv-accent {
+  font-family: var(--sv-display);
+  font-style: italic;
+  font-weight: inherit;
+  color: var(--sv-accent);
+  -webkit-text-fill-color: currentColor;
+}
+main .sv--navy em.sv-accent {
+  color: var(--sv-light-blue);
+}
 .sv-lede {
   max-width: 56ch;
   font-size: clamp(1.0625rem, 1.25vw, 1.2rem);
@@ -219,28 +230,16 @@ main .sv .sv-h3 {
 .sv-crumbs a:hover {
   color: var(--sv-white);
 }
+.sv-crumbs [aria-current] {
+  color: var(--sv-light-blue);
+}
 .sv-crumbs li + li::before {
   content: "/";
   margin-right: 0.5rem;
   color: rgb(247 248 250 / 0.35);
 }
-.sv-kicker {
-  margin-top: clamp(2rem, 6svh, 3.5rem);
-  margin-bottom: 1.5rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--sv-light-blue);
-}
-.sv-kicker::before {
-  content: "";
-  width: 2rem;
-  height: 1px;
-  background: currentColor;
+.sv-hero__text .sv-h1 {
+  margin-top: clamp(2.25rem, 7svh, 4rem);
 }
 .sv-word {
   display: inline-block;
@@ -397,6 +396,8 @@ main .sv .sv-h3 {
 .sv-index__row .sv-arrow {
   grid-row: 1 / span 2;
   grid-column: 3;
+  color: var(--sv-accent);
+  border-color: rgb(63 117 163 / 0.35);
 }
 @media (min-width: 1024px) {
   .sv-index__row {
@@ -418,7 +419,7 @@ main .sv .sv-h3 {
   inset: 0 calc(-1 * clamp(1rem, 3vw, 2rem));
   z-index: -1;
   border-radius: 1rem;
-  background: var(--sv-scene);
+  background: var(--sv-accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 550ms var(--sv-ease);
@@ -432,15 +433,15 @@ main .sv .sv-h3 {
     transform: scaleX(1);
   }
   .sv-index__row:hover .sv-index__body {
-    color: rgb(247 248 250 / 0.75);
+    color: rgb(255 255 255 / 0.86);
   }
   .sv-index__row:hover .sv-index__num {
-    color: var(--sv-light-blue);
+    color: var(--sv-white);
   }
   .sv-index__row:hover .sv-arrow {
     background: var(--sv-white);
     border-color: var(--sv-white);
-    color: var(--sv-navy);
+    color: var(--sv-accent);
     transform: rotate(-45deg);
   }
 }
@@ -484,9 +485,9 @@ main .sv .sv-h3 {
   border-radius: 9999px;
   font-weight: 600;
   font-size: 1rem;
-  border: 1px solid rgb(148 184 208 / 0.45);
+  border: 1px solid rgb(148 184 208 / 0.6);
   color: var(--sv-white);
-  background: rgb(148 184 208 / 0.08);
+  background: rgb(63 117 163 / 0.28);
   transform-origin: left;
   transition:
     transform 1100ms var(--sv-ease),
@@ -495,8 +496,8 @@ main .sv .sv-h3 {
   transition-delay: calc(var(--i, 0) * 120ms);
 }
 .sv-fit__bar--strong {
-  background: var(--sv-white);
-  border-color: var(--sv-white);
+  background: var(--sv-light-blue);
+  border-color: var(--sv-light-blue);
   color: var(--sv-navy);
 }
 .sv-fit__bar .sv-arrow {
@@ -598,7 +599,7 @@ main .sv .sv-h3 {
   font-size: clamp(2.75rem, 5vw, 4.5rem);
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--sv-navy);
+  color: var(--sv-accent);
 }
 .sv-card__detail {
   margin-top: 1rem;
@@ -633,12 +634,12 @@ main .sv .sv-h3 {
 @media (hover: hover) and (pointer: fine) {
   a.sv-card:hover {
     transform: translateY(-4px);
-    border-color: rgb(18 30 59 / 0.28);
+    border-color: rgb(63 117 163 / 0.55);
     box-shadow: 0 24px 48px -28px rgb(13 33 73 / 0.35);
   }
   a.sv-card:hover .sv-arrow {
-    background: var(--sv-navy);
-    border-color: var(--sv-navy);
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
     color: var(--sv-white);
     transform: rotate(-45deg);
   }
@@ -680,10 +681,22 @@ main .sv .sv-h3 {
   }
 }
 .sv-standards__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
   font-family: var(--sv-display);
   font-weight: 500;
   font-size: clamp(1.5rem, 2.4vw, 2.125rem);
   letter-spacing: -0.015em;
+}
+/* a half-square triangle, the cell of the logo mark */
+.sv-standards__code::before {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--sv-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
 .sv-standards__name {
   color: var(--sv-grey);
@@ -700,7 +713,7 @@ main .sv .sv-h3 {
   display: grid;
   gap: 2rem;
   padding-top: 2rem;
-  border-top: 1px solid var(--sv-hair);
+  border-top: 2px solid var(--sv-accent);
 }
 @media (min-width: 768px) {
   .sv-overview {
@@ -922,7 +935,7 @@ main .sv .sv-h3 {
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: var(--sv-white);
+  background: var(--sv-light-blue);
   transform: scale(0.4);
 }
 .sv-step__num {
@@ -981,7 +994,7 @@ main .sv .sv-h3 {
   right: 0;
   width: 2.25rem;
   height: 2.25rem;
-  background: linear-gradient(225deg, var(--sv-off) 50%, rgb(18 30 59 / 0.1) 50%);
+  background: linear-gradient(225deg, var(--sv-off) 50%, rgb(63 117 163 / 0.3) 50%);
   border-bottom-left-radius: 0.5rem;
   transition:
     width 350ms var(--sv-ease),
@@ -1047,11 +1060,12 @@ main .sv .sv-h3 {
 }
 .sv-result {
   padding-top: 1.5rem;
-  border-top: 2px solid var(--sv-navy);
+  border-top: 2px solid var(--sv-accent);
 }
 .sv-result__figure {
   font-family: var(--sv-display);
   font-weight: 600;
+  color: var(--sv-accent);
   font-size: clamp(1.75rem, 2.8vw, 2.5rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -1115,10 +1129,12 @@ main .sv .sv-h3 {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 9999px;
-  border: 1px solid var(--sv-hair);
+  border: 1px solid rgb(63 117 163 / 0.4);
+  color: var(--sv-accent);
   transition:
     transform 350ms var(--sv-ease),
-    background-color 250ms ease;
+    background-color 250ms ease,
+    color 250ms ease;
 }
 .sv-faq__icon::before,
 .sv-faq__icon::after {
@@ -1136,7 +1152,14 @@ main .sv .sv-h3 {
 }
 .sv-faq details[open] .sv-faq__icon {
   transform: rotate(45deg);
-  background: var(--sv-white);
+  background: var(--sv-accent);
+  border-color: var(--sv-accent);
+  color: var(--sv-white);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-faq summary:hover {
+    color: var(--sv-accent);
+  }
 }
 .sv-faq__a {
   max-width: 62ch;
@@ -1179,6 +1202,13 @@ main .sv .sv-h3 {
 .sv-closing {
   overflow: hidden;
   padding-block: clamp(7rem, 14vw, 12rem);
+}
+.sv-closing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(50% 70% at 85% 30%, rgb(63 117 163 / 0.35), rgb(63 117 163 / 0) 70%);
 }
 .sv-closing__dots {
   position: absolute;

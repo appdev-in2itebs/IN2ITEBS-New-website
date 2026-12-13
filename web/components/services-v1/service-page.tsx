@@ -36,8 +36,8 @@ export function ServicePageV1({ page }: { page: Service }) {
           { label: page.pillar.name, href: page.pillar.href },
           { label: page.name },
         ]}
-        kicker={page.name}
         h1={page.h1}
+        accent={page.accent}
         sub={page.sub}
         photo={page.photo}
         actions={
@@ -268,7 +268,7 @@ export function ServicePageV1({ page }: { page: Service }) {
         </Container>
       </section>
 
-      <SvClosing heading={page.closing.heading} body={page.closing.body} />
+      <SvClosing heading={page.closing.heading} accent={page.closing.accent} body={page.closing.body} />
     </>
   );
 }

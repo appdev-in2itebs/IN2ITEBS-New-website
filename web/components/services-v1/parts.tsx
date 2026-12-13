@@ -3,21 +3,42 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 
-/** A headline split into words, each rising out of its own mask (CSS only, before hydration). */
-export function Words({ text, start = 0 }: { text: string; start?: number }) {
+/**
+ * A headline split into words, each rising out of its own mask (CSS only, before hydration).
+ * `accent` names a run of words set in the italic accent, the brand's one typographic flourish.
+ */
+export function Words({ text, accent, start = 0 }: { text: string; accent?: string; start?: number }) {
   const words = text.split(" ");
+  const strip = (w: string) => w.replace(/[.,;:!?]+$/, "");
+  const accentWords = accent ? accent.split(" ") : [];
+  let from = -1;
+  if (accentWords.length) {
+    from = words.findIndex((_, k) => accentWords.every((a, j) => strip(words[k + j] ?? "") === a));
+  }
+  const isAccent = (k: number) => from >= 0 && k >= from && k < from + accentWords.length;
   return (
     <>
-      {words.map((word, i) => (
-        <span key={i}>
-          <span className="sv-word" aria-hidden>
-            <span className="sv-word__in" style={{ "--i": start + i } as CSSProperties}>
-              {word}
+      {words.map((word, k) => {
+        const core = strip(word);
+        const tail = word.slice(core.length);
+        return (
+          <span key={k}>
+            <span className="sv-word" aria-hidden>
+              <span className="sv-word__in" style={{ "--i": start + k } as CSSProperties}>
+                {isAccent(k) ? (
+                  <>
+                    <em className="sv-accent">{core}</em>
+                    {tail}
+                  </>
+                ) : (
+                  word
+                )}
+              </span>
             </span>
+            {k < words.length - 1 ? " " : null}
           </span>
-          {i < words.length - 1 ? " " : null}
-        </span>
-      ))}
+        );
+      })}
     </>
   );
 }
@@ -45,15 +66,15 @@ type Crumb = { label: string; href?: string };
 
 export function SvHero({
   crumbs,
-  kicker,
   h1,
+  accent,
   sub,
   photo,
   actions,
 }: {
   crumbs: Crumb[];
-  kicker: ReactNode;
   h1: string;
+  accent?: string;
   sub: string;
   photo: string;
   actions: ReactNode;
@@ -78,11 +99,8 @@ export function SvHero({
               ))}
             </ol>
           </nav>
-          <p className="sv-kicker sv-enter" style={{ "--d": "200ms" } as CSSProperties}>
-            {kicker}
-          </p>
           <h1 id="sv-hero-title" className="sv-h1" aria-label={h1}>
-            <Words text={h1} />
+            <Words text={h1} accent={accent} />
           </h1>
           <p className="sv-hero__sub sv-enter" style={{ "--d": `${400 + words * 55}ms` } as CSSProperties}>
             {sub}
@@ -99,13 +117,13 @@ export function SvHero({
   );
 }
 
-export function SvClosing({ heading, body }: { heading: string; body: string }) {
+export function SvClosing({ heading, accent, body }: { heading: string; accent?: string; body: string }) {
   return (
     <section aria-labelledby="sv-closing-title" className="sv sv--navy sv-closing" data-theme="dark">
       <span aria-hidden className="sv-closing__dots" />
       <Container>
         <h2 id="sv-closing-title" className="sv-closing__line" aria-label={heading} data-sv-watch>
-          <Words text={heading} />
+          <Words text={heading} accent={accent} />
         </h2>
         <p className="sv-closing__body">{body}</p>
         <div className="sv-closing__actions">

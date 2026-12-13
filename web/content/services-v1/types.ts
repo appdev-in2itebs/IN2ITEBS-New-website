@@ -13,6 +13,8 @@ export type PillarPage = {
   metaDescription: string;
   photo: string;
   h1: string;
+  /** Words of the h1 set in the italic accent. */
+  accent?: string;
   sub: string;
   services: { heading: string; items: Link[] };
   /** Where each service sits across the life of a programme; bars span phase indices [from, to). */
@@ -28,7 +30,7 @@ export type PillarPage = {
     items: { figure: string; detail: string; client: string; service: string; href: string }[];
   };
   standards?: { heading: string; note?: string; items: { code: string; name: string }[] };
-  closing: { heading: string; body: string };
+  closing: { heading: string; accent?: string; body: string };
 };
 
 export type ServicePageV1 = {
@@ -39,6 +41,8 @@ export type ServicePageV1 = {
   metaDescription: string;
   photo: string;
   h1: string;
+  /** Words of the h1 set in the italic accent. */
+  accent?: string;
   sub: string;
   overview: { for: string; receive: string };
   /** Optional context block, e.g. a regulatory timetable. */
@@ -61,5 +65,5 @@ export type ServicePageV1 = {
   };
   faqs: { q: string; a: string }[];
   related: (Link & { pillar: string })[];
-  closing: { heading: string; body: string };
+  closing: { heading: string; accent?: string; body: string };
 };

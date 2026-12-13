@@ -23,6 +23,7 @@ export const advisoryPillar: PillarPage = {
     "Transformation strategy, enterprise architecture, data protection and AI governance for organisations planning their next major change.",
   photo: "/hero/photos/industries-banking-financial-services.webp",
   h1: "Set the course for what comes next.",
+  accent: "next",
   sub: "Strategy, architecture, data protection and AI governance for organisations planning their next major change.",
   services: {
     heading: "Advisory services",
@@ -113,6 +114,7 @@ export const advisoryPillar: PillarPage = {
   },
   closing: {
     heading: "Tell us what you are planning.",
+    accent: "planning",
     body: "We will suggest where to start.",
   },
 };
@@ -128,6 +130,7 @@ export const advisoryServices: ServicePageV1[] = [
       "Roadmaps, governance charters and stage gates for multi-year ERP and digital programmes, set before the build and carried through delivery.",
     photo: "/hero/photos/industries-real-estate-infrastructure.webp",
     h1: "A clear roadmap, and the governance to keep it on course.",
+    accent: "on course",
     sub: "We agree the order of change, who makes each decision, and what moves the programme from one stage to the next. Then we help run it.",
     overview: {
       for: "CFOs, CIOs and programme sponsors planning a multi-year ERP or digital programme, including multi-entity groups and joint ventures.",
@@ -242,6 +245,7 @@ export const advisoryServices: ServicePageV1[] = [
     ],
     closing: {
       heading: "Plan the programme with us.",
+      accent: "programme",
       body: "Tell us where things stand today and we will suggest a first step.",
     },
   },
@@ -256,6 +260,7 @@ export const advisoryServices: ServicePageV1[] = [
       "Target architecture, platform selection, integration and master data design, with a wave plan your build teams can work from.",
     photo: "/hero/photos/industries-government-public-sector.webp",
     h1: "A target architecture, and a clear route to it.",
+    accent: "clear route",
     sub: "We design the target estate, plan the route to it, and help choose the platforms that fit.",
     overview: {
       for: "Enterprises running many plants, entities or legacy systems, and public bodies with audit obligations.",
@@ -407,6 +412,7 @@ export const advisoryServices: ServicePageV1[] = [
     ],
     closing: {
       heading: "Map your estate with us.",
+      accent: "estate",
       body: "Share your system list and we will show where integration effort and cost are concentrated.",
     },
   },
@@ -421,6 +427,7 @@ export const advisoryServices: ServicePageV1[] = [
       "DPDP Act, GDPR and ISO/IEC 27701 requirements built into the systems that hold personal data, ahead of the May 2027 obligations.",
     photo: "/hero/photos/industries-technology-digital-natives.webp",
     h1: "Privacy built into the systems that hold your data.",
+    accent: "Privacy",
     sub: "We turn DPDP, GDPR and ISO/IEC 27701 requirements into working controls for consent, retention, rights requests and breach response, with evidence your auditors and clients can check.",
     overview: {
       for: "Organisations processing personal data in India or across our markets, and firms responding to client security reviews.",
@@ -584,6 +591,7 @@ export const advisoryServices: ServicePageV1[] = [
     ],
     closing: {
       heading: "Get ready for May 2027.",
+      accent: "May 2027",
       body: "Tell us where your personal data is held and we will start with a gap assessment.",
     },
   },
@@ -598,6 +606,7 @@ export const advisoryServices: ServicePageV1[] = [
       "Risk-tiered AI governance aligned with ISO/IEC 42001 and the DPDP Act: an inventory, decision rights, validation and human sign-off.",
     photo: "/hero/photos/industries-metals-mining-steel.webp",
     h1: "Clear rules for every AI use case in your business.",
+    accent: "Clear rules",
     sub: "We find the AI already in use, rank each use case by its risk, and apply controls to match: light for a drafting assistant, rigorous for anything that affects safety, money or compliance.",
     overview: {
       for: "Enterprises scaling AI beyond pilots, including regulated and industrial operators.",
@@ -733,6 +742,7 @@ export const advisoryServices: ServicePageV1[] = [
     ],
     closing: {
       heading: "Govern AI as it grows.",
+      accent: "grows",
       body: "Start with an inventory of what is in use today. We will help you tier it and set the controls.",
     },
   },
