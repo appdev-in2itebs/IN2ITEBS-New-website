@@ -118,12 +118,18 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
 .iv-sector__img {
   object-fit: cover;
 }
-.iv-sector__num {
+/* the sector's illustration, where the row number was */
+.iv-sector__art {
+  position: relative;
   grid-row: 2;
-  padding-top: 0.45rem;
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--sv-accent);
+  width: 3.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.iv-sector__art .iv-art-img {
+  object-fit: contain;
+  transform: scale(1.35);
+  transition: transform 600ms var(--sv-ease);
 }
 .iv-sector__name {
   grid-row: 2;
@@ -177,6 +183,31 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
   }
 }
 
+/* Below desktop each row already leads with its photograph: the text takes the full width. */
+@media (max-width: 1023px) {
+  .iv-sector__art {
+    display: none;
+  }
+  .iv-sector__link {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .iv-sector__name {
+    grid-column: 1;
+  }
+  .iv-sector__line,
+  .iv-sector__meta {
+    grid-column: 1 / -1;
+  }
+  .iv-sector__line {
+    grid-row: 3;
+  }
+  .iv-sector__meta {
+    grid-row: 4;
+  }
+  .iv-sector__link .sv-arrow {
+    grid-column: 2;
+  }
+}
 @media (min-width: 1024px) {
   .iv-scroll {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -233,15 +264,23 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
     display: none;
   }
   .iv-sector__link {
-    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
     padding: clamp(2.25rem, 7svh, 4rem) 0;
     min-height: 42svh;
     align-content: center;
   }
-  .iv-sector__num,
+  .iv-sector__art,
   .iv-sector__name,
   .iv-sector__link .sv-arrow {
     grid-row: 1;
+  }
+  .iv-sector__art {
+    grid-row: 1 / span 3;
+    align-self: center;
+    width: 5.5rem;
+  }
+  .iv-sector[data-on] .iv-sector__art .iv-art-img {
+    transform: scale(1.5);
   }
   /* The row in the middle of the screen is the one pictured; the others step back. */
   .iv-sector {
@@ -537,11 +576,33 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
   }
 }
 
+/* ================================================================ industry illustrations */
+/* Drawn on pure white (public/hero/industry-art): multiply lets any light ground show through. */
+.iv-art-img {
+  mix-blend-mode: multiply;
+}
+
 /* ================================================================ sector pages (sector-page.tsx) */
 /* A sector h1 names the buyer, so it runs longer than a pillar's: a smaller ceiling. */
 main .sv.iv-sp-hero .sv-h1 {
   font-size: clamp(2.6rem, 4.9vw, 4.75rem);
   line-height: 1.02;
+}
+
+/* the sector's illustration under the sticky heading */
+.iv-work__art {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: min(16rem, 66%);
+}
+.iv-work__art .iv-art-img {
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 1024px) {
+  .iv-work__art {
+    max-width: 30rem;
+    margin-left: -1.5rem;
+  }
 }
 
 /* what we do: a two-column list beside the sticky heading */
@@ -753,11 +814,10 @@ main .sv.iv-sp-hero .sv-h1 {
   width: 4.5rem;
   height: 4.5rem;
   overflow: hidden;
-  border-radius: 0.65rem;
-  background: var(--sv-off);
 }
 .iv-other__img {
-  object-fit: cover;
+  object-fit: contain;
+  transform: scale(1.3);
   transition: transform 700ms var(--sv-ease);
 }
 .iv-other__name {
@@ -773,7 +833,7 @@ main .sv.iv-sp-hero .sv-h1 {
     background: var(--sv-off);
   }
   .iv-other:hover .iv-other__img {
-    transform: scale(1.06);
+    transform: scale(1.4);
   }
 }
 
@@ -813,6 +873,7 @@ main .sv.iv-sp-hero .sv-h1 {
   .iv-svc__img,
   .iv-other,
   .iv-other__img,
+  .iv-sector__art .iv-art-img,
   .iv-say__text [data-w] {
     transition: none !important;
   }

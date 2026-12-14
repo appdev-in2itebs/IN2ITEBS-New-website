@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/container";
 import { Arrow, SvClosing, SvHero } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { SectorStatement } from "@/components/industries-v1/sector-statement";
-import { industriesV1 } from "@/content/industries-v1";
+import { industriesV1, sectorArt } from "@/content/industries-v1";
 import type { SectorPageV1 as Sector } from "@/content/industries-v1-pages";
 import "@/components/services-v1/services-v1.css";
 import "@/components/industries-v1/industries-v1.css";
@@ -58,6 +58,16 @@ export function SectorPage({ page }: { page: Sector }) {
             <h2 id="iv-work" className="sv-h2">
               {page.work.heading}
             </h2>
+            <figure className="iv-work__art" aria-hidden>
+              <Image
+                src={sectorArt(page.slug)}
+                alt=""
+                width={1200}
+                height={966}
+                sizes="(min-width: 1024px) 34vw, 70vw"
+                className="iv-art-img"
+              />
+            </figure>
           </div>
           <ul className="iv-work" data-count={page.work.items.length}>
             {page.work.items.map((item, n) => (
@@ -153,7 +163,7 @@ export function SectorPage({ page }: { page: Sector }) {
               <li key={s.slug}>
                 <Link href={`/industries/${s.slug}/`} className="iv-other">
                   <span className="iv-other__photo">
-                    <Image src={s.photo} alt="" fill sizes="96px" className="iv-other__img" />
+                    <Image src={s.art} alt="" fill sizes="112px" className="iv-art-img iv-other__img" />
                   </span>
                   <span className="iv-other__name">{s.name}</span>
                 </Link>

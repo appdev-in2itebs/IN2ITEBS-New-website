@@ -135,8 +135,8 @@ export function SectorScroll({ items }: { items: SectorRow[] }) {
               <span className="iv-sector__photo" aria-hidden>
                 <Image src={item.photo} alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="iv-sector__img" />
               </span>
-              <span className="iv-sector__num" aria-hidden>
-                {two(n + 1)}
+              <span className="iv-sector__art" aria-hidden>
+                <Image src={item.art} alt="" fill sizes="96px" className="iv-art-img" />
               </span>
               <span className="iv-sector__name">{item.name}</span>
               <span className="iv-sector__line">{item.line}</span>
