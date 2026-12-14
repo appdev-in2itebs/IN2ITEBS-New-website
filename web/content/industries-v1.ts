@@ -44,19 +44,19 @@ export const industriesV1 = {
   hero: {
     h1: "Delivered across industries. Built around how yours runs.",
     accent: "how yours runs",
-    sub: "Mining companies, power utilities, public enterprises, manufacturers and consumer brands in multiple countries trust us with the systems they run on. Pick your sector to see the work.",
+    sub: "We implement and run enterprise systems for mining companies, power utilities, public bodies, manufacturers and consumer brands in several countries. Choose your industry to see our work in it.",
     pickerLabel: "I work in",
     pickerPlaceholder: "Choose a sector",
     pickerButton: "See our work",
   },
 
   sectors: {
-    heading: "Nine sectors, one page each.",
+    heading: "Industries we work in.",
     items: [
       {
         slug: "metals-mining-steel",
         name: "Metals, mining and steel",
-        line: "Grade, weight and levy have to match at every gate.",
+        line: "SAP for mines, steel plants and metals producers.",
         stories: 4,
         clients: ["NMDC", "NMDC Steel", "NALCO", "Odisha Mining Corporation"],
         photo: photo("metals-mining-steel"),
@@ -64,7 +64,7 @@ export const industriesV1 = {
       {
         slug: "power-utilities",
         name: "Power and utilities",
-        line: "Every meter read has to end as revenue collected.",
+        line: "SAP for power distribution, transmission and generation companies.",
         stories: 4,
         clients: ["POWERGRID", "TGNPDCL", "APTRANSCO", "Delhi Transco"],
         photo: photo("power-utilities"),
@@ -72,7 +72,7 @@ export const industriesV1 = {
       {
         slug: "government-public-sector",
         name: "Government and public sector",
-        line: "Every decision has to stand up to audit.",
+        line: "Systems for public sector undertakings and state-owned enterprises.",
         stories: 3,
         clients: ["Kenya Railways", "A South African state-owned port operator", "A Southern African development-finance agency"],
         photo: photo("government-public-sector"),
@@ -80,7 +80,7 @@ export const industriesV1 = {
       {
         slug: "manufacturing",
         name: "Manufacturing",
-        line: "Know what each product costs and when the plant can deliver it.",
+        line: "S/4HANA and RISE programmes for industrial manufacturers.",
         stories: 4,
         clients: ["Hero MotoCorp", "Wipro Infrastructure Engineering", "Triveni Turbines", "Welspun Group"],
         photo: photo("manufacturing"),
@@ -88,7 +88,7 @@ export const industriesV1 = {
       {
         slug: "consumer-goods-distribution",
         name: "Consumer goods and distribution",
-        line: "One business, with a different tax rule in every market.",
+        line: "HR, ERP and tax systems for food, beverage and retail businesses.",
         stories: 5,
         clients: ["Varun Beverages", "Devyani Food Industries (Kenya)", "WayCool Foods", "VAHDAM India"],
         photo: photo("consumer-goods-distribution"),
@@ -96,7 +96,7 @@ export const industriesV1 = {
       {
         slug: "pharma-healthcare-life-sciences",
         name: "Pharma, healthcare and life sciences",
-        line: "Training records are evidence in an inspection.",
+        line: "HR and ERP systems for drug makers, hospitals and diagnostics companies.",
         stories: 0,
         clients: [],
         photo: photo("pharma-healthcare-life-sciences"),
@@ -104,7 +104,7 @@ export const industriesV1 = {
       {
         slug: "technology-digital-natives",
         name: "Technology and digital natives",
-        line: "Proper systems in place before growth outpaces them.",
+        line: "Cloud ERP and HR systems for fast-growing technology companies.",
         stories: 6,
         clients: ["AVASO Technology Solutions", "Tredence", "Livspace", "Proximus NXT"],
         photo: photo("technology-digital-natives"),
@@ -112,7 +112,7 @@ export const industriesV1 = {
       {
         slug: "banking-financial-services",
         name: "Banking and financial services",
-        line: "Development finance, held to public audit standards.",
+        line: "S/4HANA for a state-established development finance institution.",
         stories: 0,
         clients: [],
         photo: photo("banking-financial-services"),
@@ -120,7 +120,7 @@ export const industriesV1 = {
       {
         slug: "real-estate-infrastructure",
         name: "Real estate and infrastructure",
-        line: "Workspace and property operations on a cloud core.",
+        line: "S/4HANA Cloud for a flexible workspace operator.",
         stories: 0,
         clients: [],
         photo: photo("real-estate-infrastructure"),
@@ -129,7 +129,7 @@ export const industriesV1 = {
   },
 
   stories: {
-    heading: "Recent work.",
+    heading: "Client stories.",
     link: { label: "See all client stories", href: "/case-studies/" },
     items: [
       {
@@ -145,7 +145,7 @@ export const industriesV1 = {
         client: "NMDC Steel",
         sector: "Metals and steel",
         place: "India",
-        body: "Round-the-clock S/4HANA support for an integrated steel plant.",
+        body: "24x7 S/4HANA support for an integrated steel plant.",
         photo: "/hero/case-study-integrated-steel-plant-india.webp",
       },
       {
@@ -153,7 +153,7 @@ export const industriesV1 = {
         client: "Varun Beverages",
         sector: "Consumer goods",
         place: "Seven countries",
-        body: "One people platform on SuccessFactors, with statutory e-invoicing in each market.",
+        body: "SuccessFactors for HR across seven countries, with statutory e-invoicing in each.",
         photo: "/hero/case-study-beverage-bottling-group-south-asia-africa.webp",
       },
       {
@@ -168,8 +168,8 @@ export const industriesV1 = {
   },
 
   offices: {
-    heading: "Where the work happens.",
-    lede: "Five offices, and client work that reaches well beyond them.",
+    heading: "Our offices.",
+    lede: "We have offices in India, the UAE, Kenya, South Africa and Singapore. Under each are some of the clients we work with there.",
     pins: [
       {
         country: "India",
@@ -220,6 +220,6 @@ export const industriesV1 = {
   closing: {
     heading: "Plan your next change.",
     accent: "next change",
-    body: "Tell us your sector and what you have in mind. Someone who has worked in it will get back to you.",
+    body: "Tell us what you are planning. We will put you in touch with a consultant who works in your industry.",
   },
 };
