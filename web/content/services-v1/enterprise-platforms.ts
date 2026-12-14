@@ -27,6 +27,8 @@ export const enterprisePlatformsPillar: PillarPage = {
   metaDescription:
     "Implementation, migration and managed services for SAP, Salesforce and Workday, the platforms that run finance, operations, people and customers.",
   photo: "/hero/photos/industries-manufacturing.webp",
+  // A live drawing of the platform core replaces the photograph (14 Dec 2026).
+  heroVisual: "core",
   h1: "Build the core your business runs on.",
   accent: "core",
   sub: "SAP, Salesforce and Workday, implemented, modernised and run as one connected platform.",

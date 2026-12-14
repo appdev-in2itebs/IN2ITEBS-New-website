@@ -400,9 +400,11 @@ main .sv--navy em.sv-accent {
 }
 
 /* ---------------------------------------------------------------- hero, live variant
-   A drawn visual (Digital, Data & AI: the neural stack) in the object's place. It is wider than the
+   A drawn visual in the object's place (Advisory: a course plotted; Enterprise Platforms: the
+   platform core; Digital, Data & AI: the neural stack). It is wider than the
    dial and does not float: the motion is in the drawing. */
-.sv-neural {
+.sv-neural,
+.sv-live-canvas {
   display: block;
   width: 100%;
   aspect-ratio: 1 / 0.86;

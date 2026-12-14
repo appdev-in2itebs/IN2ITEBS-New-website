@@ -17,8 +17,11 @@ export type PillarPage = {
    * background). When set, the photograph is not shown.
    */
   heroObject?: { src: string; width: number; height: number };
-  /** A live, drawn visual for the hero in place of the photograph ("neural": a neural-network stack). */
-  heroVisual?: "neural";
+  /**
+   * A live, drawn visual for the hero in place of the photograph or object: "course" (a route
+   * plotted across options), "core" (stacked platform layers) or "neural" (a neural-network stack).
+   */
+  heroVisual?: "course" | "core" | "neural";
   h1: string;
   /** Words of the h1 set in the italic accent. */
   accent?: string;

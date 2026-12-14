@@ -25,6 +25,9 @@ export const advisoryPillar: PillarPage = {
   // Owner-approved 13 Dec 2026: a navigation dial ("Set the course") floats on the hero instead
   // of the photograph. Firefly render, cut out; master in project files, mockups/advisory-dial/.
   heroObject: { src: "/hero/objects/advisory-dial.webp", width: 1400, height: 777 },
+  // 14 Dec 2026: a live drawing of a course being plotted takes the dial's place (a live visual
+  // wins over the object). Remove this line to bring the dial back.
+  heroVisual: "course",
   h1: "Set the course for what comes next.",
   accent: "next",
   sub: "Strategy, architecture, data protection and AI governance for organisations planning their next major change.",
