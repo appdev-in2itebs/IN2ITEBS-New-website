@@ -28,7 +28,6 @@ export function PillarPageV1({ page }: { page: Pillar }) {
         h1={page.h1}
         accent={page.accent}
         sub={page.sub}
-        photo={page.photo}
         object={page.heroObject}
         live={Live ? <Live /> : undefined}
         actions={

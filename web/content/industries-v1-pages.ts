@@ -11,7 +11,7 @@
  */
 
 export type SectorStory = { slug: string; client: string; place: string; body: string };
-export type SectorService = { name: string; pillar: string; body: string; href: string; photo: string };
+export type SectorService = { name: string; pillar: string; body: string; href: string };
 
 export type SectorPageV1 = {
   slug: string;
@@ -38,63 +38,54 @@ const svc = {
     pillar: "Enterprise Platforms",
     body: "S/4HANA, SuccessFactors and BTP, backed by 380+ SAP consultants.",
     href: `${S}sap/`,
-    photo: "/hero/service-sap.webp",
   },
   rise: {
     name: "RISE and S/4HANA",
     pillar: "Enterprise Platforms",
     body: "Move from ECC to S/4HANA and run it on RISE with SAP.",
     href: `${S}rise-s4hana/`,
-    photo: "/hero/service-rise-s4hana.webp",
   },
   successfactors: {
     name: "SuccessFactors",
     pillar: "Enterprise Platforms",
     body: "HR, payroll and talent on one platform, set up for every country you employ in.",
     href: `${S}successfactors/`,
-    photo: "/hero/service-successfactors.webp",
   },
   managed: {
     name: "Managed Services",
     pillar: "Enterprise Platforms",
     body: "One team supporting every platform we run, against agreed service levels.",
     href: `${S}managed-services/`,
-    photo: "/hero/service-managed-services.webp",
   },
   appEng: {
     name: "Application Engineering",
     pillar: "Digital, Data & AI",
     body: "Web, mobile and enterprise applications, integrated with your core systems.",
     href: `${S}application-engineering/`,
-    photo: "/hero/service-application-engineering.webp",
   },
   dataEng: {
     name: "Data Engineering and Analytics",
     pillar: "Digital, Data & AI",
     body: "Pipelines and dashboards that reconcile to the system of record.",
     href: `${S}data-engineering-analytics/`,
-    photo: "/hero/service-data-engineering.webp",
   },
   appliedAi: {
     name: "Applied AI",
     pillar: "Digital, Data & AI",
     body: "Forecasting, anomaly detection and document understanding, tied to a measure you report.",
     href: `${S}applied-ai/`,
-    photo: "/hero/service-applied-ai.webp",
   },
   strategy: {
     name: "Transformation strategy and governance",
     pillar: "Advisory",
     body: "A sequenced roadmap, and the governance to carry it through delivery.",
     href: `${S}advisory/transformation-strategy-and-governance/`,
-    photo: "/hero/advisory-transformation-strategy.webp",
   },
   privacy: {
     name: "Data protection and privacy",
     pillar: "Advisory",
     body: "DPDP and GDPR requirements built into the systems that hold personal data.",
     href: `${S}advisory/data-protection-and-privacy/`,
-    photo: "/hero/advisory-data-protection.webp",
   },
 } satisfies Record<string, SectorService>;
 
@@ -241,7 +232,6 @@ export const sectorPagesV1: SectorPageV1[] = [
         pillar: "Fast track",
         body: "Meter reads turned into billed and collected revenue, with one partner accountable for the whole flow.",
         href: `${S}smart-meter-to-cash/`,
-        photo: "/hero/service-smart-meter-to-cash.webp",
       },
       svc.managed,
     ],

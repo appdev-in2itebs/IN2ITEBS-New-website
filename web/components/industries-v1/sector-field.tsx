@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { camera, glowSprite, useLiveCanvas, type LiveScene, type V3 } from "@/components/services-v1/live-canvas";
 
 /**
@@ -13,6 +14,13 @@ import { camera, glowSprite, useLiveCanvas, type LiveScene, type V3 } from "@/co
  *
  * Decorative and pointer-only: the figure around it is aria-hidden, and the picker is the
  * accessible control. The two talk through one window event, PICK_EVENT.
+ *
+ * The same field also stands in for photographs on the sector and service page heroes (owner,
+ * 14 Dec 2026: no real-world photos): given `focus`, it is a "you are here" map of the family the
+ * page belongs to (the nine sectors, or a pillar's services). The page's own tile stands raised,
+ * its mark in sand, and the signals converge on it; clicking another tile opens that page
+ * (the same links are in the page's own navigation for keyboard and screen-reader users).
+ * Any count lays out on a grid: four as 2x2, six as 3x2, nine as 3x3.
  */
 
 export const PICK_EVENT = "industries:pick";
@@ -25,7 +33,7 @@ export function announcePick(detail: PickDetail) {
 type Sector = { slug: string; label: string };
 type Tile = Sector & { c: V3; i: number; j: number; act: number; lift: number; on: number };
 type Pulse = { route: number[]; d: number; speed: number; next: number };
-type State = { picked: number; hover: number; hits: { x: number; y: number; r: number }[] };
+type State = { picked: number; hover: number; hits: { x: number; y: number; r: number }[]; fixed: boolean };
 
 const GAP = 1.5;
 const HALF = 0.44;
@@ -37,19 +45,32 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
   const { cam, project, fit } = camera(8);
   const blue = glowSprite("110,176,255");
   const pale = glowSprite("190,224,250");
+  const sand = glowSprite("236,214,170");
   const font = getComputedStyle(document.body).fontFamily || "sans-serif";
 
+  const cols = sectors.length <= 4 ? 2 : 3;
+  const rows = Math.ceil(sectors.length / cols);
   const tiles: Tile[] = sectors.map((s, n) => {
-    const i = n % 3;
-    const j = Math.floor(n / 3);
-    return { ...s, i, j, c: { x: (i - 1) * GAP, y: 0, z: (1 - j) * GAP }, act: 0, lift: 0, on: 0 };
+    const i = n % cols;
+    const j = Math.floor(n / cols);
+    return {
+      ...s,
+      i,
+      j,
+      c: { x: (i - (cols - 1) / 2) * GAP, y: 0, z: ((rows - 1) / 2 - j) * GAP },
+      act: 0,
+      lift: 0,
+      on: 0,
+    };
   });
   const at = (i: number, j: number) => tiles.findIndex((t) => t.i === i && t.j === j);
   const edges: [number, number][] = [];
   for (const t of tiles) {
     const a = tiles.indexOf(t);
-    if (t.i < 2) edges.push([a, at(t.i + 1, t.j)]);
-    if (t.j < 2) edges.push([a, at(t.i, t.j + 1)]);
+    const right = at(t.i + 1, t.j);
+    const below = at(t.i, t.j + 1);
+    if (right >= 0) edges.push([a, right]);
+    if (below >= 0) edges.push([a, below]);
   }
 
   const pulses: Pulse[] = [];
@@ -93,7 +114,9 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
   };
 
   const bounds: V3[] = [];
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (const y of [-THICK, 0.5]) bounds.push({ x: sx * (GAP + HALF), y, z: sz * (GAP + HALF + 0.4) });
+  const spanX = ((cols - 1) / 2) * GAP + HALF;
+  const spanZ = ((rows - 1) / 2) * GAP + HALF + 0.4;
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (const y of [-THICK, 0.5]) bounds.push({ x: sx * spanX, y, z: sz * spanZ });
 
   let since = 0;
   let w = 0;
@@ -152,6 +175,7 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
     draw(ctx) {
       ctx.lineJoin = "round";
       const dim = state.picked >= 0 ? 0.55 : 1;
+      const warm = state.fixed; // a "you are here" map: the page's own tile in sand
 
       // The lines between sectors, on the ground.
       ctx.strokeStyle = "rgba(148, 184, 208, 0.22)";
@@ -177,6 +201,7 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
         const y = t.lift;
         const glow = Math.max(t.on, t.act * 0.8);
         const fade = n === state.picked ? 1 : dim + (1 - dim) * t.on;
+        const home = warm && n === state.picked;
         const corners: V3[] = [
           { x: t.c.x - HALF, y, z: t.c.z + HALF },
           { x: t.c.x + HALF, y, z: t.c.z + HALF },
@@ -192,18 +217,24 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
           const mid = { x: (a.x + b.x) / 2, y, z: (a.z + b.z) / 2 };
           if (project(mid).z > centre) continue;
           poly(ctx, [a, b, { ...b, y: -THICK }, { ...a, y: -THICK }]);
-          ctx.fillStyle = `rgba(28, 68, 132, ${0.55 * fade + 0.2 * t.on})`;
+          ctx.fillStyle = home ? "rgba(24, 56, 112, 0.95)" : `rgba(28, 68, 132, ${0.55 * fade + 0.2 * t.on})`;
           ctx.fill();
-          ctx.strokeStyle = `rgba(163, 203, 230, ${0.2 * fade + 0.3 * t.on})`;
+          ctx.strokeStyle = home
+            ? `rgba(236, 214, 170, ${0.25 + 0.3 * t.on})`
+            : `rgba(163, 203, 230, ${0.2 * fade + 0.3 * t.on})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
 
         // Face.
         const face = poly(ctx, corners);
-        ctx.fillStyle = `rgba(${20 + 20 * glow}, ${52 + 40 * glow}, ${110 + 50 * glow}, ${0.6 * fade + 0.3 * t.on})`;
+        ctx.fillStyle = home
+          ? "rgba(30, 66, 128, 0.96)"
+          : `rgba(${20 + 20 * glow}, ${52 + 40 * glow}, ${110 + 50 * glow}, ${0.6 * fade + 0.3 * t.on})`;
         ctx.fill();
-        ctx.strokeStyle = `rgba(190, 224, 250, ${0.3 * fade + 0.55 * glow})`;
+        ctx.strokeStyle = home
+          ? `rgba(236, 214, 170, ${0.4 + 0.5 * t.on})`
+          : `rgba(190, 224, 250, ${0.3 * fade + 0.55 * glow})`;
         ctx.lineWidth = 1 + t.on * 0.6;
         ctx.stroke();
 
@@ -222,9 +253,14 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
               { x: x1, y: y + 0.01, z: zTop },
               { x: x1, y: y + 0.01, z: zBottom },
             ]);
-            ctx.fillStyle = `rgba(148, 184, 208, ${0.14 * fade + 0.7 * glow})`;
+            const here = home;
+            ctx.fillStyle = here
+              ? `rgba(236, 214, 170, ${0.25 + 0.7 * t.on})`
+              : `rgba(148, 184, 208, ${0.14 * fade + 0.7 * glow})`;
             ctx.fill();
-            ctx.strokeStyle = `rgba(210, 232, 250, ${0.3 * fade + 0.6 * glow})`;
+            ctx.strokeStyle = here
+              ? `rgba(245, 230, 200, ${0.4 + 0.5 * t.on})`
+              : `rgba(210, 232, 250, ${0.3 * fade + 0.6 * glow})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -233,10 +269,10 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
         // Light.
         if (glow > 0.02) {
           const q = project(top(t, 0.05));
-          const r = (n === state.picked ? 120 : 50) * q.s * (0.5 + glow * 0.7) * (w / 560);
+          const r = (home ? 70 : n === state.picked ? 120 : 50) * q.s * (0.5 + glow * 0.7) * (w / 560);
           ctx.globalCompositeOperation = "lighter";
-          ctx.globalAlpha = glow * (n === state.picked ? 0.5 : 0.4);
-          ctx.drawImage(blue, q.x - r, q.y - r, r * 2, r * 2);
+          ctx.globalAlpha = glow * (home ? 0.28 : n === state.picked ? 0.5 : 0.4);
+          ctx.drawImage(warm && n === state.picked ? sand : blue, q.x - r, q.y - r, r * 2, r * 2);
           ctx.globalAlpha = 1;
           ctx.globalCompositeOperation = "source-over";
         }
@@ -293,13 +329,26 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
   };
 }
 
-export function SectorField({ sectors }: { sectors: Sector[] }) {
+export function SectorField({
+  sectors,
+  focus,
+  links,
+}: {
+  sectors: Sector[];
+  /** The page's own slug: the field becomes a fixed "you are here" map. */
+  focus?: string;
+  /** Where clicking each other tile goes, by slug (with focus). */
+  links?: Record<string, string>;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const state = useRef<State>({ picked: -1, hover: -1, hits: [] });
+  const router = useRouter();
+  const fixedAt = focus ? sectors.findIndex((s) => s.slug === focus) : -1;
+  const state = useRef<State>({ picked: fixedAt, hover: -1, hits: [], fixed: fixedAt >= 0 });
   const create = useCallback(() => createFieldScene(sectors, state.current), [sectors]);
   useLiveCanvas(ref, create);
 
   useEffect(() => {
+    if (state.current.fixed) return;
     const onPick = (e: Event) => {
       const { slug } = (e as CustomEvent<PickDetail>).detail;
       state.current.picked = slug ? sectors.findIndex((s) => s.slug === slug) : -1;
@@ -330,7 +379,8 @@ export function SectorField({ sectors }: { sectors: Sector[] }) {
       className="sv-live-canvas iv-field"
       aria-hidden
       onPointerMove={(e) => {
-        const n = e.pointerType === "mouse" ? hitAt(e) : -1;
+        let n = e.pointerType === "mouse" ? hitAt(e) : -1;
+        if (state.current.fixed && (n === state.current.picked || !links?.[sectors[n]?.slug])) n = -1;
         state.current.hover = n;
         ref.current!.style.cursor = n >= 0 ? "pointer" : "";
       }}
@@ -340,6 +390,11 @@ export function SectorField({ sectors }: { sectors: Sector[] }) {
       onClick={(e) => {
         const n = hitAt(e);
         if (n < 0) return;
+        if (state.current.fixed) {
+          const href = n === state.current.picked ? null : links?.[sectors[n].slug];
+          if (href) router.push(href);
+          return;
+        }
         const slug = n === state.current.picked ? null : sectors[n].slug;
         state.current.picked = slug ? n : -1;
         announcePick({ slug, from: "canvas" });

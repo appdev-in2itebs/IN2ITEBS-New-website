@@ -79,7 +79,8 @@ export function SvHero({
   h1: string;
   accent?: string;
   sub: string;
-  photo: string;
+  /** Retired (owner, 14 Dec 2026: no real-world photos); kept only for pages not yet moved. */
+  photo?: string;
   /** A cut-out object floated on the navy in place of the photograph. */
   object?: { src: string; width: number; height: number };
   /** A live visual (a client component) floated on the navy in place of the photograph. */
@@ -149,11 +150,11 @@ export function SvHero({
               className="sv-hero__object-img"
             />
           </figure>
-        ) : (
+        ) : photo ? (
           <figure className="sv-hero__photo" aria-hidden>
             <Image src={photo} alt="" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="sv-hero__img" />
           </figure>
-        )}
+        ) : null}
       </Container>
     </section>
   );

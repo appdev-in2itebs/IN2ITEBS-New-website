@@ -21,7 +21,6 @@ export const advisoryPillar: PillarPage = {
   metaTitle: "Advisory | In2IT EBS",
   metaDescription:
     "Transformation strategy, enterprise architecture, data protection and AI governance for organisations planning their next major change.",
-  photo: "/hero/photos/industries-banking-financial-services.webp",
   // Owner-approved 13 Dec 2026: a navigation dial ("Set the course") floats on the hero instead
   // of the photograph. Firefly render, cut out; master in project files, mockups/advisory-dial/.
   heroObject: { src: "/hero/objects/advisory-dial.webp", width: 1400, height: 777 },
@@ -134,7 +133,6 @@ export const advisoryServices: ServicePageV1[] = [
     metaTitle: "Transformation strategy and governance | In2IT EBS",
     metaDescription:
       "Roadmaps, governance charters and stage gates for multi-year ERP and digital programmes, set before the build and carried through delivery.",
-    photo: "/hero/photos/industries-real-estate-infrastructure.webp",
     h1: "A clear roadmap, and the governance to keep it on course.",
     accent: "on course",
     sub: "We agree the order of change, who makes each decision, and what moves the programme from one stage to the next. Then we help run it.",
@@ -264,7 +262,6 @@ export const advisoryServices: ServicePageV1[] = [
     metaTitle: "Enterprise architecture | In2IT EBS",
     metaDescription:
       "Target architecture, platform selection, integration and master data design, with a wave plan your build teams can work from.",
-    photo: "/hero/photos/industries-government-public-sector.webp",
     h1: "A target architecture, and a clear route to it.",
     accent: "clear route",
     sub: "We design the target estate, plan the route to it, and help choose the platforms that fit.",
@@ -431,7 +428,6 @@ export const advisoryServices: ServicePageV1[] = [
     metaTitle: "Data protection and DPDP readiness | In2IT EBS",
     metaDescription:
       "DPDP Act, GDPR and ISO/IEC 27701 requirements built into the systems that hold personal data, ahead of the May 2027 obligations.",
-    photo: "/hero/photos/industries-technology-digital-natives.webp",
     h1: "Privacy built into the systems that hold your data.",
     accent: "Privacy",
     sub: "We turn DPDP, GDPR and ISO/IEC 27701 requirements into working controls for consent, retention, rights requests and breach response, with evidence your auditors and clients can check.",
@@ -610,7 +606,6 @@ export const advisoryServices: ServicePageV1[] = [
     metaTitle: "AI governance | In2IT EBS",
     metaDescription:
       "Risk-tiered AI governance aligned with ISO/IEC 42001 and the DPDP Act: an inventory, decision rights, validation and human sign-off.",
-    photo: "/hero/photos/industries-metals-mining-steel.webp",
     h1: "Clear rules for every AI use case in your business.",
     accent: "Clear rules",
     sub: "We find the AI already in use, rank each use case by its risk, and apply controls to match: light for a drafting assistant, rigorous for anything that affects safety, money or compliance.",

@@ -5,6 +5,8 @@ import type { ServicePageV1 as Service } from "@/content/services-v1/types";
 import { Arrow, DocIcon, SvClosing, SvHero, two } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { safeJsonLd } from "@/lib/json-ld";
+import { SectorField } from "@/components/industries-v1/sector-field";
+import { serviceFamily } from "@/content/services-v1/families";
 import "@/components/services-v1/services-v1.css";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
@@ -16,6 +18,7 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
  * 13 Dec 2026).
  */
 export function ServicePageV1({ page }: { page: Service }) {
+  const family = serviceFamily(page.pillar.href);
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -39,7 +42,7 @@ export function ServicePageV1({ page }: { page: Service }) {
         h1={page.h1}
         accent={page.accent}
         sub={page.sub}
-        photo={page.photo}
+        live={family ? <SectorField sectors={family.tiles} focus={page.slug} links={family.links} /> : undefined}
         actions={
           <>
             <Link href="/contact/" className="sv-btn sv-btn--primary">

@@ -1,12 +1,11 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Arrow, SvClosing, SvHero } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { SectorField } from "@/components/industries-v1/sector-field";
 import { SectorPicker, SectorScroll } from "@/components/industries-v1/industries-client";
-import { industriesV1 as page } from "@/content/industries-v1";
+import { fieldSectors, industriesV1 as page } from "@/content/industries-v1";
 import { WORLD_LAND_PATH, WORLD_LAT, WORLD_VIEWBOX } from "@/content/world-map";
 import "@/components/services-v1/services-v1.css";
 import "@/components/industries-v1/industries-v1.css";
@@ -14,18 +13,6 @@ import "@/components/industries-v1/industries-v1.css";
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
 /** Short names for the tiles of the live field, in the order of the sector list. */
-const FIELD_LABELS: Record<string, string> = {
-  "metals-mining-steel": "Mining and steel",
-  "power-utilities": "Power",
-  "government-public-sector": "Public sector",
-  manufacturing: "Manufacturing",
-  "consumer-goods-distribution": "Consumer goods",
-  "pharma-healthcare-life-sciences": "Life sciences",
-  "technology-digital-natives": "Technology",
-  "banking-financial-services": "Financial services",
-  "real-estate-infrastructure": "Real estate",
-};
-const FIELD = page.sectors.items.map((s) => ({ slug: s.slug, label: FIELD_LABELS[s.slug] ?? s.name }));
 
 /** The same equirectangular projection content/world-map.ts was drawn in. */
 const project = ([lat, lon]: [number, number]) => ({
@@ -57,8 +44,7 @@ export function IndustriesPageV1() {
         h1={page.hero.h1}
         accent={page.hero.accent}
         sub={page.hero.sub}
-        photo={page.sectors.items[0].photo}
-        live={<SectorField sectors={FIELD} />}
+        live={<SectorField sectors={fieldSectors} />}
         actions={
           <SectorPicker
             sectors={page.sectors.items.map(({ slug, name }) => ({ slug, name }))}
@@ -95,15 +81,6 @@ export function IndustriesPageV1() {
             {page.stories.items.map((story, n) => (
               <li key={story.slug} data-sv-reveal style={i(n)}>
                 <Link href={`/case-studies/${story.slug}/`} className="iv-story">
-                  <span className="iv-story__photo">
-                    <Image
-                      src={story.photo}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw"
-                      className="iv-story__img"
-                    />
-                  </span>
                   <span className="iv-story__tag">
                     {story.sector} · {story.place}
                   </span>

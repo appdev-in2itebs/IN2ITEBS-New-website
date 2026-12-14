@@ -17,7 +17,6 @@ export type SectorRow = {
   /** Published client stories in this sector; 0 shows "Client stories coming soon". */
   stories: number;
   clients: string[];
-  photo: string;
   /** The sector's illustration (owner-supplied, 14 Dec 2026), on a pure white ground. */
   art: string;
 };
@@ -28,7 +27,6 @@ export type StoryCard = {
   sector: string;
   place: string;
   body: string;
-  photo: string;
 };
 
 export type OfficePin = {
@@ -40,7 +38,6 @@ export type OfficePin = {
   stories: { client: string; href?: string }[];
 };
 
-const photo = (slug: string) => `/hero/photos/industries-${slug}.webp`;
 /** The sector's illustration; white ground, so it sits on white sections (or multiply on light ones). */
 export const sectorArt = (slug: string) => `/hero/industry-art/${slug}.webp`;
 
@@ -63,7 +60,6 @@ export const industriesV1 = {
         line: "SAP for mines, steel plants and metals producers.",
         stories: 4,
         clients: ["NMDC", "NMDC Steel", "NALCO", "Odisha Mining Corporation"],
-        photo: photo("metals-mining-steel"),
         art: sectorArt("metals-mining-steel"),
       },
       {
@@ -72,7 +68,6 @@ export const industriesV1 = {
         line: "SAP for power distribution, transmission and generation companies.",
         stories: 4,
         clients: ["POWERGRID", "TGNPDCL", "APTRANSCO", "Delhi Transco"],
-        photo: photo("power-utilities"),
         art: sectorArt("power-utilities"),
       },
       {
@@ -81,7 +76,6 @@ export const industriesV1 = {
         line: "Systems for public sector undertakings and state-owned enterprises.",
         stories: 3,
         clients: ["Kenya Railways", "A South African state-owned port operator", "A Southern African development-finance agency"],
-        photo: photo("government-public-sector"),
         art: sectorArt("government-public-sector"),
       },
       {
@@ -90,7 +84,6 @@ export const industriesV1 = {
         line: "S/4HANA and RISE programmes for industrial manufacturers.",
         stories: 4,
         clients: ["Hero MotoCorp", "Wipro Infrastructure Engineering", "Triveni Turbines", "Welspun Group"],
-        photo: photo("manufacturing"),
         art: sectorArt("manufacturing"),
       },
       {
@@ -99,7 +92,6 @@ export const industriesV1 = {
         line: "HR, ERP and tax systems for food, beverage and retail businesses.",
         stories: 5,
         clients: ["Varun Beverages", "Devyani Food Industries (Kenya)", "WayCool Foods", "VAHDAM India"],
-        photo: photo("consumer-goods-distribution"),
         art: sectorArt("consumer-goods-distribution"),
       },
       {
@@ -108,7 +100,6 @@ export const industriesV1 = {
         line: "HR and ERP systems for drug makers, hospitals and diagnostics companies.",
         stories: 0,
         clients: [],
-        photo: photo("pharma-healthcare-life-sciences"),
         art: sectorArt("pharma-healthcare-life-sciences"),
       },
       {
@@ -117,7 +108,6 @@ export const industriesV1 = {
         line: "Cloud ERP and HR systems for fast-growing technology companies.",
         stories: 6,
         clients: ["AVASO Technology Solutions", "Tredence", "Livspace", "Proximus NXT"],
-        photo: photo("technology-digital-natives"),
         art: sectorArt("technology-digital-natives"),
       },
       {
@@ -126,7 +116,6 @@ export const industriesV1 = {
         line: "S/4HANA for a state-established development finance institution.",
         stories: 0,
         clients: [],
-        photo: photo("banking-financial-services"),
         art: sectorArt("banking-financial-services"),
       },
       {
@@ -135,7 +124,6 @@ export const industriesV1 = {
         line: "S/4HANA Cloud for a flexible workspace operator.",
         stories: 0,
         clients: [],
-        photo: photo("real-estate-infrastructure"),
         art: sectorArt("real-estate-infrastructure"),
       },
     ] satisfies SectorRow[],
@@ -151,7 +139,6 @@ export const industriesV1 = {
         sector: "Government",
         place: "Kenya",
         body: "A new SAP ECC system for the national railway operator, replacing its legacy systems.",
-        photo: "/hero/case-study-state-railway-operator-east-africa.webp",
       },
       {
         slug: "nmdc-steel",
@@ -159,7 +146,6 @@ export const industriesV1 = {
         sector: "Metals and steel",
         place: "India",
         body: "24x7 S/4HANA support for an integrated steel plant.",
-        photo: "/hero/case-study-integrated-steel-plant-india.webp",
       },
       {
         slug: "varun-beverages",
@@ -167,7 +153,6 @@ export const industriesV1 = {
         sector: "Consumer goods",
         place: "Seven countries",
         body: "SuccessFactors for HR across seven countries, with statutory e-invoicing in each.",
-        photo: "/hero/case-study-beverage-bottling-group-south-asia-africa.webp",
       },
       {
         slug: "tgnpdcl",
@@ -175,7 +160,6 @@ export const industriesV1 = {
         sector: "Power",
         place: "India",
         body: "A state distribution utility moved from ECC to S/4HANA on RISE.",
-        photo: "/hero/case-study-state-power-distribution-south-india.webp",
       },
     ] satisfies StoryCard[],
   },
@@ -236,3 +220,23 @@ export const industriesV1 = {
     body: "Tell us what you are planning. We will put you in touch with a consultant who works in your industry.",
   },
 };
+
+/** Short names for the tiles of the live sector field (Industries hero, and sector page heroes). */
+const FIELD_LABELS: Record<string, string> = {
+  "metals-mining-steel": "Mining and steel",
+  "power-utilities": "Power",
+  "government-public-sector": "Public sector",
+  manufacturing: "Manufacturing",
+  "consumer-goods-distribution": "Consumer goods",
+  "pharma-healthcare-life-sciences": "Life sciences",
+  "technology-digital-natives": "Technology",
+  "banking-financial-services": "Financial services",
+  "real-estate-infrastructure": "Real estate",
+};
+export const fieldSectors = industriesV1.sectors.items.map((s) => ({
+  slug: s.slug,
+  label: FIELD_LABELS[s.slug] ?? s.name,
+}));
+export const sectorLinks = Object.fromEntries(
+  industriesV1.sectors.items.map((s) => [s.slug, `/industries/${s.slug}/`]),
+);

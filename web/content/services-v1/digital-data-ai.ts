@@ -29,7 +29,6 @@ export const digitalDataAiPillar: PillarPage = {
   metaTitle: "Digital, Data & AI | In2IT EBS",
   metaDescription:
     "Application engineering, data engineering and analytics, enterprise data management and applied AI, built around the systems your business runs on.",
-  photo: "/hero/photos/industries-technology-digital-natives.webp",
   heroVisual: "neural",
   h1: "Bring intelligence to every process.",
   accent: "intelligence",
@@ -130,7 +129,6 @@ export const digitalDataAiServices: ServicePageV1[] = [
     metaTitle: "Application engineering and modernisation | In2IT EBS",
     metaDescription:
       "Web, mobile and enterprise applications designed, built, integrated with SAP and other core systems, modernised and supported after go-live.",
-    photo: "/hero/photos/industries-government-public-sector.webp",
     h1: "Applications that work as one with your core systems.",
     accent: "as one",
     sub: "Web, mobile and enterprise applications, designed, built, integrated and supported by a team that knows your ERP.",
@@ -264,7 +262,6 @@ export const digitalDataAiServices: ServicePageV1[] = [
     metaTitle: "Data engineering and analytics | In2IT EBS",
     metaDescription:
       "Pipelines, semantic models and dashboards that reconcile to the system of record, on SAP Analytics Cloud, Datasphere or your own cloud data platform.",
-    photo: "/hero/photos/industries-technology-digital-natives.webp",
     h1: "One version of the numbers, for everyone.",
     accent: "One version",
     sub: "Pipelines, models and dashboards that reconcile to the system of record, on SAP or your own cloud data platform.",
@@ -392,7 +389,6 @@ export const digitalDataAiServices: ServicePageV1[] = [
     metaTitle: "Enterprise data management for SAP estates | In2IT EBS",
     metaDescription:
       "Data strategy, governance, quality, migration and archiving for SAP estates, bought as an assessment, a delivery wave or a managed service.",
-    photo: "/hero/photos/industries-banking-financial-services.webp",
     h1: "Data that stays clean long after go-live.",
     accent: "long after",
     sub: "Strategy, governance, quality, migration and archiving for SAP estates, as an assessment, a delivery wave or a managed service.",
@@ -515,7 +511,6 @@ export const digitalDataAiServices: ServicePageV1[] = [
     metaTitle: "Applied AI for enterprise operations | In2IT EBS",
     metaDescription:
       "Forecasting, anomaly detection, document understanding and computer vision, built on your own data and tied to a measure you already report.",
-    photo: "/hero/photos/industries-manufacturing.webp",
     h1: "AI that moves the numbers you report.",
     accent: "AI",
     sub: "Forecasting, detection, document understanding and computer vision, built on your own data and run inside your security policy.",

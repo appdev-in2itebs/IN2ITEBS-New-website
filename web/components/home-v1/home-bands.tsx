@@ -10,6 +10,7 @@ import { qualifiedPackages, SAP_PROFILE_URL } from "@/content/qpps";
 import { certifications } from "@/content/site";
 import { homeEcosystem } from "@/content/partner-ecosystem";
 import { industries } from "@/content/industries";
+import { sectorArt } from "@/content/industries-v1";
 import { SAP_LOGOS, isSapLogo, sapLogoClass, sapLogoSize } from "@/content/sap-logos";
 import { clientGrid, industriesBand, trust, insightsBand } from "@/content/home-v1";
 import type { Insight } from "@/content/types";
@@ -75,8 +76,9 @@ export function ClientLogoGrid() {
 
 // ------------------------------------------------------------------------------------------ 4
 /**
- * Nine industries as a 3×3 photo grid, each tile a link to its page. The photographs are the
- * site's own Adobe Firefly frames (content/image-licences.ts), cropped into fixed 4:3 boxes.
+ * Nine industries as a 3×3 grid, each tile a link to its page. Each tile carries the sector's
+ * drawn illustration (the owner's, as on the sector pages) on a pale ground: no photographs
+ * (owner, 14 Dec 2026).
  */
 export function IndustryGrid() {
   return (
@@ -96,17 +98,22 @@ export function IndustryGrid() {
         <ul className="v1-tiles">
           {industries.map((industry) => (
             <li key={industry.slug}>
-              <Link href={`/industries/${industry.slug}/`} className="v1-tile">
+              <Link href={`/industries/${industry.slug}/`} className="v1-tile v1-tile--art">
                 <span className="v1-tile__frame">
                   <Image
-                    src={`/hero/photos/industries-${industry.slug}.webp`}
+                    src={sectorArt(industry.slug)}
                     alt=""
                     fill
-                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 35vw, 60vw"
                     className="v1-tile__img"
                   />
                 </span>
-                <span className="v1-tile__bar">{industry.name}</span>
+                <span className="v1-tile__bar">
+                  {industry.name}
+                  <svg aria-hidden viewBox="0 0 16 16" className="v1-tile__arrow">
+                    <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
               </Link>
             </li>
           ))}

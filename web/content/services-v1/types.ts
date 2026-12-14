@@ -11,10 +11,9 @@ export type PillarPage = {
   name: string;
   metaTitle: string;
   metaDescription: string;
-  photo: string;
   /**
-   * A cut-out object that floats on the navy hero in place of the photograph (transparent
-   * background). When set, the photograph is not shown.
+   * A cut-out object that floats on the navy hero (transparent background). No photographs are
+   * used on these pages (owner, 14 Dec 2026).
    */
   heroObject?: { src: string; width: number; height: number };
   /**
@@ -49,7 +48,6 @@ export type ServicePageV1 = {
   name: string;
   metaTitle: string;
   metaDescription: string;
-  photo: string;
   h1: string;
   /** Words of the h1 set in the italic accent. */
   accent?: string;

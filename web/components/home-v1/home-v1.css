@@ -902,6 +902,68 @@ main .v1-clients__head .v1-h2 {
   transform: translateY(-0.5rem);
 }
 
+/* Drawn tiles (14 Dec 2026): the sector illustration on a pale ground, the name below it in navy.
+   The illustrations are drawn on white, so they multiply into the ground. */
+.v1-tile--art {
+  aspect-ratio: auto;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 15rem;
+  background: var(--v1-off-white);
+  color: var(--v1-navy);
+  border: 1px solid transparent;
+  transition:
+    transform 200ms var(--v1-ease),
+    border-color 300ms ease,
+    background-color 300ms ease;
+}
+@media (min-width: 640px) {
+  .v1-tile--art {
+    aspect-ratio: 5 / 4;
+    min-height: 0;
+  }
+}
+.v1-tile--art .v1-tile__frame {
+  inset: 0.75rem 12% 3.5rem;
+}
+.v1-tile--art .v1-tile__img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.v1-tile--art .v1-tile__bar {
+  position: absolute;
+  inset: auto 0 0;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 0;
+  padding: 0 1.25rem 1.1rem;
+  background: none;
+  font-weight: 600;
+  transform: none;
+}
+.v1-tile__arrow {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--v1-accent);
+  transition: transform 220ms var(--v1-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .v1-tile--art:hover {
+    border-color: rgb(63 117 163 / 0.35);
+    background: #f1f4f8;
+  }
+  .v1-tile--art:hover .v1-tile__bar {
+    transform: none;
+  }
+  .v1-tile--art:hover .v1-tile__arrow {
+    transform: translateX(3px);
+  }
+}
+.v1-tile--art:focus-visible .v1-tile__bar {
+  transform: none;
+}
+
 /* ================================================================ 5. why clients trust us */
 .v1-trust .v1-split {
   align-items: end;

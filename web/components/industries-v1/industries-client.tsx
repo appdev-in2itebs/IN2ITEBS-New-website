@@ -78,9 +78,9 @@ export function SectorPicker({
 }
 
 /**
- * The nine sectors as a scroll-through: on wide screens a pinned photograph on the left changes to
- * the sector whose row is passing the middle of the screen; on narrow screens each row carries its
- * own photograph.
+ * The nine sectors as a scroll-through: on wide screens a pinned panel on the left shows the
+ * illustration of the sector whose row is passing the middle of the screen; on narrow screens each
+ * row carries its own small illustration. No photographs (owner, 14 Dec 2026).
  */
 export function SectorScroll({ items }: { items: SectorRow[] }) {
   const [active, setActive] = useState(0);
@@ -106,15 +106,14 @@ export function SectorScroll({ items }: { items: SectorRow[] }) {
           {items.map((item, n) => (
             <Image
               key={item.slug}
-              src={item.photo}
+              src={item.art}
               alt=""
               fill
-              sizes="(min-width: 1024px) 42vw, 1px"
+              sizes="(min-width: 1024px) 36vw, 1px"
               className="iv-scroll__img"
               data-on={n === active ? "true" : undefined}
             />
           ))}
-          <span className="iv-scroll__shade" />
           <span className="iv-scroll__count">
             <span className="iv-scroll__now">{two(active + 1)}</span> / {two(items.length)}
           </span>
@@ -132,9 +131,6 @@ export function SectorScroll({ items }: { items: SectorRow[] }) {
             data-on={n === active ? "true" : undefined}
           >
             <Link href={`/industries/${item.slug}/`} className="iv-sector__link">
-              <span className="iv-sector__photo" aria-hidden>
-                <Image src={item.photo} alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="iv-sector__img" />
-              </span>
               <span className="iv-sector__art" aria-hidden>
                 <Image src={item.art} alt="" fill sizes="96px" className="iv-art-img" />
               </span>

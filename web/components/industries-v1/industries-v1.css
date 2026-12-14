@@ -106,22 +106,10 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
   padding: 1.75rem 0;
   border-bottom: 1px solid var(--sv-hair);
 }
-.iv-sector__photo {
-  position: relative;
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
-  margin-bottom: 0.75rem;
-  overflow: hidden;
-  border-radius: 1rem;
-  background: var(--sv-scene);
-}
-.iv-sector__img {
-  object-fit: cover;
-}
 /* the sector's illustration, where the row number was */
 .iv-sector__art {
   position: relative;
-  grid-row: 2;
+  grid-row: 1 / span 2;
   width: 3.5rem;
   aspect-ratio: 1;
   overflow: hidden;
@@ -132,7 +120,8 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
   transition: transform 600ms var(--sv-ease);
 }
 .iv-sector__name {
-  grid-row: 2;
+  grid-row: 1;
+  grid-column: 2;
   font-family: var(--sv-display);
   font-weight: 600;
   font-size: clamp(1.6rem, 2.6vw, 2.35rem);
@@ -169,7 +158,7 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
   color: var(--sv-grey);
 }
 .iv-sector__link .sv-arrow {
-  grid-row: 2;
+  grid-row: 1;
   grid-column: 3;
   color: var(--sv-accent);
   border-color: rgb(63 117 163 / 0.35);
@@ -183,31 +172,6 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
   }
 }
 
-/* Below desktop each row already leads with its photograph: the text takes the full width. */
-@media (max-width: 1023px) {
-  .iv-sector__art {
-    display: none;
-  }
-  .iv-sector__link {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .iv-sector__name {
-    grid-column: 1;
-  }
-  .iv-sector__line,
-  .iv-sector__meta {
-    grid-column: 1 / -1;
-  }
-  .iv-sector__line {
-    grid-row: 3;
-  }
-  .iv-sector__meta {
-    grid-row: 4;
-  }
-  .iv-sector__link .sv-arrow {
-    grid-column: 2;
-  }
-}
 @media (min-width: 1024px) {
   .iv-scroll {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -224,10 +188,13 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
     height: min(34rem, 72svh);
     overflow: hidden;
     border-radius: 1.5rem;
-    background: var(--sv-scene);
+    background: var(--sv-off);
   }
+  /* the sector's illustration, drawn on white, multiplied into the pale panel */
   .iv-scroll__img {
-    object-fit: cover;
+    object-fit: contain;
+    padding: 9% 11% 16%;
+    mix-blend-mode: multiply;
     opacity: 0;
     transform: scale(1.06);
     transition:
@@ -238,33 +205,29 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
     opacity: 1;
     transform: scale(1);
   }
-  .iv-scroll__shade {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgb(13 33 73 / 0.55), transparent 45%);
-  }
   .iv-scroll__count {
     position: absolute;
     left: 1.5rem;
     bottom: 1.25rem;
     font-size: 0.9375rem;
     font-variant-numeric: tabular-nums;
-    color: rgb(255 255 255 / 0.75);
+    color: var(--sv-grey);
   }
   .iv-scroll__now {
     font-family: var(--sv-display);
     font-size: 2.5rem;
     font-weight: 600;
-    color: var(--sv-white);
+    color: var(--sv-navy);
   }
   .iv-scroll__list {
     border-top: 0;
   }
-  .iv-sector__photo {
-    display: none;
+  /* the pinned panel carries the illustration, so the rows go without */
+  .iv-sector__art {
+    display: none !important;
   }
   .iv-sector__link {
-    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     padding: clamp(2.25rem, 7svh, 4rem) 0;
     min-height: 42svh;
     align-content: center;
@@ -274,13 +237,13 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
   .iv-sector__link .sv-arrow {
     grid-row: 1;
   }
-  .iv-sector__art {
-    grid-row: 1 / span 3;
-    align-self: center;
-    width: 5.5rem;
+  .iv-sector__name,
+  .iv-sector__line,
+  .iv-sector__meta {
+    grid-column: 1;
   }
-  .iv-sector[data-on] .iv-sector__art .iv-art-img {
-    transform: scale(1.5);
+  .iv-sector__link .sv-arrow {
+    grid-column: 2;
   }
   /* The row in the middle of the screen is the one pictured; the others step back. */
   .iv-sector {
@@ -339,12 +302,14 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+/* Text-only cards (14 Dec 2026: no photographs or renders): a sand rule, then the story. */
 .iv-story {
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 0.75rem 0.75rem 1.5rem;
+  min-height: 17rem;
+  padding: 1.75rem 0.75rem 1.5rem;
   border-radius: 1.25rem;
   background: var(--sv-white);
   border: 1px solid var(--sv-hair);
@@ -352,20 +317,8 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
     transform 400ms var(--sv-ease),
     box-shadow 400ms ease;
 }
-.iv-story__photo {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 0.875rem;
-  background: var(--sv-scene);
-}
-.iv-story__img {
-  object-fit: cover;
-  filter: brightness(1.3) saturate(1.1);
-  transition: transform 900ms var(--sv-ease);
-}
 .iv-story__tag {
-  margin: 1.25rem 0.75rem 0;
+  margin: 0 0.75rem;
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -394,9 +347,6 @@ main .sv-hero:has(.iv-picker) .sv-hero__actions {
   .iv-story:hover {
     transform: translateY(-4px);
     box-shadow: 0 24px 50px -28px rgb(13 33 73 / 0.35);
-  }
-  .iv-story:hover .iv-story__img {
-    transform: scale(1.04);
   }
   .iv-story:hover .sv-arrow {
     background: var(--sv-accent);
@@ -705,7 +655,7 @@ main .sv.iv-sp-hero .sv-h1 {
   color: var(--sv-grey);
 }
 
-/* related services: photo cards */
+/* related services: text cards (no photographs, 14 Dec 2026) */
 .iv-svc {
   display: grid;
   gap: 1.25rem;
@@ -720,24 +670,14 @@ main .sv.iv-sp-hero .sv-h1 {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 0.75rem 0.75rem 1.5rem;
+  min-height: 15rem;
+  padding: 1.25rem 0.75rem 1.5rem;
   border-radius: 1.25rem;
   background: var(--sv-white);
   border: 1px solid var(--sv-hair);
   transition:
     transform 400ms var(--sv-ease),
     box-shadow 400ms ease;
-}
-.iv-svc__photo {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 0.875rem;
-  background: var(--sv-off);
-}
-.iv-svc__img {
-  object-fit: cover;
-  transition: transform 900ms var(--sv-ease);
 }
 .iv-svc__text {
   display: grid;
@@ -768,9 +708,6 @@ main .sv.iv-sp-hero .sv-h1 {
   .iv-svc__card:hover {
     transform: translateY(-2px);
     box-shadow: 0 24px 50px -28px rgb(13 33 73 / 0.35);
-  }
-  .iv-svc__card:hover .iv-svc__img {
-    transform: scale(1.03);
   }
   .iv-svc__card:hover .sv-arrow {
     background: var(--sv-accent);
@@ -848,9 +785,6 @@ main .sv.iv-sp-hero .sv-h1 {
 
 /* phones: shorter service cards and a tighter industry index */
 @media (max-width: 767px) {
-  .iv-svc__photo {
-    aspect-ratio: 2 / 1;
-  }
   .iv-svc__text {
     margin: 1.1rem 0.5rem 0.75rem;
   }
@@ -876,5 +810,26 @@ main .sv.iv-sp-hero .sv-h1 {
   .iv-sector__art .iv-art-img,
   .iv-say__text [data-w] {
     transition: none !important;
+  }
+}
+
+/* the sand rule that opens a text card */
+.iv-story::before,
+.iv-svc__card::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin: 0 0.75rem 1.25rem;
+  background: #d4b578;
+  transition: width 500ms var(--sv-ease);
+}
+.iv-svc__card::before {
+  margin-bottom: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-story:hover::before,
+  .iv-svc__card:hover::before {
+    width: 4rem;
   }
 }

@@ -5,7 +5,8 @@ import { Container } from "@/components/ui/container";
 import { Arrow, SvClosing, SvHero } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { SectorStatement } from "@/components/industries-v1/sector-statement";
-import { industriesV1, sectorArt } from "@/content/industries-v1";
+import { fieldSectors, industriesV1, sectorArt, sectorLinks } from "@/content/industries-v1";
+import { SectorField } from "@/components/industries-v1/sector-field";
 import type { SectorPageV1 as Sector } from "@/content/industries-v1-pages";
 import "@/components/services-v1/services-v1.css";
 import "@/components/industries-v1/industries-v1.css";
@@ -13,8 +14,8 @@ import "@/components/industries-v1/industries-v1.css";
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
 /**
- * The v1 sector page (December 2026), the same sections on all nine: hero with the sector's
- * photograph, what we do there, one statement that lights up as it crosses the screen (the page's
+ * The v1 sector page (December 2026), the same sections on all nine: hero with the live sector
+ * field, this sector's tile raised and lit (no photographs, owner 14 Dec 2026), what we do there, one statement that lights up as it crosses the screen (the page's
  * one moment), client stories (or "coming soon"), related services, the other industries, closing.
  * Copy: content/industries-v1-pages.ts. Grounds alternate navy, white, off-white, white,
  * off-white, white, navy.
@@ -22,7 +23,6 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
 export function SectorPage({ page }: { page: Sector }) {
   const others = industriesV1.sectors.items.filter((s) => s.slug !== page.slug);
   const hasStories = page.stories.length > 0;
-  const photo = `/hero/photos/industries-${page.slug}.webp`;
 
   return (
     <>
@@ -33,7 +33,7 @@ export function SectorPage({ page }: { page: Sector }) {
         h1={page.h1}
         accent={page.accent}
         sub={page.sub}
-        photo={photo}
+        live={<SectorField sectors={fieldSectors} focus={page.slug} links={sectorLinks} />}
         actions={
           <>
             <Link href="/contact/" className="sv-btn sv-btn--primary">
@@ -131,9 +131,6 @@ export function SectorPage({ page }: { page: Sector }) {
             {page.related.map((r, n) => (
               <li key={r.href} data-sv-reveal style={i(n)}>
                 <Link href={r.href} className="iv-svc__card">
-                  <span className="iv-svc__photo">
-                    <Image src={r.photo} alt="" fill sizes="(min-width: 768px) 30vw, 100vw" className="iv-svc__img" />
-                  </span>
                   <span className="iv-svc__text">
                     <span className="iv-svc__pillar">{r.pillar}</span>
                     <span className="iv-svc__name">{r.name}</span>

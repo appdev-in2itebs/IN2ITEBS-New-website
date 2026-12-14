@@ -86,7 +86,7 @@ export const clientGrid = {
   ],
 };
 
-/** DRAFT — the industries photo grid. Names are the industry pages' own. */
+/** DRAFT — the industries grid (drawn sector illustrations, no photographs). Names are the industry pages' own. */
 export const industriesBand = {
   heading: "Find your sector.",
   lede: "Nine industries, each with a page written for the people who run them.",
@@ -110,16 +110,6 @@ export const closing = {
   heading: { before: "Plan your next ", accent: "change", after: "." },
 };
 
-/**
- * One photograph a pillar in the services chapters (round 3, replacing the node diagrams). The
- * site's own Adobe Firefly frames (content/image-licences.ts), the closest fit in the repo:
- * - Advisory: a glass-walled office of people at their screens, the nearest the set has to a
- *   consulting team at work;
- * - Enterprise Platforms: an operator working beside automated production, the enterprise systems
- *   running the floor;
- * - Digital, Data & AI: an engineer working in a data centre.
- * They also appear in the industries grid below; purpose-made photographs would replace them.
- */
 /**
  * Each pillar's own hero visual, as a still (round 9): the settled frame of the live canvas on its
  * pillar page (components/services-v1), rendered on the homepage navy at 2x. Square for the pinned

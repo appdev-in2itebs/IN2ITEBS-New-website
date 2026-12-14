@@ -300,6 +300,11 @@ export const imageLicences: ImageLicence[] = [
   // owner's request (26 Nov 2026), generated in Firefly Image 5 with generic, non-identifiable
   // workers; sources in assets/firefly/industry-photos/. The abstract industry versions were removed from
   // public/hero; their masters stay in assets/firefly/spec63/.
+  // 14 Dec 2026: the owner no longer wants real-world photographs. The v1 pages (homepage,
+  // the three pillars and fourteen services, /industries/ and the nine sector pages) no longer use
+  // these files: their heroes are drawn (the live tile field) and their tiles use the industry
+  // illustrations above. Only pages not yet on v1 still reach them (content/legacy-industries.ts,
+  // components/sections/hero-override.tsx). Delete these files and lines when those pages move.
   {
     file: "public/hero/photos/industries-metals-mining-steel.webp",
     source: "licensed-generative",

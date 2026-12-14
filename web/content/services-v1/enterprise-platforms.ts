@@ -26,7 +26,6 @@ export const enterprisePlatformsPillar: PillarPage = {
   metaTitle: "Enterprise Platforms: SAP, Salesforce, Workday | In2IT EBS",
   metaDescription:
     "Implementation, migration and managed services for SAP, Salesforce and Workday, the platforms that run finance, operations, people and customers.",
-  photo: "/hero/photos/industries-manufacturing.webp",
   // A live drawing of the platform core replaces the photograph (14 Dec 2026).
   heroVisual: "core",
   h1: "Build the core your business runs on.",
@@ -145,7 +144,6 @@ export const enterprisePlatformsServices: ServicePageV1[] = [
     metaTitle: "SAP services from an SAP Gold Partner | In2IT EBS",
     metaDescription:
       "SAP implementation, migration and support from an SAP Gold Partner with 380+ SAP consultants: S/4HANA, SuccessFactors, BTP and Analytics Cloud.",
-    photo: "/hero/photos/industries-metals-mining-steel.webp",
     h1: "One partner for your whole SAP estate.",
     accent: "whole",
     sub: "An SAP Gold Partner with 380+ SAP consultants across eleven practices, covering the core, people, procurement, platform and data.",
@@ -278,7 +276,6 @@ export const enterprisePlatformsServices: ServicePageV1[] = [
     metaTitle: "RISE with SAP and S/4HANA migration | In2IT EBS",
     metaDescription:
       "ECC to S/4HANA migration by system conversion, selective data transition or greenfield, and support on RISE with SAP after go-live.",
-    photo: "/hero/photos/industries-technology-digital-natives.webp",
     h1: "Move to S/4HANA on the route that fits.",
     accent: "route",
     sub: "We migrate ECC estates by system conversion, selective data transition or greenfield, then support them on RISE with SAP after go-live.",
@@ -421,7 +418,6 @@ export const enterprisePlatformsServices: ServicePageV1[] = [
     metaTitle: "SAP SuccessFactors implementation and support | In2IT EBS",
     metaDescription:
       "Employee Central, Payroll, Recruiting, Performance and Learning, implemented and supported by our largest SAP practice, with Health Check 360 for existing systems.",
-    photo: "/hero/photos/industries-banking-financial-services.webp",
     h1: "HR and payroll ready for every change ahead.",
     accent: "every change",
     sub: "SuccessFactors implementation, payroll, statutory compliance and support, from our largest SAP practice.",
@@ -569,7 +565,6 @@ export const enterprisePlatformsServices: ServicePageV1[] = [
     metaTitle: "Salesforce implementation and support | In2IT EBS",
     metaDescription:
       "Salesforce Sales Cloud, Service Cloud and Platform, implemented by a certified team and integrated with your ERP, with support after go-live.",
-    photo: "/hero/photos/industries-consumer-goods-distribution.webp",
     h1: "Sales and service on one view of the customer.",
     accent: "one view",
     sub: "Sales Cloud, Service Cloud and Platform, implemented by a certified team and connected to the ERP that holds your orders and invoices.",
@@ -664,7 +659,6 @@ export const enterprisePlatformsServices: ServicePageV1[] = [
     metaTitle: "Workday implementation and support | In2IT EBS",
     metaDescription:
       "Workday HCM and Financials, implemented by a certified team, integrated with payroll, benefits and SAP, and supported through every release.",
-    photo: "/hero/photos/industries-government-public-sector.webp",
     h1: "People and finance, current with every release.",
     accent: "every release",
     sub: "Implementation, integration and support for Workday HCM and Financials, by a certified team.",
@@ -753,7 +747,6 @@ export const enterprisePlatformsServices: ServicePageV1[] = [
     metaTitle: "SAP managed services and application support | In2IT EBS",
     metaDescription:
       "Application management for SAP, SuccessFactors, Salesforce and Workday, with published severity bands, response targets, monthly reporting and service credits.",
-    photo: "/hero/photos/industries-power-utilities.webp",
     h1: "Support you can measure, month after month.",
     accent: "measure",
     sub: "Application management for SAP, SuccessFactors, Salesforce and Workday, with published severity bands, monthly reporting and a named service manager.",
