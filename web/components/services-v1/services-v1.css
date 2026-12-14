@@ -399,16 +399,61 @@ main .sv--navy em.sv-accent {
   }
 }
 
-/* ---------------------------------------------------------------- hero, AI scene variant
-   Digital, Data & AI (owner, 14 Dec 2026): a live model in the object's place. Square, with the
-   input chips on the left, decisions on the right and the review rule beneath. */
-.sv-hero__scene .sv-hero__object-glow {
+/* ---------------------------------------------------------------- hero, live variant
+   A drawn visual (Digital, Data & AI: the neural stack) in the object's place. It is wider than the
+   dial and does not float: the motion is in the drawing. */
+.sv-neural {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 0.86;
+}
+.sv-hero__object--live {
+  width: min(92vw, 34rem);
+  animation: sv-live-in 1600ms var(--sv-ease) both;
+  animation-delay: 300ms;
+}
+.sv-hero__object--live .sv-hero__object-glow {
+  inset: -4% -8% -4% -8%;
+  background:
+    radial-gradient(45% 45% at 58% 50%, rgb(30 74 140 / 0.55), transparent 72%),
+    radial-gradient(30% 30% at 82% 46%, rgb(61 143 224 / 0.18), transparent 70%);
+}
+@keyframes sv-live-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@media (min-width: 1024px) {
+  .sv-hero--live .sv-hero__grid {
+    grid-template-columns: fit-content(min(44rem, 52vw)) min(36vw, 540px);
+    column-gap: 2.5rem;
+  }
+  /* The drawing reaches into the page margin where there is one, so the network can be larger. */
+  .sv-hero__object--live {
+    --reach: clamp(0px, (100vw - 1280px) / 2 + 1rem, 6rem);
+    width: calc(100% + var(--reach));
+    margin: calc(1.3125rem + clamp(2.25rem, 7svh, 4rem) - 2.5rem) calc(-1 * var(--reach)) 0 0;
+  }
+}
+
+/* ---------------------------------------------------------------- hero, live variant B ("lattice")
+   The alternative Digital, Data & AI hero, kept so the two can be compared: a turning lattice with
+   input chips on the left, decisions on the right and a review chip beneath. Square. */
+.sv-hero__object--live:has(.sv-ai) .sv-hero__object-glow {
   background: radial-gradient(48% 48% at 50% 48%, rgb(61 143 224 / 0.22), transparent 72%);
 }
 .sv-ai {
   position: relative;
   aspect-ratio: 1;
   width: 100%;
+}
+@media (min-width: 1024px) {
+  /* The chips sit at the drawing's edges, so this one stays inside the column. */
+  .sv-hero__object--live:has(.sv-ai) {
+    width: 100%;
+    margin-right: 0;
+  }
 }
 .sv-ai__canvas {
   position: absolute;
@@ -1409,6 +1454,7 @@ main .sv .sv-closing__line {
   .sv-hero__img,
   .sv-hero__object,
   .sv-hero__object-img,
+  .sv-hero__object--live,
   .sv-ai__chip,
   .sv-ai__review {
     animation: none !important;

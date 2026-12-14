@@ -19,8 +19,9 @@ export async function generateStaticParams() {
  * content/services-v1/ and is not overlaid by /admin/content edits.
  */
 function v1Page(slug: string) {
-  if (slug === enterprisePlatformsPillar.slug) return { kind: "pillar" as const, page: enterprisePlatformsPillar };
-  if (slug === digitalDataAiPillar.slug) return { kind: "pillar" as const, page: digitalDataAiPillar };
+  for (const pillar of [enterprisePlatformsPillar, digitalDataAiPillar]) {
+    if (slug === pillar.slug) return { kind: "pillar" as const, page: pillar };
+  }
   const service = getEnterprisePlatformsService(slug) ?? getDigitalDataAiService(slug);
   if (service) return { kind: "service" as const, page: service };
   return null;
