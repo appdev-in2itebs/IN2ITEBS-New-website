@@ -15,6 +15,8 @@ import { getIndustryBody } from "@/content/industry-bodies";
 import { legacyIndustries } from "@/content/legacy-industries";
 import { getIndustry as getEditedIndustry } from "@/lib/cms/content";
 import { LegacyIndustryPage } from "@/components/sections/legacy-industry-page";
+import { SectorPage } from "@/components/industries-v1/sector-page";
+import { getSectorPageV1 } from "@/content/industries-v1-pages";
 
 export async function generateStaticParams() {
   // The existing site's fourteen industry pages sit beside the three-pillar sector pages; where a
@@ -25,6 +27,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const v1 = getSectorPageV1(slug);
+  if (v1) return pageMetadata(`/industries/${slug}/`, { title: v1.metaTitle, description: v1.metaDescription });
   const legacy = await getEditedIndustry(slug);
   if (legacy)
     return pageMetadata(`/industries/${slug}/`, {
@@ -41,6 +45,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  // The nine sectors render the v1 template (December 2026); content/industries-v1-pages.ts.
+  const v1 = getSectorPageV1(slug);
+  if (v1)
+    return (
+      <>
+        <BreadcrumbJsonLd path={`/industries/${slug}/`} name={v1.name} />
+        <SectorPage page={v1} />
+      </>
+    );
   const legacy = await getEditedIndustry(slug);
   if (legacy) return <LegacyIndustryPage industry={legacy} />;
   const ind = getIndustry(slug);

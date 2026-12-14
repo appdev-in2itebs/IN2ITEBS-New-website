@@ -73,6 +73,7 @@ export function SvHero({
   object,
   live,
   actions,
+  className,
 }: {
   crumbs: Crumb[];
   h1: string;
@@ -84,18 +85,23 @@ export function SvHero({
   /** A live visual (a client component) floated on the navy in place of the photograph. */
   live?: ReactNode;
   actions: ReactNode;
+  /** An extra class on the section, for a page that needs to tune the hero (e.g. a longer h1). */
+  className?: string;
 }) {
   const words = h1.split(" ").length;
   return (
     <section
       aria-labelledby="sv-hero-title"
-      className={
+      className={[
         live
           ? "sv sv--navy sv-hero sv-hero--object sv-hero--live"
           : object
             ? "sv sv--navy sv-hero sv-hero--object"
-            : "sv sv--navy sv-hero"
-      }
+            : "sv sv--navy sv-hero",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
       data-theme="dark"
     >
       <span aria-hidden className="sv-hero__glow" />
