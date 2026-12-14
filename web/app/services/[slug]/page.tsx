@@ -6,6 +6,7 @@ import { PillarPageV1 } from "@/components/services-v1/pillar-page";
 import { ServicePageV1 } from "@/components/services-v1/service-page";
 import { servicePages } from "@/content/legacy-services";
 import { enterprisePlatformsPillar, getEnterprisePlatformsService } from "@/content/services-v1/enterprise-platforms";
+import { digitalDataAiPillar, getDigitalDataAiService } from "@/content/services-v1/digital-data-ai";
 import { getService } from "@/lib/cms/content";
 
 export async function generateStaticParams() {
@@ -19,7 +20,8 @@ export async function generateStaticParams() {
  */
 function v1Page(slug: string) {
   if (slug === enterprisePlatformsPillar.slug) return { kind: "pillar" as const, page: enterprisePlatformsPillar };
-  const service = getEnterprisePlatformsService(slug);
+  if (slug === digitalDataAiPillar.slug) return { kind: "pillar" as const, page: digitalDataAiPillar };
+  const service = getEnterprisePlatformsService(slug) ?? getDigitalDataAiService(slug);
   if (service) return { kind: "service" as const, page: service };
   return null;
 }

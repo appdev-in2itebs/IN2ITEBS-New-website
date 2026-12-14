@@ -71,6 +71,7 @@ export function SvHero({
   sub,
   photo,
   object,
+  scene,
   actions,
 }: {
   crumbs: Crumb[];
@@ -80,13 +81,15 @@ export function SvHero({
   photo: string;
   /** A cut-out object floated on the navy in place of the photograph. */
   object?: { src: string; width: number; height: number };
+  /** A live scene (client component) shown in the object's place. Wins over object. */
+  scene?: ReactNode;
   actions: ReactNode;
 }) {
   const words = h1.split(" ").length;
   return (
     <section
       aria-labelledby="sv-hero-title"
-      className={object ? "sv sv--navy sv-hero sv-hero--object" : "sv sv--navy sv-hero"}
+      className={object || scene ? "sv sv--navy sv-hero sv-hero--object" : "sv sv--navy sv-hero"}
       data-theme="dark"
     >
       <span aria-hidden className="sv-hero__glow" />
@@ -116,7 +119,12 @@ export function SvHero({
             {actions}
           </div>
         </div>
-        {object ? (
+        {scene ? (
+          <figure className="sv-hero__object sv-hero__scene" aria-hidden>
+            <span className="sv-hero__object-glow" />
+            {scene}
+          </figure>
+        ) : object ? (
           <figure className="sv-hero__object" aria-hidden>
             <span className="sv-hero__object-glow" />
             <Image

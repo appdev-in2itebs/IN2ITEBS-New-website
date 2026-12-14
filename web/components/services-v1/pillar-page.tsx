@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import type { PillarPage as Pillar } from "@/content/services-v1/types";
 import { Arrow, SvClosing, SvHero, two } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
+import { AiHeroScene } from "@/components/services-v1/ai-hero-scene";
 import "@/components/services-v1/services-v1.css";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
@@ -24,6 +25,7 @@ export function PillarPageV1({ page }: { page: Pillar }) {
         sub={page.sub}
         photo={page.photo}
         object={page.heroObject}
+        scene={page.heroScene === "ai" ? <AiHeroScene /> : undefined}
         actions={
           <>
             <Link href="/contact/" className="sv-btn sv-btn--primary">
