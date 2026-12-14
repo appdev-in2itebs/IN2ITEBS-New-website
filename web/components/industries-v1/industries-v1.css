@@ -1,0 +1,538 @@
+/*
+ * v1 Industries page (December 2026). Builds on components/services-v1/services-v1.css (palette,
+ * type, buttons, hero, reveals, closing) and adds only what this page has of its own: the sector
+ * picker, the pinned sector scroll-through, the story cards and the office map.
+ *
+ * Motion: transform and opacity only; content stands without script and under reduced motion.
+ */
+
+/* ---------------------------------------------------------------- hero
+   The headline is two sentences here, so it runs a step smaller than on the pillar pages, which
+   keeps the sector picker in view on a laptop screen. */
+main .sv-hero:has(.iv-picker) .sv-h1 {
+  font-size: clamp(2.6rem, 5vw, 4.75rem);
+}
+main .sv-hero:has(.iv-picker) .sv-hero__actions {
+  padding-top: 2rem;
+}
+
+/* ---------------------------------------------------------------- hero picker */
+.iv-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 34rem;
+}
+.iv-picker__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sv-light-blue);
+}
+.iv-picker__field {
+  position: relative;
+  display: block;
+}
+.iv-picker select {
+  appearance: none;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.8rem 3rem 0.8rem 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(148 184 208 / 0.55);
+  background: rgb(255 255 255 / 0.06);
+  color: var(--sv-white);
+  font: inherit;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+.iv-picker select option {
+  color: var(--sv-navy);
+}
+.iv-picker select:focus-visible {
+  outline: 2px solid var(--sv-light-blue);
+  outline-offset: 3px;
+}
+.iv-picker__chev {
+  position: absolute;
+  right: 1.1rem;
+  top: 50%;
+  width: 1.15rem;
+  height: 1.15rem;
+  transform: translateY(-50%);
+  color: var(--sv-light-blue);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-picker select:hover {
+    border-color: var(--sv-light-blue);
+    background: rgb(255 255 255 / 0.1);
+  }
+}
+@media (min-width: 560px) {
+  .iv-picker {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .iv-picker__label {
+    grid-column: 1 / -1;
+  }
+}
+.iv-field {
+  touch-action: pan-y;
+}
+
+/* ---------------------------------------------------------------- sectors scroll-through */
+.iv-scroll {
+  display: grid;
+  gap: 0;
+}
+.iv-scroll__stage {
+  display: none;
+}
+.iv-scroll__list {
+  border-top: 1px solid var(--sv-hair);
+}
+.iv-sector__link {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.5rem 1.25rem;
+  align-items: start;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+}
+.iv-sector__photo {
+  position: relative;
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--sv-scene);
+}
+.iv-sector__img {
+  object-fit: cover;
+}
+.iv-sector__num {
+  grid-row: 2;
+  padding-top: 0.45rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--sv-accent);
+}
+.iv-sector__name {
+  grid-row: 2;
+  font-family: var(--sv-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 2.6vw, 2.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.iv-sector__line,
+.iv-sector__meta {
+  grid-column: 2;
+}
+.iv-sector__line {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+.iv-sector__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  align-items: baseline;
+  margin-top: 0.35rem;
+  font-size: 0.9375rem;
+}
+.iv-sector__count {
+  font-weight: 600;
+  color: var(--sv-navy);
+}
+.iv-sector__count--soon {
+  font-weight: 500;
+  font-style: italic;
+  color: var(--sv-grey);
+}
+.iv-sector__clients {
+  color: var(--sv-grey);
+}
+.iv-sector__link .sv-arrow {
+  grid-row: 2;
+  grid-column: 3;
+  color: var(--sv-accent);
+  border-color: rgb(63 117 163 / 0.35);
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-sector__link:hover .sv-arrow {
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
+    color: var(--sv-white);
+    transform: translateX(4px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .iv-scroll {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .iv-scroll__stage {
+    display: block;
+    position: sticky;
+    top: calc(50svh - min(34rem, 72svh) / 2);
+  }
+  .iv-scroll__frame {
+    position: relative;
+    height: min(34rem, 72svh);
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: var(--sv-scene);
+  }
+  .iv-scroll__img {
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+      opacity 700ms ease,
+      transform 1400ms var(--sv-ease);
+  }
+  .iv-scroll__img[data-on] {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .iv-scroll__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(13 33 73 / 0.55), transparent 45%);
+  }
+  .iv-scroll__count {
+    position: absolute;
+    left: 1.5rem;
+    bottom: 1.25rem;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .iv-scroll__now {
+    font-family: var(--sv-display);
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--sv-white);
+  }
+  .iv-scroll__list {
+    border-top: 0;
+  }
+  .iv-sector__photo {
+    display: none;
+  }
+  .iv-sector__link {
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    padding: clamp(2.25rem, 7svh, 4rem) 0;
+    min-height: 42svh;
+    align-content: center;
+  }
+  .iv-sector__num,
+  .iv-sector__name,
+  .iv-sector__link .sv-arrow {
+    grid-row: 1;
+  }
+  /* The row in the middle of the screen is the one pictured; the others step back. */
+  .iv-sector {
+    transition: opacity 500ms ease;
+  }
+  .iv-scroll__list:has(.iv-sector[data-on]) .iv-sector:not([data-on]) {
+    opacity: 0.38;
+  }
+  .iv-sector__name {
+    transition: transform 600ms var(--sv-ease);
+    transform-origin: left center;
+  }
+  .iv-sector[data-on] .iv-sector__name {
+    transform: translateX(6px);
+  }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .iv-scroll__list .iv-sector:hover {
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------- stories */
+.iv-head-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+.iv-textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  color: var(--sv-accent);
+}
+.iv-textlink .sv-arrow {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-color: rgb(63 117 163 / 0.35);
+}
+@media (max-width: 639px) {
+  .iv-head-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.iv-stories {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .iv-stories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .iv-stories {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.iv-story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.75rem 0.75rem 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--sv-white);
+  border: 1px solid var(--sv-hair);
+  transition:
+    transform 400ms var(--sv-ease),
+    box-shadow 400ms ease;
+}
+.iv-story__photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: var(--sv-scene);
+}
+.iv-story__img {
+  object-fit: cover;
+  filter: brightness(1.3) saturate(1.1);
+  transition: transform 900ms var(--sv-ease);
+}
+.iv-story__tag {
+  margin: 1.25rem 0.75rem 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sv-accent);
+}
+.iv-story__client {
+  margin: 0.5rem 0.75rem 0;
+  font-family: var(--sv-display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.iv-story__body {
+  margin: 0.6rem 0.75rem 1.25rem;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+.iv-story .sv-arrow {
+  margin: auto 0.75rem 0 auto;
+  color: var(--sv-accent);
+  border-color: rgb(63 117 163 / 0.35);
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-story:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 50px -28px rgb(13 33 73 / 0.35);
+  }
+  .iv-story:hover .iv-story__img {
+    transform: scale(1.04);
+  }
+  .iv-story:hover .sv-arrow {
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
+    color: var(--sv-white);
+  }
+}
+
+/* ---------------------------------------------------------------- offices map */
+.iv-map-wrap {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+@media (min-width: 1024px) {
+  .iv-map-wrap {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: center;
+  }
+}
+.iv-map {
+  position: relative;
+  margin: 0;
+}
+.iv-map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.iv-map__land {
+  fill: url(#iv-dots);
+}
+#iv-dots circle {
+  fill: rgb(148 184 208 / 0.42);
+}
+.iv-map__arc {
+  fill: none;
+  stroke: rgb(163 203 230 / 0.75);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.iv-pin__dot {
+  fill: var(--sv-white);
+  transition: fill 300ms ease;
+}
+.iv-pin__ring {
+  fill: rgb(61 143 224 / 0.25);
+  stroke: rgb(163 203 230 / 0.7);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.iv-map__label {
+  position: absolute;
+  transform: translate(0.9rem, -50%);
+  font-size: clamp(0.75rem, 1.1vw, 0.9375rem);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--sv-white);
+  text-shadow: 0 1px 8px rgb(13 33 73 / 0.9);
+  pointer-events: none;
+  transition: color 300ms ease;
+}
+/* UAE sits close to India: its label goes to the left of the pin. So does Singapore's on narrow
+   screens, where it would run off the edge. */
+.iv-map__label[data-k="1"] {
+  transform: translate(calc(-100% - 0.9rem), -50%);
+}
+@media (max-width: 767px) {
+  .iv-map__label[data-k="4"] {
+    transform: translate(calc(-100% - 0.6rem), -50%);
+  }
+}
+.sv-motion .iv-map .iv-map__arc {
+  transition: stroke-dashoffset 1600ms var(--sv-ease);
+  transition-delay: calc(500ms + var(--i, 0) * 180ms);
+}
+.sv-motion .iv-map:not([data-in]) .iv-map__arc {
+  stroke-dashoffset: 1;
+}
+.sv-motion .iv-map .iv-pin,
+.sv-motion .iv-map .iv-map__label {
+  transition: opacity 700ms ease;
+  transition-delay: calc(300ms + var(--i, 0) * 120ms);
+}
+.sv-motion .iv-map:not([data-in]) :is(.iv-pin, .iv-map__label) {
+  opacity: 0;
+}
+.sv-motion .iv-map[data-in] .iv-pin__ring {
+  animation: iv-ping 3.2s var(--sv-ease) infinite;
+  animation-delay: calc(1.2s + var(--i, 0) * 0.4s);
+}
+@keyframes iv-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* The office list; pointing at an office lights its pin. */
+.iv-offices__list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--sv-hair);
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .iv-offices__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+.iv-office {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+}
+.iv-office__country {
+  font-family: var(--sv-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.iv-office__cities {
+  margin-top: 0.15rem;
+  font-size: 0.9375rem;
+  color: rgb(247 248 250 / 0.66);
+}
+.iv-office__stories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
+.iv-office__stories a,
+.iv-office--note a {
+  color: var(--sv-pale);
+  text-decoration: underline;
+  text-decoration-color: rgb(163 203 230 / 0.35);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 200ms ease;
+}
+.iv-office--note {
+  border-bottom: 0;
+  font-size: 0.9375rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-office__stories a:hover,
+  .iv-office--note a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+.iv-map-wrap:has(.iv-office[data-k="0"]:hover) .iv-pin[data-k="0"] .iv-pin__dot,
+.iv-map-wrap:has(.iv-office[data-k="1"]:hover) .iv-pin[data-k="1"] .iv-pin__dot,
+.iv-map-wrap:has(.iv-office[data-k="2"]:hover) .iv-pin[data-k="2"] .iv-pin__dot,
+.iv-map-wrap:has(.iv-office[data-k="3"]:hover) .iv-pin[data-k="3"] .iv-pin__dot,
+.iv-map-wrap:has(.iv-office[data-k="4"]:hover) .iv-pin[data-k="4"] .iv-pin__dot {
+  fill: var(--sv-bright);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-scroll__img,
+  .iv-sector,
+  .iv-sector__name,
+  .iv-story,
+  .iv-story__img {
+    transition: none !important;
+  }
+  .iv-pin__ring {
+    animation: none !important;
+  }
+}

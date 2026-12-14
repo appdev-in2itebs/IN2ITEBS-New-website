@@ -1,0 +1,225 @@
+/**
+ * The v1 Industries page (/industries/), December 2026.
+ *
+ * Copy agreed with the owner in the project copy doc, "Industries" tab (14 Dec 2026): a hero with a
+ * sector picker, the nine sectors as a scroll-through, four client stories, the five offices on a
+ * map, and the closing. The sector-by-pillar grid was dropped by the owner. Client names and facts
+ * come only from published case studies (content/case-studies.ts); a sector with none says
+ * "Client stories coming soon" until one is published.
+ *
+ * Sector names and slugs are the industry pages' own (content/industries.ts).
+ */
+
+export type SectorRow = {
+  slug: string;
+  name: string;
+  line: string;
+  /** Published client stories in this sector; 0 shows "Client stories coming soon". */
+  stories: number;
+  clients: string[];
+  photo: string;
+};
+
+export type StoryCard = {
+  slug: string;
+  client: string;
+  sector: string;
+  place: string;
+  body: string;
+  photo: string;
+};
+
+export type OfficePin = {
+  country: string;
+  cities: string[];
+  /** [lat, lon] of the pin. */
+  at: [number, number];
+  /** Published stories set in or near this office's market. */
+  stories: { client: string; href?: string }[];
+};
+
+const photo = (slug: string) => `/hero/photos/industries-${slug}.webp`;
+
+export const industriesV1 = {
+  hero: {
+    h1: "Delivered across industries. Built around how yours runs.",
+    accent: "how yours runs",
+    sub: "Mining companies, power utilities, public enterprises, manufacturers and consumer brands in multiple countries trust us with the systems they run on. Pick your sector to see the work.",
+    pickerLabel: "I work in",
+    pickerPlaceholder: "Choose a sector",
+    pickerButton: "See our work",
+  },
+
+  sectors: {
+    heading: "Nine sectors, one page each.",
+    items: [
+      {
+        slug: "metals-mining-steel",
+        name: "Metals, mining and steel",
+        line: "Grade, weight and levy have to match at every gate.",
+        stories: 4,
+        clients: ["NMDC", "NMDC Steel", "NALCO", "Odisha Mining Corporation"],
+        photo: photo("metals-mining-steel"),
+      },
+      {
+        slug: "power-utilities",
+        name: "Power and utilities",
+        line: "Every meter read has to end as revenue collected.",
+        stories: 4,
+        clients: ["POWERGRID", "TGNPDCL", "APTRANSCO", "Delhi Transco"],
+        photo: photo("power-utilities"),
+      },
+      {
+        slug: "government-public-sector",
+        name: "Government and public sector",
+        line: "Every decision has to stand up to audit.",
+        stories: 3,
+        clients: ["Kenya Railways", "A South African state-owned port operator", "A Southern African development-finance agency"],
+        photo: photo("government-public-sector"),
+      },
+      {
+        slug: "manufacturing",
+        name: "Manufacturing",
+        line: "Know what each product costs and when the plant can deliver it.",
+        stories: 4,
+        clients: ["Hero MotoCorp", "Wipro Infrastructure Engineering", "Triveni Turbines", "Welspun Group"],
+        photo: photo("manufacturing"),
+      },
+      {
+        slug: "consumer-goods-distribution",
+        name: "Consumer goods and distribution",
+        line: "One business, with a different tax rule in every market.",
+        stories: 5,
+        clients: ["Varun Beverages", "Devyani Food Industries (Kenya)", "WayCool Foods", "VAHDAM India"],
+        photo: photo("consumer-goods-distribution"),
+      },
+      {
+        slug: "pharma-healthcare-life-sciences",
+        name: "Pharma, healthcare and life sciences",
+        line: "Training records are evidence in an inspection.",
+        stories: 0,
+        clients: [],
+        photo: photo("pharma-healthcare-life-sciences"),
+      },
+      {
+        slug: "technology-digital-natives",
+        name: "Technology and digital natives",
+        line: "Proper systems in place before growth outpaces them.",
+        stories: 6,
+        clients: ["AVASO Technology Solutions", "Tredence", "Livspace", "Proximus NXT"],
+        photo: photo("technology-digital-natives"),
+      },
+      {
+        slug: "banking-financial-services",
+        name: "Banking and financial services",
+        line: "Development finance, held to public audit standards.",
+        stories: 0,
+        clients: [],
+        photo: photo("banking-financial-services"),
+      },
+      {
+        slug: "real-estate-infrastructure",
+        name: "Real estate and infrastructure",
+        line: "Workspace and property operations on a cloud core.",
+        stories: 0,
+        clients: [],
+        photo: photo("real-estate-infrastructure"),
+      },
+    ] satisfies SectorRow[],
+  },
+
+  stories: {
+    heading: "Recent work.",
+    link: { label: "See all client stories", href: "/case-studies/" },
+    items: [
+      {
+        slug: "kenya-railways",
+        client: "Kenya Railways",
+        sector: "Government",
+        place: "Kenya",
+        body: "A new SAP ECC system for the national railway operator, replacing its legacy systems.",
+        photo: "/hero/case-study-state-railway-operator-east-africa.webp",
+      },
+      {
+        slug: "nmdc-steel",
+        client: "NMDC Steel",
+        sector: "Metals and steel",
+        place: "India",
+        body: "Round-the-clock S/4HANA support for an integrated steel plant.",
+        photo: "/hero/case-study-integrated-steel-plant-india.webp",
+      },
+      {
+        slug: "varun-beverages",
+        client: "Varun Beverages",
+        sector: "Consumer goods",
+        place: "Seven countries",
+        body: "One people platform on SuccessFactors, with statutory e-invoicing in each market.",
+        photo: "/hero/case-study-beverage-bottling-group-south-asia-africa.webp",
+      },
+      {
+        slug: "tgnpdcl",
+        client: "TGNPDCL",
+        sector: "Power",
+        place: "India",
+        body: "A state distribution utility moved from ECC to S/4HANA on RISE.",
+        photo: "/hero/case-study-state-power-distribution-south-india.webp",
+      },
+    ] satisfies StoryCard[],
+  },
+
+  offices: {
+    heading: "Where the work happens.",
+    lede: "Five offices, and client work that reaches well beyond them.",
+    pins: [
+      {
+        country: "India",
+        cities: ["Bengaluru", "Bhubaneswar", "Hyderabad", "Noida"],
+        at: [17.4, 78.5],
+        stories: [
+          { client: "NMDC", href: "/case-studies/nmdc/" },
+          { client: "NALCO", href: "/case-studies/nalco/" },
+          { client: "POWERGRID", href: "/case-studies/powergrid/" },
+          { client: "Hero MotoCorp", href: "/case-studies/hero-motocorp/" },
+          { client: "WayCool Foods", href: "/case-studies/waycool-foods/" },
+        ],
+      },
+      {
+        country: "UAE",
+        cities: ["Dubai"],
+        at: [25.2, 55.27],
+        stories: [],
+      },
+      {
+        country: "Kenya",
+        cities: ["Nairobi"],
+        at: [-1.29, 36.82],
+        stories: [
+          { client: "Kenya Railways", href: "/case-studies/kenya-railways/" },
+          { client: "Devyani Food Industries", href: "/case-studies/devyani-food-industries-kenya/" },
+        ],
+      },
+      {
+        country: "South Africa",
+        cities: ["Germiston"],
+        at: [-26.22, 28.17],
+        stories: [
+          { client: "A state-owned port operator", href: "/case-studies/state-port-operator-south-africa/" },
+          { client: "A development-finance agency", href: "/case-studies/development-finance-agency-southern-africa/" },
+        ],
+      },
+      {
+        country: "Singapore",
+        cities: ["Singapore"],
+        at: [1.35, 103.82],
+        stories: [{ client: "Livspace", href: "/case-studies/livspace/" }],
+      },
+    ] satisfies OfficePin[],
+    note: { label: "Also in Belgium: Proximus NXT", href: "/case-studies/proximus-nxt/" },
+  },
+
+  closing: {
+    heading: "Plan your next change.",
+    accent: "next change",
+    body: "Tell us your sector and what you have in mind. Someone who has worked in it will get back to you.",
+  },
+};
