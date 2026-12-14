@@ -58,7 +58,7 @@ const sitemapSource = readFileSync(path.join(ROOT, "app/sitemap.ts"), "utf8");
 const staticRoutes = new Set([...sitemapSource.matchAll(/"(\/[a-z0-9/-]*)"/g)].map((m) => m[1]));
 
 /** Dynamic sections whose members the sitemap builds at run time. */
-const DYNAMIC_PREFIXES = ["/services/", "/industries/", "/case-studies/", "/insights/", "/careers/"];
+const DYNAMIC_PREFIXES = ["/services/", "/industries/", "/our-work/", "/insights/", "/careers/"];
 
 /** Paths that are real but deliberately outside the sitemap. */
 const OFF_SITEMAP = new Set(["/admin", "/thank-you/", "/api/capabilities/", "/"]);

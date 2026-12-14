@@ -83,9 +83,9 @@ export const redirects = [
   p("/our-leadership", "/about/our-leadership/"),
 
   // --- Customer stories / case studies ---
-  p("/ibg-goes-live-with-sap-successfactors", "/case-studies/"),
-  p("/wework-rise-with-sap-s4hana", "/case-studies/"),
-  p("/sharechat-rise-with-sap-s4hana", "/case-studies/"),
+  p("/ibg-goes-live-with-sap-successfactors", "/our-work/"),
+  p("/wework-rise-with-sap-s4hana", "/our-work/"),
+  p("/sharechat-rise-with-sap-s4hana", "/our-work/"),
 
   // --- Lead funnel / news ---
   p("/expert-advice", "/contact/"),
@@ -164,14 +164,23 @@ export const redirects = [
   p("/join-our-team", "/careers/current-openings/"),
   p("/apply-now", "/careers/current-openings/"),
   p("/news", "/insights/"),
-  p("/welspun", "/case-studies/welspun-group/"),
-  p("/about/customer-stories", "/case-studies/"),
-  p("/about/customer-stories/welspun", "/case-studies/welspun-group/"),
-  p("/about/customer-stories/:path*", "/case-studies/"),
-  // Case studies renamed on 4 Dec 2026: the anonymous IT services study was AVASO (RISE, not GROW),
-  // and the retail study's label was made more general.
-  p("/case-studies/global-it-services-provider", "/case-studies/avaso-technology/"),
-  p("/case-studies/global-footwear-retailer", "/case-studies/national-retail-chain-india/"),
+  p("/welspun", "/our-work/welspun-group/"),
+  p("/about/customer-stories", "/our-work/"),
+  p("/about/customer-stories/welspun", "/our-work/welspun-group/"),
+  p("/about/customer-stories/:path*", "/our-work/"),
+  // Case studies renamed on 4 Dec 2026, and again on 14 Dec 2026 when /case-studies/ became
+  // /our-work/ and the Case Study Library (Dec 2026 v10) named five clients the site had kept
+  // anonymous. Each old address goes straight to its final page, not through a second redirect.
+  p("/case-studies/global-it-services-provider", "/our-work/global-it-infrastructure-provider/"),
+  p("/case-studies/avaso-technology", "/our-work/global-it-infrastructure-provider/"),
+  p("/case-studies/global-footwear-retailer", "/our-work/bata-india/"),
+  p("/case-studies/national-retail-chain-india", "/our-work/bata-india/"),
+  p("/case-studies/edtech-unicorn", "/our-work/physics-wallah/"),
+  p("/case-studies/global-engineering-consultancy", "/our-work/nippon-koei-india/"),
+  p("/case-studies/state-port-operator-south-africa", "/our-work/transnet-port-terminals/"),
+  p("/case-studies/development-finance-agency-southern-africa", "/our-work/ceda-botswana/"),
+  p("/case-studies", "/our-work/"),
+  p("/case-studies/:slug", "/our-work/:slug/"),
 
   // --- Leadership profile pages: one destination, not nine dead ends ---
   p("/abhijit-shukla", "/about/our-leadership/"),
@@ -250,7 +259,7 @@ export const redirects = [
   p("/cloud-strategy-2", "/services/advisory/"),
   p("/robotic-process-automation-2", "/services/applied-ai/"),
   p("/predictive-analysis", "/services/applied-ai/"),
-  p("/customer-stories", "/case-studies/"),
+  p("/customer-stories", "/our-work/"),
   p("/events-celebrations-3", "/careers/events-celebrations/"),
 
   // ════════════════════════════════════════════════════════════════════════

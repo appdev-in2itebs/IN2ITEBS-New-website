@@ -35,7 +35,7 @@ export function PillarPageV1({ page }: { page: Pillar }) {
             <Link href="/contact/" className="sv-btn sv-btn--primary">
               Plan your next change
             </Link>
-            <Link href="/case-studies/" className="sv-btn sv-btn--secondary">
+            <Link href="/our-work/" className="sv-btn sv-btn--secondary">
               See our work
             </Link>
           </>

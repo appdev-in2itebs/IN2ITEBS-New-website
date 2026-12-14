@@ -44,7 +44,7 @@ export function SectorPage({ page }: { page: Sector }) {
                 Read client stories
               </a>
             ) : (
-              <Link href="/case-studies/" className="sv-btn sv-btn--secondary">
+              <Link href="/our-work/" className="sv-btn sv-btn--secondary">
                 See our work
               </Link>
             )}
@@ -92,7 +92,7 @@ export function SectorPage({ page }: { page: Sector }) {
             <h2 id="iv-sp-stories" className="sv-h2">
               Client stories.
             </h2>
-            <Link href="/case-studies/" className="iv-textlink">
+            <Link href="/our-work/" className="iv-textlink">
               {hasStories ? "See all client stories" : "Read stories from other industries"}
               <Arrow />
             </Link>
@@ -101,7 +101,7 @@ export function SectorPage({ page }: { page: Sector }) {
             <ul className="sv-index iv-index">
               {page.stories.map((story, n) => (
                 <li key={story.slug} data-sv-reveal style={i(n)}>
-                  <Link href={`/case-studies/${story.slug}/`} className="sv-index__row iv-index__row">
+                  <Link href={`/our-work/${story.slug}/`} className="sv-index__row iv-index__row">
                     <span className="sv-index__name">{story.client}</span>
                     <span className="sv-index__body">
                       {story.body}

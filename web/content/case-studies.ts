@@ -5,12 +5,13 @@ import { EXPLAINERS } from "./explainers";
 
 import { namedCaseStudiesApproved } from "./compliance";
 import type { Metric } from "./evidence";
+import { caseStudies2026 } from "./case-studies-2026";
 
 /**
- * The engagement's SAP path, as the /case-studies/ filter offers it. "S/4HANA" is a conversion or
+ * The engagement's SAP path, as the /our-work/ filter offers it. "S/4HANA" is a conversion or
  * implementation outside RISE and GROW; "SuccessFactors" is an HR programme with no ERP move.
  */
-export type SapPath = "GROW" | "RISE" | "S/4HANA" | "ECC" | "AMS" | "SuccessFactors";
+export type SapPath = "GROW" | "RISE" | "S/4HANA" | "ECC" | "AMS" | "SuccessFactors" | "Other";
 
 export interface CaseStudy {
   slug: string;
@@ -82,36 +83,57 @@ export interface CaseStudy {
   solution: string[];
   differentiator: string;
   outcome?: string;
+  /** When the work ran, as the Case Study Library states it ("Six weeks, completed"). */
+  timeline?: string;
+  /** Scale beyond headcount ("19 legal entities in six countries"). */
+  scale?: string;
+  /**
+   * Publish this study anonymously (its `anonymous` block), or not at all if it has none.
+   * Owner, 14 Dec 2026: every client the library names is named, and he will list any that must
+   * not be. Set this on those.
+   */
+  withhold?: boolean;
+  /** For an account story: one chapter per engagement, in order. */
+  chapters?: { title: string; when?: string; body: string }[];
 }
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "global-engineering-consultancy",
-    heroImage: "/hero/case-study-global-engineering-consultancy.webp",
-    client: "Global Engineering Consultancy",
-    named: false,
-    industry: "Engineering & Construction",
-    sapPath: "GROW",
-    featuredSolution: "GROW with SAP + SuccessFactors",
-    employees: "5,000+",
-    region: "Global (since 1946, Japan)",
+    // Named from the Case Study Library, Dec 2026 v10 (INF-03). The library describes S/4HANA Cloud
+    // without saying GROW, so the GROW label is dropped until confirmed.
+    slug: "nippon-koei-india",
+    anonymous: {
+      slug: "global-engineering-consultancy",
+      client: "An engineering consultancy, India",
+      scenario:
+        "The Indian arm of an international engineering consultancy for infrastructure, power and urban projects ran siloed processes on a legacy SAP ECC system that could not keep up with a growing project portfolio, with manual HR processes beside it.",
+      summary:
+        "S/4HANA Cloud, SuccessFactors and Sales Cloud for an engineering consultancy in India, live in 2023 and supported since.",
+      region: "India",
+    },
+    client: "Nippon Koei India",
+    named: true,
+    industry: "Real estate and infrastructure",
+    sapPath: "S/4HANA",
+    featuredSolution: "SAP S/4HANA Cloud, SuccessFactors and Sales Cloud, then support",
+    employees: "1,000+ in India",
+    region: "India",
+    timeline: "Live 2023; support on a 12-month term",
     scenario:
-      "A global leader in consulting engineering and project management — established in 1946 as Japan's first independent consulting engineering firm — needed a robust ERP to streamline operations across worldwide offices serving public and private clients.",
+      "Nippon Koei India is part of Japan's Nippon Koei group, which has worked for 80 years in planning, design, construction supervision and project management for infrastructure, with funding agencies such as JICA, the World Bank and ADB. In India it ran siloed processes on a legacy SAP ECC system that could not keep up with a growing project portfolio, with little real-time view of finances or project progress and manual HR processes beside it.",
+    summary:
+      "SAP S/4HANA Cloud, SuccessFactors and Sales Cloud for Nippon Koei India, live in 2023 and supported by the same team since.",
     benefits: [
-      "End-to-end visibility across all customer projects, from lead to invoice",
-      "Synchronised flow from employee onboarding through project billing",
-      "Single unified stack across Lead-to-Cash, Hire-to-Retire and Record-to-Report",
-      "Scalable platform supporting expansion into new markets",
+      "S/4HANA Cloud on SAP Activate: finance, sales, materials and projects, with WBS structures, budgets and progress-based billing",
+      "SAP Sales Cloud for a view from lead to invoice",
+      "SAP BTP and Integration Suite for approval workflows, Fiori apps and live links to legacy apps, banks and TDS portals",
+      "SuccessFactors: Employee Central, Recruiting and Onboarding, Performance, Learning and Succession",
+      "L1 to L3 support for all three products, fully offshore, with weekly, monthly and quarterly reviews",
     ],
-    solution: [
-      "S/4HANA Cloud",
-      "Finance",
-      "Source-to-Procure",
-      "Sales / C4C",
-      "SuccessFactors — Employee Central, Recruitment, Onboarding, LMS, Compensation",
-    ],
-    differentiator:
-      "In2IT EBS recommended a package that uses data across the company and processes it centrally — accelerating IFRS-aligned financial close and consolidated project reporting across regions.",
+    solution: ["S/4HANA Cloud: FI, SD, MM, PS", "SAP Sales Cloud (C4C)", "BTP and Integration Suite", "SuccessFactors"],
+    differentiator: "One partner across ERP, HR and sales products, from implementation into support.",
+    outcome:
+      "The legacy ECC system is retired. Lead to cash and hire to retire run on one cloud stack, month-end close is faster, project budgets are controlled in real time, and invoices follow project milestones with GST and TDS compliance.",
   },
   {
     /**
@@ -133,7 +155,7 @@ export const caseStudies: CaseStudy[] = [
       slug: "b2b-ict-operator-belgium",
       client: "A B2B ICT services operator, Belgium",
       scenario:
-        "The IT services arm of a Belgian telecommunications operator had run a heavily customised SAP ECC estate for about fifteen years. With extended maintenance beginning in 2027 and support ending in 2030, and a business model that had moved to managed services, subscription and pay-as-you-use while the system had not, it needed to know whether SAP S/4HANA Public Cloud could carry the whole of it — before committing to a build.",
+        "The IT services arm of a Belgian telecommunications operator had run a heavily customised SAP ECC estate for about fifteen years. Heading into extended maintenance from 2028, and with a business model that had moved to managed services, subscription and pay-as-you-use while the system had not, it needed to know whether SAP S/4HANA Public Cloud could carry the whole of it — before committing to a build.",
       summary:
         "A Belgian B2B ICT operator tested 700+ requirements against S/4HANA Public Cloud standard before committing to a build, and found most of them already met.",
       region: "Belgium, scaling to the Benelux",
@@ -146,7 +168,7 @@ export const caseStudies: CaseStudy[] = [
     employees: "800+",
     region: "Belgium, scaling to the Benelux",
     scenario:
-      "Proximus NXT IT, the IT services subsidiary of the Proximus Group, had run a heavily customised SAP ECC estate for about fifteen years. With extended maintenance beginning in 2027 and support ending in 2030, and a business model that had moved to managed services, subscription and pay-as-you-use while the system had not, it needed to know whether SAP S/4HANA Public Cloud could carry the whole of it — before committing to a build.",
+      "Proximus NXT IT, the IT services subsidiary of the Proximus Group, had run a heavily customised SAP ECC estate for about fifteen years. Heading into extended maintenance from 2028, and with a business model that had moved to managed services, subscription and pay-as-you-use while the system had not, it needed to know whether SAP S/4HANA Public Cloud could carry the whole of it — before committing to a build.",
     summary:
       "A Belgian B2B ICT operator tested 700+ requirements against S/4HANA Public Cloud standard before committing to a build, and found most of them already met.",
     /**
@@ -200,35 +222,39 @@ export const caseStudies: CaseStudy[] = [
       scenario:
         "A state-owned electricity distribution utility migrated its existing SAP ERP estate from ECC (SOH) to RISE with S/4HANA, with phased delivery, document management, analytics and integration uplift.",
       summary:
-        "A state electricity distribution utility moved its SAP ERP estate from ECC to RISE with S/4HANA in phases, reaching an integrated SAP landscape.",
+        "A state electricity distribution utility moved its SAP ERP estate from ECC to RISE with S/4HANA in phases: core ERP is live, with further phases under way.",
       region: "Southern India",
     },
     client: "TGNPDCL",
     named: true,
     industry: "Energy & Utilities",
     sapPath: "RISE",
-    featuredSolution: "ECC → RISE with S/4HANA",
+    featuredSolution: "SAP ECC to RISE with SAP S/4HANA, private edition",
     employees: "19,000+",
     region: "Telangana, India",
     scenario:
-      "Telangana State Northern Power Distribution Co. migrated its existing SAP ERP estate from ECC (SOH) to RISE with S/4HANA, with phased delivery, document management, analytics and integration uplift.",
+      "TGNPDCL, the northern power distribution company of Telangana, serves 18 districts. Its SAP ECC 6.0 on HANA had to move to RISE with SAP S/4HANA without disrupting operations, keep its data intact, and exchange data with non-SAP systems such as energy billing, GIS, attendance and SMS.",
     summary:
-      "Telangana State Northern Power Distribution Co. moved its SAP ERP estate from ECC to RISE with S/4HANA in phases, reaching an integrated SAP landscape.",
+      "TGNPDCL's SAP ECC estate moved to RISE with SAP S/4HANA in phases: core ERP is live, with integration, workflow and reporting phases under way.",
     benefits: [
-      "Streamlined procurement, materials, service performance and invoicing",
-      "SAC dashboards for real-time operational decision-making",
-      "Reduced overhead through automation and better service tracking",
-      "Scalable architecture supporting future modules and growth",
+      "Phase I: SAP ECC 6.0 EHP8 on HANA converted to RISE with SAP S/4HANA, private edition, with new development, quality and production landscapes; go-live and post-go-live support completed",
+      "Phase II: interfaces to non-SAP systems through SAP Integration Suite, with the first live and the rest in user acceptance testing",
+      "Phase III, in progress: custom workflows, Fiori apps and BW/4HANA reporting",
+      "About 12 consultants, on site and offshore",
     ],
     solution: [
-      "SAP Integration Suite (SAP & non-SAP)",
-      "Custom Fiori apps",
-      "OpenText document management",
-      "SAC analytics",
-      "Agile, validation-gated migration",
+      "RISE with SAP S/4HANA, private edition",
+      "PS, MM, PM, HCM",
+      "SAP Integration Suite",
+      "Fiori and custom workflows",
+      "BW/4HANA",
     ],
     differentiator:
-      "Expertise, end-to-end support and consistent on-time delivery — a modern, integrated SAP landscape aligned to specific business needs.",
+      "Phased migration with stakeholder sign-off at each gate, validation checks on every data load, a tested cutover, and knowledge transfer to the utility's IT team throughout.",
+    timeline: "Agreement December 2024; Phase I live, Phases II and III in progress",
+    scale: "RISE subscriptions for 1,001 ERP, 13,500 HCM and 19,500 payroll users",
+    outcome:
+      "Core ERP has run on RISE with SAP S/4HANA since the Phase I go-live, and the integration, workflow and reporting phases are being built on it.",
   },
   {
     slug: "wipro-infrastructure-engineering",
@@ -275,41 +301,31 @@ export const caseStudies: CaseStudy[] = [
     anonymous: {
       slug: "agri-commerce-distribution-india",
       metaTitle: "SAP for an agri-commerce distributor",
-      differentiator:
-        "An eight-week end-to-end lift and shift to Azure — mapping a complex agri-commerce process set onto a digital platform.",
       client: "An agri-commerce and food distribution business, India",
       scenario:
-        "A large Indian agri-commerce business scaling a complex supply chain from soil to sale. Migration to RISE with SAP on Azure completed end to end in eight weeks.",
-      summary:
-        "A large Indian agri-commerce business moved to RISE with SAP S/4HANA on Azure in an eight-week end-to-end lift and shift.",
+        "An Indian agri-commerce business running a soil-to-sale supply chain needed to move its SAP S/4HANA system to RISE with SAP on Azure without disrupting it.",
+      summary: "An Indian agri-commerce business moved its SAP S/4HANA system to RISE with SAP on Microsoft Azure.",
       region: "India",
     },
     client: "WayCool Foods",
     named: true,
     industry: "FMCG / Food & Beverages",
     sapPath: "RISE",
-    featuredSolution: "RISE with SAP S/4HANA PCE (Azure)",
+    featuredSolution: "SAP S/4HANA moved to RISE with SAP on Microsoft Azure",
     employees: "5,000+",
     region: "India",
     scenario:
-      "India's largest and fastest-growing agri-commerce company scaling a complex supply chain from soil to sale. Migration to RISE with SAP on Azure completed end-to-end in 8 weeks.",
+      "WayCool runs a soil-to-sale supply chain for fresh produce, staples and dairy, with consumer brands including Madhuram, KitchenJi, L'exotique and Freshey's. It needed to move its SAP S/4HANA system to RISE with SAP on Azure without disrupting that supply chain.",
     summary:
-      "WayCool Foods, India's largest agri-commerce company, moved to RISE with SAP S/4HANA on Azure in an 8-week end-to-end lift-and-shift.",
+      "WayCool's SAP S/4HANA system moved to RISE with SAP on Microsoft Azure, with landscape design, sizing, migration and support after the move.",
     benefits: [
-      "Single platform unifying procurement, finance and sales",
-      "Streamlined end-to-end manufacturing with capacity planning",
-      "Integrated platform across manufacturing, supply chain and finance",
-      "Streamlined sales across both B2B and B2C",
+      "Landscape design and sizing for RISE with SAP on Azure",
+      "The technical migration",
+      "Technical and functional support after the move",
     ],
-    solution: [
-      "RISE with SAP S/4HANA PCE",
-      "Sourcing & Procurement",
-      "Manufacturing",
-      "FIFO stock delivery",
-      "Technical & functional support",
-    ],
-    differentiator:
-      "An 8-week end-to-end lift-and-shift to Azure Cloud — mapping WayCool's complex agri-commerce processes to a digital platform.",
+    solution: ["RISE with SAP", "SAP S/4HANA", "Microsoft Azure", "Landscape design and sizing"],
+    differentiator: "One method for RISE on Azure, covering design, sizing and execution.",
+    outcome: "A smooth move to RISE with SAP on Azure, with system performance tuned after the migration.",
   },
   {
     slug: "vahdam-india",
@@ -318,10 +334,10 @@ export const caseStudies: CaseStudy[] = [
       slug: "direct-to-consumer-wellness-brand-india",
       client: "A direct-to-consumer wellness brand, India",
       scenario:
-        "A homegrown wellness brand selling Indian teas and superfoods directly to consumers in more than a hundred countries, pioneering digital-first FMCG. SAP S/4HANA Cloud Public Edition completed in twelve months.",
+        "A homegrown wellness brand selling Indian teas and superfoods directly to consumers in more than a hundred countries needed one cloud platform for procurement, manufacturing, finance and sales across two legal entities.",
       summary:
-        "A digital-first Indian tea and superfoods brand went live on SAP S/4HANA Cloud Public Edition in twelve months.",
-      region: "Direct-to-consumer, worldwide",
+        "A digital-first Indian tea and superfoods brand runs on SAP S/4HANA Cloud Public Edition, with the same partner supporting it since 2023.",
+      region: "India and the USA",
     },
     client: "VAHDAM India",
     named: true,
@@ -329,11 +345,11 @@ export const caseStudies: CaseStudy[] = [
     sapPath: "GROW",
     featuredSolution: "GROW with SAP",
     employees: "100+",
-    region: "130 countries",
+    region: "India and the USA",
     scenario:
-      "A homegrown wellness brand bringing handpicked Indian teas and superfoods directly to consumers in 130 countries, pioneering digital-first FMCG. GROW with SAP completed in 12 months, delivering an 18% reduction in manpower cost.",
+      "VAHDAM is an online-first tea brand that sources from more than 150 plantations and sells to consumers in 130 countries. Growth needed one platform for procurement, manufacturing, finance and B2B and B2C sales, with two legal entities, in India and the USA, on one cloud core and financial close under both IFRS and US GAAP.",
     summary:
-      "VAHDAM India, a digital-first tea and superfoods brand in 130 countries, went live on GROW with SAP in 12 months and cut manpower cost by 18%.",
+      "SAP S/4HANA Cloud Public Edition for VAHDAM's entities in India and the USA, with the same partner running it since 2023.",
     benefits: [
       "Streamlined supply chain through a unified business platform",
       "Improved capacity planning for manpower and machinery",
@@ -348,29 +364,10 @@ export const caseStudies: CaseStudy[] = [
       "FICO · SD · MM · ABAP · CPI · BASIS",
     ],
     differentiator:
-      "A tailored GROW with SAP rollout enabling a positive customer experience across 130 countries and an 18% manpower cost reduction over a 12-month implementation.",
-  },
-  {
-    slug: "edtech-unicorn",
-    heroImage: "/hero/case-study-edtech-unicorn.webp",
-    client: "Indian EdTech Unicorn",
-    named: false,
-    industry: "IT & Professional Services",
-    sapPath: "GROW",
-    featuredSolution: "GROW with SAP Public Cloud",
-    employees: "1,000+",
-    region: "India (105 cities)",
-    scenario:
-      "India's leading EdTech unicorn democratises education at scale — reaching 98% of the country's pin codes with 3+ crore app downloads and 55+ lakh paid students across online, offline and hybrid platforms.",
-    benefits: [
-      "Scalable infrastructure handling 100,000+ student transactions daily",
-      "Cloud integration with AWS S3 for unified online + offline sales booking",
-      "Predictive dashboards for revenue-recognition insight",
-      "Custom upload programmes eliminating repetitive manual entry",
-    ],
-    solution: ["Finance · Consolidation", "Sourcing & Procurement", "Sales", "Unified reporting · IRN & E-Way Bill"],
-    differentiator:
-      "A centralised package delivering consolidated financial close, unified compliance dashboards and scalable cloud infrastructure for continued hyper-growth.",
+      "One partner from the 2022 implementation into support, covering finance through BTP extensions and security, with month-end and Saturday cover.",
+    timeline: "Ordered April 2022; support since June 2023, renewed each January since 2024",
+    outcome:
+      "One platform for procurement, manufacturing, finance and sales, financial close under IFRS and US GAAP for both entities, and an 18% reduction in manpower cost. Support has been renewed every year since 2024.",
   },
   {
     slug: "triveni-turbines",
@@ -381,20 +378,19 @@ export const caseStudies: CaseStudy[] = [
       scenario:
         "An original equipment manufacturer of industrial steam turbines serving power generation across sugar, steel, distillery, biomass, pulp and paper, palm oil, independent power and chemicals. Brownfield migration to RISE with SAP on Azure in five months.",
       summary:
-        "An industrial steam turbine manufacturer completed a brownfield migration to RISE with SAP on Azure in five months.",
+        "An industrial steam turbine manufacturer moved from SAP ECC to S/4HANA on RISE with SAP (Azure), live in 16 weeks.",
       region: "Exporting worldwide",
     },
-    client: "Triveni Turbines",
+    client: "Triveni Turbine",
     named: true,
     industry: "Metals, Mining & Heavy Engineering",
     sapPath: "RISE",
     featuredSolution: "ECC → S/4HANA on RISE (Azure)",
     employees: "1,000+",
-    region: "80+ countries",
+    region: "India, with customers in 80+ countries",
     scenario:
-      "A leading OEM of steam turbines up to 100 MWe serving power generation across sugar, steel, distillery, biomass, pulp & paper, palm oil, IPP and chemicals. Brownfield migration to RISE with SAP on Azure delivered in 5 months.",
-    summary:
-      "Triveni Turbines, a leading OEM of steam turbines up to 100 MWe, completed a brownfield migration to RISE with SAP on Azure in 5 months.",
+      "Triveni Turbine makes steam turbines of up to 100 MW for power generation in more than 20 industries, with customers in over 80 countries. Domestic and export orders needed one controlled sourcing process, new products and alternate BOMs for interchangeable parts needed tighter control with recall traceability, and planning, quality and maintenance had to carry over intact to S/4HANA.",
+    summary: "Triveni Turbine moved from SAP ECC to S/4HANA 2022 on RISE with SAP (Azure), live in 16 weeks.",
     benefits: [
       "Unified domestic and export procurement for cost optimisation",
       "End-to-end traceability for recall management",
@@ -406,10 +402,11 @@ export const caseStudies: CaseStudy[] = [
       "RISE Private Cloud (Azure)",
       "Brownfield conversion",
       "Quality, Production, PP, MM, SD",
-      "10 global offices",
     ],
     differentiator:
-      "Deep RISE migration expertise and manufacturing-centric landscape understanding across UK, South Africa, Dubai, India, Bangkok and Indonesia.",
+      "The functional scope, the technical conversion and the cloud move handled by one team, set up for how a turbine maker works.",
+    timeline: "16 weeks plus four weeks of hypercare; live September 2023",
+    outcome: "Live on RISE with SAP on Azure within 16 weeks, followed by four weeks of hypercare.",
   },
   {
     slug: "kenya-railways",
@@ -428,13 +425,13 @@ export const caseStudies: CaseStudy[] = [
     named: true,
     industry: "Government & Public Enterprises (PSUs)",
     sapPath: "ECC",
-    featuredSolution: "Legacy → SAP ECC 6.3 (fresh implementation)",
+    featuredSolution: "Legacy → SAP ECC 6.0 (fresh implementation)",
     employees: "3,000+",
     region: "Kenya & East Africa",
     scenario:
-      "A State Corporation under the Ministry of Transport, established in 1978, operating the 930 km Mombasa–Kisumu mainline and a 2,778 km network. A 10-month fresh implementation migrated from legacy to SAP ECC 6.3.",
+      "A State Corporation under the Ministry of Transport, established in 1978, operating the 930 km Mombasa–Kisumu mainline and a 2,778 km network. A 10-month fresh implementation migrated from legacy to SAP ECC 6.0.",
     summary:
-      "Kenya Railways moved from legacy systems to SAP ECC 6.3 in a 10-month fresh implementation, streamlining operations for a national rail operator.",
+      "Kenya Railways moved from legacy systems to SAP ECC 6.0 in a 10-month fresh implementation, streamlining operations for a national rail operator.",
     benefits: [
       "Streamlined transport management across Kenya and East Africa",
       "New processes tailored for government: Finance, Procurement, Sales, HR",
@@ -442,7 +439,7 @@ export const caseStudies: CaseStudy[] = [
       "Improved inventory visibility, procurement and distribution",
     ],
     solution: [
-      "SAP ECC 6.3",
+      "SAP ECC 6.0",
       "Greenfield from legacy",
       "FI, MM, SD, PP, HR",
       "10-month delivery",
@@ -501,31 +498,51 @@ export const caseStudies: CaseStudy[] = [
       metaTitle: "SAP for a power transmission utility",
       client: "A state power transmission utility, southern India",
       scenario:
-        "A state electricity transmission corporation engaged In2IT EBS for a three-year onsite application-management engagement to stabilise a critical ERP backbone.",
+        "A state electricity transmission corporation needed its SAP estate kept stable under tight service levels, and its other applications and IT infrastructure run around the clock.",
       summary:
-        "A three-year onsite application-management engagement stabilising the ERP backbone of a state electricity transmission corporation.",
+        "Three years of on-site SAP support for a state electricity transmission corporation, alongside a team running its other applications and IT infrastructure.",
       region: "Southern India",
     },
     client: "APTRANSCO",
     named: true,
     industry: "Government & Public Enterprises (PSUs)",
     sapPath: "AMS",
-    featuredSolution: "ECC → S/4HANA Migration · 3-year AMS",
+    featuredSolution: "SAP support on site, and application and infrastructure services",
     employees: "1,000+",
     region: "Andhra Pradesh, India",
     scenario:
-      "Andhra Pradesh Power Transmission Corporation engaged In2IT EBS for a three-year onsite application-management engagement to stabilise a critical ERP backbone.",
+      "APTRANSCO, the state transmission utility of Andhra Pradesh, runs the network that carries electricity across the state. It needed its SAP estate kept stable under tight service levels, and its other applications and IT infrastructure, including those at the State Load Despatch Centre, run around the clock.",
     summary:
-      "Andhra Pradesh Power Transmission Corporation engaged In2IT EBS for a three-year onsite AMS engagement that kept a critical ERP backbone stable.",
+      "Three years of on-site SAP support for APTRANSCO, alongside a 15-person team running its other applications and IT infrastructure since 2022.",
     benefits: [
-      "Reduced incident resolution time by 40% through robust ticket management",
-      "Event-monitoring tools significantly reduced unplanned outages",
-      "Intuitive SAP Fiori apps drove higher user adoption",
-      "SAP BW/BOBJ integration for real-time decision-making insight",
+      "An on-site SAP team of four functional and two technical consultants for three years",
+      "Incident, problem and change management, and event monitoring to head off outages",
+      "Custom Fiori and SAPUI5 apps, and SAP BW/BOBJ reporting",
+      "Departmental and MIS applications in Java, .NET and Python, with ArcGIS asset mapping and R and Python models",
+      "Server, database, network and security administration, with 24x7 cover for grid-operations applications",
     ],
-    solution: ["ECC → S/4HANA migration", "24×7 AMS", "SAP Fiori / SAPUI5", "Event monitoring", "BW/BOBJ analytics"],
+    solution: [
+      "SAP AMS: MM, PM, PS, SD, HCM, FICO",
+      "GRC/Basis, BW/BOBJ, PI/PO, ABAP, Fiori",
+      "Java, .NET, Python, ArcGIS, R",
+      "Database, network and security administration",
+    ],
     differentiator:
-      "Over three years, the AMS engagement maintained uninterrupted operations, optimised performance and aligned ERP with organisational objectives.",
+      "One partner across SAP, the utility's other applications and its infrastructure, with daily and monthly reporting.",
+    outcome:
+      "Incident resolution time cut by 40% through better ticket management, fewer unplanned outages, applications kept stable at headquarters and the load despatch centre, and the applications contract extended beyond its first 36 months.",
+    chapters: [
+      {
+        title: "SAP support on site",
+        when: "Three years",
+        body: "Four functional and two technical consultants on site, covering MM, PM, PS, SD, HCM and FICO, with GRC, Basis, BW/BOBJ, PI/PO, ABAP and Fiori. Incident, problem and change management under tight service levels, event monitoring, and custom Fiori and SAPUI5 apps.",
+      },
+      {
+        title: "Applications and IT infrastructure",
+        when: "Since 2022, extended beyond 36 months",
+        body: "A 15-person team at APTRANSCO's headquarters in Vijayawada builds departmental and MIS applications in Java, .NET and Python, maps assets in ArcGIS, and runs servers, databases, networks and security, with 24x7 cover for the grid applications at the State Load Despatch Centre.",
+      },
+    ],
   },
   {
     slug: "delhi-transco",
@@ -550,7 +567,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Annual maintenance support across Delhi Transco Limited's SAP ERP estate — resolving downtime, automating legacy processes and keeping operations running.",
     benefits: [
-      "99.9% system availability for critical business processes",
+      "Stable operations under agreed service levels for critical business processes",
       "Workflows accelerated by 30% via integration and Fiori enhancements",
       "Reduced operational costs through fewer manual errors",
       "User adoption improved by 40% via extensive training",
@@ -596,12 +613,12 @@ export const caseStudies: CaseStudy[] = [
     anonymous: {
       slug: "diversified-manufacturing-group-india",
       metaTitle: "SAP for a diversified manufacturer",
-      client: "A diversified manufacturing group, India and the UK",
+      client: "A diversified manufacturing group, India and overseas",
       scenario:
         "What began in May 2018 as two ABAP consultants on a data-entry automation project for a textiles business became, over seven years, eighty-nine purchase orders across thirteen companies within one diversified manufacturing group — each one a separate procurement process that could have gone elsewhere.",
       summary:
         "Seven years, thirteen companies within one manufacturing group and eighty-nine purchase orders — SuccessFactors, SAP support and specialist engineering.",
-      region: "India and the United Kingdom",
+      region: "India and overseas",
     },
     client: "Welspun Group",
     named: true,
@@ -610,7 +627,7 @@ export const caseStudies: CaseStudy[] = [
     sapPath: "AMS",
     featuredSolution: "SuccessFactors · SAP support · specialist engineering",
     employees: "25,000+",
-    region: "India and the United Kingdom",
+    region: "India, the USA and Saudi Arabia",
     scenario:
       "What began in May 2018 as two ABAP consultants on a data-entry automation project for the textiles business became, over seven years, eighty-nine purchase orders across thirteen group companies — each one a separate procurement process that could have gone elsewhere.",
     summary:
@@ -618,7 +635,7 @@ export const caseStudies: CaseStudy[] = [
     benefits: [
       "SuccessFactors across the group — Employee Central, Recruiting, Onboarding and Offboarding, Performance and Goals, Compensation, Career Development and Succession, and Learning",
       "Workforce Analytics delivered across six companies in a single programme",
-      "Annual support contracts with a committed quarterly allocation per entity, renewed every year since January 2019",
+      "Annual support contracts with a committed quarterly allocation per entity, renewed each year",
       "SAP post-go-live operations support for the Advanced Textiles unit at Anjar on a twelve-month contract",
     ],
     solution: [
@@ -630,6 +647,21 @@ export const caseStudies: CaseStudy[] = [
     ],
     differentiator:
       "Forty-five per cent of the value is specialist people placed inside the client's own teams and thirty-one per cent is managed support. That mix is what an account looks like once a client has stopped buying projects and started buying a partner.",
+    chapters: [
+      {
+        title: "SuccessFactors across the group",
+        body: "Recruiting, Onboarding, Performance & Goals, Learning, Compensation and Succession, linked to SAP Business Suite on HANA and to third-party systems. The client reports 99.9% completion on goal setting, mid-year reviews, annual assessment and compensation planning, and more than 800 spreadsheets taken out of HR.",
+      },
+      {
+        title: "SAP Analytics Cloud",
+        body: "Data from several business units brought into SAP Analytics Cloud, with live dashboards, executive KPIs, predictive forecasting and joined-up financial and operational planning across India, the USA and Saudi Arabia.",
+      },
+      {
+        title: "SuccessFactors support",
+        when: "April 2020 to September 2023",
+        body: "L1 to L3 support for the modules we implemented, renewed each year through purchase orders from five group companies, moving to a 900-hour half-yearly model in 2023.",
+      },
+    ],
   },
   {
     slug: "odisha-mining-corporation",
@@ -685,12 +717,12 @@ export const caseStudies: CaseStudy[] = [
     client: "Varun Beverages",
     named: true,
     industry: "Food, Beverages & Consumer Goods",
-    sapPath: "ECC",
+    sapPath: "SuccessFactors",
     featuredSolution: "SuccessFactors Employee Central · SAP HCM · statutory e-invoicing",
     employees: "20,000+",
     region: "India, Zambia, Zimbabwe, Morocco, Sri Lanka, Kenya and DR Congo",
     scenario:
-      "PepsiCo's second-largest bottling franchisee outside the United States runs operations across the Indian subcontinent and Africa. One people system had to run across all of it — and then the pieces each country's revenue authority demanded had to be built on top.",
+      "Varun Beverages, one of PepsiCo's largest franchisees outside the United States, runs operations across the Indian subcontinent and Africa. One people system had to run across all of it — and then the pieces each country's revenue authority demanded had to be built on top.",
     summary:
       "One SuccessFactors and SAP HCM platform across six legal entities in seven countries, with e-invoicing integrations for three revenue authorities.",
     benefits: [
@@ -706,7 +738,26 @@ export const caseStudies: CaseStudy[] = [
       "India — IT declaration portlet integrated with payroll, purchase-requisition and contract approval workflows, and two Fiori workflow applications",
     ],
     differentiator:
-      "Most of the value is not the global HR platform. It is the long tail of integrations to revenue authorities in Zambia, Kenya and the Democratic Republic of Congo — the work that has a legal deadline, no glamour, and a direct consequence if it is late.",
+      "One HR platform now runs across seven countries. Alongside it, e-invoicing links to the revenue authorities in Zambia, Kenya and the Democratic Republic of Congo meet each country's legal deadlines.",
+    chapters: [
+      {
+        title: "SuccessFactors and SAP HCM",
+        body: "Employee Central, Performance & Goals, Recruiting and Onboarding replaced a largely paper-based HR system in India and the international entities, with SAP HCM payroll and integration to the group's SAP landscape. Zimbabwe and Zambia went live in January 2021, Sri Lanka in March 2021.",
+      },
+      {
+        title: "SAP Ariba",
+        body: "Ariba Sourcing, Contracts, Buying and Invoicing, with supplier enablement and integration to the ERP, so sourcing, contracts and spend run to one standard across countries.",
+      },
+      {
+        title: "SAP Concur",
+        body: "Concur Travel and Expense across six countries, with MakeMyTrip for in-policy booking and GST refund processing, replacing paper forms and spreadsheets.",
+      },
+      {
+        title: "Run support and statutory work",
+        when: "From April 2021",
+        body: "SuccessFactors and SAP HCM maintenance, then onsite SuccessFactors, ABAP and FICO support, Fiori approval workflows, the India IT-declaration portlet, and e-invoicing integrations for revenue authorities in Zambia, Kenya and the Democratic Republic of Congo.",
+      },
+    ],
   },
   {
     slug: "nalco",
@@ -920,81 +971,111 @@ export const caseStudies: CaseStudy[] = [
       "Employee data for a 14,000-strong workforce on one platform, more accurate and efficient HR operations, and a support relationship running since 2019–20.",
   },
   {
-    // Anonymised only (brief, 3 Dec 2026): no client name, logo or identifying detail. Kept
-    // general on purpose (Chinmaya, 4 Dec 2026): no product category, parent group or store count.
-    slug: "national-retail-chain-india",
-    heroImage: "/hero/case-study-national-retail-chain-india.webp",
-    client: "A national retail chain",
-    named: false,
-    industry: "Retail",
+    // Named from the Case Study Library, Dec 2026 v10 (FAS-01), on the owner's rule of 14 Dec 2026.
+    // Chinmaya asked on 4 Dec 2026 for this one to stay general: the anonymous block keeps that
+    // version ready if the owner lists Bata among those not to be named.
+    slug: "bata-india",
+    anonymous: {
+      slug: "national-retail-chain-india",
+      client: "A national retail chain",
+      scenario:
+        "A retailer with a large store network across India. HR data sat across locations with manual processes, and there was no structured, transparent framework for performance and goals.",
+      summary:
+        "SAP SuccessFactors Employee Central and Performance & Goals for a national retail chain, live in six months.",
+      region: "India",
+    },
+    client: "Bata India",
+    named: true,
+    industry: "Consumer goods and distribution",
     sapPath: "SuccessFactors",
     featuredSolution: "SAP SuccessFactors Employee Central and Performance & Goals",
+    employees: "About 10,000",
     region: "India",
+    timeline: "Live in six months",
     scenario:
-      "A retailer with a large store network across India. HR data sat across locations with manual processes, and there was no structured, transparent framework for performance and goals.",
+      "Bata India, part of the global Bata footwear group, has a large retail and manufacturing workforce spread across the country. Employee data sat in different locations, and the business wanted a clear, structured framework for performance and goals.",
     summary:
-      "SAP SuccessFactors Employee Central and Performance & Goals for a national retail chain, live in six months.",
+      "SAP SuccessFactors Employee Central and Performance & Goals for Bata India's workforce of about 10,000, live in six months.",
     benefits: [
-      "SAP SuccessFactors Employee Central across the store network",
-      "Performance & Goals Management (PMGM)",
+      "Employee Central, bringing employee data from every location into one place",
+      "Performance & Goals, for a structured performance framework",
       "Live in six months",
     ],
-    solution: ["SAP SuccessFactors", "Employee Central", "Performance & Goals", "Six-month implementation"],
+    solution: ["Employee Central", "Performance & Goals"],
     differentiator:
-      "Employee records and the performance and goals cycle delivered together, in six months, across a store network.",
+      "Employee records and the performance cycle delivered together, in six months, for a large retail workforce.",
     outcome:
-      "Employee data centralised across locations, automated HR operations with fewer manual errors, a structured performance and goals framework, and real-time workforce insight for HR decisions.",
+      "Employee data held centrally, HR work automated with fewer manual errors, a clear performance and goals framework, and current workforce data for HR decisions.",
   },
   {
-    // Anonymised only (brief, 3 Dec 2026): no client name, logo or identifying detail.
-    slug: "state-port-operator-south-africa",
-    heroImage: "/hero/case-study-state-port-operator-south-africa.webp",
-    client: "A South African state-owned port operator",
-    named: false,
-    industry: "Government & Public Enterprises (PSUs)",
+    // Named from the Case Study Library, Dec 2026 v10 (GOV-14).
+    slug: "transnet-port-terminals",
+    anonymous: {
+      slug: "state-port-operator-south-africa",
+      client: "A South African state-owned port operator",
+      scenario:
+        "The client runs port terminal operations across South Africa as part of the country's state-owned freight and logistics group. With a global systems-integrator partner, it had to complete an in-flight conversion of SAP ECC 6.0 to SAP S/4HANA 2020, with complex custom code, alongside several enterprise integration programmes, on tight timelines and with no tolerance for downtime.",
+      summary:
+        "An in-flight SAP ECC 6.0 to S/4HANA 2020 conversion for a South African state-owned port operator, completed without disrupting port operations.",
+      region: "South Africa",
+    },
+    client: "Transnet Port Terminals",
+    named: true,
+    industry: "Government and public sector",
     sapPath: "S/4HANA",
     featuredSolution: "SAP ECC 6.0 to SAP S/4HANA 2020 conversion",
+    employees: "1,000+",
     region: "South Africa",
+    timeline: "March to September 2025, including eight weeks of hypercare",
     scenario:
-      "The client runs port terminal operations across South Africa as part of the country's state-owned freight and logistics group. With a global systems-integrator partner, it had to complete an in-flight conversion of SAP ECC 6.0 to SAP S/4HANA 2020, with complex custom code including client-specific fixed-asset customisation, alongside several enterprise integration programmes, on tight timelines and with no tolerance for downtime in critical port operations.",
+      "Transnet Port Terminals, a division of the state-owned Transnet SOC Ltd, runs port operations that move cargo for national and regional trade. With a global systems-integrator partner, it had to finish an ECC 6.0 to S/4HANA 2020 conversion that was already under way, with complex custom code including Transnet's own fixed-asset customisation, while several other integration programmes ran and with no tolerance for downtime.",
     summary:
-      "An in-flight SAP ECC 6.0 to S/4HANA 2020 conversion for a South African state-owned port operator, completed without disrupting port operations.",
+      "An in-flight SAP ECC 6.0 to S/4HANA 2020 conversion for Transnet Port Terminals, completed while the ports kept working.",
     benefits: [
-      "Support through the Realize, Deploy, go-live and hypercare phases",
-      "Mock conversions, and cutover planning and execution",
-      "A gap analysis of the custom fixed-asset solution against equivalent S/4HANA functionality",
-      "Integration with the group's shared-services, travel management and capital management systems",
-      "Eight weeks of post-go-live hypercare",
+      "The in-flight programme taken through Realize, Deploy, go-live and hypercare",
+      "System conversion across sandbox, development, quality and production, with mock conversions to test downtime and risk",
+      "A gap analysis of Transnet's custom fixed-asset solution against S/4HANA",
+      "Integration with Transnet's corporate shared services, travel management and capital management systems",
+      "Cutover planning and execution, then eight weeks of hypercare",
     ],
     solution: [
       "SAP S/4HANA 2020",
       "System conversion from SAP ECC 6.0",
-      "Sandbox, development, quality and production",
       "About 4 TB database",
-      "Seven months, hybrid onsite and offshore",
+      "Hybrid onsite and offshore",
     ],
     differentiator:
-      "Delivered with a global systems-integrator partner in a hybrid onsite and offshore model, taking an in-flight conversion through mock runs, cutover and hypercare while the ports kept working.",
+      "We took over a programme already in flight and brought it to a controlled go-live, with the governance a national infrastructure company expects.",
     outcome:
-      "System conversion and production cutover completed, UAT sign-off achieved, and a stable production environment with structured hypercare, giving the client a future-ready digital core while port operations continued without disruption.",
+      "Conversion and production cutover completed, user acceptance signed off, and a stable production system, with port operations uninterrupted.",
   },
   {
-    // Anonymised only (brief, 3 Dec 2026): no client name, logo or identifying detail.
-    slug: "development-finance-agency-southern-africa",
+    // Named from the Case Study Library, Dec 2026 v10 (GOV-13).
+    slug: "ceda-botswana",
+    anonymous: {
+      slug: "development-finance-agency-southern-africa",
+      client: "A government development-finance agency in Southern Africa",
+      metaTitle: "SAP S/4HANA for a development-finance agency",
+      scenario:
+        "A statutory government agency that finances and supports citizen-owned small and medium businesses. Its on-premise SAP ECC 6.0 was limiting scalability; S/4HANA readiness needed complex pre-projects (New General Ledger, Customer-Vendor Integration and Asset Accounting); the system had to stay stable through financial period closes; and the work had to meet strict governance and national data-protection requirements across three parties.",
+      summary:
+        "A brownfield SAP ECC 6.0 to S/4HANA conversion for a development-finance agency, cut over in a single weekend with no business disruption.",
+      region: "Southern Africa",
+    },
     heroImage: "/hero/case-study-development-finance-agency-southern-africa.webp",
-    metaTitle: "SAP S/4HANA for a development-finance agency",
-    client: "A government development-finance agency in Southern Africa",
-    named: false,
-    industry: "Government & Public Enterprises (PSUs)",
+    client: "CEDA Botswana",
+    named: true,
+    industry: "Government and public sector",
+    timeline: "Ten months, plus two months of hypercare",
     sapPath: "S/4HANA",
     // On-premise before and after: Case Study Library, Dec 2026 v5 ("brownfield system conversion,
     // on-premise").
     featuredSolution: "SAP ECC 6.0 to SAP S/4HANA brownfield conversion, on-premise",
-    region: "Southern Africa",
+    region: "Botswana",
     scenario:
-      "A statutory government agency that finances and supports citizen-owned small and medium businesses. Its on-premise SAP ECC 6.0 was limiting scalability; S/4HANA readiness needed complex pre-projects (New General Ledger, Customer-Vendor Integration and Asset Accounting); the system had to stay stable through financial period closes; and the work had to meet strict governance and national data-protection requirements across three parties.",
+      "The Citizen Entrepreneurial Development Agency (CEDA) is Botswana's development finance agency, supporting citizen-owned businesses through enterprise development and lending. Its on-premise SAP ECC 6.0 had to move to S/4HANA without disrupting lending, which needed pre-projects for the New General Ledger, Customer-Vendor Integration and Asset Accounting, and the work had to comply with CEDA's IT security policy and the Botswana Data Protection Act.",
     summary:
-      "A brownfield SAP ECC 6.0 to S/4HANA conversion for a development-finance agency, cut over in a single weekend with no business disruption.",
+      "A brownfield SAP ECC 6.0 to S/4HANA conversion for CEDA Botswana, cut over in a single weekend with no disruption to lending.",
     benefits: [
       "Conversion pre-projects: New General Ledger, Customer-Vendor Integration and Asset Accounting",
       "A multi-cycle conversion: sandbox, refactoring and build, then SIT and UAT",
@@ -1019,23 +1100,23 @@ export const caseStudies: CaseStudy[] = [
     heroImage: "/hero/case-study-data-science-consultancy-india-north-america.webp",
     anonymous: {
       slug: "data-science-consultancy-india-north-america",
-      client: "A data science and AI consultancy, India and North America",
+      client: "A data science and AI consultancy with offices in seven countries",
       scenario:
         "A fast-growing data science and AI consulting firm hiring across three countries needed one HR platform from requisition to compensation, with country-specific application, offer and onboarding requirements.",
       summary:
         "SAP SuccessFactors hire-to-compensation for a data science consultancy across three countries, with AMS renewed every year since 2020.",
-      region: "India and North America",
+      region: "India, North America and Europe",
     },
     client: "Tredence",
     named: true,
     industry: "IT & Professional Services",
     sapPath: "SuccessFactors",
     featuredSolution: "SAP SuccessFactors implementation and Platinum AMS",
-    region: "India, the USA and Canada",
+    region: "Seven countries, including India, the USA, the UK and Canada",
     scenario:
-      "Tredence, a data science and AI consulting firm, was growing fast and hiring across India, the USA and Canada. It needed one HR platform from requisition to compensation, with country-specific application, offer and onboarding requirements in each of the three countries.",
+      "Tredence, a data science and AI consulting firm, was growing fast, with offices in seven countries and several HR systems that made reporting and integration hard. It needed one HR platform from requisition to compensation, with country-specific application, offer and onboarding rules.",
     summary:
-      "SAP SuccessFactors hire-to-compensation for Tredence across India, the USA and Canada, with Platinum AMS renewed every year since 2020.",
+      "SAP SuccessFactors hire-to-compensation for Tredence's offices in seven countries, with Platinum AMS renewed every year since 2020.",
     benefits: [
       "SAP SuccessFactors Recruiting: a global career site, job-board posting, talent pools, and country-specific application and offer templates",
       "Onboarding and Offboarding templates for each country",
@@ -1054,7 +1135,7 @@ export const caseStudies: CaseStudy[] = [
     differentiator:
       "One platform across three legal entities and three countries' hiring rules, delivered in two phases and then supported under a Platinum AMS engagement renewed every year since 2020.",
     outcome:
-      "One HR platform covering hire-to-compensation across India, the USA and Canada, and a support partnership renewed every year since 2020.",
+      "One HR platform covering hire-to-compensation on a single tenant, and a support partnership renewed every year since 2020.",
   },
   {
     slug: "livspace",
@@ -1107,29 +1188,30 @@ export const caseStudies: CaseStudy[] = [
       scenario:
         "A global IT infrastructure and services provider needed to manage revenue, billing and financial reporting across 46 legal entities in many countries, with real-time insight from a single source of truth instead of fragmented processes.",
       summary:
-        "RISE with SAP S/4HANA Cloud for a global IT services provider across 46 legal entities, with IFRS and US GAAP reporting, in nine months.",
+        "SAP S/4HANA Cloud for a global IT services provider across 46 legal entities, with IFRS and US GAAP reporting, in nine months.",
       region: "Americas, APAC and EMEA",
     },
     client: "AVASO Technology Solutions",
     named: true,
     industry: "IT & Professional Services",
-    sapPath: "RISE",
-    // Confirmed by Chinmaya, 4 Dec 2026: RISE with SAP plus SuccessFactors (no GROW work).
-    featuredSolution: "RISE with SAP S/4HANA Cloud and SAP SuccessFactors Recruiting",
+    sapPath: "S/4HANA",
+    // Conflict (14 Dec 2026): Chinmaya confirmed RISE with SAP on 4 Dec; Case Study Library v10
+    // says GROW with SAP (Public Edition). Product named neutrally until the owner settles it.
+    featuredSolution: "SAP S/4HANA Cloud and SAP SuccessFactors Recruiting",
     region: "Americas, APAC and EMEA (headquartered in India)",
     scenario:
       "AVASO, a global IT infrastructure and services provider headquartered in India with coverage in more than 150 countries across the Americas, APAC and EMEA, needed to manage revenue, billing and financial reporting across 46 legal entities, with real-time insight from a single source of truth instead of fragmented processes.",
     summary:
-      "RISE with SAP S/4HANA Cloud for AVASO across 46 legal entities, with IFRS and US GAAP group reporting, live within nine months.",
+      "SAP S/4HANA Cloud for AVASO across 46 legal entities, with IFRS and US GAAP group reporting, live within nine months.",
     benefits: [
-      "RISE with SAP S/4HANA Cloud implemented on SAP Activate",
+      "SAP S/4HANA Cloud implemented on SAP Activate",
       "Finance with group ledgers for IFRS and US GAAP",
       "Lean Sales and Procurement for 46 legal entities, with third-party integration",
       "SAP SuccessFactors Recruiting",
       "Nine months including two months of post-go-live support, onsite in Mohali and offshore",
     ],
     solution: [
-      "RISE with SAP S/4HANA Cloud",
+      "SAP S/4HANA Cloud",
       "Finance: IFRS and US GAAP group ledgers",
       "Lean Sales",
       "Procurement",
@@ -1140,7 +1222,9 @@ export const caseStudies: CaseStudy[] = [
       "Forty-six legal entities brought onto one finance and operations platform in nine months, with IFRS and US GAAP group ledgers, by a hybrid team onsite in Mohali and offshore.",
     outcome:
       "One global finance and operations platform across 46 legal entities, with group reporting for IFRS and US GAAP, live within nine months.",
+    withhold: true, // Library v10 PRO-08: name withheld, reference status to confirm
   },
+  ...caseStudies2026,
 ];
 
 /** A study as the site currently publishes it — anonymised or named, by its public slug. */
@@ -1152,7 +1236,7 @@ export function getCaseStudy(slug: string) {
  * The slug a request should end up on, or null if it is already right.
  *
  * While a client is anonymous their real slug still has to resolve — it is in the redirect map and
- * on other people's links — but it must not stay in the address bar, because "/case-studies/
+ * on other people's links — but it must not stay in the address bar, because "/our-work/
  * tgnpdcl/" names the client as plainly as the page would. So the named slug 301s to the
  * anonymous one, and when consent arrives the pair swaps over.
  */
@@ -1160,7 +1244,7 @@ export function canonicalCaseStudySlug(slug: string): string | null {
   if (publicCaseStudies.some((c) => c.slug === slug)) return null;
   const study = caseStudies.find((c) => c.slug === slug || c.anonymous?.slug === slug);
   if (!study) return null;
-  const target = namedCaseStudiesApproved ? study.slug : study.anonymous?.slug;
+  const target = namedCaseStudiesApproved && !study.withhold ? study.slug : study.anonymous?.slug;
   return target && target !== slug ? target : null;
 }
 
@@ -1174,12 +1258,11 @@ export function canonicalCaseStudySlug(slug: string): string | null {
  *
  * A named study with no `anonymous` block is withheld rather than published half-scrubbed.
  */
-export const publicCaseStudies: CaseStudy[] = namedCaseStudiesApproved
-  ? caseStudies
-  : caseStudies.flatMap((study) => {
-      if (!study.named) return [study];
-      if (!study.anonymous) return [];
-      // The diagram is dropped, not rewritten: r1-welspun-account.svg carries the client's name
-      // inside the artwork, where no override can reach it.
-      return [{ ...study, ...study.anonymous, named: false, logo: null, diagram: undefined }];
-    });
+export const publicCaseStudies: CaseStudy[] = caseStudies.flatMap((study) => {
+  if (!study.named) return [study];
+  if (namedCaseStudiesApproved && !study.withhold) return [study];
+  if (!study.anonymous) return [];
+  // The diagram is dropped, not rewritten: r1-welspun-account.svg carries the client's name
+  // inside the artwork, where no override can reach it.
+  return [{ ...study, ...study.anonymous, named: false, logo: null, diagram: undefined }];
+});

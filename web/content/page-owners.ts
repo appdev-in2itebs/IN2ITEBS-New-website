@@ -162,7 +162,7 @@ export const ownerRules: { prefix: string; owner: OwnerRole; why?: string }[] = 
 
   // ── Client work. Named clients carry consent risk, so this is not Marketing's alone ──
   {
-    prefix: "/case-studies/",
+    prefix: "/our-work/",
     owner: "Legal and Compliance",
     why: "A named client, a figure and a logo are three separate permissions. Consent is a legal question before it is a marketing one; content/compliance.ts is the gate.",
   },

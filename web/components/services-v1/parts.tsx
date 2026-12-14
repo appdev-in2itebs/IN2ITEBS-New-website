@@ -160,7 +160,18 @@ export function SvHero({
   );
 }
 
-export function SvClosing({ heading, accent, body }: { heading: string; accent?: string; body: string }) {
+export function SvClosing({
+  heading,
+  accent,
+  body,
+  secondary = { label: "See our work", href: "/our-work/" },
+}: {
+  heading: string;
+  accent?: string;
+  body: string;
+  /** The second button; null leaves it out (on Our work itself). */
+  secondary?: { label: string; href: string } | null;
+}) {
   return (
     <section aria-labelledby="sv-closing-title" className="sv sv--navy sv-closing" data-theme="dark">
       <span aria-hidden className="sv-closing__dots" />
@@ -173,9 +184,11 @@ export function SvClosing({ heading, accent, body }: { heading: string; accent?:
           <Link href="/contact/" className="sv-btn sv-btn--primary">
             Plan your next change
           </Link>
-          <Link href="/case-studies/" className="sv-btn sv-btn--secondary">
-            See our work
-          </Link>
+          {secondary ? (
+            <Link href={secondary.href} className="sv-btn sv-btn--secondary">
+              {secondary.label}
+            </Link>
+          ) : null}
         </div>
       </Container>
     </section>

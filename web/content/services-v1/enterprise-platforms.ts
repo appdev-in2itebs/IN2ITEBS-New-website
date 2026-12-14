@@ -6,7 +6,7 @@ import type { PillarPage, ServicePageV1 } from "@/content/services-v1/types";
  * Same rules as Advisory (content/services-v1/advisory.ts): professional, future-looking copy; no
  * failure-led openings or promises about our own honesty; no comparison with other firms; only
  * confirmed figures. Facts come from the previous pages (content/legacy-services.ts), the case
- * studies (content/case-studies.ts), the company facts (content/site.ts) and SAP's qualified
+ * studies (content/our-work.ts), the company facts (content/site.ts) and SAP's qualified
  * packages (content/qpps.ts).
  *
  * The capability register (content/capability-status.ts) still applies: Ariba and Joule are
@@ -88,28 +88,28 @@ export const enterprisePlatformsPillar: PillarPage = {
         detail: "from ECC to S/4HANA 2022 on RISE with SAP, across 20+ facilities on four continents",
         client: "Wipro Infrastructure Engineering",
         service: "RISE and S/4HANA",
-        href: "/case-studies/wipro-infrastructure-engineering/",
+        href: "/our-work/wipro-infrastructure-engineering/",
       },
       {
         figure: "14,000 employees",
         detail: "on SAP SuccessFactors Employee Central, supported by the same team since 2019–20",
         client: "Hero MotoCorp",
         service: "SuccessFactors",
-        href: "/case-studies/hero-motocorp/",
+        href: "/our-work/hero-motocorp/",
       },
       {
         figure: "24x7",
         detail: "onsite S/4HANA application management for a newly commissioned integrated steel plant",
         client: "NMDC Steel Limited",
         service: "Managed Services",
-        href: "/case-studies/nmdc-steel/",
+        href: "/our-work/nmdc-steel/",
       },
       {
         figure: "13 companies",
         detail: "across one group, served through 89 purchase orders over seven years",
         client: "Welspun Group",
         service: "SAP",
-        href: "/case-studies/welspun-group/",
+        href: "/our-work/welspun-group/",
       },
     ],
   },
@@ -225,7 +225,7 @@ export const enterprisePlatformsServices: ServicePageV1[] = [
           body: "Support contracts with a committed quarterly allocation for each entity, and post-go-live SAP support for the Advanced Textiles unit at Anjar.",
         },
       ],
-      href: "/case-studies/welspun-group/",
+      href: "/our-work/welspun-group/",
     },
     faqs: [
       {
@@ -367,7 +367,7 @@ export const enterprisePlatformsServices: ServicePageV1[] = [
         },
         { title: "Cutover", body: "A cutover that ran to plan, with production continuing at every site." },
       ],
-      href: "/case-studies/wipro-infrastructure-engineering/",
+      href: "/our-work/wipro-infrastructure-engineering/",
     },
     faqs: [
       {
@@ -514,7 +514,7 @@ export const enterprisePlatformsServices: ServicePageV1[] = [
           body: "End-to-end HR consulting, and full ownership of SuccessFactors support under an annual contract since 2019–20.",
         },
       ],
-      href: "/case-studies/hero-motocorp/",
+      href: "/our-work/hero-motocorp/",
     },
     faqs: [
       {
@@ -831,7 +831,7 @@ export const enterprisePlatformsServices: ServicePageV1[] = [
           body: "A system and version upgrade, with a roadmap covering SAP BTP automation and SAP Analytics Cloud.",
         },
       ],
-      href: "/case-studies/nmdc-steel/",
+      href: "/our-work/nmdc-steel/",
     },
     faqs: [
       {

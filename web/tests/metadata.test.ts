@@ -97,7 +97,7 @@ test("breadcrumbs skip intermediate levels that are not pages", () => {
     ["Home", "Services", "SAP"],
   );
   const study = breadcrumbItems(
-    "/case-studies/wipro-infrastructure-engineering/",
+    "/our-work/wipro-infrastructure-engineering/",
     "Wipro Infrastructure Engineering",
     isKnownPage,
   );

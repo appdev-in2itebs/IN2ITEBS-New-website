@@ -6,7 +6,7 @@ import type { PillarPage, ServicePageV1 } from "@/content/services-v1/types";
  * Same rules as Advisory and Enterprise Platforms: professional, future-looking copy; no
  * failure-led openings or promises about our own honesty; no comparison with other firms; only
  * confirmed figures. Facts come from the previous pages (content/legacy-services.ts), the case
- * studies (content/case-studies.ts) and the capability register (content/capability-status.ts).
+ * studies (content/our-work.ts) and the capability register (content/capability-status.ts).
  *
  * The register sets the limits for AI: applied AI is delivered in narrow scopes (computer vision
  * in production at a state undertaking). Forecasting, detection, document understanding and
@@ -78,28 +78,28 @@ export const digitalDataAiPillar: PillarPage = {
         detail: "connected to SAP through e-invoicing integrations in Zambia, Kenya and DR Congo",
         client: "Varun Beverages",
         service: "Application Engineering",
-        href: "/case-studies/varun-beverages/",
+        href: "/our-work/varun-beverages/",
       },
       {
         figure: "100,000+",
         detail: "student transactions a day, with online and offline sales brought together for reporting",
         client: "An Indian EdTech unicorn",
         service: "Data Engineering and Analytics",
-        href: "/case-studies/edtech-unicorn/",
+        href: "/our-work/physics-wallah/",
       },
       {
         figure: "1 weekend",
         detail: "to cut over to S/4HANA, after the general ledger, customer-vendor and asset data were made ready",
         client: "A development-finance agency, Southern Africa",
         service: "Enterprise Data Management",
-        href: "/case-studies/development-finance-agency-southern-africa/",
+        href: "/our-work/ceda-botswana/",
       },
       {
         figure: "3 contracts",
         detail: "won on open tender in four years, starting with computer vision attendance at the head office",
         client: "Odisha Mining Corporation",
         service: "Applied AI",
-        href: "/case-studies/odisha-mining-corporation/",
+        href: "/our-work/odisha-mining-corporation/",
       },
     ],
   },
@@ -211,7 +211,7 @@ export const digitalDataAiServices: ServicePageV1[] = [
           body: "An IT declaration portlet integrated with payroll, purchase-requisition and contract approval workflows, and two Fiori workflow applications.",
         },
       ],
-      href: "/case-studies/varun-beverages/",
+      href: "/our-work/varun-beverages/",
     },
     faqs: [
       {
@@ -338,7 +338,7 @@ export const digitalDataAiServices: ServicePageV1[] = [
           body: "Unified IRN and e-way bill reporting, with custom upload programmes that remove repetitive manual entry.",
         },
       ],
-      href: "/case-studies/edtech-unicorn/",
+      href: "/our-work/physics-wallah/",
     },
     faqs: [
       {
@@ -460,7 +460,7 @@ export const digitalDataAiServices: ServicePageV1[] = [
           body: "Two months of support covering two month-end closes, with training and documentation for super users.",
         },
       ],
-      href: "/case-studies/development-finance-agency-southern-africa/",
+      href: "/our-work/ceda-botswana/",
     },
     faqs: [
       {
@@ -595,7 +595,7 @@ export const digitalDataAiServices: ServicePageV1[] = [
           body: "SAP customised and integrated with the corporation's management information systems through APIs, across seventy-nine activity units.",
         },
       ],
-      href: "/case-studies/odisha-mining-corporation/",
+      href: "/our-work/odisha-mining-corporation/",
     },
     faqs: [
       {

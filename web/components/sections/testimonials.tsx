@@ -253,7 +253,7 @@ export function Testimonials({ testimonials = shippedTestimonials }: { testimoni
 
           <div className="mt-7 flex justify-center">
             <Link
-              href="/case-studies/"
+              href="/our-work/"
               className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold hover:underline"
             >
               Read the customer stories <ArrowUpRight aria-hidden size={17} />

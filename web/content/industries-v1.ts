@@ -4,11 +4,16 @@
  * Copy agreed with the owner in the project copy doc, "Industries" tab (14 Dec 2026): a hero with a
  * sector picker, the nine sectors as a scroll-through, four client stories, the five offices on a
  * map, and the closing. The sector-by-pillar grid was dropped by the owner. Client names and facts
- * come only from published case studies (content/case-studies.ts); a sector with none says
+ * come only from published case studies (content/our-work.ts); a sector with none says
  * "Client stories coming soon" until one is published.
  *
  * Sector names and slugs are the industry pages' own (content/industries.ts).
+ *
+ * Story counts, client names and story links are filled in from the published stories at the
+ * bottom of this file, so they follow Our work (including any client switched to anonymous).
  */
+
+import { publicStory, storiesInSector, type SectorSlug } from "./our-work";
 
 export type SectorRow = {
   slug: string;
@@ -75,7 +80,11 @@ export const industriesV1 = {
         name: "Government and public sector",
         line: "Systems for public sector undertakings and state-owned enterprises.",
         stories: 3,
-        clients: ["Kenya Railways", "A South African state-owned port operator", "A Southern African development-finance agency"],
+        clients: [
+          "Kenya Railways",
+          "A South African state-owned port operator",
+          "A Southern African development-finance agency",
+        ],
         art: sectorArt("government-public-sector"),
       },
       {
@@ -131,7 +140,7 @@ export const industriesV1 = {
 
   stories: {
     heading: "Client stories.",
-    link: { label: "See all client stories", href: "/case-studies/" },
+    link: { label: "See all client stories", href: "/our-work/" },
     items: [
       {
         slug: "kenya-railways",
@@ -173,11 +182,11 @@ export const industriesV1 = {
         cities: ["Bengaluru", "Bhubaneswar", "Hyderabad", "Noida"],
         at: [17.4, 78.5],
         stories: [
-          { client: "NMDC", href: "/case-studies/nmdc/" },
-          { client: "NALCO", href: "/case-studies/nalco/" },
-          { client: "POWERGRID", href: "/case-studies/powergrid/" },
-          { client: "Hero MotoCorp", href: "/case-studies/hero-motocorp/" },
-          { client: "WayCool Foods", href: "/case-studies/waycool-foods/" },
+          { client: "NMDC", href: "/our-work/nmdc/" },
+          { client: "NALCO", href: "/our-work/nalco/" },
+          { client: "POWERGRID", href: "/our-work/powergrid/" },
+          { client: "Hero MotoCorp", href: "/our-work/hero-motocorp/" },
+          { client: "WayCool Foods", href: "/our-work/waycool-foods/" },
         ],
       },
       {
@@ -191,8 +200,8 @@ export const industriesV1 = {
         cities: ["Nairobi"],
         at: [-1.29, 36.82],
         stories: [
-          { client: "Kenya Railways", href: "/case-studies/kenya-railways/" },
-          { client: "Devyani Food Industries", href: "/case-studies/devyani-food-industries-kenya/" },
+          { client: "Kenya Railways", href: "/our-work/kenya-railways/" },
+          { client: "Devyani Food Industries", href: "/our-work/devyani-food-industries-kenya/" },
         ],
       },
       {
@@ -200,18 +209,18 @@ export const industriesV1 = {
         cities: ["Germiston"],
         at: [-26.22, 28.17],
         stories: [
-          { client: "A state-owned port operator", href: "/case-studies/state-port-operator-south-africa/" },
-          { client: "A development-finance agency", href: "/case-studies/development-finance-agency-southern-africa/" },
+          { client: "Transnet Port Terminals", href: "/our-work/transnet-port-terminals/" },
+          { client: "CEDA Botswana", href: "/our-work/ceda-botswana/" },
         ],
       },
       {
         country: "Singapore",
         cities: ["Singapore"],
         at: [1.35, 103.82],
-        stories: [{ client: "Livspace", href: "/case-studies/livspace/" }],
+        stories: [{ client: "Livspace", href: "/our-work/livspace/" }],
       },
     ] satisfies OfficePin[],
-    note: { label: "Also in Belgium: Proximus NXT", href: "/case-studies/proximus-nxt/" },
+    note: { label: "Also in Belgium: Proximus NXT", href: "/our-work/proximus-nxt/" },
   },
 
   closing: {
@@ -240,3 +249,20 @@ export const fieldSectors = industriesV1.sectors.items.map((s) => ({
 export const sectorLinks = Object.fromEntries(
   industriesV1.sectors.items.map((s) => [s.slug, `/industries/${s.slug}/`]),
 );
+
+// Counts and names follow the published stories, not hand-kept lists.
+for (const row of industriesV1.sectors.items) {
+  const stories = storiesInSector(row.slug as SectorSlug);
+  row.stories = stories.length;
+  row.clients = stories.slice(0, 4).map((c) => c.client);
+}
+for (const card of industriesV1.stories.items) {
+  const story = publicStory(card.slug);
+  if (story) Object.assign(card, story);
+}
+for (const pin of industriesV1.offices.pins) {
+  for (const entry of pin.stories as { client: string; href?: string }[]) {
+    const story = entry.href ? publicStory(entry.href.split("/").filter(Boolean).pop() ?? "") : undefined;
+    if (story) Object.assign(entry, { client: story.client, href: `/our-work/${story.slug}/` });
+  }
+}

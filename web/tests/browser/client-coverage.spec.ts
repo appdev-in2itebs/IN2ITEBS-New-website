@@ -44,7 +44,7 @@ test("every source client has an asset and appears once in the homepage logo ban
   // The band carries no controls (the pause button and view-all grid went on 2026-09-15).
   await expect(page.getByRole("button", { name: /client ribbon|client entries/ })).toHaveCount(0);
   // Both labels above the band are links.
-  await expect(page.getByRole("link", { name: /Our Clients/ }).first()).toHaveAttribute("href", "/case-studies/");
+  await expect(page.getByRole("link", { name: /Our Clients/ }).first()).toHaveAttribute("href", "/our-work/");
 });
 
 test("reduced motion lays the logo band out in full without a duplicate", async ({ page }) => {

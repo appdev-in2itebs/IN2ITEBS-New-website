@@ -80,7 +80,7 @@ export function IndustriesPageV1() {
           <ul className="iv-stories">
             {page.stories.items.map((story, n) => (
               <li key={story.slug} data-sv-reveal style={i(n)}>
-                <Link href={`/case-studies/${story.slug}/`} className="iv-story">
+                <Link href={`/our-work/${story.slug}/`} className="iv-story">
                   <span className="iv-story__tag">
                     {story.sector} · {story.place}
                   </span>
@@ -159,9 +159,7 @@ export function IndustriesPageV1() {
                   {pin.stories.length ? (
                     <ul className="iv-office__stories">
                       {pin.stories.map((s) => (
-                        <li key={s.client}>
-                          {s.href ? <Link href={s.href}>{s.client}</Link> : s.client}
-                        </li>
+                        <li key={s.client}>{s.href ? <Link href={s.href}>{s.client}</Link> : s.client}</li>
                       ))}
                     </ul>
                   ) : null}

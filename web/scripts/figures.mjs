@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
  * THE FIGURE GATE — no quantified claim in a case study without its provenance.
  *
  * ── WHAT IT CHECKS ───────────────────────────────────────────────────────────────────────────
- * Every percentage and every multiplier ("3x") in the published prose of content/case-studies.ts
+ * Every percentage and every multiplier ("3x") in the published prose of content/our-work.ts
  * must be one of two things: part of a `Metric` record, which by its type carries what the number
  * is of, the window and who measured it — or an entry in `UNPROVENANCED` in content/evidence.ts,
  * which is the finite, named, shrinking list of figures we inherited and cannot source.
@@ -37,7 +37,7 @@ const FIGURE = /\b\d+(?:[.,–-]\d+)*\s?(?:%|per cent|percent)|\b\d+(?:\.\d+)?x\
 /** The prose fields a visitor reads. `metrics` is excluded: those figures carry their provenance. */
 const PROSE_FIELDS = ["scenario", "summary", "differentiator", "outcome", "benefits", "solution", "client"];
 
-export function figureOffenders(caseStudiesPath = "content/case-studies.ts", evidencePath = "content/evidence.ts") {
+export function figureOffenders(caseStudiesPath = "content/our-work.ts", evidencePath = "content/evidence.ts") {
   const source = readFileSync(caseStudiesPath, "utf8");
   const evidence = readFileSync(evidencePath, "utf8");
 

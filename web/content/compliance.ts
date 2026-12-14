@@ -26,7 +26,7 @@
  * ON, by the Managing Director's decision of 12 November 2026: nothing has been signed that
  * prohibits identifying our clients, and showing who you work for is ordinary practice in this
  * industry. This governs the homepage logo wall, the client strip, the industry logo rows, the
- * client list the assistant may read from, and the reference-book diagram on /case-studies/.
+ * client list the assistant may read from, and the reference-book diagram on /our-work/.
  *
  * If a client ever asks to be removed, remove that client from content/clients.ts rather than
  * turning this flag off. One objection is not a reason to hide everyone.
@@ -55,7 +55,7 @@ export const clientTestimonialsApproved = false;
  * "hidden until consent arrives"; the default is anonymous, and naming a client is the exception
  * that has to be argued for.
  *
- * Every study publishes either way. See `publicCaseStudies` in content/case-studies.ts: each named
+ * Every study publishes either way. See `publicCaseStudies` in content/our-work.ts: each named
  * study carries an `anonymous` block and goes out through it, with a neutral slug, while this is
  * false. Nothing is withheld by leaving it that way.
  *

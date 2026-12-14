@@ -56,7 +56,7 @@ export function homeSections(cms: Cms): Record<HomeSection, ReactNode> {
         <Container>
           <div className="mb-1.5 flex items-center justify-between gap-x-6">
             <Link
-              href="/case-studies/"
+              href="/our-work/"
               className="relative inline-flex min-h-7 items-center gap-1.5 text-xs font-semibold text-gold underline before:absolute before:-inset-x-1 before:-inset-y-2 before:content-['']  decoration-gold/40 underline-offset-4 md:text-sm"
             >
               <span className="sm:hidden">Our Clients</span>

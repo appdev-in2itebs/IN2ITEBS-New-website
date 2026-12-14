@@ -240,7 +240,7 @@ for (const cs of publicCaseStudies) {
   pb();
   w(`## ${esc(cs.client)}`);
   w();
-  w(`\`/case-studies/${cs.slug}/\``);
+  w(`\`/our-work/${cs.slug}/\``);
   w();
   rows(
     ["Industry", "SAP path", "Featured solution", "Size", "Region"],
@@ -616,7 +616,7 @@ const argued: { file: string; title: string; alt: string; caption?: string; page
   {
     file: "z3-anatomy-number",
     title: "What a figure has to carry before it goes on the site",
-    page: "/case-studies/",
+    page: "/our-work/",
     alt: "Two panels compared. The usual form of an outcome claim: a large percentage with four empty slots — what it is a number of, the period it covers, who did the arithmetic and what is not counted, none of them stated. Ours: 70 to 75 per cent, with all four filled in from a Belgian S/4HANA Public Cloud assessment.",
     caption:
       "A figure on a case study here fills all four slots or it does not appear as a figure. That is a build rule, which is why several of these studies carry no percentage at all.",
@@ -632,7 +632,7 @@ const argued: { file: string; title: string; alt: string; caption?: string; page
   {
     file: "q1-reference-book",
     title: "The client reference book, by sector",
-    page: "/case-studies/",
+    page: "/our-work/",
     alt: "The client reference book, by sector — power and utilities, metals and mining, consumer and retail, government and transport, technology and services — with the named engagement behind each entry.",
     caption:
       "Every entry is an engagement evidenced by a purchase order or a signed contract, not a logo somebody had a file for.",

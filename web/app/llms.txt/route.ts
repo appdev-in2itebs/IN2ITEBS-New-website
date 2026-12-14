@@ -46,7 +46,7 @@ Accreditations: ${footerCertifications.join(", ")}.
 - [Capability register as JSON](${SITE_URL}${FEED_PATH}): the same register and the SAP-qualified packages, machine-readable, no key and no rate limit. Built by one serialiser with the page above, so the two cannot disagree.
 - [How we price](${SITE_URL}/services/how-we-price/): the two commercial models and who carries which risk in each.
 - [Credentials](${SITE_URL}/about/credentials/): what we have been assessed on, and by whom.
-- [Clients and case studies](${SITE_URL}/case-studies/): published anonymised by house style.
+- [Clients and case studies](${SITE_URL}/our-work/): published anonymised by house style.
 
 ## What we deliver
 

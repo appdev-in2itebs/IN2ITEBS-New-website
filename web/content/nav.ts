@@ -181,7 +181,7 @@ export const primaryCta: NavItem = { label: "Plan your next change", href: "/con
 export const primaryNav: NavItem[] = [
   { label: "Services", href: "/services/", children: whatWeDoMenu },
   { label: "Industries", href: "/industries/", children: industriesMenu },
-  { label: "Our work", href: "/case-studies/" },
+  { label: "Our work", href: "/our-work/" },
   { label: "Insights", href: "/insights/" },
   {
     label: "About",
@@ -219,7 +219,7 @@ export const footerNav = {
     { label: "Partnerships", href: "/about/partnerships/" },
     { label: "Where we operate", href: "/about/markets/" },
     { label: "Industries", href: "/industries/" },
-    { label: "Our work", href: "/case-studies/" },
+    { label: "Our work", href: "/our-work/" },
     { label: "Insights", href: "/insights/" },
     { label: "Careers", href: "/careers/" },
     { label: "Contact", href: "/contact/" },

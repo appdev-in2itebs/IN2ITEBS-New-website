@@ -62,7 +62,7 @@ export function HomeHero() {
             <Link href="/contact/" className="v1-btn v1-btn--primary">
               Plan your next change
             </Link>
-            <Link href="/case-studies/" className="v1-btn v1-btn--secondary">
+            <Link href="/our-work/" className="v1-btn v1-btn--secondary">
               See our work
             </Link>
           </div>

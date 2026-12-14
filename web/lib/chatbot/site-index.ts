@@ -151,7 +151,7 @@ export function siteIndex(sources: Sources = shipped): SiteEntry[] {
     entries.push({
       title: c.client,
       summary: clip(c.summary ?? c.outcome ?? c.scenario),
-      url: `/case-studies/${c.slug}/`,
+      url: `/our-work/${c.slug}/`,
       keywords: [...tokens(c.client), ...tokens(c.industry), ...tokens(c.featuredSolution), "case", "study", "project"],
     });
   entries.push({

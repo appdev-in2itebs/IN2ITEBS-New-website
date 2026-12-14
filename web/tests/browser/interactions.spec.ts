@@ -23,7 +23,7 @@ test("there is no theme switch anywhere in the header or the mobile menu", async
   await page.keyboard.press("Escape");
 });
 test("filter changes announce results and reset", async ({ page }) => {
-  await page.goto("/case-studies/");
+  await page.goto("/our-work/");
   const initial = await page.getByRole("status").textContent();
   await page.getByRole("button", { name: "RISE", exact: true }).click();
   await expect(page.getByRole("button", { name: "RISE", exact: true })).toHaveAttribute("aria-pressed", "true");

@@ -13,7 +13,7 @@ import type { CaseStudy } from "@/content/case-studies";
  * rather than implying there is nothing to read.
  */
 export function CaseStudyCard({ study }: { study: CaseStudy }) {
-  const href = `/case-studies/${study.slug}/`;
+  const href = `/our-work/${study.slug}/`;
   const linkLabel = "Read the case study";
   const clientName = study.client;
 

@@ -4,11 +4,14 @@
  * Plain copy, per the owner's review of the Industries hub (14 Dec 2026): headings name things, no
  * aphorisms, no module lists, one hard fact on the first screen. Every fact comes from the pages
  * this replaces (content/legacy-industries.ts) or from a published case study
- * (content/case-studies.ts). Pharma, banking and real estate show "Client stories coming soon"
- * until a story is published, as on the hub.
+ * (content/our-work.ts). A sector with no published story shows "Client stories coming soon".
+ * Story names and links are resolved through publicStory() (content/our-work.ts) at render, so a
+ * client switched to anonymous shows its anonymous name here too.
  *
  * These pages are not overlaid by the /admin CMS (the legacy sector pages were): edit here.
  */
+
+import { publicStory } from "./our-work";
 
 export type SectorStory = { slug: string; client: string; place: string; body: string };
 export type SectorService = { name: string; pillar: string; body: string; href: string };
@@ -157,6 +160,18 @@ export const sectorPagesV1: SectorPageV1[] = [
         place: "Odisha, India",
         body: "Three contracts in four years: AI attendance, managed infrastructure and SAP integration.",
       },
+      {
+        slug: "arjas-steel",
+        client: "Arjas Steel",
+        place: "India",
+        body: "SAP ERP across eight modules and SuccessFactors for an integrated steel plant, live in 2022.",
+      },
+      {
+        slug: "ecc-prism-mining-psu",
+        client: "A large public sector mining company",
+        place: "India",
+        body: "A six-week, fixed-price audit of its SAP ECC estate, with two-year savings signed off.",
+      },
     ],
     related: [svc.sap, svc.managed, svc.appliedAi],
     closingWho: "mining and steel companies",
@@ -283,16 +298,28 @@ export const sectorPagesV1: SectorPageV1[] = [
         body: "A fresh SAP implementation for the national rail operator.",
       },
       {
-        slug: "state-port-operator-south-africa",
-        client: "A South African state-owned port operator",
+        slug: "transnet-port-terminals",
+        client: "Transnet Port Terminals",
         place: "South Africa",
         body: "ECC to S/4HANA, completed without disrupting port operations.",
       },
       {
-        slug: "development-finance-agency-southern-africa",
-        client: "A Southern African development-finance agency",
-        place: "Southern Africa",
+        slug: "ceda-botswana",
+        client: "CEDA Botswana",
+        place: "Botswana",
         body: "ECC to S/4HANA, cut over in a single weekend.",
+      },
+      {
+        slug: "airports-authority-of-india",
+        client: "Airports Authority of India",
+        place: "India",
+        body: "SAP ECC support taken over from the previous partner, with a 15-person team on site in Delhi.",
+      },
+      {
+        slug: "cochin-shipyard",
+        client: "Cochin Shipyard",
+        place: "India",
+        body: "Ship repair restructured in SAP, with draft invoices at WBS level and online completion certificates.",
       },
     ],
     related: [svc.strategy, svc.privacy, svc.managed],
@@ -306,7 +333,7 @@ export const sectorPagesV1: SectorPageV1[] = [
       "S/4HANA and RISE with SAP for industrial manufacturers: ECC conversions, engineering projects, SuccessFactors and managed support.",
     h1: "SAP for industrial manufacturers.",
     accent: "manufacturers",
-    sub: "We moved Triveni Turbines and Wipro Infrastructure Engineering from ECC to S/4HANA on RISE, each in five months.",
+    sub: "We moved Wipro Infrastructure Engineering and Triveni Turbine from ECC to S/4HANA on RISE, in five months and 16 weeks.",
     work: {
       heading: "What we deliver for manufacturers.",
       items: [
@@ -333,7 +360,7 @@ export const sectorPagesV1: SectorPageV1[] = [
       ],
     },
     statement: {
-      text: "We have worked with Welspun for seven years, across 13 group companies in India and the UK.",
+      text: "We have worked with Welspun for seven years, across 13 group companies.",
       accent: "seven years",
     },
     stories: [
@@ -351,15 +378,27 @@ export const sectorPagesV1: SectorPageV1[] = [
       },
       {
         slug: "triveni-turbines",
-        client: "Triveni Turbines",
+        client: "Triveni Turbine",
         place: "India",
         body: "RISE with SAP on Azure for a steam turbine maker with customers in 80+ countries.",
       },
       {
         slug: "welspun-group",
         client: "Welspun Group",
-        place: "India and the UK",
+        place: "India, the USA and Saudi Arabia",
         body: "SuccessFactors, SAP support and specialist engineers across the group.",
+      },
+      {
+        slug: "waaree-energies",
+        client: "Waaree Energies",
+        place: "Mumbai, India",
+        body: "Eight SuccessFactors modules, from Recruiting to Employee Central Payroll.",
+      },
+      {
+        slug: "lumax",
+        client: "Lumax group",
+        place: "India and Taiwan",
+        body: "SuccessFactors and SAP HCM Payroll, from licences to support.",
       },
     ],
     related: [svc.rise, svc.successfactors, svc.managed],
@@ -396,7 +435,7 @@ export const sectorPagesV1: SectorPageV1[] = [
       ],
     },
     statement: {
-      text: "WayCool Foods moved to RISE with SAP S/4HANA on Azure in eight weeks.",
+      text: "Devyani Food Industries moved SAP from its own servers to Microsoft Azure in eight weeks.",
       accent: "eight weeks",
     },
     stories: [
@@ -425,10 +464,16 @@ export const sectorPagesV1: SectorPageV1[] = [
         body: "SAP ECC moved from its own servers to Microsoft Azure in eight weeks.",
       },
       {
-        slug: "national-retail-chain-india",
-        client: "A national retail chain",
+        slug: "bata-india",
+        client: "Bata India",
         place: "India",
         body: "SuccessFactors Employee Central and Performance and Goals, live in six months.",
+      },
+      {
+        slug: "redington",
+        client: "Redington",
+        place: "24 countries",
+        body: "SuccessFactors Learning linked to LinkedIn Learning, supported since 2021.",
       },
     ],
     related: [svc.successfactors, svc.rise, svc.dataEng],
@@ -472,7 +517,20 @@ export const sectorPagesV1: SectorPageV1[] = [
       text: "Our longest-running engagement in this sector has been live for six years.",
       accent: "six years",
     },
-    stories: [],
+    stories: [
+      {
+        slug: "manipal-hospitals",
+        client: "Manipal Hospitals",
+        place: "India",
+        body: "SuccessFactors for about 11,000 people, in two waves, supported since 2023.",
+      },
+      {
+        slug: "acg-worldwide",
+        client: "ACG Worldwide",
+        place: "More than 100 countries",
+        body: "SuccessFactors Recruiting, Onboarding and Performance and Goals, supported since 2020.",
+      },
+    ],
     related: [svc.successfactors, svc.managed, svc.privacy],
     closingWho: "life sciences companies",
   },
@@ -484,7 +542,7 @@ export const sectorPagesV1: SectorPageV1[] = [
       "S/4HANA Cloud and SuccessFactors for technology companies and scale-ups moving off spreadsheets, live in months rather than years.",
     h1: "Cloud ERP and HR for fast-growing technology companies.",
     accent: "technology companies",
-    sub: "We implement S/4HANA Cloud and SuccessFactors for technology businesses. AVASO went live across 46 legal entities in nine months.",
+    sub: "We implement S/4HANA Cloud and SuccessFactors for technology businesses. One IT services client went live across 46 legal entities in nine months.",
     work: {
       heading: "What we deliver for technology companies.",
       items: [
@@ -516,10 +574,10 @@ export const sectorPagesV1: SectorPageV1[] = [
     },
     stories: [
       {
-        slug: "avaso-technology",
-        client: "AVASO Technology Solutions",
+        slug: "global-it-infrastructure-provider",
+        client: "A global IT infrastructure and services provider",
         place: "Americas, APAC and EMEA",
-        body: "RISE with SAP S/4HANA Cloud with IFRS and US GAAP group reporting.",
+        body: "SAP S/4HANA Cloud across 46 legal entities, with IFRS and US GAAP reporting.",
       },
       {
         slug: "proximus-nxt",
@@ -540,16 +598,22 @@ export const sectorPagesV1: SectorPageV1[] = [
         body: "SuccessFactors from hire to compensation, supported every year since 2020.",
       },
       {
-        slug: "edtech-unicorn",
-        client: "An Indian edtech unicorn",
+        slug: "physics-wallah",
+        client: "Physics Wallah",
         place: "India",
-        body: "Online and offline sales booking in one system, across 105 cities.",
+        body: "S/4HANA Cloud Public Edition built for very high invoice volumes.",
       },
       {
-        slug: "global-engineering-consultancy",
-        client: "A global engineering consultancy",
+        slug: "bookmyshow",
+        client: "BookMyShow",
+        place: "Six countries",
+        body: "S/4HANA Cloud Public Edition across 19 legal entities, with payment gateway interfaces.",
+      },
+      {
+        slug: "avaya",
+        client: "Avaya",
         place: "Worldwide",
-        body: "One system from lead to invoice for a consulting engineering firm founded in 1946.",
+        body: "Talent analytics on SAP Analytics Cloud, built on SuccessFactors data, in eight months.",
       },
     ],
     related: [svc.rise, svc.successfactors, svc.appEng],
@@ -581,7 +645,14 @@ export const sectorPagesV1: SectorPageV1[] = [
       text: "A regulated lender needs what a bank's back office needs: clear finances, auditable processes and a core that keeps running while lending continues.",
       accent: "keeps running",
     },
-    stories: [],
+    stories: [
+      {
+        slug: "jubilee",
+        client: "Jubilee",
+        place: "Kenya, Uganda and Tanzania",
+        body: "Six SuccessFactors modules, including Employee Central Payroll, replacing a legacy HR system.",
+      },
+    ],
     related: [svc.rise, svc.strategy, svc.managed],
     closingWho: "financial services clients",
   },
@@ -607,10 +678,31 @@ export const sectorPagesV1: SectorPageV1[] = [
       text: "Property runs on long-lived assets, many entities, recurring revenue and capital projects, the same ground as our utilities and engineering work.",
       accent: "the same ground",
     },
-    stories: [],
+    stories: [
+      {
+        slug: "nippon-koei-india",
+        client: "Nippon Koei India",
+        place: "India",
+        body: "S/4HANA Cloud, SuccessFactors and Sales Cloud, live in 2023 and supported since.",
+      },
+      {
+        slug: "kolte-patil",
+        client: "Kolte Patil Developers",
+        place: "India",
+        body: "SuccessFactors and SAP HCM Payroll.",
+      },
+    ],
     related: [svc.rise, svc.managed, svc.dataEng],
     closingWho: "property companies",
   },
 ];
+
+// Names and links follow the published stories, so a withheld client shows anonymously here too.
+for (const page of sectorPagesV1) {
+  page.stories = page.stories.flatMap((story) => {
+    const published = publicStory(story.slug);
+    return published ? [{ ...story, ...published }] : [];
+  });
+}
 
 export const getSectorPageV1 = (slug: string) => sectorPagesV1.find((p) => p.slug === slug);

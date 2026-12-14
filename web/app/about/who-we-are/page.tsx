@@ -58,7 +58,7 @@ export default function WhoWeArePage() {
         items={[
           { label: "Our leadership", href: "/about/our-leadership/" },
           { label: "Credentials", href: "/about/credentials/" },
-          { label: "Our work", href: "/case-studies/" },
+          { label: "Our work", href: "/our-work/" },
           { label: "Blogs & Articles", href: "/insights/" },
         ]}
       />

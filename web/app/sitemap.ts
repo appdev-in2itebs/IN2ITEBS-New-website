@@ -31,7 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/services/ecc-prism/brief/",
     // Proof
     "/industries/",
-    "/case-studies/",
+    "/our-work/",
     "/insights/",
     // Company
     "/about/",
@@ -66,10 +66,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     //
     // This filtered on `named` and therefore listed nothing at all, because the house style is to
     // publish anonymously: sixteen case-study pages were being prerendered, linked from
-    // /case-studies/, and left out of the sitemap. The filter conflated two different things —
+    // /our-work/, and left out of the sitemap. The filter conflated two different things —
     // whether a client is named, and whether the study publishes. `publicCaseStudies` already
     // answers the second, which is the only one a sitemap cares about.
-    ...publicCaseStudies.map((c) => `/case-studies/${c.slug}/`),
+    ...publicCaseStudies.map((c) => `/our-work/${c.slug}/`),
   ];
 
   // Pages published from the admin's page builder.

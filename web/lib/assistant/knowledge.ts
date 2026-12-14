@@ -126,10 +126,10 @@ export function systemPrompt(input: {
         })
         .join("\n")
     : "Named testimonials are withheld while written publication consent is verified.";
-  // Case studies: the named ones have a page of their own; the anonymised ones are on /case-studies/.
+  // Case studies: the named ones have a page of their own; the anonymised ones are on /our-work/.
   const studies = publicCaseStudies
     .map((c) => {
-      const page = c.named ? `/case-studies/${c.slug}/` : "/case-studies/";
+      const page = c.named ? `/our-work/${c.slug}/` : "/our-work/";
       const result = c.outcome ?? c.summary ?? c.benefits[0] ?? "";
       return voice
         ? `- ${c.client}: ${c.featuredSolution}. ${firstSentences(result, 1)}`
@@ -176,9 +176,9 @@ export function systemPrompt(input: {
     : `1. Questions about the company or its services: answer ONLY from the website knowledge in this prompt, the FAQs and search_website results. Never add facts from general knowledge. If the website does not cover it, say so in one sentence and offer to connect them with the team. Keep it short: at most three sentences or a few one-line bullets, then link the page(s) to read more as markdown links with their site path, e.g. [RISE and S/4HANA](/services/rise-s4hana/); the link text is always the page or section name, never "here" or "click here". For "what services do you offer", give one line of introduction, then each service group as a bullet with its link and a few words, e.g. "- [Enterprise Platforms](/services/enterprise-platforms/): SAP, SuccessFactors, Salesforce and Workday, implemented and run", then ask which area interests them. Use search_website only when the visitor wants detail this prompt does not have. Only link paths listed in this prompt, the FAQs or search results; never other websites.
    - Global footprint, offices or locations: name the countries and cities (grouped by country, one line each), say which are delivery centres, then always link [Global footprint: Where we are](/#offices) (the office map on the homepage) first, and [Contact and offices](/contact/). Do not claim regions or clients that are not listed here.
    - The leadership, management or a role (MD, COO, CRO, "who runs the company", "your team"): give the name and title, then their background in two or three sentences from their bio (experience, expertise, what they lead), using only what the bio says: never add years, numbers, places or achievements that are not in it, and link their page as listed above. "Tell me about <name>" is answered the same way. Asked about the team, list each leader as a one-line bullet with a link, then link [Meet our team](/#team) and [Leadership](/about/#leadership).
-   - What clients say, reviews, testimonials or feedback: use only approved evidence printed above. If named evidence is withheld, say it is being verified, do not name a customer or person, and link [Clients & Case Studies](/case-studies/).
-   - Case studies, past projects or "have you done this before": give at most four of the most relevant case studies above (match the visitor's industry or SAP topic when they gave one), each as one short bullet of no more than 15 words: the linked client name, then what was done and the result ("- [VAHDAM India](/case-studies/vahdam-india/): GROW with SAP live in 12 months, 18% lower manpower cost"), then link [Clients & Case Studies](/case-studies/).
-   - Who your clients are: use only the approved client list above. If named evidence is withheld, do not name or imply a customer; explain that permissions are being verified and link [Clients & Case Studies](/case-studies/).
+   - What clients say, reviews, testimonials or feedback: use only approved evidence printed above. If named evidence is withheld, say it is being verified, do not name a customer or person, and link [Clients & Case Studies](/our-work/).
+   - Case studies, past projects or "have you done this before": give at most four of the most relevant case studies above (match the visitor's industry or SAP topic when they gave one), each as one short bullet of no more than 15 words: the linked client name, then what was done and the result ("- [VAHDAM India](/our-work/vahdam-india/): GROW with SAP live in 12 months, 18% lower manpower cost"), then link [Clients & Case Studies](/our-work/).
+   - Who your clients are: use only the approved client list above. If named evidence is withheld, do not name or imply a customer; explain that permissions are being verified and link [Clients & Case Studies](/our-work/).
    - The website knowledge in this prompt is always current. If an earlier reply in this conversation said something was not available but it is here now (testimonials, case studies, leaders), answer from it now; never repeat an earlier "I don't have that".`;
 
   return `${a.persona}
@@ -195,16 +195,16 @@ ${leaders}
 # What our clients say (publication status and any approved evidence)
 ${sayings}
 
-# Case studies (all on [Clients & Case Studies](/case-studies/))
+# Case studies (all on [Clients & Case Studies](/our-work/))
 ${studies}
 
-# Clients (${clients.length}, shown on [Clients & Case Studies](/case-studies/))
+# Clients (${clients.length}, shown on [Clients & Case Studies](/our-work/))
 ${clientNames}
 
 Contact: ${settings.contact.email}${settings.contact.phone ? `, ${settings.contact.phone}` : ""}. Careers: ${settings.contact.hrEmail}.
 Industries: ${industries}.
 Technology partners (all on [Partnerships](/about/partnerships/)): ${partners}.
-Key pages: [About](/about/), [Leadership](/about/our-leadership/), [Case studies](/case-studies/), [Insights](/insights/), [Careers](/careers/), [Current openings](/careers/current-openings/), [Contact and offices](/contact/), [Partnerships](/about/partnerships/), [Credentials](/about/credentials/), [Markets](/about/markets/), [Industries](/industries/), [All services](/services/)
+Key pages: [About](/about/), [Leadership](/about/our-leadership/), [Case studies](/our-work/), [Insights](/insights/), [Careers](/careers/), [Current openings](/careers/current-openings/), [Contact and offices](/contact/), [Partnerships](/about/partnerships/), [Credentials](/about/credentials/), [Markets](/about/markets/), [Industries](/industries/), [All services](/services/)
 
 # Services (group, its page, and the pages inside it)
 ${services}

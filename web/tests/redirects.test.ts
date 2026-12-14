@@ -110,7 +110,7 @@ const NOT_A_PAGE =
 /** Dynamic routes, which have no literal path to compare against. */
 const DYNAMIC = [
   /^\/insights\/[^/]+\/$/,
-  /^\/case-studies\/[^/]+\/$/,
+  /^\/our-work\/[^/]+\/$/,
   /^\/industries\/[^/]+\/$/,
   /^\/services\/[^/]+\/$/,
   /^\/careers\/(current-openings|apply)\/[^/]+\/$/,
@@ -179,14 +179,14 @@ test("every page in the sitemap has an accountable owner", async () => {
  *
  * The sitemap filtered on `named`, which listed nothing: the house style publishes anonymously,
  * so no study is ever named, and sixteen pages of our best evidence were invisible to search
- * while being linked from /case-studies/. Pinned because the same conflation — "anonymous" with
+ * while being linked from /our-work/. Pinned because the same conflation — "anonymous" with
  * "not for publication" — is an easy one to make twice.
  */
 test("every published case study is in the sitemap", async () => {
   const { default: sitemap } = await import("../app/sitemap");
   const { publicCaseStudies } = await import("../content/case-studies");
   const paths = new Set((await sitemap()).map((e) => new URL(e.url).pathname));
-  const missing = publicCaseStudies.map((c) => `/case-studies/${c.slug}/`).filter((p) => !paths.has(p));
+  const missing = publicCaseStudies.map((c) => `/our-work/${c.slug}/`).filter((p) => !paths.has(p));
   assert.deepEqual(missing, []);
 });
 

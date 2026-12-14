@@ -58,7 +58,7 @@ export function ClientLogoGrid() {
           <h2 id="client-grid-title" className="v1-h2">
             {clientGrid.heading}
           </h2>
-          <Link href="/case-studies/" className="v1-u v1-clients__more">
+          <Link href="/our-work/" className="v1-u v1-clients__more">
             Our clients and their stories
           </Link>
         </div>
@@ -111,7 +111,14 @@ export function IndustryGrid() {
                 <span className="v1-tile__bar">
                   {industry.name}
                   <svg aria-hidden viewBox="0 0 16 16" className="v1-tile__arrow">
-                    <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    <path
+                      d="M3 8h10M9 4l4 4-4 4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </span>
               </Link>

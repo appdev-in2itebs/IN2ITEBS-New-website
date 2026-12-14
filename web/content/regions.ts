@@ -14,7 +14,7 @@
  * 2026: "we will upload only after internal approval … let the page be created without case
  * studies"). Those two carry `caseStudies: false`: no case-study section, no "What we have
  * delivered" line and no client named in the text. Flip it to true once a region's studies are
- * approved and added to content/case-studies.ts. Kenya and South Africa were confirmed the same day
+ * approved and added to content/our-work.ts. Kenya and South Africa were confirmed the same day
  * (Kenya Railways and Devyani Food; the South African port operator).
  *
  * The Arabic UAE page is a DRAFT until a native speaker has checked it: while `arabicValidated` is
