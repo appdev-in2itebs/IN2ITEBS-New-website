@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/container";
-import { glance, pillarPhotos } from "@/content/home-v1";
+import { glance, pillarStills } from "@/content/home-v1";
 
 const PINNED = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
 
@@ -96,7 +96,7 @@ export function ServicesChapters() {
                   <li key={pillar.slug} className="v1-chapter" data-active={i === active ? "true" : undefined}>
                     <span className="v1-photo v1-photo--inline">
                       <Image
-                        src={pillarPhotos[pillar.slug]}
+                        src={pillarStills[pillar.slug].wide}
                         alt=""
                         fill
                         sizes="(min-width: 1024px) 50vw, 100vw"
@@ -134,7 +134,7 @@ export function ServicesChapters() {
             {glance.pillars.map((pillar, i) => (
               <div key={pillar.slug} className="v1-chapters__pic" data-active={i === active ? "true" : undefined}>
                 <Image
-                  src={pillarPhotos[pillar.slug]}
+                  src={pillarStills[pillar.slug].square}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 56vw, 1px"

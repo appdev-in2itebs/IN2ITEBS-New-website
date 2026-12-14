@@ -30,6 +30,9 @@
   /* round 7: the hero and services scene, one richer deep navy (trust and closing keep --v1-navy) */
   --v1-scene: #0d2149;
   --v1-scene-glow: #1e4a8c;
+  /* round 9: the muted sand of the pillar heroes (advisory-hero.tsx, rgb 236 214 170), accents only */
+  --v1-sand: #ecd6aa;
+  --v1-sand-hair: rgb(236 214 170 / 0.32);
   --v1-bright: #3d8fe0;
   --v1-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --v1-display: var(--font-newsreader), Georgia, Cambria, serif;
@@ -709,13 +712,6 @@ main .v1-chapters .v1-h2 {
     transition: transform 1400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   /* a navy gradient at the foot carries the pillar's number */
-  .v1-chapters__pic::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 40%;
-    background: linear-gradient(to top, rgb(10 18 38 / 0.9), rgb(29 58 107 / 0.35) 60%, rgb(29 58 107 / 0));
-  }
   .v1-chapters__num {
     position: absolute;
     left: 2rem;
@@ -1243,4 +1239,32 @@ main .v1 .v1-closing__type {
     opacity: 0;
     transform: translate3d(0, 40px, 0);
   }
+}
+
+/* ---------------------------------------------------------------- sand accents (round 9) */
+/* The pillar heroes' muted sand, as accents on the navy: numerals, the progress line, hairlines,
+   the closing's accent word and the hover line of links. Never a fill. */
+.v1-chapters.v1--navy .v1-chapter__num,
+.v1-chapters.v1--navy .v1-chapter[data-active] .v1-chapter__num,
+.v1-chapters__num {
+  color: var(--v1-sand);
+}
+.v1-chapters.v1--navy .v1-chapter + .v1-chapter,
+.v1-chapters.v1--navy .v1-chapter__more {
+  border-color: var(--v1-sand-hair);
+}
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .v1-chapters.v1--navy .v1-chapters__rail-fill {
+    background: var(--v1-sand);
+  }
+}
+.v1-trust .v1-claims,
+.v1-trust .v1-claim {
+  border-color: var(--v1-sand-hair);
+}
+main .v1-closing .v1-ch--accent {
+  color: var(--v1-sand);
+}
+.v1--navy .v1-u {
+  background-image: linear-gradient(var(--v1-sand), var(--v1-sand)), linear-gradient(var(--v1-hair), var(--v1-hair));
 }

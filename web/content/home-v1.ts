@@ -120,8 +120,19 @@ export const closing = {
  * - Digital, Data & AI: an engineer working in a data centre.
  * They also appear in the industries grid below; purpose-made photographs would replace them.
  */
-export const pillarPhotos: Record<GlancePillar["slug"], string> = {
-  advisory: "/hero/photos/industries-banking-financial-services.webp",
-  "enterprise-platforms": "/hero/photos/industries-manufacturing.webp",
-  "digital-data-ai": "/hero/photos/industries-technology-digital-natives.webp",
+/**
+ * Each pillar's own hero visual, as a still (round 9): the settled frame of the live canvas on its
+ * pillar page (components/services-v1), rendered on the homepage navy at 2x. Square for the pinned
+ * frame, 16:10 for the phone layout.
+ */
+export const pillarStills: Record<GlancePillar["slug"], { square: string; wide: string }> = {
+  advisory: { square: "/home/pillars/advisory.webp", wide: "/home/pillars/advisory-wide.webp" },
+  "enterprise-platforms": {
+    square: "/home/pillars/enterprise-platforms.webp",
+    wide: "/home/pillars/enterprise-platforms-wide.webp",
+  },
+  "digital-data-ai": {
+    square: "/home/pillars/digital-data-ai.webp",
+    wide: "/home/pillars/digital-data-ai-wide.webp",
+  },
 };
