@@ -54,7 +54,7 @@ export const advisoryPillar: PillarPage = {
     ],
   },
   fit: {
-    heading: "Where each service fits",
+    heading: "Across the programme",
     intro:
       "Strategy and architecture shape a programme before it starts. Data protection and AI governance run alongside it and continue after go-live.",
     phases: ["Planning", "Design", "Build", "Run"],

@@ -60,7 +60,7 @@ export const digitalDataAiPillar: PillarPage = {
     ],
   },
   fit: {
-    heading: "Where each service fits",
+    heading: "Across the data lifecycle",
     intro:
       "Data moves from the systems that create it to the decisions it informs. Each service covers part of that path.",
     phases: ["Systems", "Data", "Insight", "Decisions"],

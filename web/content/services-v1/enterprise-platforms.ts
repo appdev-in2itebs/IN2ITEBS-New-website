@@ -29,46 +29,46 @@ export const enterprisePlatformsPillar: PillarPage = {
   photo: "/hero/photos/industries-manufacturing.webp",
   h1: "Build the core your business runs on.",
   accent: "core",
-  sub: "Implementation, migration and managed services for SAP, Salesforce and Workday, from first design to daily operation.",
+  sub: "SAP, Salesforce and Workday, implemented, modernised and run as one connected platform.",
   services: {
     heading: "Enterprise Platforms services",
     items: [
       {
         name: "SAP",
-        body: "S/4HANA, SuccessFactors, BTP and analytics, delivered by 380+ SAP consultants across eleven practices.",
+        body: "S/4HANA, SuccessFactors and BTP, backed by 380+ SAP consultants.",
         href: `${S}sap/`,
       },
       {
         name: "RISE and S/4HANA",
-        body: "The move from ECC to S/4HANA by conversion, selective transition or greenfield, then operation on RISE.",
+        body: "Move from ECC to S/4HANA and run it on RISE with SAP.",
         href: `${S}rise-s4hana/`,
       },
       {
         name: "SuccessFactors",
-        body: "Employee Central, Payroll, Recruiting, Performance and Learning, with the statutory work each market needs.",
+        body: "HR, payroll and talent on one platform, set up for every country you employ in.",
         href: `${S}successfactors/`,
       },
       {
         name: "Salesforce",
-        body: "Sales Cloud, Service Cloud and Platform, connected to the ERP that holds your orders and invoices.",
+        body: "Sales and service on Salesforce, integrated with your ERP.",
         href: `${S}salesforce/`,
       },
       {
         name: "Workday",
-        body: "HCM and Financials, with payroll and benefits integrations and support through every release.",
+        body: "HR and finance on Workday, kept current with every release.",
         href: `${S}workday/`,
       },
       {
         name: "Managed Services",
-        body: "Application support for every platform we run, with published severity bands and monthly reporting.",
+        body: "One team supporting every platform we run, against agreed service levels.",
         href: `${S}managed-services/`,
       },
     ],
   },
   fit: {
-    heading: "Where each platform fits",
+    heading: "Across the business",
     intro:
-      "Each platform covers a different part of the business. Managed Services supports all of them once they are live.",
+      "SAP anchors operations and finance. Salesforce serves the customer, SuccessFactors and Workday the workforce, and Managed Services supports them all.",
     phases: ["Customers", "Operations", "Finance", "People"],
     rows: [
       { label: "SAP", from: 1, to: 4, strong: true, href: `${S}sap/` },
@@ -116,9 +116,12 @@ export const enterprisePlatformsPillar: PillarPage = {
     heading: "Partnerships and standards",
     note: "SAP has qualified five In2IT packaged solutions. All five are listed on our SAP partner profile.",
     items: [
-      { code: "SAP", name: "Gold Partner, a level granted by SAP SE" },
-      { code: "Salesforce", name: "Partner, with a certified team for Sales Cloud, Service Cloud and Platform" },
-      { code: "Workday", name: "Partner, with a certified team for HCM and Financials" },
+      { code: "SAP", name: "Gold Partner" },
+      {
+        code: "Salesforce",
+        name: "Partner. Our consultants hold Sales Cloud, Service Cloud and Platform certifications.",
+      },
+      { code: "Workday", name: "Partner. Our consultants hold HCM and Financials certifications." },
       { code: "ISO/IEC 27001", name: "Information security management" },
       { code: "ISO 9001", name: "Quality management" },
       { code: "CMMI Level 3", name: "Process maturity" },
