@@ -1,0 +1,521 @@
+/*
+ * Careers (v1, December 2026). Builds on services-v1.css (palette, type, buttons, reveal, closing)
+ * and about-v1.css (splits, facts, practice rows, the "working here" list). Only what Careers adds
+ * lives here, under "cr-".
+ */
+
+/* ================================================================ hero: the stack of live roles */
+/* shorter than the other heroes: the roles list should start within reach of the first screen */
+.cr-hero {
+  min-height: min(92svh, 50rem);
+}
+.cr-hero .sv-hero__object-glow {
+  background:
+    radial-gradient(46% 46% at 52% 56%, rgb(30 74 140 / 0.62), transparent 72%),
+    radial-gradient(24% 24% at 70% 30%, rgb(236 214 170 / 0.08), transparent 70%);
+}
+@media (min-width: 1024px) {
+  .cr-hero .sv-hero__grid {
+    grid-template-columns: fit-content(min(46rem, 52vw)) min(34vw, 500px);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+  }
+  .cr-hero .sv-hero__object--live {
+    width: 100%;
+    margin: calc(1.3125rem + clamp(2.25rem, 7svh, 4rem)) 0 0;
+  }
+}
+.cr-stack {
+  --card-h: clamp(12.5rem, 17vw, 14.5rem);
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding-top: 3rem;
+}
+.cr-stack__status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgb(247 248 250 / 0.82);
+  font-variant-numeric: tabular-nums;
+}
+.cr-pulse {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #ecd6aa;
+}
+.cr-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -0.3rem;
+  border-radius: inherit;
+  border: 1px solid rgb(236 214 170 / 0.7);
+  animation: cr-ping 2400ms var(--sv-ease) infinite;
+}
+@keyframes cr-ping {
+  from {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+/* room for the cards that sit up and behind the front one */
+.cr-stack__deck {
+  position: relative;
+  height: calc(var(--card-h) + 3 * 1.4rem);
+}
+.cr-card {
+  --depth: 0;
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--card-h);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(1.35rem, 2.2vw, 1.85rem);
+  border-radius: 1.25rem;
+  border: 1px solid rgb(148 184 208 / 0.24);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0) 60%), #13285a;
+  color: var(--sv-white);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06) inset,
+    0 24px 48px -20px rgb(4 10 28 / 0.7);
+  transform-origin: 50% 0;
+  transform: translateY(calc(var(--depth) * -1.4rem)) scale(calc(1 - var(--depth) * 0.055));
+  /* moving within the deck: ease-in-out, since the card is on screen the whole way. A card
+     further back sits dimmer: its contents fade, the card's edge stays. */
+  transition:
+    transform 700ms cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 500ms ease,
+    filter 500ms ease;
+  filter: brightness(calc(1 - var(--depth) * 0.14));
+}
+.cr-card > * {
+  transition: opacity 500ms ease;
+}
+.cr-card:not([data-depth="0"]) > * {
+  opacity: 0;
+}
+.cr-card[data-depth="hidden"] {
+  opacity: 0;
+}
+/* the front card lifts away, then settles at the back */
+.cr-card[data-leaving] {
+  opacity: 0;
+  filter: blur(3px);
+  transform: translateY(16%) rotate(-2.5deg) scale(0.97);
+  transition:
+    transform 520ms var(--sv-ease),
+    opacity 360ms ease 80ms,
+    filter 360ms ease;
+}
+.cr-card__dept {
+  font-size: 0.8125rem;
+  color: rgb(247 248 250 / 0.62);
+}
+.cr-card__title {
+  font-family: var(--sv-display);
+  font-size: clamp(1.45rem, 2.1vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cr-stack--empty .cr-card {
+  position: relative;
+  justify-content: center;
+}
+.cr-card__meta {
+  font-size: 0.9375rem;
+  color: rgb(247 248 250 / 0.78);
+}
+.cr-card__foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(148 184 208 / 0.2);
+  font-size: 0.875rem;
+  color: rgb(247 248 250 / 0.62);
+}
+.cr-card__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: #ecd6aa;
+}
+.cr-card__go svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 300ms var(--sv-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cr-card[data-depth="0"]:hover .cr-card__go svg {
+    transform: translateX(3px);
+  }
+}
+@media (max-width: 1023px) {
+  .cr-stack {
+    --card-h: 12rem;
+  }
+}
+
+/* ================================================================ open roles */
+.cr-head {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  align-items: end;
+}
+.cr-head .sv-lede {
+  max-width: 44ch;
+}
+.cr-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.cr-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--sv-hair);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--sv-navy);
+  background: var(--sv-white);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 160ms var(--sv-ease);
+}
+.cr-chip:active {
+  transform: scale(0.97);
+}
+.cr-chip__n {
+  font-size: 0.8125rem;
+  color: var(--sv-grey);
+  font-variant-numeric: tabular-nums;
+}
+.cr-chip[aria-pressed="true"] {
+  background: var(--sv-scene);
+  border-color: var(--sv-scene);
+  color: var(--sv-white);
+}
+.cr-chip[aria-pressed="true"] .cr-chip__n {
+  color: rgb(247 248 250 / 0.7);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cr-chip[aria-pressed="false"]:hover {
+    border-color: rgb(18 30 59 / 0.4);
+  }
+}
+.cr-chip:focus-visible,
+.cr-search input:focus-visible {
+  outline: 2px solid var(--sv-accent);
+  outline-offset: 3px;
+}
+.cr-search {
+  position: relative;
+  display: block;
+  width: min(100%, 22rem);
+}
+.cr-search svg {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  transform: translateY(-50%);
+  color: var(--sv-grey);
+  pointer-events: none;
+}
+.cr-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 1rem 0.6rem 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--sv-hair);
+  background: var(--sv-white);
+  color: var(--sv-navy);
+}
+.cr-count {
+  padding-bottom: 1rem;
+  font-size: 0.9375rem;
+  color: var(--sv-grey);
+  font-variant-numeric: tabular-nums;
+}
+.cr-list {
+  border-top: 1px solid var(--sv-navy);
+}
+.cr-role {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.6rem 1.5rem;
+  align-items: center;
+  padding: clamp(1.35rem, 2.6vw, 2rem) 0;
+  border-bottom: 1px solid var(--sv-hair);
+  transition: color 250ms ease;
+}
+.cr-role__main {
+  display: grid;
+  gap: 0.3rem;
+}
+.cr-role__title {
+  font-family: var(--sv-display);
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.cr-role__dept {
+  font-size: 0.875rem;
+  color: var(--sv-grey);
+  transition: color 350ms ease;
+}
+.cr-role__facts {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  font-size: 0.9375rem;
+  color: var(--sv-navy);
+}
+.cr-role__facts span + span::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 0.65rem;
+  vertical-align: middle;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.45;
+}
+.cr-role__when {
+  grid-column: 1;
+  font-size: 0.875rem;
+  color: var(--sv-grey);
+  font-variant-numeric: tabular-nums;
+  transition: color 350ms ease;
+}
+.cr-role .sv-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+@media (min-width: 1024px) {
+  .cr-role {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3.5fr) minmax(0, 2fr) auto;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .cr-role__facts {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .cr-role__when {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right;
+  }
+  .cr-role .sv-arrow {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}
+/* hover: the scene navy sweeps in from the left and the row inverts, as on the About practices */
+.cr-role::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * clamp(1rem, 3vw, 2rem));
+  z-index: -1;
+  border-radius: 1rem;
+  background: var(--sv-scene);
+  transform: scaleX(0);
+  transform-origin: left;
+  /* a list is hovered often: the fill arrives fast and leaves faster */
+  transition: transform 220ms var(--sv-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cr-role:hover {
+    color: var(--sv-white);
+  }
+  .cr-role:hover::before {
+    transition-duration: 320ms;
+  }
+  .cr-role:hover::before {
+    transform: scaleX(1);
+  }
+  .cr-role .sv-arrow {
+    transition-duration: 220ms;
+  }
+  .cr-role:hover :is(.cr-role__dept, .cr-role__when) {
+    color: rgb(255 255 255 / 0.72);
+  }
+  .cr-role:hover .cr-role__facts {
+    color: var(--sv-white);
+  }
+  .cr-role:hover .sv-arrow {
+    background: #ecd6aa;
+    border-color: #ecd6aa;
+    color: var(--sv-scene);
+    transform: rotate(-45deg);
+  }
+}
+.cr-role:focus-visible {
+  outline-offset: 4px;
+}
+.cr-nomatch {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--sv-navy);
+  font-family: var(--sv-display);
+  font-size: 1.5rem;
+}
+.cr-nomatch .av-u {
+  font-family: var(--sv-sans);
+  font-size: 1rem;
+}
+.cr-small {
+  margin-top: 1.5rem;
+  max-width: 62ch;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--sv-grey);
+}
+.cr-empty {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 44rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--sv-navy);
+}
+.cr-empty__title {
+  font-family: var(--sv-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.cr-empty__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+}
+
+/* ================================================================ values: lit as they scroll */
+.cr-values-section {
+  padding-block: clamp(6rem, 12vw, 10rem);
+}
+main .sv .cr-values {
+  max-width: 21ch;
+  font-size: clamp(2.2rem, 5.6vw, 5.25rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  text-wrap: pretty;
+}
+.cr-values__lead {
+  font-style: italic;
+  color: var(--sv-light-blue);
+}
+.cr-value {
+  --lit: 1;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--sv-white) calc(var(--lit) * 100%), rgb(148 184 208 / 0.22));
+  transition: color 240ms linear;
+}
+
+/* ================================================================ where you could work */
+@media (min-width: 1024px) {
+  .cr-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cr-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ================================================================ how to apply */
+.cr-steps {
+  display: grid;
+  gap: 0;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--sv-navy);
+}
+@media (min-width: 900px) {
+  .cr-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+}
+.cr-step {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1.75rem 0 2rem;
+  border-bottom: 1px solid var(--sv-hair);
+}
+@media (min-width: 900px) {
+  .cr-step {
+    border-bottom: 0;
+  }
+}
+.cr-step__num {
+  font-family: var(--sv-display);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--sv-accent);
+  font-variant-numeric: lining-nums;
+}
+.cr-step .sv-body {
+  max-width: 34ch;
+}
+.cr-apply__note {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-pulse::after {
+    animation: none;
+  }
+  .cr-card,
+  .cr-role,
+  .cr-role::before {
+    transition: none;
+  }
+}

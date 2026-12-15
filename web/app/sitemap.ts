@@ -44,9 +44,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/about/markets/",
     // Careers
     "/careers/",
-    "/careers/our-culture/",
-    "/careers/current-openings/",
-    "/careers/events-celebrations/",
     // Contact and legal
     "/contact/",
     "/legal/privacy-policy/",

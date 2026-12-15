@@ -213,7 +213,6 @@ test("the image register says enough to be checked", () => {
  */
 test("every bitmap in an exempt folder is one the site actually uses", () => {
   const EXEMPT = [
-    "public/events",
     "public/awards",
     "public/logos",
     "public/partners",

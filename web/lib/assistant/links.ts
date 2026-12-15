@@ -14,8 +14,8 @@ import { searchSite } from "./knowledge";
 type Page = { title: string; url: string };
 
 const KEY_PAGES: Page[] = [
-  { title: "Current Openings", url: "/careers/current-openings/" },
-  { title: "current openings", url: "/careers/current-openings/" },
+  { title: "Current Openings", url: "/careers/#roles" },
+  { title: "current openings", url: "/careers/#roles" },
   { title: "contact page", url: "/contact/" },
   { title: "Case Studies", url: "/our-work/" },
   { title: "case studies", url: "/our-work/" },

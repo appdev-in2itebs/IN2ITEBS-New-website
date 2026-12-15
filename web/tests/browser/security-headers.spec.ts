@@ -24,6 +24,6 @@ test("removed pages return 410 and legacy URLs redirect permanently", async ({ r
   expect(gone.headers()["content-type"]).toContain("text/html");
   const moved = await request.get("/join-our-team/", { maxRedirects: 0 });
   expect(moved.status()).toBe(308);
-  // The old "join our team" page now lands on the openings list (content/redirects.mjs).
-  expect(moved.headers()["location"]).toMatch(/\/careers\/current-openings\/$/);
+  // The old "join our team" page now lands on the Careers page, which lists the roles (content/redirects.mjs).
+  expect(moved.headers()["location"]).toMatch(/\/careers\/$/);
 });

@@ -58,7 +58,7 @@ export default async function JobPage({ params }: Props) {
   // While the roles come from Keka's careers feed, a role typed in /admin is not listed anywhere,
   // so its old address goes to the list rather than offering a role HR has not published in Keka.
   // Temporary (307): the page returns if Keka is disconnected.
-  if (await kekaFeedLive()) redirect("/careers/current-openings/");
+  if (await kekaFeedLive()) redirect("/careers/#roles");
   const found = await getOpeningAnyStatus(id);
   // The old address (the full id) and a renamed role's old words move to the readable address.
   if (found && decodeURIComponent(id) !== jobSlug(found)) permanentRedirect(jobPath(found));
@@ -207,10 +207,10 @@ export default async function JobPage({ params }: Props) {
                   Apply for this job
                 </Button>
                 <Link
-                  href="/careers/current-openings/"
+                  href="/careers/#roles"
                   className="mt-4 block text-center text-sm font-semibold text-action hover:underline"
                 >
-                  View all openings
+                  View all open roles
                 </Link>
               </div>
             </aside>
@@ -304,12 +304,12 @@ async function ClosedJob({ opening }: { opening: OpeningRow }) {
           >
             <p className="text-lg font-semibold text-foreground">This role closed on {closedOn}.</p>
             <p className="mt-2 leading-relaxed text-foreground-muted">
-              It is no longer taking applications. Have a look at our current openings, or ask the assistant to find a
+              It is no longer taking applications. Have a look at the roles open now, or ask the assistant to find a
               role that fits your experience.
             </p>
             <div className="mt-5">
-              <Button href="/careers/current-openings/" variant="primary" withArrow>
-                See current openings
+              <Button href="/careers/#roles" variant="primary" withArrow>
+                See open roles
               </Button>
             </div>
           </div>
@@ -341,12 +341,8 @@ async function ClosedJob({ opening }: { opening: OpeningRow }) {
   );
 }
 
-/** Home › Careers › Current openings › <role> (on phones: Home › Current openings). */
-const jobTrail = (title: string) => [
-  { label: "Careers", href: "/careers/" },
-  { label: "Current openings", href: "/careers/current-openings/" },
-  { label: title },
-];
+/** Home › Careers › <role>. The roles are listed on the Careers page itself (v1, December 2026). */
+const jobTrail = (title: string) => [{ label: "Careers", href: "/careers/" }, { label: title }];
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (

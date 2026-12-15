@@ -89,7 +89,6 @@ const nextConfig = {
         "/team/:path*",
         "/partners/:path*",
         "/awards/:path*",
-        "/events/:path*",
         "/testimonials/:path*",
         "/youtube/:path*",
         "/diagrams/:path*",

@@ -165,10 +165,13 @@ export function SvClosing({
   accent,
   body,
   secondary = { label: "See our work", href: "/our-work/" },
+  primary = { label: "Plan your next change", href: "/contact/" },
 }: {
   heading: string;
   accent?: string;
   body: string;
+  /** The first button; the contact door unless a page (Careers) needs its own. */
+  primary?: { label: string; href: string };
   /** The second button; null leaves it out (on Our work itself). */
   secondary?: { label: string; href: string } | null;
 }) {
@@ -181,8 +184,8 @@ export function SvClosing({
         </h2>
         <p className="sv-closing__body">{body}</p>
         <div className="sv-closing__actions">
-          <Link href="/contact/" className="sv-btn sv-btn--primary">
-            Plan your next change
+          <Link href={primary.href} className="sv-btn sv-btn--primary">
+            {primary.label}
           </Link>
           {secondary ? (
             <Link href={secondary.href} className="sv-btn sv-btn--secondary">

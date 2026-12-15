@@ -134,7 +134,7 @@ export const redirects = [
   p("/unlock-the-power-of-hr-technology-transformation-register-now", "/services/successfactors/"),
   p("/unlock-the-power-of-hr-technology-transformation-register-now1", "/services/successfactors/"),
   // --- Careers, FAQ, leadership profiles, news archive ---
-  p("/our-culture", "/careers/our-culture/"),
+  p("/our-culture", "/careers/"),
   p("/faq", "/contact/"),
   p("/news/page/2", "/insights/"),
   p("/global-webinar", "/insights/"),
@@ -165,10 +165,10 @@ export const redirects = [
   // slug, including any the old site had that this repo never ported.
   p("/partners", "/about/"),
   p("/partners/:slug*", "/about/"),
-  p("/jobs", "/careers/current-openings/"),
-  p("/sap-and-success-factor-consultant", "/careers/current-openings/"), // a job posting slug, not a service page
-  p("/join-our-team", "/careers/current-openings/"),
-  p("/apply-now", "/careers/current-openings/"),
+  p("/jobs", "/careers/"),
+  p("/sap-and-success-factor-consultant", "/careers/"), // a job posting slug, not a service page
+  p("/join-our-team", "/careers/"),
+  p("/apply-now", "/careers/"),
   p("/news", "/insights/"),
   p("/welspun", "/our-work/welspun-group/"),
   // About sub-pages removed by the owner on 15 Dec 2026. Awards moved out from under Credentials.
@@ -271,7 +271,12 @@ export const redirects = [
   p("/robotic-process-automation-2", "/services/applied-ai/"),
   p("/predictive-analysis", "/services/applied-ai/"),
   p("/customer-stories", "/our-work/"),
-  p("/events-celebrations-3", "/careers/events-celebrations/"),
+  p("/events-celebrations-3", "/careers/"),
+  // Careers became one page (owner, 15 Dec 2026): Our culture folded in, Events and celebrations
+  // retired with its photo galleries. Current openings redirects in its own page.tsx, because the
+  // job posts still live under its address.
+  p("/careers/our-culture", "/careers/"),
+  p("/careers/events-celebrations", "/careers/"),
 
   // ════════════════════════════════════════════════════════════════════════
   //  THE DEPLOYED APP'S OWN URLS, 12 November 2026

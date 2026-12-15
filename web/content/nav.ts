@@ -196,11 +196,6 @@ export const primaryNav: NavItem[] = [
   {
     label: "Careers",
     href: "/careers/",
-    children: [
-      { label: "Our culture", href: "/careers/our-culture/" },
-      { label: "Events and celebrations", href: "/careers/events-celebrations/" },
-      { label: "Current openings", href: "/careers/current-openings/" },
-    ],
   },
 ];
 

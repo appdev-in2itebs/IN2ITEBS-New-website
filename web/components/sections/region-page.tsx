@@ -236,7 +236,7 @@ export async function RegionPage({ code, lang = "en" }: { code: RegionCode; lang
             ))}
           </ul>
           <Link
-            href="/careers/current-openings/"
+            href="/careers/#roles"
             className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-action hover:underline"
           >
             {ar ? t.allJobs : "See all current openings"}{" "}

@@ -94,5 +94,5 @@ export const aboutClosing = {
   heading: "Work with us, or join us.",
   accent: "join us",
   body: "Tell us about the change you are planning, or see the roles open across our offices.",
-  secondary: { label: "See open roles", href: "/careers/current-openings/" },
+  secondary: { label: "See open roles", href: "/careers/#roles" },
 };

@@ -59,7 +59,7 @@ export function ApplyForm({
         <p className="mt-3 text-foreground-muted">
           Your application for {title} has reached our HR team. We will contact you if your profile matches the role.
         </p>
-        <Link href="/careers/current-openings/" className="mt-6 inline-block font-semibold text-action">
+        <Link href="/careers/#roles" className="mt-6 inline-block font-semibold text-action">
           See other openings
         </Link>
       </div>
