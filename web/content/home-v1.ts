@@ -99,6 +99,11 @@ export const trust = {
   lede: "Each one links to the evidence itself, so you can test it without asking us.",
 };
 
+/** DRAFT — partnerships band (round 10): the partnerships page's own heading is page-length. */
+export const partnersBand = {
+  heading: "Our technology partners.",
+};
+
 /** News and articles, merged under one heading (owner's brief). */
 export const insightsBand = {
   heading: "Insights",

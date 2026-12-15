@@ -140,7 +140,6 @@ export function ServicesChapters() {
                   sizes="(min-width: 1024px) 56vw, 1px"
                   className="v1-photo__img"
                 />
-                <span className="v1-chapters__num">{String(i + 1).padStart(2, "0")}</span>
               </div>
             ))}
           </div>

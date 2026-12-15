@@ -17,8 +17,9 @@ import { HomeNews } from "@/components/sections/home-news";
 import { OfficeMap } from "@/components/sections/office-map";
 import { BrandHero } from "@/components/sections/brand-hero";
 import { HomeHero } from "@/components/home-v1/home-hero";
-import { ClientLogoGrid, IndustryGrid, WhyClientsTrustUs, InsightsBand } from "@/components/home-v1/home-bands";
+import { ClientLogoGrid, IndustryGrid, InsightsBand } from "@/components/home-v1/home-bands";
 import { ServicesChapters } from "@/components/home-v1/services-chapters";
+import { PartnershipsBand } from "@/components/home-v1/partnerships-band";
 import { ClosingAssemble } from "@/components/home-v1/closing-assemble";
 import "@/components/home-v1/home-v1.css";
 import { clientIdentityApproved } from "@/content/compliance";
@@ -37,7 +38,8 @@ export function homeSections(cms: Cms): Record<HomeSection, ReactNode> {
     heroVideo: <BrandHero slides={cms.homeHero} />,
     glance: <ServicesChapters />,
     clientGrid: <ClientLogoGrid />,
-    trust: <WhyClientsTrustUs />,
+    // round 10 (owner, 15 Dec 2026): partnerships in the trust band's place; WhyClientsTrustUs is kept
+    trust: <PartnershipsBand />,
     insights: <InsightsBand insights={cms.articles} />,
     industryGrid: <IndustryGrid />,
     closing: <ClosingAssemble />,

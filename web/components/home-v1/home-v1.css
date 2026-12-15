@@ -712,19 +712,6 @@ main .v1-chapters .v1-h2 {
     transition: transform 1400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   /* a navy gradient at the foot carries the pillar's number */
-  .v1-chapters__num {
-    position: absolute;
-    left: 2rem;
-    bottom: 1.25rem;
-    z-index: 1;
-    font-family: var(--v1-display);
-    font-size: clamp(4rem, 7vw, 6.5rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--v1-white);
-    font-variant-numeric: lining-nums;
-  }
 }
 
 /* a shorter screen: the same content, set tighter, so the stage still fits under the header */
@@ -1271,8 +1258,11 @@ main .v1 .v1-closing__type {
     color: var(--v1-white);
   }
 }
-.v1-chapters.v1--navy .v1-photo {
-  background: #0a1226;
+/* round 10: the stills are see-through, so the visual floats on the section itself: no panel */
+.v1-chapters.v1--navy .v1-photo,
+.v1-chapters.v1--navy .v1-chapters__frame {
+  background: transparent;
+  border-radius: 0;
 }
 @media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .v1-chapters.v1--navy .v1-chapter__title {
@@ -1285,19 +1275,21 @@ main .v1 .v1-closing__type {
     background: linear-gradient(to bottom, var(--v1-light-blue), var(--v1-bright));
   }
   .v1-chapters.v1--navy .v1-chapters__frame {
-    background: #0a1226;
+    background: transparent;
     transform-origin: 50% 60%;
   }
 }
 
 /* the logos band's heading and grid fade up once as they arrive on the light end */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-sheet="live"] .v1-clients > .v1-split {
+  html[data-sheet="live"] .v1-clients > .v1-split,
+  html[data-sheet="live"] .v1-partners__head {
     transition:
       opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1),
       transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
   }
-  html[data-sheet="live"] .v1-clients > .v1-split:not([data-in]) {
+  html[data-sheet="live"] .v1-clients > .v1-split:not([data-in]),
+  html[data-sheet="live"] .v1-partners__head:not([data-in]) {
     opacity: 0;
     transform: translate3d(0, 40px, 0);
   }
@@ -1307,8 +1299,7 @@ main .v1 .v1-closing__type {
 /* The pillar heroes' muted sand, as accents on the navy: numerals, the progress line, hairlines,
    the closing's accent word and the hover line of links. Never a fill. */
 .v1-chapters.v1--navy .v1-chapter__num,
-.v1-chapters.v1--navy .v1-chapter[data-active] .v1-chapter__num,
-.v1-chapters__num {
+.v1-chapters.v1--navy .v1-chapter[data-active] .v1-chapter__num {
   color: var(--v1-sand);
 }
 .v1-chapters.v1--navy .v1-chapter + .v1-chapter,
@@ -1320,13 +1311,47 @@ main .v1 .v1-closing__type {
     background: var(--v1-sand);
   }
 }
-.v1-trust .v1-claims,
-.v1-trust .v1-claim {
-  border-color: var(--v1-sand-hair);
-}
 main .v1-closing .v1-ch--accent {
   color: var(--v1-sand);
 }
 .v1--navy .v1-u {
   background-image: linear-gradient(var(--v1-sand), var(--v1-sand)), linear-gradient(var(--v1-hair), var(--v1-hair));
+}
+
+/* ---------------------------------------------------------------- see-through stills (round 10) */
+/* The pillar visuals float on the section: shown whole, and the outgoing one fades as the next
+   arrives (a see-through picture cannot hide the one beneath it). */
+.v1-chapters.v1--navy .v1-photo__img {
+  object-fit: contain;
+}
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .v1-chapters.v1--navy .v1-chapters__pic {
+    transition: opacity 700ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+}
+
+/* ---------------------------------------------------------------- partnerships (round 10) */
+.v1-partners .v1-split {
+  align-items: start;
+}
+main .v1-partners__head .v1-h2 {
+  max-width: 10ch;
+}
+@media (min-width: 1024px) {
+  main .v1-partners__head .v1-h2 {
+    font-size: clamp(2.5rem, 4.2vw, 4rem);
+  }
+}
+.v1-partners__more {
+  margin-top: 1.75rem;
+}
+.v1-partners .v1-partner {
+  width: 132px;
+  height: 40px;
+}
+@media (max-width: 639px) {
+  .v1-partners .v1-partner {
+    width: 112px;
+    height: 34px;
+  }
 }

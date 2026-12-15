@@ -82,16 +82,21 @@ export function SheetScroll() {
     );
     if (text) io.observe(text);
     // the logos band's heading and grid, once, as they come into view
-    const head = clients?.querySelector<HTMLElement>(":scope > .v1-split") ?? null;
+    const heads = [
+      clients?.querySelector<HTMLElement>(":scope > .v1-split"),
+      document.querySelector<HTMLElement>(".v1-partners > .v1-split .v1-partners__head"),
+    ].filter((el): el is HTMLElement => !!el);
     const io2 = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        io2.disconnect();
-        head?.setAttribute("data-in", "");
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.setAttribute("data-in", "");
+          io2.unobserve(e.target);
+        }
       },
       { rootMargin: "0px 0px -12% 0px" },
     );
-    if (head) io2.observe(head);
+    heads.forEach((el) => io2.observe(el));
 
     let frame = 0;
     let last = -1;
