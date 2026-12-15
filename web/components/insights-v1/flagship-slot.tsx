@@ -12,7 +12,7 @@ export function FlagshipSlot({ series }: { series: FlagshipSeries | null }) {
   return (
     <section aria-labelledby="iv-flagship" className="sv sv--navy iv-flagship" data-theme="dark">
       <Container>
-        <Link href={series.href} className="iv-flagship__card" data-sv-reveal>
+        <Link href={series.href} className="iv-flagship__card">
           <span className="iv-flagship__label">Flagship series{series.edition ? ` · ${series.edition}` : ""}</span>
           <h2 id="iv-flagship" className="sv-h2">
             {series.name}

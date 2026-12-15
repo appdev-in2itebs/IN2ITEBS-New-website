@@ -24,17 +24,24 @@ export const insightsCopy = {
 };
 
 function Byline({ item }: { item: InsightListItem }) {
+  // Two short lines rather than one long wrapping run, so no separator ever starts a line.
   return (
-    <p className="iv-meta">
-      {item.authorName ? (
-        <span>
-          {item.authorName}
-          {item.authorRole ? `, ${item.authorRole}` : ""}
-        </span>
-      ) : null}
-      {item.date ? <time dateTime={item.date}>{item.dateText}</time> : <span>{item.dateText}</span>}
-      <span>{item.minutes} min read</span>
-    </p>
+    <>
+      <p className="iv-meta">
+        {item.pillarName ? <span className="iv-meta__pillar">{item.pillarName}</span> : null}
+        {item.format ? <span>{item.format}</span> : null}
+      </p>
+      <p className="iv-meta iv-meta--second">
+        {item.authorName ? (
+          <span>
+            {item.authorName}
+            {item.authorRole ? `, ${item.authorRole}` : ""}
+          </span>
+        ) : null}
+        {item.date ? <time dateTime={item.date}>{item.dateText}</time> : <span>{item.dateText}</span>}
+        <span>{item.minutes} min read</span>
+      </p>
+    </>
   );
 }
 
@@ -80,11 +87,6 @@ export function InsightsPage({ articles }: { articles: Article[] }) {
             </div>
             {lead ? (
               <article className="iv-lead sv-enter" style={d(560 + words * 55)} aria-labelledby="iv-lead-title">
-                <p className="iv-lead__label">
-                  <span>Latest</span>
-                  {lead.pillarName ? <span>{lead.pillarName}</span> : null}
-                  {lead.format ? <span>{lead.format}</span> : null}
-                </p>
                 <h2 id="iv-lead-title" className="iv-lead__title">
                   <Link href={lead.href}>{lead.title}</Link>
                 </h2>
@@ -102,7 +104,7 @@ export function InsightsPage({ articles }: { articles: Article[] }) {
 
       <section aria-labelledby="iv-all" className="sv iv-list">
         <Container>
-          <div className="sv-head sv-head--split" data-sv-reveal>
+          <div className="sv-head sv-head--split">
             <h2 id="iv-all" className="sv-h2">
               All insights
             </h2>
@@ -111,7 +113,7 @@ export function InsightsPage({ articles }: { articles: Article[] }) {
               AI.
             </p>
           </div>
-          <div data-sv-reveal>
+          <div>
             <InsightsFinder items={items} pillars={insightPillars} counts={counts} />
           </div>
         </Container>

@@ -5,7 +5,9 @@
  * Builds on components/services-v1/services-v1.css (palette, type, hero, reveal, closing) and adds
  * only what an editorial page needs: a text-only hero with a lead story, the pillar filter, list
  * rows and a reading measure. Typographic throughout: no photographs, no renders.
- * Motion: transform and opacity only, ease-out; none at all under prefers-reduced-motion.
+ * Motion: one authored moment per page (the hero headline rising in, from services-v1); nothing
+ * fades in on scroll. Rows rise only when the visitor changes the filter. Hover answers are short
+ * (under 300ms) and gated to fine pointers; under reduced motion only opacity changes remain.
  */
 
 /* The rows are used outside a .sv section (the homepage band), so they carry their own tokens. */
@@ -44,6 +46,23 @@ main .sv .iv-hero__h1 {
   font-size: clamp(2.75rem, 5.6vw, 5.5rem);
 }
 
+/* themed selection and numerals across the three surfaces */
+.iv-rows ::selection,
+.iv-finder ::selection,
+.iv-body ::selection {
+  background: rgb(63 117 163 / 0.22);
+  color: var(--iv-navy);
+}
+.iv-hero ::selection {
+  background: rgb(148 184 208 / 0.35);
+  color: #fff;
+}
+.iv-meta,
+.iv-article-head__meta,
+.iv-count {
+  font-variant-numeric: tabular-nums;
+}
+
 /* the lead story: a hairline-framed panel on the navy, no image */
 .iv-lead {
   position: relative;
@@ -59,25 +78,8 @@ main .sv .iv-hero__h1 {
   height: 2px;
   background: var(--iv-sand);
 }
-.iv-lead__label,
-.iv-eyebrow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--iv-sand);
-}
-.iv-lead__label > span + span::before,
-.iv-eyebrow > span + span::before {
-  content: "·";
-  margin: 0 0.6em;
-  color: rgb(148 184 208 / 0.7);
-}
 main .sv .iv-lead__title {
-  margin-top: 1rem;
+  margin-top: 0;
   font-family: var(--iv-display);
   font-weight: 500;
   font-size: clamp(1.6rem, 2.4vw, 2.25rem);
@@ -90,7 +92,7 @@ main .sv .iv-lead__title {
   background-size: 0% 1px;
   background-repeat: no-repeat;
   background-position: 0 100%;
-  transition: background-size 500ms var(--iv-ease);
+  transition: background-size 280ms var(--iv-ease);
 }
 .iv-lead__stand {
   margin-top: 1rem;
@@ -100,11 +102,19 @@ main .sv .iv-lead__title {
 }
 .iv-meta {
   margin-top: 1.25rem;
+  line-height: 1.6;
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 0;
   font-size: 0.9375rem;
   color: var(--sv-light-blue, #94b8d0);
+}
+.iv-meta--second {
+  margin-top: 0.25rem;
+}
+.iv-meta__pillar {
+  font-weight: 600;
+  color: #fff;
 }
 .iv-meta > * + *::before {
   content: "·";
@@ -122,6 +132,14 @@ main .sv .iv-lead__title {
 }
 .iv-lead__more .sv-arrow {
   border-color: rgb(148 184 208 / 0.5);
+  transition:
+    transform 220ms var(--iv-ease),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+.iv-lead__more:active .sv-arrow {
+  transform: scale(0.94);
 }
 @media (hover: hover) and (pointer: fine) {
   .iv-lead__title a:hover {
@@ -200,13 +218,22 @@ main .sv .iv-lead__title {
 }
 .iv-rows__item {
   border-bottom: 1px solid var(--iv-hair);
-  animation: iv-rise 600ms var(--iv-ease) both;
-  animation-delay: calc(var(--i, 0) * 60ms);
+}
+/* only after the visitor changes the filter: the new set rises in, quickly, so the change reads */
+[data-animate] > .iv-rows__item,
+.iv-empty[data-animate] {
+  animation: iv-rise 360ms var(--iv-ease) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
 }
 @keyframes iv-rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
+  }
+}
+@keyframes iv-fade {
+  from {
+    opacity: 0;
   }
 }
 .iv-row {
@@ -218,7 +245,6 @@ main .sv .iv-lead__title {
   padding: clamp(1.5rem, 2.6vw, 2.25rem) 0;
   color: var(--iv-navy);
   font-family: var(--iv-sans);
-  transition: padding 450ms var(--iv-ease);
 }
 /* hover: a pale fill sweeps in from the left */
 .iv-row::before {
@@ -230,7 +256,7 @@ main .sv .iv-lead__title {
   background: var(--iv-tint);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 550ms var(--iv-ease);
+  transition: transform 280ms var(--iv-ease);
 }
 .iv-row__when {
   grid-column: 1;
@@ -252,11 +278,7 @@ main .sv .iv-lead__title {
   gap: 0.5rem;
 }
 .iv-row__pillar {
-  order: -1;
-  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--iv-accent);
 }
 main .iv-row__title,
@@ -270,6 +292,12 @@ main .iv-row__title,
   background-image: none;
   -webkit-text-fill-color: currentColor;
   text-wrap: balance;
+  /* the underline is always there, invisible, so hover only fades its colour in (multi-line safe) */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 200ms ease;
 }
 .iv-row__stand {
   max-width: 60ch;
@@ -280,13 +308,26 @@ main .iv-row__title,
   grid-column: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
+  gap: 0.15rem 0;
   font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--iv-grey);
 }
+/* phone: pillar · format · author on one wrapping line under the standfirst */
+.iv-row__by > * + *::before {
+  content: "·";
+  margin: 0 0.6em;
+}
 .iv-row__format {
-  font-weight: 600;
   color: var(--iv-navy);
+}
+/* the byline takes its own line on a phone, with no leading separator */
+.iv-row__by > .iv-row__author {
+  flex-basis: 100%;
+  margin-top: 0.15rem;
+}
+.iv-row__by > .iv-row__author::before {
+  content: none;
 }
 .iv-row__author {
   display: inline-flex;
@@ -302,10 +343,13 @@ main .iv-row__title,
   border-radius: 9999px;
   border: 1px solid;
   transition:
-    transform 300ms var(--iv-ease),
-    background-color 300ms ease,
-    border-color 300ms ease,
-    color 300ms ease;
+    transform 220ms var(--iv-ease),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+.iv-row:active .iv-row__arrow {
+  transform: scale(0.94);
 }
 .iv-row__arrow svg {
   width: 1.1rem;
@@ -320,7 +364,7 @@ main .iv-row__title,
 }
 @media (min-width: 1024px) {
   .iv-row {
-    grid-template-columns: 9.5rem minmax(0, 1fr) 13rem auto;
+    grid-template-columns: 9.5rem minmax(0, 1fr) 15rem auto;
     column-gap: clamp(1.5rem, 3vw, 3rem);
     align-items: start;
   }
@@ -341,6 +385,9 @@ main .iv-row__title,
     flex-direction: column;
     padding-top: 0.2rem;
   }
+  .iv-row__by > * + *::before {
+    content: none;
+  }
   .iv-row__arrow {
     grid-column: 4;
     grid-row: 1;
@@ -352,9 +399,7 @@ main .iv-row__title,
     transform: scaleX(1);
   }
   .iv-row:hover .iv-row__title {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
+    text-decoration-color: currentColor;
   }
   .iv-row:hover .iv-row__arrow {
     background: var(--iv-accent);
@@ -409,21 +454,40 @@ main .iv-row__title,
   background-size: 100% 1px;
   background-repeat: no-repeat;
   background-position: 0 calc(100% - 0.6rem);
-  transition: background-size 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
+  font-size: inherit;
 }
-.iv-link::after {
-  content: "→";
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+/* the same arrow as the row and button arrows (services-v1 Arrow), drawn as a mask */
+.iv-link::after,
+.iv-link--back::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: transform 200ms var(--iv-ease, ease);
 }
 .iv-link--back::after {
   content: none;
 }
 .iv-link--back::before {
-  content: "←";
+  transform: scaleX(-1);
+}
+.iv-link:active {
+  opacity: 0.8;
 }
 @media (hover: hover) and (pointer: fine) {
   .iv-link:hover::after {
-    transform: translateX(4px);
+    transform: translateX(3px);
+  }
+  .iv-link--back:hover::before {
+    transform: scaleX(-1) translateX(3px);
   }
 }
 
@@ -450,12 +514,14 @@ main .iv-row__title,
 }
 
 /* ================================================================ article header */
+/* the header shares the body's reading column, so title, byline and text sit on one left edge */
 .iv-hero--article .iv-article-head {
-  margin-top: clamp(2.25rem, 7svh, 4rem);
-  max-width: 54rem;
+  margin-inline: auto;
+  max-width: 68ch;
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
 }
 main .sv .iv-article-head__title {
-  margin-top: 1.25rem;
+  margin-top: clamp(2.25rem, 7svh, 4rem);
   font-family: var(--iv-display);
   font-weight: 600;
   font-size: clamp(2.4rem, 4.8vw, 4.5rem);
@@ -466,7 +532,7 @@ main .sv .iv-article-head__title {
 .iv-article-head__stand {
   margin-top: 1.5rem;
   max-width: 48ch;
-  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  font-size: 1.1em;
   line-height: 1.55;
   color: rgb(247 248 250 / 0.84);
 }
@@ -474,9 +540,18 @@ main .sv .iv-article-head__title {
   margin-top: clamp(2rem, 4vw, 3rem);
   padding-top: 1.25rem;
   border-top: 1px solid rgb(148 184 208 / 0.26);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem clamp(2rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  justify-content: start;
+  gap: 1.25rem 2.5rem;
+}
+@media (min-width: 768px) {
+  .iv-article-head__meta {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    justify-content: space-between;
+    gap: 1.25rem 1.5rem;
+  }
 }
 .iv-article-head__meta dt {
   font-size: 0.75rem;
@@ -491,9 +566,47 @@ main .sv .iv-article-head__title {
   flex-direction: column;
   color: #fff;
 }
+.iv-article-head__meta dd a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgb(148 184 208 / 0.6);
+  transition: text-decoration-color 200ms ease;
+}
+.iv-article-head__meta dd a:hover {
+  text-decoration-color: #fff;
+}
+.iv-article-head__meta dd a:focus-visible {
+  outline: 2px solid var(--sv-light-blue, #94b8d0);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
 .iv-article-head__meta dd span {
   font-size: 0.875rem;
   color: rgb(247 248 250 / 0.7);
+}
+
+/* related services: the pillar's index rows without sequence numbers (the order carries none) */
+.sv-index__row.iv-index__row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.iv-index__row .sv-index__body {
+  grid-column: 1;
+}
+.iv-index__row .sv-arrow {
+  grid-column: 2;
+}
+@media (min-width: 1024px) {
+  .sv-index__row.iv-index__row {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) auto;
+  }
+  .iv-index__row .sv-index__body {
+    grid-column: 2;
+  }
+  .iv-index__row .sv-arrow {
+    grid-column: 3;
+  }
 }
 
 /* ================================================================ article body: a reading measure */
@@ -562,8 +675,14 @@ main .sv .iv-prose__h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .iv-rows__item {
-    animation: none !important;
+  /* the filter change still reads, as a fade with no movement */
+  [data-animate] > .iv-rows__item,
+  .iv-empty[data-animate] {
+    animation: iv-fade 200ms ease both !important;
+    animation-delay: 0ms !important;
+  }
+  .iv-row__title {
+    transition: none !important;
   }
   .iv-row,
   .iv-row::before,

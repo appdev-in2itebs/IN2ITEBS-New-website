@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { InsightListItem } from "@/content/insights-v1";
 
 /**
- * One editorial row: date and reading time, pillar, title, standfirst, byline. Text only. Shared
+ * One editorial row: date and reading time, title and standfirst, then pillar, format and byline
+ * beside it (never as a label stacked above the title). Text only. Shared
  * by /insights/ and the homepage band so the two read as the same list. No hooks, so the client
  * finder can render it too.
  */
@@ -25,11 +26,11 @@ export function InsightRow({
           <span>{item.minutes} min read</span>
         </span>
         <span className="iv-row__main">
-          {item.pillarName ? <span className="iv-row__pillar">{item.pillarName}</span> : null}
           <Title className="iv-row__title">{item.title}</Title>
           <span className="iv-row__stand">{item.standfirst}</span>
         </span>
         <span className="iv-row__by">
+          {item.pillarName ? <span className="iv-row__pillar">{item.pillarName}</span> : null}
           {item.format ? <span className="iv-row__format">{item.format}</span> : null}
           {item.authorName ? (
             <span className="iv-row__author">

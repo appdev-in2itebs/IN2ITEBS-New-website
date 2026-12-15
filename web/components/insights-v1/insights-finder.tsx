@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import type { InsightListItem, Pillar } from "@/content/insights-v1";
 import { InsightRow } from "./insight-row";
 
@@ -21,12 +21,18 @@ export function InsightsFinder({
   pillars: { id: Pillar; name: string; href: string }[];
   counts: Record<Pillar | "all", number>;
 }) {
-  const [pillar, setPillar] = useState<Pillar | "">("");
+  const [pillar, setPillarState] = useState<Pillar | "">("");
+  // rows rise in only when the visitor changes the filter, never on arrival
+  const [changed, setChanged] = useState(false);
+  const setPillar = (next: Pillar | "" | ((v: Pillar | "") => Pillar | "")) => {
+    setChanged(true);
+    setPillarState(next);
+  };
 
-  // read the filter from the address once, after hydration
-  useEffect(() => {
+  // read the filter from the address before the first paint, so a linked ?pillar= never flashes "All"
+  useLayoutEffect(() => {
     const p = new URLSearchParams(window.location.search).get(PARAM);
-    if (p && pillars.some((o) => o.id === p)) setPillar(p as Pillar);
+    if (p && pillars.some((o) => o.id === p)) setPillarState(p as Pillar);
   }, [pillars]);
 
   // write it back without adding a history entry
@@ -68,13 +74,13 @@ export function InsightsFinder({
 
       {shown.length ? (
         // keyed on the filter so the rows rise in again when it changes
-        <ul className="iv-rows" key={pillar || "all"}>
+        <ul className="iv-rows" key={pillar || "all"} data-animate={changed ? "" : undefined}>
           {shown.map((item, n) => (
             <InsightRow key={item.slug} item={item} index={n} headingLevel={3} />
           ))}
         </ul>
       ) : current ? (
-        <div className="iv-empty">
+        <div className="iv-empty" data-animate={changed ? "" : undefined}>
           <p className="iv-empty__line">Nothing published under {current.name} yet.</p>
           <p className="iv-empty__body">Until there is, the {current.name} page sets out the work we do.</p>
           <div className="iv-empty__actions">

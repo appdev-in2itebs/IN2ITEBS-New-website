@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import { Arrow, SvClosing, two } from "@/components/services-v1/parts";
+import { Arrow, SvClosing } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { PackageScope } from "@/components/sections/package-scope";
 import { relatedServices, relatedStories, toListItem } from "@/content/insights-v1";
@@ -12,7 +12,6 @@ import "@/components/services-v1/services-v1.css";
 import "@/components/our-work/our-work.css";
 import "@/components/insights-v1/insights-v1.css";
 
-const i = (n: number) => ({ "--i": n }) as CSSProperties;
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 /**
@@ -77,33 +76,38 @@ export function ArticlePage({ article }: { article: Article }) {
         <span aria-hidden className="sv-hero__glow" />
         <span aria-hidden className="sv-hero__dots" />
         <Container>
-          <nav aria-label="Breadcrumb" className="sv-enter" style={d(150)}>
-            <ol className="sv-crumbs">
-              <li>
-                <Link href="/">Home</Link>
-              </li>
-              <li>
-                <Link href="/insights/">Insights</Link>
-              </li>
-              {item.pillar ? (
-                <li>
-                  <Link href={`/insights/?pillar=${item.pillar}`}>{item.pillarName}</Link>
-                </li>
-              ) : null}
-            </ol>
-          </nav>
           <div className="iv-article-head">
-            <p className="iv-eyebrow sv-enter" style={d(250)}>
-              {item.pillarName ? <span>{item.pillarName}</span> : null}
-              {item.format ? <span>{item.format}</span> : null}
-            </p>
-            <h1 id="sv-hero-title" className="iv-article-head__title sv-enter" style={d(350)}>
+            <nav aria-label="Breadcrumb" className="sv-enter" style={d(150)}>
+              <ol className="sv-crumbs">
+                <li>
+                  <Link href="/">Home</Link>
+                </li>
+                <li>
+                  <Link href="/insights/">Insights</Link>
+                </li>
+                {item.pillar ? (
+                  <li>
+                    <Link href={`/insights/?pillar=${item.pillar}`}>{item.pillarName}</Link>
+                  </li>
+                ) : null}
+              </ol>
+            </nav>
+            <h1 id="sv-hero-title" className="iv-article-head__title sv-enter" style={d(250)}>
               {article.title}
             </h1>
-            <p className="iv-article-head__stand sv-enter" style={d(500)}>
+            <p className="iv-article-head__stand sv-enter" style={d(400)}>
               {item.standfirst}
             </p>
-            <dl className="iv-article-head__meta sv-enter" style={d(620)}>
+            <dl className="iv-article-head__meta sv-enter" style={d(520)}>
+              {item.pillar ? (
+                <div>
+                  <dt>Practice</dt>
+                  <dd>
+                    <Link href={`/insights/?pillar=${item.pillar}`}>{item.pillarName}</Link>
+                    {item.format ? <span>{item.format}</span> : null}
+                  </dd>
+                </div>
+              ) : null}
               {item.authorName ? (
                 <div>
                   <dt>Author</dt>
@@ -144,19 +148,16 @@ export function ArticlePage({ article }: { article: Article }) {
       {services.length ? (
         <section aria-labelledby="iv-services" className="sv sv--off">
           <Container>
-            <div className="sv-head sv-head--split" data-sv-reveal>
+            <div className="sv-head sv-head--split">
               <h2 id="iv-services" className="sv-h2">
                 Related services
               </h2>
               <p className="sv-lede">From our {pillarName(article.pillar!)} practice.</p>
             </div>
             <ol className="sv-index">
-              {services.map((s, n) => (
-                <li key={s.href} data-sv-reveal style={i(n)}>
-                  <Link href={s.href} className="sv-index__row">
-                    <span className="sv-index__num" aria-hidden>
-                      {two(n + 1)}
-                    </span>
+              {services.map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href} className="sv-index__row iv-index__row">
                     <span className="sv-index__name">{s.name}</span>
                     <span className="sv-index__body">{s.body}</span>
                     <Arrow />
@@ -171,7 +172,7 @@ export function ArticlePage({ article }: { article: Article }) {
       {stories.length ? (
         <section aria-labelledby="iv-stories" className="sv">
           <Container>
-            <div className="sv-head sv-head--split" data-sv-reveal>
+            <div className="sv-head sv-head--split">
               <h2 id="iv-stories" className="sv-h2">
                 Client stories
               </h2>
@@ -182,8 +183,8 @@ export function ArticlePage({ article }: { article: Article }) {
               </p>
             </div>
             <ul className="ow-featured">
-              {stories.map((s, n) => (
-                <li key={s.key} data-sv-reveal style={i(n)}>
+              {stories.map((s) => (
+                <li key={s.key}>
                   <Link href={s.href!} className="ow-feature">
                     <span className="ow-feature__pillar">{s.what}</span>
                     <span className="ow-feature__client">{s.client}</span>
