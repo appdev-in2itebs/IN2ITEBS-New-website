@@ -212,7 +212,7 @@ test("no copy claims we deliver a platform the register marks ahead of us", () =
   // The copy that actually ships, read the way the gate reads it.
   scan("content/home-hero.ts", readFileSync("content/home-hero.ts", "utf8"));
   scan("content/services.ts", readFileSync("content/services.ts", "utf8"));
-  scan("components/sections/pillars.tsx", readFileSync("components/sections/pillars.tsx", "utf8"));
+  scan("content/about-v1.ts", readFileSync("content/about-v1.ts", "utf8"));
 
   // And the gate's own teeth: the sentence that was live on 19 November must not pass.
   assert.throws(
