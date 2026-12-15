@@ -22,7 +22,7 @@ export function PartnershipsBand() {
             All partnerships
           </Link>
         </div>
-        <ul className="v1-logos" aria-label="Technology partners">
+        <ul className="v1-partners__grid" aria-label="Technology partners">
           {homeEcosystem.map((partner) => (
             <li key={partner.name}>
               <PartnerMark name={partner.name} logo={partner.logo} />
@@ -39,7 +39,7 @@ export function PartnershipsBand() {
  * a small white plate (content/sap-logos.ts), linking to our profile on sap.com as SAP asks.
  */
 function PartnerMark({ name, logo }: { name: string; logo: string | null }) {
-  if (!logo) return <span className="v1-proof__name">{name}</span>;
+  if (!logo) return <span className="v1-partners__name">{name}</span>;
   if (isSapLogo(logo)) {
     const img = (
       // eslint-disable-next-line @next/next/no-img-element
@@ -60,6 +60,22 @@ function PartnerMark({ name, logo }: { name: string; logo: string | null }) {
           img
         )}
       </span>
+    );
+  }
+  // Salesforce's cloud is knocked out of its wordmark, so the white filter would blank it: the
+  // homepage uses a white cloud with the wordmark in the section navy instead.
+  if (name === "Salesforce") {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src="/logos/partners/salesforce-mono.svg"
+        alt={name}
+        width={132}
+        height={40}
+        loading="lazy"
+        decoding="async"
+        className="v1-partner v1-partner--own"
+      />
     );
   }
   return (

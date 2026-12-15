@@ -1355,3 +1355,53 @@ main .v1-partners__head .v1-h2 {
     height: 34px;
   }
 }
+
+/* the grid as centred rows: an incomplete last row sits in the middle, columns as the clients'
+   grid (2 / 3 / 4) */
+.v1-partners__grid {
+  --cols: 2;
+  --gap: clamp(1.5rem, 3vw, 3rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: var(--gap);
+}
+@media (min-width: 640px) {
+  .v1-partners__grid {
+    --cols: 3;
+  }
+}
+@media (min-width: 1024px) {
+  .v1-partners__grid {
+    --cols: 4;
+  }
+}
+.v1-partners__grid li {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 6.25rem;
+}
+@media (max-width: 639px) {
+  .v1-partners__grid li {
+    height: 5rem;
+  }
+}
+/* marks with no artwork on file: set as text to sit with the logos */
+.v1-partners__name {
+  font-family: var(--v1-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: rgb(255 255 255 / 0.7);
+}
+@media (max-width: 639px) {
+  .v1-partners__name {
+    font-size: 1.0625rem;
+  }
+}
+.v1-partners .v1-partner--own {
+  filter: none;
+}
