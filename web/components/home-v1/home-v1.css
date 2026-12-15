@@ -1448,11 +1448,19 @@ body:has(.v1-hero) .page-splash {
 /* From 1280px the full menu fits: the header shows over the hero from the first paint, in its
    dark theme, and the hero's own logo and menu button step aside. Narrower screens keep them. */
 @media (min-width: 1280px) {
-  html .site-header[data-over-hero="true"][data-at-top="true"]:not([data-hero-menu="true"]) {
+  /* :not(#v1-none) adds an id's weight, so this beats the hide rule in globals.css whatever its
+     :not(:focus-within) and :not([data-pinned]) add */
+  .site-header[data-over-hero="true"][data-at-top="true"]:not([data-hero-menu="true"]):not(#v1-none) {
     transform: none;
     opacity: 1;
+    pointer-events: none; /* as the bar's own class: its pill takes the clicks */
+    box-shadow: none;
   }
   .v1-hero .hero-chrome {
     display: none;
+  }
+  /* the bar is taller than the hero's own logo row: keep the headline clear of it */
+  .v1-hero {
+    padding-top: clamp(7rem, 15svh, 8.5rem);
   }
 }
