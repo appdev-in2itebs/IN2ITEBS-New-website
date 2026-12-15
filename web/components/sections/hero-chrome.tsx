@@ -26,8 +26,8 @@ export function HeroChrome({
     <div
       className={
         !onEdge
-          ? "absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7"
-          : "container absolute inset-x-0 top-0 z-20 flex items-center justify-between pt-5 sm:pt-7"
+          ? "hero-chrome absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7"
+          : "hero-chrome container absolute inset-x-0 top-0 z-20 flex items-center justify-between pt-5 sm:pt-7"
       }
     >
       {/* On flat navy (the v1 hero) the brand's light-blue logo needs no shadow; over footage the

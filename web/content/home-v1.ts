@@ -99,6 +99,37 @@ export const trust = {
   lede: "Each one links to the evidence itself, so you can test it without asking us.",
 };
 
+/**
+ * Mean darkness of each client silhouette's ink on the off-white (0..1), measured from the files in
+ * public/logos/ribbon-navy (round 11). The grid sets each mark's opacity from it so the tones match.
+ */
+export const clientTone: Record<string, number> = {
+  "airports-authority-of-india": 0.555,
+  ajinomoto: 0.782,
+  "bio-pharma-services": 0.308,
+  waycool: 0.529,
+  breadtalk: 0.736,
+  vahdam: 0.705,
+  avra: 0.641,
+  sentiss: 0.36,
+  unichem: 0.553,
+  "manipal-hospitals": 0.615,
+  centrient: 0.58,
+  "zcl-chemicals": 0.437,
+  aknamed: 0.386,
+  "tata-md": 0.666,
+  rasasi: 0.297,
+  "welspun-flooring": 0.505,
+  "rp-apparels": 0.606,
+  vishal: 0.657,
+  vardhman: 0.532,
+  "arjas-steel": 0.464,
+  rungta: 0.496,
+  omc: 0.637,
+  "welspun-corp": 0.753,
+  "jindal-steel-power": 0.541,
+};
+
 /** DRAFT — partnerships band (round 10): the partnerships page's own heading is page-length. */
 export const partnersBand = {
   heading: "Our technology partners.",

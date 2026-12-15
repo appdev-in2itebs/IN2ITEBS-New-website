@@ -191,6 +191,23 @@ export function Header() {
       // Once the visitor scrolls, the bar is in on its own terms; the call-in is over, so coming
       // back to the top hides it again as usual.
       if (window.scrollY > edge) setPinned(false);
+      // The observer below can lag a jump by a second or more while the page is busy; a direct
+      // check on scroll switches the theme as soon as a section edge passes under the bar.
+      probe();
+    };
+    const themedNow = () => document.querySelectorAll<HTMLElement>("main [data-theme]");
+    const probe = () => {
+      let top: HTMLElement | null = null;
+      let at = -Infinity;
+      for (const t of themedNow()) {
+        const r = t.getBoundingClientRect();
+        if (r.top <= 40 && r.bottom > 40 && r.top > at) {
+          at = r.top;
+          top = t;
+        }
+      }
+      if (top?.dataset.theme === "dark") el.dataset.theme = "dark";
+      else delete el.dataset.theme;
     };
     update();
     // The first application must not animate, or the bar paints and then slides away in front of
@@ -255,6 +272,8 @@ export function Header() {
     <header
       ref={header}
       data-over-hero={pathname === "/" ? "true" : undefined}
+      // the homepage opens on the navy hero: dark from the first paint, before any script runs
+      data-theme={pathname === "/" ? "dark" : undefined}
       data-hero-menu={heroMenu && mobileOpen ? "true" : undefined}
       data-pinned={pinned ? "true" : undefined}
       data-swap={swap ? "true" : undefined}

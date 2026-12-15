@@ -1,10 +1,10 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { clients as allClients } from "@/content/clients";
 import { ribbonLogos } from "@/content/client-ribbon-logos";
 import { clientIdentityApproved } from "@/content/compliance";
-import { opticalSize } from "@/components/sections/logo-marquee";
 import { capabilities, capabilityExpires, capabilityReviewed, longDate } from "@/content/capability-status";
 import { qualifiedPackages, SAP_PROFILE_URL } from "@/content/qpps";
 import { certifications } from "@/content/site";
@@ -12,7 +12,7 @@ import { homeEcosystem } from "@/content/partner-ecosystem";
 import { industries } from "@/content/industries";
 import { sectorArt } from "@/content/industries-v1";
 import { SAP_LOGOS, isSapLogo, sapLogoClass, sapLogoSize } from "@/content/sap-logos";
-import { clientGrid, industriesBand, trust, insightsBand } from "@/content/home-v1";
+import { clientGrid, clientTone, industriesBand, trust, insightsBand } from "@/content/home-v1";
 import type { Article } from "@/lib/cms/content";
 import { newestFirst, toListItem } from "@/content/insights-v1";
 import { InsightRows } from "@/components/insights-v1/insight-row";
@@ -35,7 +35,11 @@ import "@/components/insights-v1/insights-v1.css";
 function ClientMark({ slug, name }: { slug: string; name: string }) {
   const art = ribbonLogos[slug];
   if (!art) return null;
-  const size = opticalSize(art.w, art.h, art.ink, art.native);
+  const size = clientMarkSize(art.w / art.h, art.ink, art.native);
+  // tone: the measured darkness of each silhouette's ink, evened out so pale wordmarks and solid
+  // ones read as one family (round 11); hover still takes every mark to full ink
+  const tone = clientTone[slug];
+  const opacity = tone ? Math.min(0.85, Math.max(0.4, 0.3 / tone)) : 0.55;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -46,8 +50,22 @@ function ClientMark({ slug, name }: { slug: string; name: string }) {
       loading="lazy"
       decoding="async"
       className="v1-logo"
+      style={{ "--lw": `${size.width}px`, "--lo": opacity.toFixed(2) } as CSSProperties}
     />
   );
+}
+
+/**
+ * Optical size for the grid (round 11): width grows with the square root of the aspect, so every
+ * mark covers about the same area, nudged by ink weight (thin marks up, solid ones down), within
+ * the cell and never past the source file's own height.
+ */
+function clientMarkSize(ratio: number, ink: number, native: number) {
+  const weight = Math.min(1.18, Math.max(0.85, Math.pow(0.17 / Math.max(ink, 0.01), 0.25)));
+  let width = 64 * Math.sqrt(ratio) * weight;
+  width = Math.min(width, 156, 58 * ratio);
+  if (native > 0) width = Math.min(width, native * ratio);
+  return { width: Math.round(width), height: Math.round(width / ratio) };
 }
 
 export function ClientLogoGrid() {

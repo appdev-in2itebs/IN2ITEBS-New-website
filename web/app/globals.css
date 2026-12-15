@@ -2871,3 +2871,33 @@ html .arabic *:not([lang="en"]) {
 .legal-callout > :last-child {
   margin-bottom: 0;
 }
+
+/* Footer social icons (round 11): one family; each network's colour only under a real pointer. */
+.footer-social {
+  transition:
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .footer-social:hover {
+    background-color: var(--brand);
+    border-color: var(--brand);
+  }
+}
+.footer-social:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-social:active {
+    transform: none;
+  }
+}
+
+/* Focus on the navy grounds (round 11): the action blue ring measured about 2:1 on the footer and
+   on the dark header bar; the brand's light blue keeps it above 3:1 there. */
+footer :focus-visible,
+.site-header[data-theme="dark"]
+  :is(.pill-link, .pill-cta, .pill-icon, .region-trigger, a:has(.site-logo)):focus-visible {
+  outline-color: #94b8d0;
+}
