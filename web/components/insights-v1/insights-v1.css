@@ -1,0 +1,584 @@
+/*
+ * v1 Insights (December 2026): the /insights/ index, the article template and the editorial rows
+ * the homepage band shares with the index.
+ *
+ * Builds on components/services-v1/services-v1.css (palette, type, hero, reveal, closing) and adds
+ * only what an editorial page needs: a text-only hero with a lead story, the pillar filter, list
+ * rows and a reading measure. Typographic throughout: no photographs, no renders.
+ * Motion: transform and opacity only, ease-out; none at all under prefers-reduced-motion.
+ */
+
+/* The rows are used outside a .sv section (the homepage band), so they carry their own tokens. */
+.iv-rows,
+.iv-finder,
+.iv-hero,
+.iv-body {
+  --iv-navy: #121e3b;
+  --iv-accent: #3f75a3;
+  --iv-grey: #5a6478;
+  --iv-sand: #d4b578;
+  --iv-hair: rgb(18 30 59 / 0.14);
+  --iv-tint: #f7f8fa;
+  --iv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --iv-display: var(--font-newsreader), Georgia, Cambria, serif;
+  --iv-sans: var(--font-plex), Calibri, Arial, sans-serif;
+}
+
+/* ================================================================ hero (index and article) */
+.sv-hero.iv-hero {
+  min-height: auto;
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+.iv-hero__grid {
+  display: grid;
+  gap: 3rem 4rem;
+  margin-top: clamp(2.25rem, 7svh, 4rem);
+  align-items: end;
+}
+@media (min-width: 1024px) {
+  .iv-hero__grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+}
+main .sv .iv-hero__h1 {
+  font-size: clamp(2.75rem, 5.6vw, 5.5rem);
+}
+
+/* the lead story: a hairline-framed panel on the navy, no image */
+.iv-lead {
+  position: relative;
+  padding: clamp(1.5rem, 2.6vw, 2.25rem) 0 0;
+  border-top: 1px solid rgb(148 184 208 / 0.35);
+}
+.iv-lead::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 3rem;
+  height: 2px;
+  background: var(--iv-sand);
+}
+.iv-lead__label,
+.iv-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--iv-sand);
+}
+.iv-lead__label > span + span::before,
+.iv-eyebrow > span + span::before {
+  content: "·";
+  margin: 0 0.6em;
+  color: rgb(148 184 208 / 0.7);
+}
+main .sv .iv-lead__title {
+  margin-top: 1rem;
+  font-family: var(--iv-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.iv-lead__title a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 500ms var(--iv-ease);
+}
+.iv-lead__stand {
+  margin-top: 1rem;
+  max-width: 46ch;
+  line-height: 1.6;
+  color: rgb(247 248 250 / 0.8);
+}
+.iv-meta {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  font-size: 0.9375rem;
+  color: var(--sv-light-blue, #94b8d0);
+}
+.iv-meta > * + *::before {
+  content: "·";
+  margin: 0 0.6em;
+  opacity: 0.7;
+}
+.iv-lead__more {
+  margin-top: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: #fff;
+}
+.iv-lead__more .sv-arrow {
+  border-color: rgb(148 184 208 / 0.5);
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-lead__title a:hover {
+    background-size: 100% 1px;
+  }
+  .iv-lead__more:hover .sv-arrow {
+    background: #fff;
+    border-color: #fff;
+    color: var(--iv-navy);
+    transform: rotate(-45deg);
+  }
+}
+
+/* ================================================================ filter */
+.iv-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.iv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid var(--iv-hair);
+  background: #fff;
+  font-family: var(--iv-sans);
+  font-weight: 500;
+  color: var(--iv-navy);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 160ms var(--iv-ease);
+}
+.iv-chip__n {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--iv-grey);
+  transition: color 200ms ease;
+}
+.iv-chip:active {
+  transform: scale(0.97);
+}
+.iv-chip[aria-pressed="true"] {
+  background: var(--iv-navy);
+  border-color: var(--iv-navy);
+  color: #fff;
+}
+.iv-chip[aria-pressed="true"] .iv-chip__n {
+  color: rgb(255 255 255 / 0.7);
+}
+.iv-chip:focus-visible,
+.iv-link:focus-visible,
+.iv-row:focus-visible {
+  outline: 2px solid var(--iv-accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-chip:hover {
+    border-color: var(--iv-accent);
+  }
+}
+.iv-count {
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  color: var(--iv-grey);
+}
+
+/* ================================================================ rows */
+.iv-rows {
+  margin-top: 1rem;
+  border-top: 1px solid var(--iv-hair);
+}
+.iv-rows__item {
+  border-bottom: 1px solid var(--iv-hair);
+  animation: iv-rise 600ms var(--iv-ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+@keyframes iv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.iv-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1.25rem;
+  padding: clamp(1.5rem, 2.6vw, 2.25rem) 0;
+  color: var(--iv-navy);
+  font-family: var(--iv-sans);
+  transition: padding 450ms var(--iv-ease);
+}
+/* hover: a pale fill sweeps in from the left */
+.iv-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * clamp(0.75rem, 2vw, 1.5rem));
+  z-index: -1;
+  border-radius: 1rem;
+  background: var(--iv-tint);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 550ms var(--iv-ease);
+}
+.iv-row__when {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0;
+  font-size: 0.875rem;
+  color: var(--iv-grey);
+  font-variant-numeric: tabular-nums;
+}
+.iv-row__when > * + *::before {
+  content: "·";
+  margin: 0 0.6em;
+}
+.iv-row__main {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.iv-row__pillar {
+  order: -1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--iv-accent);
+}
+main .iv-row__title,
+.iv-row__title {
+  font-family: var(--iv-display);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: inherit;
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+  text-wrap: balance;
+}
+.iv-row__stand {
+  max-width: 60ch;
+  line-height: 1.6;
+  color: var(--iv-grey);
+}
+.iv-row__by {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--iv-grey);
+}
+.iv-row__format {
+  font-weight: 600;
+  color: var(--iv-navy);
+}
+.iv-row__author {
+  display: inline-flex;
+  flex-direction: column;
+}
+/* the arrow carries its own shape, so the homepage (without services-v1.css) draws it too */
+.iv-row__arrow {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid;
+  transition:
+    transform 300ms var(--iv-ease),
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease;
+}
+.iv-row__arrow svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.iv-row__arrow {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  color: var(--iv-accent);
+  border-color: rgb(63 117 163 / 0.35);
+}
+@media (min-width: 1024px) {
+  .iv-row {
+    grid-template-columns: 9.5rem minmax(0, 1fr) 13rem auto;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .iv-row__when {
+    flex-direction: column;
+    padding-top: 0.2rem;
+  }
+  .iv-row__when > * + *::before {
+    content: none;
+  }
+  .iv-row__main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .iv-row__by {
+    grid-column: 3;
+    grid-row: 1;
+    flex-direction: column;
+    padding-top: 0.2rem;
+  }
+  .iv-row__arrow {
+    grid-column: 4;
+    grid-row: 1;
+    align-self: start;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-row:hover::before {
+    transform: scaleX(1);
+  }
+  .iv-row:hover .iv-row__title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .iv-row:hover .iv-row__arrow {
+    background: var(--iv-accent);
+    border-color: var(--iv-accent);
+    color: #fff;
+    transform: rotate(-45deg);
+  }
+}
+/* on an off-white ground the hover fill is white */
+.sv--off .iv-row::before,
+.v1--off-white .iv-row::before {
+  background: #fff;
+}
+
+/* ================================================================ empty state */
+.iv-empty {
+  margin-top: 1rem;
+  padding: clamp(2rem, 4vw, 3rem) 0;
+  border-top: 1px solid var(--iv-hair);
+  border-bottom: 1px solid var(--iv-hair);
+}
+.iv-empty__line {
+  font-family: var(--iv-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.15;
+  color: var(--iv-navy);
+}
+.iv-empty__body {
+  margin-top: 0.75rem;
+  max-width: 52ch;
+  line-height: 1.6;
+  color: var(--iv-grey);
+}
+.iv-empty__actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+
+/* ================================================================ links */
+.iv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-family: var(--iv-sans, inherit);
+  font-weight: 600;
+  color: var(--iv-accent, #3f75a3);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 calc(100% - 0.6rem);
+  transition: background-size 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.iv-link::after {
+  content: "→";
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.iv-link--back::after {
+  content: none;
+}
+.iv-link--back::before {
+  content: "←";
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-link:hover::after {
+    transform: translateX(4px);
+  }
+}
+
+/* ================================================================ flagship slot */
+.iv-flagship__card {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
+  border-top: 1px solid rgb(148 184 208 / 0.35);
+  border-bottom: 1px solid rgb(148 184 208 / 0.35);
+}
+.iv-flagship__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--iv-sand, #d4b578);
+}
+.iv-flagship__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+}
+
+/* ================================================================ article header */
+.iv-hero--article .iv-article-head {
+  margin-top: clamp(2.25rem, 7svh, 4rem);
+  max-width: 54rem;
+}
+main .sv .iv-article-head__title {
+  margin-top: 1.25rem;
+  font-family: var(--iv-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 4.8vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.iv-article-head__stand {
+  margin-top: 1.5rem;
+  max-width: 48ch;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  line-height: 1.55;
+  color: rgb(247 248 250 / 0.84);
+}
+.iv-article-head__meta {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(148 184 208 / 0.26);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem clamp(2rem, 5vw, 4rem);
+}
+.iv-article-head__meta dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sv-light-blue, #94b8d0);
+}
+.iv-article-head__meta dd {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+.iv-article-head__meta dd span {
+  font-size: 0.875rem;
+  color: rgb(247 248 250 / 0.7);
+}
+
+/* ================================================================ article body: a reading measure */
+.sv.iv-body {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+.iv-prose {
+  max-width: 68ch;
+  margin-inline: auto;
+  font-family: var(--iv-sans);
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  line-height: 1.75;
+  color: #2b3448;
+}
+.iv-prose > * + * {
+  margin-top: 1.35em;
+}
+.iv-prose > p:first-child {
+  font-size: 1.18em;
+  line-height: 1.6;
+  color: var(--iv-navy);
+}
+main .sv .iv-prose__h2 {
+  margin-top: 2.4em;
+  font-family: var(--iv-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--iv-navy);
+}
+.iv-prose__h2 + p {
+  margin-top: 0.85em;
+}
+.iv-prose strong {
+  font-weight: 600;
+  color: var(--iv-navy);
+}
+.iv-prose__item {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.iv-prose__item::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.75em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background: var(--iv-sand);
+}
+.iv-prose__link {
+  margin-top: 2.25em;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--iv-hair);
+}
+.iv-prose__note {
+  font-size: 0.9375rem;
+  color: var(--iv-grey);
+}
+.iv-body__back {
+  max-width: 68ch;
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-rows__item {
+    animation: none !important;
+  }
+  .iv-row,
+  .iv-row::before,
+  .iv-row__arrow,
+  .iv-chip,
+  .iv-link,
+  .iv-link::after,
+  .iv-lead__title a,
+  .iv-lead__more .sv-arrow {
+    transition: none !important;
+  }
+}
+
+/* homepage band: the head already draws the top rule */
+.v1-insights .iv-rows {
+  margin-top: 0;
+  border-top: 0;
+}

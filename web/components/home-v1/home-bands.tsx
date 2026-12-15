@@ -13,7 +13,10 @@ import { industries } from "@/content/industries";
 import { sectorArt } from "@/content/industries-v1";
 import { SAP_LOGOS, isSapLogo, sapLogoClass, sapLogoSize } from "@/content/sap-logos";
 import { clientGrid, industriesBand, trust, insightsBand } from "@/content/home-v1";
-import type { Insight } from "@/content/types";
+import type { Article } from "@/lib/cms/content";
+import { newestFirst, toListItem } from "@/content/insights-v1";
+import { InsightRows } from "@/components/insights-v1/insight-row";
+import "@/components/insights-v1/insights-v1.css";
 
 /**
  * The v1 homepage bands below the services chapters (December 2026 redesign, round 2).
@@ -255,20 +258,13 @@ function PartnerMark({ name, logo }: { name: string; logo: string | null }) {
 }
 
 // ------------------------------------------------------------------------------------------ 6
-function StoryMeta({ a }: { a: Insight }) {
-  return (
-    <span className="v1-story__meta">
-      {a.category ? <span>{a.category}</span> : null}
-      {a.dateLabel ? <time dateTime={a.date || undefined}>{a.dateLabel}</time> : null}
-    </span>
-  );
-}
-
-export function InsightsBand({ insights }: { insights: Insight[] }) {
-  const shown = insights.slice(0, insightsBand.count);
+/**
+ * Insights: the newest three from the same list /insights/ reads (content/insights.ts via the CMS),
+ * as the same editorial rows. Text only: no renders, no photographs.
+ */
+export function InsightsBand({ insights }: { insights: Article[] }) {
+  const shown = newestFirst(insights.filter((a) => !a.href).map(toListItem)).slice(0, insightsBand.count);
   if (!shown.length) return null;
-  const [lead, ...rest] = shown;
-  const href = (a: Insight) => a.href ?? `/insights/${a.slug}/`;
   return (
     <section aria-labelledby="insights-title" className="v1 v1--off-white v1-insights">
       <Container>
@@ -280,41 +276,7 @@ export function InsightsBand({ insights }: { insights: Insight[] }) {
             All insights
           </Link>
         </div>
-        <div className="v1-split v1-split--7-5 v1-insights__grid">
-          <Link href={href(lead)} className="v1-story v1-story--lead">
-            {lead.image ? (
-              <span className="v1-story__frame">
-                <Image src={lead.image} alt="" fill sizes="(min-width: 1024px) 56vw, 100vw" className="v1-story__img" />
-              </span>
-            ) : null}
-            <StoryMeta a={lead} />
-            <h3 className="v1-story__title">{lead.title}</h3>
-            {lead.excerpt ? <p className="v1-story__excerpt">{lead.excerpt}</p> : null}
-          </Link>
-          <ul className="v1-insights__rest">
-            {rest.map((a) => (
-              <li key={a.slug}>
-                <Link href={href(a)} className="v1-story v1-story--row">
-                  {a.image ? (
-                    <span className="v1-story__frame">
-                      <Image
-                        src={a.image}
-                        alt=""
-                        fill
-                        sizes="(min-width: 1024px) 16vw, 40vw"
-                        className="v1-story__img"
-                      />
-                    </span>
-                  ) : null}
-                  <span className="v1-story__text">
-                    <StoryMeta a={a} />
-                    <h3 className="v1-story__title">{a.title}</h3>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <InsightRows items={shown} />
       </Container>
     </section>
   );

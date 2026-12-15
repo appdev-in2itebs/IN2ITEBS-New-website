@@ -32,8 +32,11 @@ const required: [string, string][] = [
   ["/sap-rise-with-sap", "/services/rise-s4hana/"],
   ["/other-enterprise-solutions", "/services/enterprise-platforms/"],
   ["/grow-with-sap-leadership-forum-event", "/services/rise-s4hana/"],
-  ["/in2it-ebs-simplify-hiring", "/insights/in2it-ebs-simplify-hiring/"],
-  ["/in2it-ebs-simplify-talent-2", "/insights/in2it-ebs-simplify-talent-2/"],
+  // 15 Dec 2026: the two packages are services, not articles; their article pages went.
+  ["/in2it-ebs-simplify-hiring", "/services/successfactors/"],
+  ["/in2it-ebs-simplify-talent-2", "/services/successfactors/"],
+  ["/insights/in2it-ebs-simplify-hiring", "/services/successfactors/"],
+  ["/insights/in2it-ebs-simplify-talent-2", "/services/successfactors/"],
   ["/sap-successfactors-partner-in-india", "/services/successfactors/"],
   ["/sap-success-factors-in-bangalore", "/services/successfactors/"],
   ["/sap-successfactors-partner-in-mumbai", "/services/successfactors/"],

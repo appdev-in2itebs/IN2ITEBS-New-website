@@ -122,8 +122,13 @@ export const redirects = [
   p("/sap-grow-fast", "/services/converged-pulse/"),
   p("/grow-with-sap-leadership-forum-event", "/services/rise-s4hana/"),
   // --- SuccessFactors local landing pages and campaigns ---
-  p("/in2it-ebs-simplify-hiring", "/insights/in2it-ebs-simplify-hiring/"),
-  p("/in2it-ebs-simplify-talent-2", "/insights/in2it-ebs-simplify-talent-2/"),
+  // SimplifyHiring and SimplifyTalent are SAP qualified partner packages, not articles (v1 Insights,
+  // 15 Dec 2026). Their article pages went; the legacy URLs and the old /insights/ URLs land on the
+  // SuccessFactors service page, which carries the packages.
+  p("/in2it-ebs-simplify-hiring", "/services/successfactors/"),
+  p("/in2it-ebs-simplify-talent-2", "/services/successfactors/"),
+  p("/insights/in2it-ebs-simplify-hiring", "/services/successfactors/"),
+  p("/insights/in2it-ebs-simplify-talent-2", "/services/successfactors/"),
   p("/sap-successfactors-partner-in-delhi", "/services/successfactors/"),
   p("/unlock-the-power-of-hr-technology-transformation", "/services/successfactors/"),
   p("/unlock-the-power-of-hr-technology-transformation-register-now", "/services/successfactors/"),

@@ -1,0 +1,129 @@
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import { Container } from "@/components/ui/container";
+import { Arrow, SvClosing, Words } from "@/components/services-v1/parts";
+import { SvMotion } from "@/components/services-v1/sv-motion";
+import { FlagshipSlot } from "@/components/insights-v1/flagship-slot";
+import { InsightsFinder } from "@/components/insights-v1/insights-finder";
+import {
+  flagshipSeries,
+  insightPillars,
+  newestFirst,
+  pillarCounts,
+  toListItem,
+  type InsightListItem,
+} from "@/content/insights-v1";
+import type { Article } from "@/lib/cms/content";
+import "@/components/services-v1/services-v1.css";
+import "@/components/insights-v1/insights-v1.css";
+
+export const insightsCopy = {
+  h1: "Points of view from our practices.",
+  accent: "practices",
+  sub: "Short, practical pieces on SAP, SuccessFactors and the decisions that shape an enterprise programme.",
+};
+
+function Byline({ item }: { item: InsightListItem }) {
+  return (
+    <p className="iv-meta">
+      {item.authorName ? (
+        <span>
+          {item.authorName}
+          {item.authorRole ? `, ${item.authorRole}` : ""}
+        </span>
+      ) : null}
+      {item.date ? <time dateTime={item.date}>{item.dateText}</time> : <span>{item.dateText}</span>}
+      <span>{item.minutes} min read</span>
+    </p>
+  );
+}
+
+/**
+ * Insights (v1, December 2026): a curated point-of-view page.
+ *
+ * Navy, text-only hero with the newest piece as the lead story; the pillar filter over an editorial
+ * list; a flagship-series slot that stays empty until there is a series; the closing band. Grounds:
+ * navy, white, (navy), navy. No images anywhere on the page.
+ */
+export function InsightsPage({ articles }: { articles: Article[] }) {
+  const items = newestFirst(articles.map(toListItem));
+  const [lead] = items;
+  const counts = pillarCounts(items);
+  const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+  const words = insightsCopy.h1.split(" ").length;
+
+  return (
+    <>
+      <SvMotion />
+      <section aria-labelledby="sv-hero-title" className="sv sv--navy sv-hero iv-hero" data-theme="dark">
+        <span aria-hidden className="sv-hero__glow" />
+        <span aria-hidden className="sv-hero__dots" />
+        <Container>
+          <nav aria-label="Breadcrumb" className="sv-enter" style={d(150)}>
+            <ol className="sv-crumbs">
+              <li>
+                <Link href="/">Home</Link>
+              </li>
+              <li>
+                <span aria-current="page">Insights</span>
+              </li>
+            </ol>
+          </nav>
+          <div className="iv-hero__grid">
+            <div className="iv-hero__text">
+              <h1 id="sv-hero-title" className="sv-h1 iv-hero__h1" aria-label={insightsCopy.h1}>
+                <Words text={insightsCopy.h1} accent={insightsCopy.accent} />
+              </h1>
+              <p className="sv-hero__sub sv-enter" style={d(400 + words * 55)}>
+                {insightsCopy.sub}
+              </p>
+            </div>
+            {lead ? (
+              <article className="iv-lead sv-enter" style={d(560 + words * 55)} aria-labelledby="iv-lead-title">
+                <p className="iv-lead__label">
+                  <span>Latest</span>
+                  {lead.pillarName ? <span>{lead.pillarName}</span> : null}
+                  {lead.format ? <span>{lead.format}</span> : null}
+                </p>
+                <h2 id="iv-lead-title" className="iv-lead__title">
+                  <Link href={lead.href}>{lead.title}</Link>
+                </h2>
+                <p className="iv-lead__stand">{lead.standfirst}</p>
+                <Byline item={lead} />
+                <Link href={lead.href} className="iv-lead__more" aria-label={`Read the article: ${lead.title}`}>
+                  Read the article
+                  <Arrow />
+                </Link>
+              </article>
+            ) : null}
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="iv-all" className="sv iv-list">
+        <Container>
+          <div className="sv-head sv-head--split" data-sv-reveal>
+            <h2 id="iv-all" className="sv-h2">
+              All insights
+            </h2>
+            <p className="sv-lede">
+              Filed under the three practices that do the work: Advisory, Enterprise Platforms, and Digital, Data &amp;
+              AI.
+            </p>
+          </div>
+          <div data-sv-reveal>
+            <InsightsFinder items={items} pillars={insightPillars} counts={counts} />
+          </div>
+        </Container>
+      </section>
+
+      <FlagshipSlot series={flagshipSeries} />
+
+      <SvClosing
+        heading="Plan your next change."
+        accent="next change"
+        body="Tell us what you are planning. We will put you in touch with a consultant who has done similar work."
+      />
+    </>
+  );
+}

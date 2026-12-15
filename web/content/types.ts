@@ -101,6 +101,21 @@ export interface Insight {
   dateLabel?: string;
   /** Where the card goes when this listing entry is not an article page on this site. */
   href?: string;
+  /**
+   * v1 Insights (December 2026). The three service pillars are the only categorisation; an entry
+   * added in /admin without one shows under "All" only.
+   */
+  pillar?: "advisory" | "enterprise-platforms" | "digital-data-ai";
+  format?: "Article" | "Point of view" | "Report";
+  /** One line under the title. Falls back to `excerpt` where an entry has none. */
+  standfirst?: string;
+  /** Left empty where the article prints no byline: never invented. */
+  authorName?: string;
+  authorRole?: string;
+  /** Industry slugs from /industries/, where the piece is about particular sectors. */
+  industries?: string[];
+  /** Words used to pick the client stories shown under the article (matched on what we delivered). */
+  topics?: string[];
 }
 
 export interface Testimonial {
