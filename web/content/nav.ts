@@ -206,22 +206,31 @@ export const practices = platformPractices;
 /** Back-compat for components that still import the SAP deep-dive list. */
 export const sapChildren: NavItem[] = enterprisePlatformsChildren;
 
+/**
+ * The site footer's three link columns (v1, 15 Dec 2026). Services lists the three pillars, the one
+ * service structure used across the site, and nothing below them, so no pillar outweighs another.
+ * Credentials, Partnerships and Where we stand were removed by the owner on 15 Dec 2026: do not add
+ * them back.
+ */
 export const footerNav = {
+  services: [
+    { label: "Advisory", href: "/services/advisory/" },
+    { label: "Enterprise Platforms", href: "/services/enterprise-platforms/" },
+    { label: "Digital, Data & AI", href: "/services/digital-data-ai/" },
+    { label: "How we price", href: "/services/how-we-price/" },
+  ],
   company: [
-    { label: "Who we are", href: "/about/who-we-are/" },
+    { label: "About us", href: "/about/" },
+    { label: "Leadership", href: "/about/our-leadership/" },
+    { label: "Awards", href: "/about/awards/" },
     { label: "Where we operate", href: "/about/markets/" },
+    { label: "Careers", href: "/careers/" },
+  ],
+  explore: [
     { label: "Industries", href: "/industries/" },
     { label: "Our work", href: "/our-work/" },
     { label: "Insights", href: "/insights/" },
-    { label: "Careers", href: "/careers/" },
     { label: "Contact", href: "/contact/" },
-  ],
-  practices: [
-    { label: "Enterprise Platforms", href: "/services/enterprise-platforms/" },
-    { label: "SAP", href: "/services/sap/" },
-    { label: "Managed Services", href: "/services/managed-services/" },
-    { label: "Advisory", href: "/services/advisory/" },
-    { label: "Digital, Data & AI", href: "/services/digital-data-ai/" },
   ],
   legal: [
     { label: "Privacy Notice", href: "/legal/privacy-policy/" },

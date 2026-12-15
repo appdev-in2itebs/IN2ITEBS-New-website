@@ -195,7 +195,7 @@ export function Header() {
       // check on scroll switches the theme as soon as a section edge passes under the bar.
       probe();
     };
-    const themedNow = () => document.querySelectorAll<HTMLElement>("main [data-theme]");
+    const themedNow = () => document.querySelectorAll<HTMLElement>("main [data-theme], footer[data-theme]");
     const probe = () => {
       let top: HTMLElement | null = null;
       let at = -Infinity;
@@ -245,7 +245,7 @@ export function Header() {
       if (top?.dataset.theme === "dark") el.dataset.theme = "dark";
       else delete el.dataset.theme;
     };
-    const themed = document.querySelectorAll<HTMLElement>("main [data-theme]");
+    const themed = document.querySelectorAll<HTMLElement>("main [data-theme], footer[data-theme]");
     const io = themed.length
       ? new IntersectionObserver(
           (entries) => {
