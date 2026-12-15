@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Arrow, SvClosing, SvHero } from "@/components/services-v1/parts";
@@ -105,7 +106,8 @@ export function AboutPage({ leaders }: { leaders: Leader[] }) {
 
       <PartnershipsBand />
 
-      {/* LEADERSHIP: names, roles, a bio on open. No portraits (owner, 14 Dec 2026: no photographs). */}
+      {/* LEADERSHIP: portrait, name, role, a bio on open. Portraits kept as supplied (owner, 15 Dec
+          2026: the one exception to the no-photographs rule). */}
       <section aria-labelledby="av-leaders" className="sv av-leaders" id="leadership">
         <Container className="av-split av-split--top">
           <h2 id="av-leaders" className="sv-h2 av-sticky" data-sv-reveal>
@@ -116,6 +118,16 @@ export function AboutPage({ leaders }: { leaders: Leader[] }) {
               <li key={leader.slug} data-sv-reveal>
                 <details className="av-leader">
                   <summary>
+                    {leader.photo ? (
+                      <Image
+                        src={leader.photo}
+                        alt=""
+                        width={112}
+                        height={112}
+                        sizes="(min-width: 768px) 112px, 72px"
+                        className="av-leader__photo"
+                      />
+                    ) : null}
                     <span className="av-leader__name">{leader.name}</span>
                     <span className="av-leader__title">{leader.title}</span>
                     <span className="av-leader__toggle" aria-hidden>
