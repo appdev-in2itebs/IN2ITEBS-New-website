@@ -352,9 +352,9 @@ export function pathsToRefresh(type: ContentType, key: string): { path: string; 
     case "industries":
       return [{ path: `/industries/${key}/` }];
     case "partners":
-      // Partners no longer have a page each: the one page that lists them is what to revalidate,
-      // along with the homepage partner strip.
-      return [{ path: "/about/partnerships/" }, { path: "/" }];
+      // Partners have no page of their own (the Partnerships page was removed, owner, 15 Dec 2026):
+      // revalidate the About page and the homepage, whose partner bands list them.
+      return [{ path: "/about/" }, { path: "/" }];
     case "news":
       return [{ path: `/insights/${key}/` }, { path: "/insights/" }, { path: "/" }, { path: "/sitemap.xml" }];
     case "leadership":

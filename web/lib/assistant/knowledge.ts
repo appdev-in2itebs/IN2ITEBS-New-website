@@ -203,8 +203,8 @@ ${clientNames}
 
 Contact: ${settings.contact.email}${settings.contact.phone ? `, ${settings.contact.phone}` : ""}. Careers: ${settings.contact.hrEmail}.
 Industries: ${industries}.
-Technology partners (all on [Partnerships](/about/partnerships/)): ${partners}.
-Key pages: [About](/about/), [Leadership](/about/our-leadership/), [Case studies](/our-work/), [Insights](/insights/), [Careers](/careers/), [Current openings](/careers/current-openings/), [Contact and offices](/contact/), [Partnerships](/about/partnerships/), [Credentials](/about/credentials/), [Markets](/about/markets/), [Industries](/industries/), [All services](/services/)
+Technology partners (shown on [About](/about/)): ${partners}.
+Key pages: [About](/about/), [Leadership](/about/our-leadership/), [Case studies](/our-work/), [Insights](/insights/), [Careers](/careers/), [Current openings](/careers/current-openings/), [Contact and offices](/contact/), [Awards](/about/awards/), [Markets](/about/markets/), [Industries](/industries/), [All services](/services/)
 
 # Services (group, its page, and the pages inside it)
 ${services}

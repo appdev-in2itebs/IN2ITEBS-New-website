@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { homeEcosystem } from "@/content/partner-ecosystem";
 import { SAP_PROFILE_URL } from "@/content/qpps";
@@ -8,7 +7,8 @@ import { partnersBand } from "@/content/home-v1";
 
 /**
  * Partnerships (round 10, owner, 15 Dec 2026): in the place of "Why clients trust us". The same
- * partner list the old partner row and /about/partnerships/ read (content/partner-ecosystem.ts),
+ * partner list the old partner row read (content/partner-ecosystem.ts). The "All partnerships"
+ * link went with /about/partnerships/ (owner, 15 Dec 2026).
  * as an open grid on the navy, in the clients band's rhythm: heading left, marks right, no boxes.
  */
 export function PartnershipsBand() {
@@ -19,9 +19,6 @@ export function PartnershipsBand() {
           <h2 id="partners-title" className="v1-h2">
             {partnersBand.heading}
           </h2>
-          <Link href="/about/partnerships/" className="v1-u v1-partners__more">
-            All partnerships
-          </Link>
         </div>
         <ul className="v1-partners__grid" aria-label="Technology partners">
           {homeEcosystem.map((partner) => (

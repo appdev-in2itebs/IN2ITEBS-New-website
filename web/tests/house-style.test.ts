@@ -11,7 +11,6 @@ import {
   longDate,
   platformsWeDoNotImplement,
 } from "../content/capability-status";
-import { capabilityFeed, capabilityJsonLd, FEED_VERSION } from "../lib/capability-feed";
 import { figureOffenders } from "../scripts/figures.mjs";
 import { servicePages, serviceGroups } from "../content/legacy-services";
 import { caseStudies } from "../content/case-studies";
@@ -19,7 +18,7 @@ import { ATTRIBUTION_LABELS, CLIENT_FACTS, UNPROVENANCED } from "../content/evid
 import { deliveryCentres, legalEntities } from "../content/site";
 
 /**
- * The house style, the capability feed and the figure gate — the mechanisms added on 18 November
+ * The house style, the capability register and the figure gate — the mechanisms added on 18 November
  * 2026 whose whole value is that somebody cannot quietly switch them off.
  *
  * Each one is a claim the site makes about its own rigour. A claim about rigour that nothing
@@ -62,31 +61,7 @@ test("every banned word is a valid regex, and the exemption list stays short", (
 
 // ─────────────────────────────────────────────────────────── the capability feed
 
-test("the JSON feed and the JSON-LD are built from the same register", () => {
-  const feed = capabilityFeed();
-  const ld = capabilityJsonLd() as { itemListElement: unknown[]; numberOfItems: number };
-  assert.equal(feed.version, FEED_VERSION);
-  assert.equal(feed.register.capabilities.length, capabilities.length);
-  assert.equal(ld.numberOfItems, capabilities.length);
-  assert.equal(ld.itemListElement.length, capabilities.length);
-});
-
-test("the feed publishes a review date and an expiry that follows from it", () => {
-  const feed = capabilityFeed();
-  assert.equal(feed.register.reviewed, capabilityReviewed);
-  assert.equal(feed.register.expires, capabilityExpires);
-  assert.ok(
-    Date.parse(feed.register.expires) > Date.parse(feed.register.reviewed),
-    "a register that expires before it was reviewed is a broken clock",
-  );
-});
-
-test("the feed is JSON-serialisable with no undefined holes", () => {
-  // `undefined` silently disappears through JSON.stringify, so a consumer would see a field vanish
-  // rather than see null. Every optional in the serialiser is written as `?? null` for this reason.
-  const round = JSON.parse(JSON.stringify(capabilityFeed()));
-  for (const p of round.sapQualifiedPackages.packages) assert.ok("live" in p, "a package lost its `live` key");
-});
+// The JSON feed and its JSON-LD were removed with /about/where-we-stand/ (owner, 15 December 2026).
 
 test("the staleness clock is published as fixed dates, not a countdown", () => {
   // A build-time "checked 12 days ago" on a statically generated page goes on saying twelve

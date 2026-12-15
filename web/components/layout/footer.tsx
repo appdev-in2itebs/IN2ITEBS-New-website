@@ -135,16 +135,15 @@ export function Footer() {
                 className="h-14 w-auto"
               />
             </a>
-            {/* Each credential opens the page that names who issued it (review, 1 Dec 2026). */}
+            {/* Plain text since the Credentials page was removed (owner, 15 Dec 2026). */}
             {footerCertifications.map((certification, index) => (
-              <Link
+              <span
                 key={certification}
-                href="/about/credentials/"
                 style={cine(index * 90)}
-                className="cine-item inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.14em] text-gold-on-brand underline-offset-4 hover:underline"
+                className="cine-item inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.14em] text-gold-on-brand"
               >
                 {certification}
-              </Link>
+              </span>
             ))}
           </Reveal>
 

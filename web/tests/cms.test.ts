@@ -71,9 +71,9 @@ test("tokens drop punctuation and filler words", () => {
   assert.deepEqual(tokens("What is SAP's RISE, please?"), ["sap", "rise"]);
 });
 
-test("the site index covers services, industries, partnerships and the contact page", () => {
+test("the site index covers services, industries, partners and the contact page", () => {
   const urls = siteIndex().map((e) => e.url);
-  for (const url of ["/services/sap/", "/industries/manufacturing/", "/about/partnerships/", "/contact/"])
+  for (const url of ["/services/sap/", "/industries/manufacturing/", "/about/", "/contact/"])
     assert.ok(urls.includes(url), url);
 });
 

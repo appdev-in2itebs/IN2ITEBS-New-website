@@ -1,7 +1,6 @@
 import { site, deliveryCentres, footerCertifications, legalEntities } from "@/content/site";
-import { capabilities, capabilityReviewed } from "@/content/capability-status";
+import { capabilities } from "@/content/capability-status";
 import { qualifiedPackages, SAP_PROFILE_URL } from "@/content/qpps";
-import { FEED_PATH } from "@/lib/capability-feed";
 import { SITE_URL } from "@/lib/utils";
 
 export const dynamic = "force-static";
@@ -18,8 +17,8 @@ export const dynamic = "force-static";
  * it has no effect on Search or AI Overviews.
  *
  * So this is a courtesy file, not a ranking lever, and nobody should report it as a win. It
- * exists for two defensible reasons: this site genuinely has a developer-facing asset to point
- * at (/api/capabilities/), and the cost of being wrong about the format is fifteen minutes.
+ * costs little to keep: the cost of being wrong about the format is fifteen minutes. (The
+ * capability register page and its JSON feed were removed by the owner on 15 December 2026.)
  *
  * ── WHY IT IS GENERATED, NOT WRITTEN ─────────────────────────────────────────────────────────
  * A hand-written version of this file is a second copy of the facts, and a second copy drifts.
@@ -29,7 +28,6 @@ export const dynamic = "force-static";
  */
 export function GET() {
   const delivered = capabilities.filter((c) => c.status === "delivered");
-  const ahead = capabilities.filter((c) => c.status === "ahead");
 
   const body = `# ${site.name}
 
@@ -42,21 +40,13 @@ Accreditations: ${footerCertifications.join(", ")}.
 
 ## Start here
 
-- [Where we stand](${SITE_URL}/about/where-we-stand/): every capability with one of four statuses, including the ones we do not deliver. Reviewed ${capabilityReviewed}; the build fails if it goes 90 days unchecked.
-- [Capability register as JSON](${SITE_URL}${FEED_PATH}): the same register and the SAP-qualified packages, machine-readable, no key and no rate limit. Built by one serialiser with the page above, so the two cannot disagree.
 - [How we price](${SITE_URL}/services/how-we-price/): the two commercial models and who carries which risk in each.
-- [Credentials](${SITE_URL}/about/credentials/): what we have been assessed on, and by whom.
+- [Awards and memberships](${SITE_URL}/about/awards/): SAP partner awards and our registrations in India.
 - [Clients and case studies](${SITE_URL}/our-work/): published anonymised by house style.
 
 ## What we deliver
 
 ${delivered.map((c) => `- ${c.capability}`).join("\n")}
-
-## What we do not deliver
-
-These are published deliberately. If you are matching a requirement, check here first.
-
-${ahead.map((c) => `- ${c.capability}`).join("\n")}
 
 ## Qualified by SAP
 

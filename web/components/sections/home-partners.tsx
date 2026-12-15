@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { SAP_LOGOS, isSapLogo, sapLogoClass, sapLogoSize } from "@/content/sap-logos";
 import { SAP_PROFILE_URL } from "@/content/qpps";
-import { ArrowUpRight } from "lucide-react";
 import { AmbientVideo } from "@/components/media/ambient-video";
 import { Container } from "@/components/ui/container";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
@@ -91,14 +89,6 @@ export function HomePartners() {
               )}
             </li>
           ))}
-          <li className="glass-liquid text-logo-foreground">
-            <Link
-              href="/about/partnerships/"
-              className="flex h-full min-h-28 items-center justify-center gap-2 p-5 text-sm font-semibold hover:underline"
-            >
-              Full ecosystem <ArrowUpRight size={18} aria-hidden />
-            </Link>
-          </li>
         </ul>
       </Container>
     </section>

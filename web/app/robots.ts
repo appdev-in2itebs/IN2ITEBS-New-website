@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { INDEXING_ENABLED, SITE_URL } from "@/lib/utils";
-import { FEED_PATH } from "@/lib/capability-feed";
 
 /**
  * ── WHY THIS FILE IS NOT ONE LINE ────────────────────────────────────────────────────────────
  * It used to be. `disallow: ["/api/", "/thank-you/"]` was written to keep crawlers out of the
- * form handlers, and it worked — but `/api/capabilities/` lives under `/api/` too.
+ * form handlers, and it worked — but `/api/capabilities/` lived under `/api/` too. (That feed
+ * was removed with the Where we stand page, owner, 15 December 2026; the named list stays.)
  *
  * That endpoint is the capability register and SAP's qualified packages as JSON, built
  * deliberately so a machine could read our claims without parsing a page. The handover document
@@ -22,8 +22,6 @@ import { FEED_PATH } from "@/lib/capability-feed";
  * answer. The register is the only page in this market that says "no, we do not do that" with a
  * status against every line. Blocking the machine-readable copy of it was the most expensive
  * two-character mistake on the site.
- *
- * `tests/links.test.ts` now fails the build if this file ever disallows the feed again.
  */
 export default function robots(): MetadataRoute.Robots {
   // Staging and preview: nothing is indexable, and that is the point. INDEXING_ENABLED is false
@@ -33,9 +31,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      // `allow` is listed before `disallow` and the longest matching rule wins, so the explicit
-      // allow on the feed survives alongside the paths below it.
-      allow: ["/", FEED_PATH],
+      allow: ["/"],
       disallow: [
         "/admin/", // the CMS
         "/api/lead", // form handler — POST only, nothing to index

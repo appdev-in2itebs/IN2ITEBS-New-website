@@ -113,11 +113,9 @@ export const STATS_REVIEW_MAX_AGE_DAYS = 200;
  *
  * **None of those dates was recorded anywhere.** The site would go on publishing a lapsed
  * certificate indefinitely and nothing would stop it — the 200-day corporate-facts review might
- * catch it eventually, by accident, months late. Meanwhile `/about/credentials/` tells a reader
- * these are "re-assessed on a cycle", which is a claim about a date the site does not hold.
- *
- * That is exactly the failure this codebase exists to prevent, on the one page whose subject is
- * credentials.
+ * catch it eventually, by accident, months late. The Credentials page (removed by the owner on
+ * 15 December 2026) told a reader these were "re-assessed on a cycle", a claim about a date the
+ * site did not hold. The certifications are still named in the footer and on the About pages.
  *
  * ── HOW IT WORKS ─────────────────────────────────────────────────────────────────────────────
  * `validUntil` comes from the certificate, not from memory. `null` means nobody has supplied it.

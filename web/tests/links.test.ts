@@ -61,7 +61,7 @@ const staticRoutes = new Set([...sitemapSource.matchAll(/"(\/[a-z0-9/-]*)"/g)].m
 const DYNAMIC_PREFIXES = ["/services/", "/industries/", "/our-work/", "/insights/", "/careers/"];
 
 /** Paths that are real but deliberately outside the sitemap. */
-const OFF_SITEMAP = new Set(["/admin", "/thank-you/", "/api/capabilities/", "/"]);
+const OFF_SITEMAP = new Set(["/admin", "/thank-you/", "/"]);
 
 const redirectFrom = new Map(redirects.map((r: { source: string; destination: string }) => [r.source, r.destination]));
 

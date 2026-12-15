@@ -78,24 +78,24 @@ export function siteIndex(sources: Sources = shipped): SiteEntry[] {
       keywords: [...tokens(industry.slug.replace(/-/g, " ")), "industry", "sector"],
     });
   /**
-   * Partnerships are one page now, not ten. Each partner is still indexed by name so a question
-   * about a specific vendor finds us, but every one resolves to /about/partnerships/ — the page
-   * that states the tier, what we deliver under it and where we have delivered it.
+   * Each partner is still indexed by name so a question about a specific vendor finds us. The
+   * Partnerships page was removed (owner, 15 December 2026), so every one resolves to /about/,
+   * whose partners band lists them.
    */
   for (const partner of partners)
     entries.push({
       title: `${partner.name} partnership`,
       summary: clip(partner.intro[0] || ""),
-      url: "/about/partnerships/",
+      url: "/about/",
       detail: detailOf(partner.intro, partner.sections ?? []),
       keywords: [...tokens(partner.name), "partner", "partnership"],
     });
   entries.push({
-    title: "Credentials",
+    title: "Awards and memberships",
     summary:
-      "SAP Gold Partner, CMMI Level 3 appraised, ISO 9001 and ISO/IEC 27001 certified, with the awards, appraisals and the gaps we do not claim.",
-    url: "/about/credentials/",
-    keywords: tokens("credentials certification accreditation iso cmmi award gold partner audit security"),
+      "Five SAP partner awards, each named as it appears on the award, and our registrations with STPI and NASSCOM.",
+    url: "/about/awards/",
+    keywords: tokens("award awards recognition sap partner excellence stpi nasscom membership"),
   });
   entries.push({
     title: "Where we operate",
@@ -104,15 +104,6 @@ export function siteIndex(sources: Sources = shipped): SiteEntry[] {
     url: "/about/markets/",
     keywords: tokens(
       "markets geography countries offices entity delivery centre data residency india kenya south africa singapore dubai",
-    ),
-  });
-  entries.push({
-    title: "Where we stand",
-    summary:
-      "Every capability with one of four statuses — delivered, with a partner, building, or ahead of us — including the ones we do not do.",
-    url: "/about/where-we-stand/",
-    keywords: tokens(
-      "capability status maturity what can you do do you do gaps honest delivered partner building ahead reference experience",
     ),
   });
   entries.push({

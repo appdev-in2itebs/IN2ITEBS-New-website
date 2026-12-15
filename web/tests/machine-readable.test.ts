@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { faqs, faqRoutes } from "../content/faqs";
-import { FEED_PATH } from "../lib/capability-feed";
 
 /**
  * THE NINETEENTH GATE — a claim about the site has to be checkable too.
@@ -32,44 +31,12 @@ import { FEED_PATH } from "../lib/capability-feed";
  * not housekeeping.
  */
 
-const read = (file: string) => readFileSync(path.join(process.cwd(), file), "utf8");
 
-/**
- * Comments are stripped before the rule below is applied. The first version of this test failed
- * against a correct robots.ts, because that file's own docblock quotes the rule it replaced —
- * a test that reads prose as configuration is a test that punishes explaining yourself.
- */
-const stripComments = (source: string) => source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-
-test("robots.ts does not block the capability feed", () => {
-  const robots = stripComments(read("app/robots.ts"));
-
-  // The original defect: a blanket rule over everything under /api/.
-  assert.ok(
-    !/disallow:\s*\[[^\]]*["']\/api\/["']/s.test(robots),
-    'app/robots.ts disallows "/api/" wholesale, which blocks the capability feed. Deny the form ' +
-      "handlers by name instead — see the note at the top of that file.",
-  );
-
-  // And the positive form, so a future edit cannot quietly drop the allow.
-  assert.ok(
-    robots.includes("FEED_PATH"),
-    "app/robots.ts no longer references FEED_PATH. The capability feed must be explicitly allowed.",
-  );
-});
-
-test("the capability feed is linked from a page a reader can reach", () => {
-  // A machine-readable asset nothing links to does not exist. The register page is where it
-  // belongs, because that is the table it serialises.
-  const page = read("app/about/where-we-stand/page.tsx");
-  assert.ok(
-    page.includes("FEED_PATH"),
-    `${FEED_PATH} must be linked in visible text from /about/where-we-stand/, not only served.`,
-  );
-});
+// The capability feed (/api/capabilities/) and its page, /about/where-we-stand/, were removed by
+// the owner on 15 December 2026, and with them the two tests that kept the feed reachable.
 
 test("every machine-readable route still exists", () => {
-  for (const file of ["app/api/capabilities/route.ts", "app/llms.txt/route.ts", "app/insights/feed.xml/route.ts"]) {
+  for (const file of ["app/llms.txt/route.ts", "app/insights/feed.xml/route.ts"]) {
     assert.ok(
       existsSync(path.join(process.cwd(), file)),
       `${file} is missing — something documented as published is not.`,

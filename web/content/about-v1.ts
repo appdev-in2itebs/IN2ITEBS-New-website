@@ -56,12 +56,6 @@ export const aboutHow = {
     {
       title: "Certified ways of working.",
       body: "Our delivery runs to CMMI Level 3 processes. We are certified to ISO 9001 for quality management and ISO/IEC 27001 for information security, and we are an SAP Gold Partner.",
-      link: { label: "Credentials", href: "/about/credentials/" },
-    },
-    {
-      title: "Clear about what we do.",
-      body: "We publish the status of every capability we list, including the ones we do not offer, so you can judge the fit before the first meeting.",
-      link: { label: "Where we stand", href: "/about/where-we-stand/" },
     },
   ],
 };

@@ -141,17 +141,11 @@ export const ownerRules: { prefix: string; owner: OwnerRole; why?: string }[] = 
     why: "Commercial terms are theirs to stand behind, not Marketing's to describe.",
   },
 
-  // ── Credentials and anything that states a third party's view of us ──
+  // ── Anything that states a third party's view of us ──
   {
-    prefix: "/about/credentials/",
+    prefix: "/about/awards/",
     owner: "Alliances",
-    why: "Every line is a designation, appraisal or award granted by somebody else. Alliances holds the certificates.",
-  },
-  { prefix: "/about/partnerships/", owner: "Alliances" },
-  {
-    prefix: "/about/where-we-stand/",
-    owner: "Marketing and Communications",
-    why: "Monthly review against delivery evidence. The build fails if it goes 90 days unchecked — see scripts/check-build.mjs.",
+    why: "Every line is an award or membership granted by somebody else. Alliances holds the certificates.",
   },
 
   // ── Careers ──

@@ -3,7 +3,6 @@ import { capabilities } from "@/content/capability-status";
 import { getCms } from "@/lib/cms/content";
 import { SITE_URL } from "@/lib/utils";
 import { breadcrumbItems, isKnownPage, safeJsonLd } from "@/lib/json-ld";
-import { capabilityJsonLd } from "@/lib/capability-feed";
 import { faqsFor, type Faq } from "@/content/faqs";
 
 function Script({ data }: { data: unknown }) {
@@ -117,16 +116,6 @@ export function BreadcrumbJsonLd({ path, name }: { path: string; name?: string }
     })),
   };
   return <Script data={data} />;
-}
-
-/**
- * The capability register as structured data, on /about/where-we-stand/.
- *
- * Built from the same serialiser as /api/capabilities so the markup and the endpoint cannot drift
- * apart — see lib/capability-feed.ts.
- */
-export function CapabilityJsonLd() {
-  return <Script data={capabilityJsonLd()} />;
 }
 
 /**

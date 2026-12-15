@@ -40,11 +40,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Region pages (content/regions.ts). The Arabic UAE page joins once it has been checked.
     ...regionList.map((r) => regionPath(r.code)),
     ...(arabicValidated ? [arabicUae.path] : []),
-    "/about/credentials/",
-    "/about/credentials/awards/",
-    "/about/partnerships/",
+    "/about/awards/",
     "/about/markets/",
-    "/about/where-we-stand/",
     // Careers
     "/careers/",
     "/careers/our-culture/",

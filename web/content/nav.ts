@@ -189,8 +189,7 @@ export const primaryNav: NavItem[] = [
     children: [
       { label: "Who we are", href: "/about/who-we-are/" },
       { label: "Leadership", href: "/about/our-leadership/" },
-      { label: "Credentials", href: "/about/credentials/" },
-      { label: "Partnerships", href: "/about/partnerships/" },
+      { label: "Awards", href: "/about/awards/" },
       { label: "Where we operate", href: "/about/markets/" },
     ],
   },
@@ -215,8 +214,6 @@ export const sapChildren: NavItem[] = enterprisePlatformsChildren;
 export const footerNav = {
   company: [
     { label: "Who we are", href: "/about/who-we-are/" },
-    { label: "Credentials", href: "/about/credentials/" },
-    { label: "Partnerships", href: "/about/partnerships/" },
     { label: "Where we operate", href: "/about/markets/" },
     { label: "Industries", href: "/industries/" },
     { label: "Our work", href: "/our-work/" },

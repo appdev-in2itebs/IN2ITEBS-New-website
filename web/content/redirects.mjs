@@ -11,10 +11,10 @@ export const redirects = [
   // --- SAP cluster -> SAP deep-dive sub-pages ---
   p("/sap-rise-with-sap", "/services/rise-s4hana/"),
   // /sap-concur/ is the *partner* page on the existing site; /sap-concur-2/ is the service page.
-  p("/sap-concur", "/about/partnerships/"),
+  p("/sap-concur", "/about/"),
   p("/sap-concur-2", "/services/sap/"),
   p("/sap-sac", "/services/data-engineering-analytics/"),
-  p("/sap-qualtrics", "/about/partnerships/"),
+  p("/sap-qualtrics", "/about/"),
   p("/simplifytalent", "/services/successfactors/"),
   p("/simplifyhiring", "/services/successfactors/"),
   // ECC Prism retained at /ecc-prism/
@@ -44,7 +44,7 @@ export const redirects = [
 
   // --- Future platforms (Oracle / Microsoft) -> Platform Services ---
   // -2 slugs are the existing site's *partner* pages; -3 and the bare slug are its service pages.
-  p("/microsoft-2", "/about/partnerships/"),
+  p("/microsoft-2", "/about/"),
   p("/ms-office-365", "/services/enterprise-platforms/"),
   p("/microsoft-dynamics-365", "/services/enterprise-platforms/"),
 
@@ -75,8 +75,8 @@ export const redirects = [
   p("/engineering-constructions-ecno", "/industries/manufacturing/"),
 
   // --- Partners ---
-  p("/hp-2", "/about/partnerships/"),
-  p("/aws-2", "/about/partnerships/"),
+  p("/hp-2", "/about/"),
+  p("/aws-2", "/about/"),
 
   // --- About / people ---
   p("/who-we-are", "/about/who-we-are/"),
@@ -159,17 +159,23 @@ export const redirects = [
   p("/in2it-malaysia", "/about/markets/"),
   p("/in2it-bangkok", "/about/markets/"),
   p("/in2it-manila", "/about/markets/"),
-  p("/accreditation-awards", "/about/credentials/"),
-  // The /partners/ hub and its ten partner pages became one page. The wildcard catches every
-  // partner slug, including any the old site had that this repo never ported.
-  p("/partners", "/about/partnerships/"),
-  p("/partners/:slug*", "/about/partnerships/"),
+  p("/accreditation-awards", "/about/awards/"),
+  // The /partners/ hub and its ten partner pages became one page, and that page was removed in
+  // turn (owner, 15 Dec 2026): partners are listed on /about/. The wildcard catches every partner
+  // slug, including any the old site had that this repo never ported.
+  p("/partners", "/about/"),
+  p("/partners/:slug*", "/about/"),
   p("/jobs", "/careers/current-openings/"),
   p("/sap-and-success-factor-consultant", "/careers/current-openings/"), // a job posting slug, not a service page
   p("/join-our-team", "/careers/current-openings/"),
   p("/apply-now", "/careers/current-openings/"),
   p("/news", "/insights/"),
   p("/welspun", "/our-work/welspun-group/"),
+  // About sub-pages removed by the owner on 15 Dec 2026. Awards moved out from under Credentials.
+  p("/about/credentials/awards", "/about/awards/"),
+  p("/about/credentials", "/about/"),
+  p("/about/partnerships", "/about/"),
+  p("/about/where-we-stand", "/about/"),
   p("/about/customer-stories", "/our-work/"),
   p("/about/customer-stories/welspun", "/our-work/welspun-group/"),
   p("/about/customer-stories/:path*", "/our-work/"),
@@ -240,9 +246,9 @@ export const redirects = [
   p("/oracle-3", "/services/enterprise-platforms/"),
   p("/oracle-netsuite-2", "/services/enterprise-platforms/"),
   p("/microsoft", "/services/enterprise-platforms/"),
-  p("/ibm", "/about/partnerships/"),
-  p("/newgen-2", "/about/partnerships/"),
-  p("/open-text-2", "/about/partnerships/"),
+  p("/ibm", "/about/"),
+  p("/newgen-2", "/about/"),
+  p("/open-text-2", "/about/"),
 
   // --- Legacy industry slugs -> the nine that have proof behind them ---
   p("/automobiles", "/industries/manufacturing/"),

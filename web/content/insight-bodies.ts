@@ -149,7 +149,6 @@ export const insightBodies: Record<
         type: "paragraph",
         text: "And before any of it, check the configuration underneath. Every AI capability in the suite reads the same organisational data as every other module, and none of them improve it.",
       },
-      { type: "link", text: "Where we stand, capability by capability", href: "/about/where-we-stand/" },
     ],
   },
 

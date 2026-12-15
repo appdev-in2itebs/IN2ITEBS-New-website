@@ -12,9 +12,9 @@ import "@/components/about-v1/about-sub.css";
  * the other About pages at the foot of each one. Built on the services-v1 "sv" system so the
  * section reads as one site with the pillar and service pages.
  *
- * Two hero sizes. Reference pages (Who we are, Awards, Partnerships, Where we operate) get a
- * short typographic hero so the content starts in the first screen. Pages with their own visual
- * (Leadership, Credentials, Where we stand) get the full hero with the visual on the right.
+ * Two hero sizes. Reference pages (Who we are, Awards, Where we operate) get a short typographic
+ * hero so the content starts in the first screen. Leadership, with its portrait index, gets the
+ * full hero with the content on the right.
  */
 export function SubHero({
   page,
@@ -39,7 +39,6 @@ export function SubHero({
 }) {
   const words = h1.split(" ").length;
   const label = aboutPages.find((p) => p.key === page)?.label ?? "";
-  const parent = page === "awards" ? aboutPages.find((p) => p.key === "credentials") : undefined;
   const wide = Boolean(visual || aside);
   return (
     <section
@@ -65,11 +64,6 @@ export function SubHero({
               <li>
                 <Link href="/about/">About</Link>
               </li>
-              {parent ? (
-                <li>
-                  <Link href={parent.href}>{parent.label}</Link>
-                </li>
-              ) : null}
               <li>
                 <span aria-current="page">{label}</span>
               </li>

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
-import { capabilities, capabilityExpires, capabilityReviewed, longDate } from "@/content/capability-status";
 import { qualifiedPackages, SAP_PROFILE_URL } from "@/content/qpps";
 
 /**
@@ -48,21 +47,9 @@ import { qualifiedPackages, SAP_PROFILE_URL } from "@/content/qpps";
  */
 
 export function HomeManifesto() {
-  const aheadCount = capabilities.filter((c) => c.status === "ahead").length;
-
+  // The two register claims ("We publish what we cannot do", "Our claims expire") were removed
+  // with /about/where-we-stand/ (owner, 15 December 2026).
   const claims = [
-    {
-      claim: "We publish what we cannot do.",
-      body: `Our capability register carries four statuses, and one of them is “Ahead of us” — we do not do this, and if you need it we will point you at someone who does. ${aheadCount} ${aheadCount === 1 ? "capability sits" : "capabilities sit"} under it today.`,
-      href: "/about/where-we-stand/",
-      label: "Read the register",
-    },
-    {
-      claim: "Our claims expire.",
-      body: `Every line in that register carries the date a person last checked it against delivery evidence. It was checked on ${longDate(capabilityReviewed)}. If nobody checks it again by ${longDate(capabilityExpires)}, this site stops building — a rule in the build, not a promise in a paragraph.`,
-      href: "/about/where-we-stand/#upkeep",
-      label: "How it is kept",
-    },
     {
       claim: "SAP describes our packages. We don’t.",
       body: `${qualifiedPackages.length} partner-packaged solutions that SAP reviewed and listed on our partner profile, in SAP’s own wording. You can read every one of them on sap.com without asking us for anything.`,

@@ -36,7 +36,8 @@ export const homeHeroSlides: HeroSlide[] = [
     // commercial one. A sales site whose main CTA is "here is why not to hire us" is a posture
     // rather than a position, and the difference is the whole distance between this working and
     // this being insufferable.
-    secondary: { href: "/about/where-we-stand/", label: "See what we cannot do" },
+    // (Owner, 15 December 2026: the register page was removed, so this slot points at the work.)
+    secondary: { href: "/our-work/", label: "See our work" },
   },
   {
     id: "sap",

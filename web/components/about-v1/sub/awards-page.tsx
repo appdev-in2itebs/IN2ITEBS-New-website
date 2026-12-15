@@ -1,8 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import { Arrow, SvClosing } from "@/components/services-v1/parts";
+import { SvClosing } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { AboutMore, SubHead, SubHero } from "@/components/about-v1/sub/parts";
 import { AwardView } from "@/components/about-v1/sub/award-view";
@@ -77,10 +76,6 @@ export function AwardsPage() {
           </ul>
           <div className="as-reg__quality" data-sv-reveal>
             <p className="sv-body">{qualityStatement}</p>
-            <Link href="/about/credentials/" className="as-link">
-              Credentials
-              <Arrow />
-            </Link>
           </div>
         </Container>
       </section>

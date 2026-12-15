@@ -51,27 +51,6 @@ export interface Faq {
 }
 
 export const faqs: Faq[] = [
-  // ── The capability register ──────────────────────────────────────────────────────────────
-  {
-    route: "/about/where-we-stand/",
-    question: "Is In2IT EBS a RISE with SAP Validated Partner?",
-    answer:
-      "We do not hold it. Some Indian public-sector tenders use it as a pre-qualification, and where they do we are not eligible unless we bid with a partner who holds it. We will tell you that at the start of a pursuit rather than at the end.",
-    source: "content/capability-status.ts",
-  },
-  {
-    route: "/about/where-we-stand/",
-    question: "What does In2IT EBS mean when it says a capability is delivered?",
-    answer: "In production at a named client, signed off, with a named person here accountable for it.",
-    source: "content/capability-status.ts",
-  },
-  {
-    route: "/about/where-we-stand/",
-    question: "What does In2IT EBS not do?",
-    answer: "We do not do this. If you need it, we will say so and point you at someone who does.",
-    source: "content/capability-status.ts",
-  },
-
   // ── The footprint ────────────────────────────────────────────────────────────────────────
   {
     route: "/about/markets/",
@@ -79,13 +58,6 @@ export const faqs: Faq[] = [
     answer:
       "A delivery centre is somewhere you can visit. Every city on this page has people in it. An entity without a staffed office is listed as an entity, not as a delivery centre.",
     source: "app/about/markets/page.tsx",
-  },
-  {
-    route: "/about/credentials/",
-    question: "Why does In2IT EBS say four delivery centres when other sources say eight?",
-    answer:
-      "A delivery centre is somewhere staffed that you can visit. That distinction is the reason this page says four and not eight, and it is the same number our submitted bids carry.",
-    source: "app/about/credentials/page.tsx",
   },
 
   // ── Commercials ──────────────────────────────────────────────────────────────────────────

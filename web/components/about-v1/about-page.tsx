@@ -93,11 +93,6 @@ export function AboutPage({ leaders }: { leaders: Leader[] }) {
               <li key={item.title} className="av-how__item" data-sv-reveal>
                 <h3 className="sv-h3">{item.title}</h3>
                 <p className="sv-body">{item.body}</p>
-                {item.link ? (
-                  <Link href={item.link.href} className="av-u av-how__link">
-                    {item.link.label}
-                  </Link>
-                ) : null}
               </li>
             ))}
           </ol>

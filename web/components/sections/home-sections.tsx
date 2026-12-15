@@ -65,14 +65,6 @@ export function homeSections(cms: Cms): Record<HomeSection, ReactNode> {
               <span className="hidden sm:inline">Our Clients &amp; Their Stories</span>
               <ArrowRight size={14} aria-hidden />
             </Link>
-            <Link
-              href="/about/partnerships/"
-              className="relative inline-flex min-h-7 items-center gap-1.5 text-xs font-semibold text-gold underline before:absolute before:-inset-x-1 before:-inset-y-2 before:content-['']  decoration-gold/40 underline-offset-4 md:text-sm"
-            >
-              <span className="hidden sm:inline">Partners &amp; Technology Ecosystem</span>
-              <span className="sm:hidden">Partners</span>
-              <ArrowRight size={14} aria-hidden />
-            </Link>
           </div>
           <LogoMarquee clients={clients} />
         </Container>

@@ -5,7 +5,6 @@ import { Container } from "@/components/ui/container";
 import { clients as allClients } from "@/content/clients";
 import { ribbonLogos } from "@/content/client-ribbon-logos";
 import { clientIdentityApproved } from "@/content/compliance";
-import { capabilities, capabilityExpires, capabilityReviewed, longDate } from "@/content/capability-status";
 import { qualifiedPackages, SAP_PROFILE_URL } from "@/content/qpps";
 import { certifications } from "@/content/site";
 import { homeEcosystem } from "@/content/partner-ecosystem";
@@ -153,22 +152,9 @@ export function IndustryGrid() {
 
 // ------------------------------------------------------------------------------------------ 5
 export function WhyClientsTrustUs() {
-  const aheadCount = capabilities.filter((c) => c.status === "ahead").length;
-  // The three claims from the former "What only we can say" band, reworded so none of them
-  // measures us against other firms (owner, December 2026).
+  // The claim kept from the former "What only we can say" band. The two register claims went with
+  // /about/where-we-stand/, and the "Full ecosystem" link with /about/partnerships/ (owner, 15 Dec 2026).
   const claims = [
-    {
-      claim: "We publish what we cannot do.",
-      body: `Our capability register carries four statuses, and one of them is “Ahead of us”: if you need it, we will point you to someone who does it. ${aheadCount} ${aheadCount === 1 ? "capability sits" : "capabilities sit"} under it today.`,
-      href: "/about/where-we-stand/",
-      label: "Read the register",
-    },
-    {
-      claim: "Our claims carry a date.",
-      body: `Every line in that register records when a person last checked it against delivery evidence: ${longDate(capabilityReviewed)}. If it is not checked again by ${longDate(capabilityExpires)}, this site stops building.`,
-      href: "/about/where-we-stand/#upkeep",
-      label: "How it is kept",
-    },
     {
       claim: "SAP describes our packages.",
       body: `${qualifiedPackages.length} partner-packaged solutions that SAP reviewed and listed on our partner profile, in SAP’s own wording, readable on sap.com.`,
@@ -231,9 +217,6 @@ export function WhyClientsTrustUs() {
               </li>
             ))}
           </ul>
-          <Link href="/about/partnerships/" className="v1-u v1-proof__more">
-            Full ecosystem
-          </Link>
         </div>
       </Container>
     </section>
