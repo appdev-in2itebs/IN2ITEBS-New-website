@@ -77,8 +77,8 @@ export const aboutMoreHeading = "More about us.";
  * site already publishes in content/site.ts; no AI delivery record is claimed.
  */
 export const whoHero = {
-  h1: "The intelligent enterprise is a converged one.",
-  accent: "converged",
+  h1: "The future is converged intelligence.",
+  accent: "converged intelligence",
   sub: "Converged intelligence is the view behind every programme we run. An enterprise acts with intelligence when its operations, its business systems and its people work from the same data.",
 };
 
@@ -109,34 +109,11 @@ export const whoBelief: { heading: string; body: string; items: WhoBelief[] } = 
 
 export const whoPractices = {
   heading: "The view in our three practices",
-  body: "Every service we offer sits in Advisory, Enterprise Platforms or Digital, Data & AI. Each practice applies converged intelligence to its own part of a programme.",
   /** One line per practice, in pillar order. */
   lines: [
     "We design the target architecture for operational and business systems together, and set the governance under which data and AI are used across both.",
     "We implement and run SAP, Salesforce and Workday as connected parts of one estate, with integration to operational systems planned at the start of the programme.",
     "We build data platforms and applied AI on the same data model as the core systems, so that each recommendation can be traced to its source and acted on.",
-  ],
-};
-
-export const whoCommitments: { heading: string; items: WhoBelief[] } = {
-  heading: "What clients can hold us to",
-  items: [
-    {
-      title: "We learn how the business runs before we propose a design.",
-      body: "Discovery covers operating processes, plant and field systems and the decisions each team makes, alongside the software estate.",
-    },
-    {
-      title: "The team that designs a programme stays accountable for its results.",
-      body: "Adoption, process performance and the value case are tracked once the system is live, by the leaders who signed off the design.",
-    },
-    {
-      title: "Delivery runs to certified processes.",
-      body: "CMMI Level 3 for delivery, ISO 9001 for quality management and ISO/IEC 27001 for information security. We are an SAP Gold Partner.",
-    },
-    {
-      title: "Every recommendation states its cost and its dependencies.",
-      body: "Where a programme should wait for a prerequisite, the recommendation says so at the start.",
-    },
   ],
 };
 
@@ -155,7 +132,7 @@ export const whoCompany: { heading: string; body: string; facts: Fact[]; reviewe
     { label: "Offices", value: internationalOffices.join(", ") },
     { label: "Legal entities", value: `${legalEntities.length}, in ${legalEntities.map((e) => e.country).join(", ")}` },
   ],
-  reviewed: `Figures last checked ${longDay(statsReviewed)}.`,
+  reviewed: `As of ${new Date(`${statsReviewed}T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })}.`,
 };
 
 export const whoClosing = {

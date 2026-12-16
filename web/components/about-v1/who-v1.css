@@ -161,10 +161,6 @@ main .sv .wy-belief__title {
   display: grid;
   align-content: start;
 }
-.wy-practice .wy-marker {
-  margin-bottom: 1.75rem;
-  outline: 1px solid rgb(148 184 208 / 0.22);
-}
 .wy-practice__name {
   display: flex;
   align-items: center;
@@ -209,35 +205,6 @@ main .sv .wy-belief__title {
   .wy-practice__services a:hover {
     color: var(--sv-pale);
   }
-}
-
-/* ================================================================ commitments */
-main .sv .wy-commitments__heading {
-  max-width: 18ch;
-  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
-}
-.wy-commitments__list {
-  display: grid;
-  column-gap: clamp(2rem, 5vw, 5rem);
-}
-@media (min-width: 800px) {
-  .wy-commitments__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.wy-commitment {
-  display: grid;
-  align-content: start;
-  gap: 0.9rem;
-  padding-block: clamp(1.75rem, 3vw, 2.5rem);
-  border-top: 1px solid var(--sv-hair);
-}
-.wy-commitment .sv-h3 {
-  max-width: 26ch;
-  text-wrap: balance;
-}
-.wy-commitment .sv-body {
-  max-width: 48ch;
 }
 
 /* ================================================================ company */
