@@ -81,13 +81,13 @@ const svc = {
   strategy: {
     name: "Transformation strategy and governance",
     pillar: "Advisory",
-    body: "A sequenced roadmap, and the governance to carry it through delivery.",
+    body: "We plan multi-year programmes in phases and help run them through each stage gate to go-live.",
     href: `${S}advisory/transformation-strategy-and-governance/`,
   },
   privacy: {
     name: "Data protection and privacy",
     pillar: "Advisory",
-    body: "DPDP and GDPR requirements built into the systems that hold personal data.",
+    body: "We build DPDP, GDPR and ISO/IEC 27701 requirements into the systems that hold personal data.",
     href: `${S}advisory/data-protection-and-privacy/`,
   },
 } satisfies Record<string, SectorService>;

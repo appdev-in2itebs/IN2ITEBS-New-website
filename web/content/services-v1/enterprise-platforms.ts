@@ -399,7 +399,7 @@ export const enterprisePlatformsServices: ServicePageV1[] = [
       {
         name: "Enterprise architecture",
         pillar: "Advisory",
-        body: "The target architecture for your estate, and the route to it.",
+        body: "Our architects plan where your systems need to go and sequence the migration so operations keep running.",
         href: "/services/advisory/enterprise-architecture/",
       },
     ],

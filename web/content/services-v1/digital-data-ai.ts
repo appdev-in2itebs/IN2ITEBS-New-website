@@ -615,7 +615,7 @@ export const digitalDataAiServices: ServicePageV1[] = [
       {
         name: "AI governance",
         pillar: "Advisory",
-        body: "An inventory of the AI in use, controls matched to risk, and clear ownership of every decision.",
+        body: "We record the AI in use across the business and set controls that match the risk of each use case.",
         href: "/services/advisory/ai-governance/",
       },
       {

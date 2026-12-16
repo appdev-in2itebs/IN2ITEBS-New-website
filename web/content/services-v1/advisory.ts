@@ -11,6 +11,10 @@ import type { PillarPage, ServicePageV1 } from "@/content/services-v1/types";
  * The case studies, services and deliverables are the owner's production brief of 27 Nov 2026
  * (content/advisory.ts), reworded. Outcomes the brief marks "Confirm" are left out here entirely.
  * People sections are left out of v1 (owner, 13 Dec 2026).
+ *
+ * V2 COPY (16 Dec 2026): lines were rewritten to remove AI-sounding phrasing (contrast frames,
+ * stacked triplets, two-beat headlines, colon reveals, unmeasured outcomes), for the owner's
+ * review in the "Website copy v2" doc, Advisory tab. The pillar H1 is the owner's and is unchanged.
  */
 
 const A = "/services/advisory/";
@@ -20,7 +24,7 @@ export const advisoryPillar: PillarPage = {
   name: "Advisory",
   metaTitle: "Advisory | In2IT EBS",
   metaDescription:
-    "Transformation strategy, enterprise architecture, data protection and AI governance for organisations planning their next major change.",
+    "In2IT EBS advises on transformation roadmaps, enterprise architecture, data protection and AI governance, and can help run the programme through delivery.",
   // Owner-approved 13 Dec 2026: a navigation dial ("Set the course") floats on the hero instead
   // of the photograph. Firefly render, cut out; master in project files, mockups/advisory-dial/.
   heroObject: { src: "/hero/objects/advisory-dial.webp", width: 1400, height: 777 },
@@ -29,28 +33,28 @@ export const advisoryPillar: PillarPage = {
   heroVisual: "course",
   h1: "Set the course for what comes next.",
   accent: "next",
-  sub: "Strategy, architecture, data protection and AI governance for organisations planning their next major change.",
+  sub: "We help leadership teams plan a major change and design the architecture behind it, with data protection and AI governance built in from the start.",
   services: {
     heading: "Advisory services",
     items: [
       {
         name: "Transformation strategy and governance",
-        body: "A sequenced roadmap for multi-year programmes, and the governance to carry it through delivery.",
+        body: "We plan multi-year programmes in phases and help run them through each stage gate to go-live.",
         href: `${A}transformation-strategy-and-governance/`,
       },
       {
         name: "Enterprise architecture",
-        body: "A target architecture for your estate, the route to it, and the platform decisions along the way.",
+        body: "Our architects plan where your systems need to go and sequence the migration so operations keep running.",
         href: `${A}enterprise-architecture/`,
       },
       {
         name: "Data protection and privacy",
-        body: "DPDP, GDPR and ISO/IEC 27701 requirements built into the systems that hold personal data.",
+        body: "We build DPDP, GDPR and ISO/IEC 27701 requirements into the systems that hold personal data.",
         href: `${A}data-protection-and-privacy/`,
       },
       {
         name: "AI governance",
-        body: "An inventory of the AI in use, controls matched to risk, and clear ownership of every decision.",
+        body: "We record the AI in use across the business and set controls that match the risk of each use case.",
         href: `${A}ai-governance/`,
       },
     ],
@@ -58,7 +62,7 @@ export const advisoryPillar: PillarPage = {
   fit: {
     heading: "Across the programme",
     intro:
-      "Strategy and architecture shape a programme before it starts. Data protection and AI governance run alongside it and continue after go-live.",
+      "Architecture work is mostly done before the build begins. Programme governance runs through to go-live, and data protection and AI governance carry on after it.",
     phases: ["Planning", "Design", "Build", "Run"],
     rows: [
       {
@@ -99,7 +103,7 @@ export const advisoryPillar: PillarPage = {
       },
       {
         figure: "25+ use cases",
-        detail: "catalogued, tiered by risk and governed from a single register",
+        detail: "recorded in one register, each with an owner and a risk tier",
         client: "Integrated mining enterprise, India",
         service: "AI governance",
         href: `${A}ai-governance/#story`,
@@ -120,7 +124,7 @@ export const advisoryPillar: PillarPage = {
   closing: {
     heading: "Tell us what you are planning.",
     accent: "planning",
-    body: "We will suggest where to start.",
+    body: "An Advisory lead will join the first conversation.",
   },
 };
 
@@ -132,10 +136,10 @@ export const advisoryServices: ServicePageV1[] = [
     name: "Transformation strategy and governance",
     metaTitle: "Transformation strategy and governance | In2IT EBS",
     metaDescription:
-      "Roadmaps, governance charters and stage gates for multi-year ERP and digital programmes, set before the build and carried through delivery.",
-    h1: "A clear roadmap, and the governance to keep it on course.",
-    accent: "on course",
-    sub: "We agree the order of change, who makes each decision, and what moves the programme from one stage to the next. Then we help run it.",
+      "In2IT EBS plans multi-year ERP and digital programmes in phases, and sets up the governance and stage gates that carry them to go-live.",
+    h1: "Plan change in stages your teams can deliver.",
+    accent: "stages",
+    sub: "With your sponsors, we agree the order of work and who approves each stage. We can then run the programme office, or support yours, through to go-live.",
     overview: {
       for: "CFOs, CIOs and programme sponsors planning a multi-year ERP or digital programme, including multi-entity groups and joint ventures.",
       receive: "A sequenced roadmap, a governance charter with stage gates, one operating model and a change plan.",
@@ -145,19 +149,19 @@ export const advisoryServices: ServicePageV1[] = [
       items: [
         {
           title: "Roadmap",
-          body: "A review of applications, processes and data against where the business is heading, leading to a phased roadmap that pairs early results with foundational work such as an S/4HANA move or a cloud migration.",
+          body: "We review applications, processes and data against the business plan and build a phased roadmap. Early phases deliver visible results while foundational work, such as an S/4HANA move or a cloud migration, gets under way.",
         },
         {
           title: "Governance",
-          body: "A steering structure, a RACI that names people, stage gates with entry and exit criteria, escalation rules and a KPI scorecard. It applies to every party on the programme, including us.",
+          body: "A steering structure, a RACI with named people, stage gates with entry and exit criteria, escalation rules and a KPI scorecard. Internal teams and every delivery partner work to the same gates and report on the same scorecard.",
         },
         {
           title: "Target operating model",
-          body: "One process template across sites, entities and joint ventures, agreed before the build: lead to cash, source to pay, project accounting and master data ownership.",
+          body: "One process template for every site, entity and joint venture, agreed before the build. It covers lead to cash, source to pay, project accounting and master data ownership.",
         },
         {
           title: "Change readiness",
-          body: "A role-by-role impact assessment, a network of champions in the business, and adoption measures tracked after go-live.",
+          body: "We assess how each role changes and build a network of champions in the business. Adoption is then tracked after go-live against measures agreed at the start.",
         },
       ],
     },
@@ -231,13 +235,13 @@ export const advisoryServices: ServicePageV1[] = [
       {
         name: "Enterprise architecture",
         pillar: "Advisory",
-        body: "The target estate, the route to it, and the platform decisions along the way.",
+        body: "Our architects plan where your systems need to go and sequence the migration so operations keep running.",
         href: `${A}enterprise-architecture/`,
       },
       {
         name: "Data protection and privacy",
         pillar: "Advisory",
-        body: "DPDP and GDPR requirements built into the systems that hold personal data.",
+        body: "We build DPDP, GDPR and ISO/IEC 27701 requirements into the systems that hold personal data.",
         href: `${A}data-protection-and-privacy/`,
       },
       {
@@ -262,9 +266,9 @@ export const advisoryServices: ServicePageV1[] = [
     metaTitle: "Enterprise architecture | In2IT EBS",
     metaDescription:
       "Target architecture, platform selection, integration and master data design, with a wave plan your build teams can work from.",
-    h1: "A target architecture, and a clear route to it.",
-    accent: "clear route",
-    sub: "We design the target estate, plan the route to it, and help choose the platforms that fit.",
+    h1: "Design the architecture before you build.",
+    accent: "before you build",
+    sub: "We map the systems you run today and design where they should go. Platform options are compared on five-year cost and risk, with the reasoning recorded.",
     overview: {
       for: "Enterprises running many plants, entities or legacy systems, and public bodies with audit obligations.",
       receive:
@@ -275,7 +279,7 @@ export const advisoryServices: ServicePageV1[] = [
       items: [
         {
           title: "Target architecture and roadmap",
-          body: "A capability and value-stream map, then current and target architecture across ERP, supply chain, customer and data, with the route between them.",
+          body: "A capability and value-stream map, then current and target architecture across ERP, supply chain, customer and data systems, and the steps between the two.",
         },
         {
           title: "Platform selection and business case",
@@ -283,7 +287,7 @@ export const advisoryServices: ServicePageV1[] = [
         },
         {
           title: "Core modernisation",
-          body: "A clean core for S/4HANA or any other system of record: standard where possible, with extensions kept outside the core so upgrades stay routine.",
+          body: "A clean core for S/4HANA or any other system of record. We keep the core standard where possible and build extensions outside it, so upgrades stay routine.",
         },
         {
           title: "Integration and master data",
@@ -355,7 +359,7 @@ export const advisoryServices: ServicePageV1[] = [
         },
         {
           figure: "End-to-end audit trail",
-          detail: "designed across systems, so month-end and audit readiness run on the system rather than by hand",
+          detail: "designed across systems, so month-end close and audit preparation run from system records",
         },
       ],
       situation:
@@ -397,7 +401,7 @@ export const advisoryServices: ServicePageV1[] = [
       {
         name: "Transformation strategy and governance",
         pillar: "Advisory",
-        body: "A sequenced roadmap, and the governance to carry it through delivery.",
+        body: "We plan multi-year programmes in phases and help run them through each stage gate to go-live.",
         href: `${A}transformation-strategy-and-governance/`,
       },
       {
@@ -409,14 +413,14 @@ export const advisoryServices: ServicePageV1[] = [
       {
         name: "Data protection and privacy",
         pillar: "Advisory",
-        body: "DPDP and GDPR requirements built into the systems that hold personal data.",
+        body: "We build DPDP, GDPR and ISO/IEC 27701 requirements into the systems that hold personal data.",
         href: `${A}data-protection-and-privacy/`,
       },
     ],
     closing: {
-      heading: "Map your estate with us.",
-      accent: "estate",
-      body: "Share your system list and we will show where integration effort and cost are concentrated.",
+      heading: "Show us the systems you run today.",
+      accent: "systems",
+      body: "We will point out where integration effort and cost are concentrated.",
     },
   },
 
@@ -428,8 +432,8 @@ export const advisoryServices: ServicePageV1[] = [
     metaTitle: "Data protection and DPDP readiness | In2IT EBS",
     metaDescription:
       "DPDP Act, GDPR and ISO/IEC 27701 requirements built into the systems that hold personal data, ahead of the May 2027 obligations.",
-    h1: "Privacy built into the systems that hold your data.",
-    accent: "Privacy",
+    h1: "Build privacy into the systems that hold your data.",
+    accent: "privacy",
     sub: "We turn DPDP, GDPR and ISO/IEC 27701 requirements into working controls for consent, retention, rights requests and breach response, with evidence your auditors and clients can check.",
     overview: {
       for: "Organisations processing personal data in India or across our markets, and firms responding to client security reviews.",
@@ -449,7 +453,7 @@ export const advisoryServices: ServicePageV1[] = [
         },
       ],
       markets: {
-        lead: "One inventory and one control set, mapped to each law that applies:",
+        lead: "We map one inventory and one control set to each law that applies.",
         items: [
           { market: "India", law: "DPDP Act 2023" },
           { market: "South Africa", law: "POPIA" },
@@ -529,7 +533,8 @@ export const advisoryServices: ServicePageV1[] = [
         },
         {
           figure: "Privileged documents protected",
-          detail: "external sharing follows an approved route while lawyers collaborate freely across practices",
+          detail:
+            "external sharing now goes through an approval step, and sharing between practice groups works as before",
         },
         {
           figure: "Rights requests on a workflow",
@@ -575,13 +580,13 @@ export const advisoryServices: ServicePageV1[] = [
       {
         name: "AI governance",
         pillar: "Advisory",
-        body: "An inventory of the AI in use, controls matched to risk, and clear ownership.",
+        body: "We record the AI in use across the business and set controls that match the risk of each use case.",
         href: `${A}ai-governance/`,
       },
       {
         name: "Enterprise architecture",
         pillar: "Advisory",
-        body: "The target estate, the route to it, and the platform decisions along the way.",
+        body: "Our architects plan where your systems need to go and sequence the migration so operations keep running.",
         href: `${A}enterprise-architecture/`,
       },
       {
@@ -605,10 +610,10 @@ export const advisoryServices: ServicePageV1[] = [
     name: "AI governance",
     metaTitle: "AI governance | In2IT EBS",
     metaDescription:
-      "Risk-tiered AI governance aligned with ISO/IEC 42001 and the DPDP Act: an inventory, decision rights, validation and human sign-off.",
-    h1: "Clear rules for every AI use case in your business.",
-    accent: "Clear rules",
-    sub: "We find the AI already in use, rank each use case by its risk, and apply controls to match: light for a drafting assistant, rigorous for anything that affects safety, money or compliance.",
+      "In2IT EBS sets up AI governance aligned with ISO/IEC 42001 and the DPDP Act, with an AI register, risk tiers, model validation and human sign-off.",
+    h1: "Govern each AI use case by its risk.",
+    accent: "risk",
+    sub: "We find the AI already in use across the business and set controls for each use case according to its risk. Teams can then take on new tools with a clear route to approval.",
     overview: {
       for: "Enterprises scaling AI beyond pilots, including regulated and industrial operators.",
       receive:
@@ -677,9 +682,8 @@ export const advisoryServices: ServicePageV1[] = [
           detail: "for every AI initiative, with sensitive operational data kept within approved tools",
         },
         {
-          figure: "Higher adoption",
-          detail:
-            "engineers and planners relied on the maintenance models more readily because they could see the reasoning and override it",
+          figure: "Explainable models",
+          detail: "engineers and planners can see why each maintenance recommendation was made, and override it",
         },
         {
           figure: "Audit-ready",
@@ -731,20 +735,20 @@ export const advisoryServices: ServicePageV1[] = [
       {
         name: "Data protection and privacy",
         pillar: "Advisory",
-        body: "DPDP and GDPR requirements built into the systems that hold personal data.",
+        body: "We build DPDP, GDPR and ISO/IEC 27701 requirements into the systems that hold personal data.",
         href: `${A}data-protection-and-privacy/`,
       },
       {
         name: "Transformation strategy and governance",
         pillar: "Advisory",
-        body: "A sequenced roadmap, and the governance to carry it through delivery.",
+        body: "We plan multi-year programmes in phases and help run them through each stage gate to go-live.",
         href: `${A}transformation-strategy-and-governance/`,
       },
     ],
     closing: {
-      heading: "Govern AI as it grows.",
-      accent: "grows",
-      body: "Start with an inventory of what is in use today. We will help you tier it and set the controls.",
+      heading: "Start with the AI you already use.",
+      accent: "already",
+      body: "We will build the register with you and set the first controls.",
     },
   },
 ];
