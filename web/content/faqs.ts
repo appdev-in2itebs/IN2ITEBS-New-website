@@ -1,4 +1,3 @@
-import { servicePages } from "./legacy-services";
 /**
  * QUESTIONS THIS SITE ALREADY ANSWERS, WRITTEN AS QUESTIONS.
  *
@@ -65,27 +64,19 @@ export const faqs: Faq[] = [
     route: "/services/how-we-price/",
     question: "What counts as a change request on an In2IT EBS project?",
     answer:
-      "A change request is work outside what was written down at the point of signature — not work that turned out to be harder than we expected. If we underestimated, that is our risk and we carry it. If you asked for something different, that is a change. We will tell you which it is in writing, with the clause that says so, before any work on it starts.",
+      "A change request covers work outside what was written down at signature. If we underestimated the effort, that cost is ours. If the requirement changes, we confirm in writing that it is a change, with the clause that applies, before any work on it starts.",
     source: "app/services/how-we-price/page.tsx",
   },
   {
     route: "/services/how-we-price/",
     question: "Does an In2IT EBS assessment commit you to the project that follows?",
     answer:
-      "Where we propose an assessment first, it is a fixed price with no onward commitment, and you own the output. That includes the version of the output that says do nothing, or that says somebody else is the better fit.",
+      "Where we propose an assessment first, it has a fixed price and no onward commitment. You own the output, including a finding that nothing should change yet.",
     source: "app/services/how-we-price/page.tsx",
   },
 
-  // ── The question most of this market is being asked this year ────────────────────────────
-  // The ECC Prism page's visible "Questions" section, word for word (content/legacy-services.ts,
-  // `faq`). Replaced 1 December 2026: the one entry here asked when support ends and answered with
-  // the hero teaser, which gives no dates.
-  ...(servicePages.find((page) => page.slug === "ecc-prism")?.faq ?? []).map((faq) => ({
-    route: "/services/ecc-prism/",
-    question: faq.question,
-    answer: faq.answer,
-    source: "content/legacy-services.ts",
-  })),
+  // The ECC Prism questions moved with the page onto the v1 Fast track template (16 Dec 2026):
+  // content/services-v1/fast-tracks.ts writes its own FAQPage markup, like every v1 service page.
 ];
 
 /** The entries for one route, in the order they are declared. */

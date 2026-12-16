@@ -4,6 +4,8 @@ import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/json-ld";
 import { ServicePageV2 } from "@/components/sections/service-page-v2";
 import { PillarPageV1 } from "@/components/services-v1/pillar-page";
 import { ServicePageV1 } from "@/components/services-v1/service-page";
+import { OfferPageV1 } from "@/components/services-v1/offer-page";
+import { getFastTrack } from "@/content/services-v1/fast-tracks";
 import { servicePages } from "@/content/legacy-services";
 import { enterprisePlatformsPillar, getEnterprisePlatformsService } from "@/content/services-v1/enterprise-platforms";
 import { digitalDataAiPillar, getDigitalDataAiService } from "@/content/services-v1/digital-data-ai";
@@ -24,6 +26,9 @@ function v1Page(slug: string) {
   }
   const service = getEnterprisePlatformsService(slug) ?? getDigitalDataAiService(slug);
   if (service) return { kind: "service" as const, page: service };
+  // the six Fast tracks (16 Dec 2026), content/services-v1/fast-tracks.ts
+  const offer = getFastTrack(slug);
+  if (offer) return { kind: "offer" as const, page: offer };
   return null;
 }
 
@@ -56,7 +61,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     return (
       <>
         <BreadcrumbJsonLd path={`/services/${v1.page.slug}/`} name={v1.page.name} />
-        {v1.kind === "pillar" ? <PillarPageV1 page={v1.page} /> : <ServicePageV1 page={v1.page} />}
+        {v1.kind === "pillar" ? (
+          <PillarPageV1 page={v1.page} />
+        ) : v1.kind === "offer" ? (
+          <OfferPageV1 page={v1.page} />
+        ) : (
+          <ServicePageV1 page={v1.page} />
+        )}
       </>
     );
   }
