@@ -447,7 +447,8 @@ main .sv .cr-values {
   text-wrap: pretty;
 }
 .cr-values__lead {
-  font-style: italic;
+  /* colour only, no italics (owner, 16 Dec 2026) */
+  font-style: normal;
   color: var(--sv-light-blue);
 }
 .cr-value {

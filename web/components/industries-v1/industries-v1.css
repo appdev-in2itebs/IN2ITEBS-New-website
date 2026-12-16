@@ -599,7 +599,8 @@ main .sv.iv-sp-hero .sv-h1 {
   transition: color 320ms ease;
 }
 .iv-say__text [data-accent] {
-  font-style: italic;
+  /* colour only, no italics (owner, 16 Dec 2026) */
+  font-style: normal;
   color: var(--sv-accent);
 }
 .sv-motion .iv-say__text [data-w]:not([data-on]) {

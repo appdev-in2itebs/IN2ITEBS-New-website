@@ -68,10 +68,11 @@ main .sv .sv-h3 {
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
-/* the italic accent word: the hero headline and the closing line */
+/* the accent word: the hero headline and the closing line. Upright, colour only: no italics
+   anywhere on the site (owner, 16 Dec 2026). */
 main .sv em.sv-accent {
   font-family: var(--sv-display);
-  font-style: italic;
+  font-style: normal;
   font-weight: inherit;
   color: var(--sv-accent);
   -webkit-text-fill-color: currentColor;
@@ -1395,10 +1396,6 @@ main .sv .sv-closing__line {
 .sv-hub__head .sv-hero__actions {
   margin-top: 0;
   padding-top: 0;
-}
-/* no italics in the hub hero (owner, 16 Dec 2026): the accent keeps its colour, set upright */
-main .sv-hero--hub em.sv-accent {
-  font-style: normal;
 }
 @media (min-width: 1024px) {
   .sv-hub__head {
