@@ -96,6 +96,8 @@ export const partnerCategories: PartnerCategory[] = [
       { name: "IBM", logo: "/logos/partners/ibm.svg" },
       { name: "HP", logo: "/logos/partners/hp.svg" },
       { name: "ServiceNow", note: "ITSM" },
+      // Owner, 16 Dec 2026: on the homepage partners band. Wordmark from Sarvam's own site.
+      { name: "Sarvam AI", note: "speech and language AI", logo: "/logos/partners/sarvam-ai.svg" },
     ],
   },
 ];
@@ -113,6 +115,7 @@ export const homeEcosystemNames = [
   "Newgen",
   "SAP Concur",
   "Qualtrics",
+  "Sarvam AI",
 ] as const;
 
 const allPartners = partnerCategories.flatMap((category) => category.partners);

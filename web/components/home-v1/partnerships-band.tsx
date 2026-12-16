@@ -48,6 +48,9 @@ const MARKS: Record<string, { ratio: number; density: number; src?: string }> = 
   HP: { ratio: 1, density: 0.532 },
   OpenText: { ratio: 5.298, density: 0.414 },
   Qualtrics: { ratio: 2.778, density: 0.221 },
+  // all lowercase, so the wordmark fills its box and read large at its measured 0.489: sized as a
+  // dense mark to sit level with opentext and qualtrics
+  "Sarvam AI": { ratio: 6.306, density: 0.8 },
   // one-tone badge (owner, 16 Dec 2026): white shapes with the lettering in the band navy
   "SAP Gold Partner": { ratio: 97.7 / 57.3, density: 0.62, src: "/logos/sap/sap-gold-partner-mono.svg" },
 };
