@@ -37,8 +37,9 @@ export const servicesHub = {
   metaDescription:
     "See every In2IT EBS service, grouped under Advisory, Enterprise Platforms, and Digital, Data & AI, and the packaged Fast track offers.",
   h1: "Our services",
+  // set upright, in colour (owner, 16 Dec 2026: no italics in the hero)
   accent: "services",
-  sub: "Our services sit in three practices. You can use one on its own, or combine them on a single programme.",
+  // no line under the heading (owner, 16 Dec 2026): the buttons sit beside it
   practices: [
     practice(
       advisoryPillar,
@@ -57,11 +58,13 @@ export const servicesHub = {
     ),
   ],
   catalogue: {
-    lede: "Open a service to see its scope and what you receive.",
+    // owner, 16 Dec 2026: "All our services" (it counted them before), with no line under it
+    heading: "All our services",
   },
   tracks: {
     heading: "Fast tracks",
-    lede: "These are packaged offers with a defined scope, and most have a fixed timeline or price agreed before you sign.",
+    // owner, 16 Dec 2026: rewritten, and set under the heading
+    lede: "Fast tracks are packaged offers with a set scope. Most also have a fixed timeline or price, which we agree with you before work starts.",
     more: { label: "How we price", href: "/services/how-we-price/" },
     items: [
       {
@@ -105,6 +108,9 @@ export const servicesHub = {
   closing: {
     heading: "Tell us what you want to change.",
     accent: "change",
-    body: "We will bring a lead from each relevant practice to the first meeting.",
+    // owner, 16 Dec 2026: asked for a better line than the one about bringing a lead from each practice
+    body: "Your first meeting is with the people who would lead the work.",
+    // owner, 16 Dec 2026: the contact button on this page reads "Get in touch"
+    primary: { label: "Get in touch", href: "/contact/" },
   },
 };

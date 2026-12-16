@@ -1393,8 +1393,12 @@ main .sv .sv-closing__line {
   margin-top: 0;
 }
 .sv-hub__head .sv-hero__actions {
-  margin-top: 1.75rem;
+  margin-top: 0;
   padding-top: 0;
+}
+/* no italics in the hub hero (owner, 16 Dec 2026): the accent keeps its colour, set upright */
+main .sv-hero--hub em.sv-accent {
+  font-style: normal;
 }
 @media (min-width: 1024px) {
   .sv-hub__head {
@@ -1633,6 +1637,10 @@ main .sv .sv-catalog__head {
   width: 2.25rem;
   height: 2.25rem;
   border-color: rgb(63 117 163 / 0.35);
+}
+/* "How we price" after the Fast tracks list */
+.sv-more--after {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
 }
 .sv-more:active .sv-arrow {
   transform: scale(0.94);

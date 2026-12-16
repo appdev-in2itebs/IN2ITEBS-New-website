@@ -11,22 +11,6 @@ import "@/components/services-v1/services-v1.css";
 
 const LIVE = { course: AdvisoryHero, core: PlatformsHero, neural: NeuralHero };
 
-const COUNT_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-const TEENS = [
-  "ten",
-  "eleven",
-  "twelve",
-  "thirteen",
-  "fourteen",
-  "fifteen",
-  "sixteen",
-  "seventeen",
-  "eighteen",
-  "nineteen",
-];
-/** A heading that counts its list derives the word from the list, so it can never go stale. */
-export const countWord = (n: number) => (n < 10 ? COUNT_WORDS[n] : n < 20 ? TEENS[n - 10] : String(n));
-
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
 /**
@@ -34,10 +18,10 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
  *
  * Hero: the three practices as doors, each running its own pillar's live drawing (the course, the
  * platform core, the neural layers), so the page shows what each practice is before a word of it
- * is read. Then every service under its practice, the Fast tracks, and the closing.
+ * is read. Then every service under its practice, the Fast tracks, and the closing. The accent word
+ * in the hero is upright, as on the homepage (owner, 16 Dec 2026).
  */
 export function ServicesHub() {
-  const total = hub.practices.reduce((sum, p) => sum + p.services.length, 0);
   const words = hub.h1.split(" ").length;
   return (
     <>
@@ -61,10 +45,7 @@ export function ServicesHub() {
               <Words text={hub.h1} accent={hub.accent} />
             </h1>
             <div className="sv-hub__aside">
-              <p className="sv-hero__sub sv-enter" style={{ "--d": `${380 + words * 55}ms` } as CSSProperties}>
-                {hub.sub}
-              </p>
-              <div className="sv-hero__actions sv-enter" style={{ "--d": `${480 + words * 55}ms` } as CSSProperties}>
+              <div className="sv-hero__actions sv-enter" style={{ "--d": `${380 + words * 55}ms` } as CSSProperties}>
                 <Link href="/contact/" className="sv-btn sv-btn--primary">
                   Plan your next change
                 </Link>
@@ -103,11 +84,10 @@ export function ServicesHub() {
 
       <section aria-labelledby="sv-all" className="sv">
         <Container>
-          <div className="sv-head sv-head--split" data-sv-reveal>
+          <div className="sv-head" data-sv-reveal>
             <h2 id="sv-all" className="sv-h2">
-              {`All ${countWord(total)} services`}
+              {hub.catalogue.heading}
             </h2>
-            <p className="sv-lede">{hub.catalogue.lede}</p>
           </div>
           <div className="sv-catalog">
             {hub.practices.map((p, n) => (
@@ -144,17 +124,12 @@ export function ServicesHub() {
 
       <section aria-labelledby="sv-tracks" className="sv sv--off">
         <Container>
-          <div className="sv-head sv-head--split" data-sv-reveal>
+          {/* what Fast tracks are, set directly under the heading (owner, 16 Dec 2026) */}
+          <div className="sv-head" data-sv-reveal>
             <h2 id="sv-tracks" className="sv-h2">
               {hub.tracks.heading}
             </h2>
-            <div>
-              <p className="sv-lede">{hub.tracks.lede}</p>
-              <Link href={hub.tracks.more.href} className="sv-more">
-                {hub.tracks.more.label}
-                <Arrow />
-              </Link>
-            </div>
+            <p className="sv-lede">{hub.tracks.lede}</p>
           </div>
           <ol className="sv-index sv-index--tracks">
             {hub.tracks.items.map((item, n) => (
@@ -168,10 +143,19 @@ export function ServicesHub() {
               </li>
             ))}
           </ol>
+          <Link href={hub.tracks.more.href} className="sv-more sv-more--after">
+            {hub.tracks.more.label}
+            <Arrow />
+          </Link>
         </Container>
       </section>
 
-      <SvClosing heading={hub.closing.heading} accent={hub.closing.accent} body={hub.closing.body} />
+      <SvClosing
+        heading={hub.closing.heading}
+        accent={hub.closing.accent}
+        body={hub.closing.body}
+        primary={hub.closing.primary}
+      />
     </>
   );
 }
