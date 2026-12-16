@@ -12,7 +12,8 @@ import {
   platformsWeDoNotImplement,
 } from "../content/capability-status";
 import { figureOffenders } from "../scripts/figures.mjs";
-import { servicePages, serviceGroups } from "../content/legacy-services";
+import { servicePages } from "../content/legacy-services";
+import { servicesHub } from "../content/services-v1/hub";
 import { caseStudies } from "../content/case-studies";
 import { ATTRIBUTION_LABELS, CLIENT_FACTS, UNPROVENANCED } from "../content/evidence";
 import { deliveryCentres, legalEntities } from "../content/site";
@@ -240,12 +241,13 @@ test("every counted heading matches the list it counts", () => {
 
   const counted: { file: string; phrase: RegExp; actual: number; what: string; derivedFrom?: string }[] = [
     {
-      file: "app/services/page.tsx",
-      phrase: /(\w+) groups, one partner/i,
-      actual: serviceGroups.length,
-      what: "service group cards",
+      // The Services hub (v1, 16 Dec 2026) counts every service under the three practices.
+      file: "components/services-v1/services-hub.tsx",
+      phrase: /All (\w+) services\./i,
+      actual: servicesHub.practices.reduce((sum, p) => sum + p.services.length, 0),
+      what: "services listed under the practices",
       // Preferred state: the heading counts the array, so there is no word to go stale.
-      derivedFrom: "countWord(serviceGroups.length)",
+      derivedFrom: "countWord(total)",
     },
     {
       file: "app/about/markets/page.tsx",

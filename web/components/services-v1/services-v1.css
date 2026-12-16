@@ -1368,6 +1368,329 @@ main .sv .sv-closing__line {
   gap: 0.75rem 1rem;
 }
 
+/* ================================================================ services hub (/services/)
+   The three practices as doors in the hero, each running its pillar's live drawing; every service
+   under its practice; the Fast tracks as index rows. Same grounds and motion as the pillar pages. */
+.sv-hero--hub {
+  padding-block: clamp(6.75rem, 13svh, 8.25rem) clamp(2.5rem, 6svh, 4rem);
+}
+.sv-hero--hub .sv-hero__glow {
+  background: radial-gradient(60% 55% at 50% 78%, rgb(30 74 140 / 0.5), rgb(30 74 140 / 0) 72%);
+}
+.sv-hero--hub .sv-hero__dots {
+  mask-image: radial-gradient(80% 60% at 50% 80%, #000 0%, transparent 75%);
+}
+.sv-hub {
+  display: flex;
+  flex-direction: column;
+}
+.sv-hub__head {
+  margin-top: clamp(1.5rem, 4svh, 2.5rem);
+  display: grid;
+  gap: 1.5rem;
+}
+.sv-hub__head .sv-hero__sub {
+  margin-top: 0;
+}
+.sv-hub__head .sv-hero__actions {
+  margin-top: 1.75rem;
+  padding-top: 0;
+}
+@media (min-width: 1024px) {
+  .sv-hub__head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    align-items: end;
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+}
+
+.sv-doors {
+  margin-top: clamp(2.25rem, 5.5svh, 3.75rem);
+  display: grid;
+  gap: 1rem;
+}
+.sv-doors > li {
+  display: flex;
+}
+.sv-door {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgb(148 184 208 / 0.2);
+  /* mostly opaque, so the hero's dot field stays behind the doors rather than inside them */
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015) 60%), rgb(13 33 73 / 0.78);
+  transition:
+    transform 400ms var(--sv-ease),
+    border-color 300ms ease,
+    box-shadow 400ms var(--sv-ease);
+}
+.sv-door__visual {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: radial-gradient(60% 75% at 50% 55%, rgb(30 74 140 / 0.42), rgb(30 74 140 / 0) 78%);
+  border-bottom: 1px solid rgb(148 184 208 / 0.12);
+}
+/* inset a little, so each drawing has air inside its door */
+.sv-door__visual > canvas {
+  position: absolute;
+  top: 7%;
+  left: 5%;
+  width: 90%;
+  height: 88%;
+  aspect-ratio: auto;
+  opacity: 0.88;
+  transition: opacity 400ms ease;
+  /* glows fade out before the canvas edge, so no light stops at a hard line */
+  mask-image:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.sv-door__text {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.35rem 1.5rem 0;
+}
+.sv-door__name {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.1vw, 2.05rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.sv-door__line {
+  max-width: 34ch;
+  font-size: 0.975rem;
+  line-height: 1.5;
+  color: rgb(247 248 250 / 0.74);
+}
+.sv-door__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgb(247 248 250 / 0.66);
+}
+.sv-door .sv-arrow {
+  border-color: rgb(148 184 208 / 0.4);
+}
+.sv-door:active {
+  transform: scale(0.985);
+}
+.sv-door:focus-visible {
+  outline-offset: 4px;
+  border-radius: 1.25rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-door:hover {
+    transform: translateY(-2px);
+    border-color: rgb(148 184 208 / 0.5);
+    box-shadow: 0 30px 60px -36px rgb(2 8 24 / 0.9);
+  }
+  .sv-door:hover .sv-door__visual > canvas {
+    opacity: 1;
+  }
+  .sv-door:hover .sv-arrow {
+    background: var(--sv-white);
+    border-color: var(--sv-white);
+    color: var(--sv-navy);
+    transform: rotate(-45deg);
+  }
+}
+/* Tablet: each door is a row, the drawing on the left. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .sv-door {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: 1fr auto;
+  }
+  .sv-door__visual {
+    grid-row: 1 / span 2;
+    aspect-ratio: 16 / 11;
+    border-bottom: 0;
+    border-right: 1px solid rgb(148 184 208 / 0.12);
+  }
+  .sv-door__text {
+    padding-top: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .sv-doors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+/* every service, under its practice */
+.sv-catalog {
+  display: grid;
+  gap: 3.5rem 2.5rem;
+}
+@media (min-width: 900px) {
+  .sv-catalog {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+main .sv .sv-catalog__head {
+  font-family: var(--sv-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.sv-catalog__head a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--sv-navy);
+}
+.sv-catalog__head .sv-arrow {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--sv-accent);
+  border-color: rgb(63 117 163 / 0.35);
+}
+.sv-catalog__item {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.15rem 2.25rem 1.15rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+  position: relative;
+}
+.sv-catalog__name {
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+.sv-catalog__name > span {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 350ms var(--sv-ease);
+}
+.sv-catalog__body {
+  text-wrap: pretty;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+/* a small arrow slides in at the row's right on hover */
+.sv-catalog__item::after {
+  content: "";
+  position: absolute;
+  right: 0.25rem;
+  top: 1.45rem;
+  width: 1rem;
+  height: 1rem;
+  background: var(--sv-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 250ms ease,
+    transform 300ms var(--sv-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-catalog__head a:hover .sv-arrow {
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
+    color: var(--sv-white);
+    transform: rotate(-45deg);
+  }
+  .sv-catalog__item:hover .sv-catalog__name > span {
+    background-size: 100% 1px;
+  }
+  .sv-catalog__item:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Fast tracks: the pillar index rows, with each offer's term */
+.sv-more {
+  margin-top: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--sv-accent);
+}
+.sv-more .sv-arrow {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-color: rgb(63 117 163 / 0.35);
+}
+.sv-more:active .sv-arrow {
+  transform: scale(0.94);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-more:hover .sv-arrow {
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
+    color: var(--sv-white);
+    transform: rotate(-45deg);
+  }
+}
+.sv-index--tracks .sv-index__row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+.sv-index--tracks .sv-index__name {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+.sv-index--tracks .sv-index__body {
+  grid-column: 1;
+  text-wrap: pretty;
+}
+.sv-index__term {
+  grid-column: 1;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sv-accent);
+  transition: color 350ms ease;
+}
+.sv-index--tracks .sv-index__row .sv-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+@media (min-width: 1024px) {
+  .sv-index--tracks .sv-index__row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(9.5rem, 2fr) auto;
+  }
+  .sv-index--tracks .sv-index__body {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .sv-index__term {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right;
+  }
+  .sv-index--tracks .sv-index__row .sv-arrow {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-index__row:hover .sv-index__term {
+    color: var(--sv-white);
+  }
+}
+
 /* ================================================================ reduced motion: everything rests */
 @media (prefers-reduced-motion: reduce) {
   .sv-word__in,
