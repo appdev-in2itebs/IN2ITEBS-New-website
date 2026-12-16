@@ -13,12 +13,11 @@ const seoTitleOverrides: Record<string, string> = {
   "/industries/banking/": "Banking and Insurance Services",
   "/industries/telecom/": "Telecommunications Industry Services",
   "/insights/revolutionizing-hr-with-sap-successfactors-a-strategic-approach-to-modern-hcm-solutions/":
-    "SAP SuccessFactors Rollout Sequencing",
+    "Start Your SAP SuccessFactors Rollout with Employee Central",
   "/insights/igniting-organizational-potential-sap-successfactors-ai-innovations-revealed-at-sap-successconnect-las-vegas/":
-    "SAP SuccessFactors AI: What Is Live Today",
-  "/insights/how-rise-with-sap-s-4hana-cloud-can-transform-your-business/":
-    "What RISE with SAP Changes, and What It Does Not",
-  "/insights/grow-with-sap/": "GROW with SAP: What It Commits To",
+    "Where to Start with AI in SAP SuccessFactors",
+  "/insights/how-rise-with-sap-s-4hana-cloud-can-transform-your-business/": "What a RISE with SAP Subscription Covers",
+  "/insights/grow-with-sap/": "What GROW with SAP Asks of Your Business",
 };
 
 export function pageMetadata(path: string, input: Metadata): Metadata {
@@ -31,7 +30,8 @@ export function pageMetadata(path: string, input: Metadata): Metadata {
   const plain = typeof metadataInput.title === "string" ? metadataInput.title : null;
   const socialTitle = absolute ?? (plain ? `${plain} · ${BRAND}` : BRAND);
   const description =
-    metadataInput.description ?? "Enterprise platforms, advisory and digital engineering from In2IT EBS.";
+    metadataInput.description ??
+    "In2IT EBS is an enterprise technology consultancy. We advise on transformation, implement SAP, Salesforce and Workday, and build data and AI systems.";
   return {
     ...metadataInput,
     alternates: { canonical },

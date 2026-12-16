@@ -1,6 +1,8 @@
 /**
  * Copy for the v1 homepage (December 2026 redesign). Lines marked DRAFT are placeholders the owner
- * has not approved yet; everything else is owner-approved wording.
+ * has not approved yet. Lines marked V2 COPY were rewritten on 16 Dec 2026 to remove AI-sounding
+ * phrasing and are awaiting the owner's review. The hero (components/home-v1/home-hero.tsx), its
+ * buttons and the three pillar names are owner-approved and were not changed.
  *
  * The three pillars appear in the owner's order: Advisory, Enterprise Platforms, Digital, Data & AI.
  * Every link points at an existing /services/ route; ids and slugs are unchanged.
@@ -16,14 +18,15 @@ export type GlancePillar = {
 
 export const glance = {
   label: "Our services at a glance",
-  // Round 2: the italic accent is kept only in the hero and the closing line.
-  heading: { before: "From strategy to ", accent: "steady state", after: "." },
-  lede: "We support organisations across the full life of their technology, from planning and implementation to long-term operation and support.",
+  /** V2 COPY. The owner's own name for this section (12 Dec), shown as two lines that rise in turn. */
+  headingLines: ["Our services", "at a glance"],
+  /** V2 COPY. */
+  lede: "We start with what your business needs to achieve, and plan the technology around that. Once it is live, we can stay on to run and improve it.",
   pillars: [
     {
       slug: "advisory",
       name: "Advisory",
-      body: "Guidance on transformation strategy, enterprise architecture, governance and data protection.",
+      body: "We help leadership teams decide what to change first, and set up the architecture and governance to see it through.",
       href: "/services/advisory/",
       links: [
         {
@@ -38,7 +41,7 @@ export const glance = {
     {
       slug: "enterprise-platforms",
       name: "Enterprise Platforms",
-      body: "Implementation, migration and ongoing management of core business platforms, including SAP, Salesforce and Workday.",
+      body: "Our consultants implement and support SAP, Salesforce and Workday, including SAP ECC migrations to S/4HANA.",
       href: "/services/enterprise-platforms/",
       links: [
         { label: "SAP", href: "/services/sap/" },
@@ -52,7 +55,7 @@ export const glance = {
     {
       slug: "digital-data-ai",
       name: "Digital, Data & AI",
-      body: "Applications, data and AI built around your core systems, and the integration that connects them.",
+      body: "Our engineers build applications and data platforms around your core systems, and apply AI where the payback is clear.",
       href: "/services/digital-data-ai/",
       links: [
         { label: "Application Engineering", href: "/services/application-engineering/" },
@@ -64,9 +67,10 @@ export const glance = {
   ] satisfies GlancePillar[],
 };
 
-/** DRAFT — heading for the client logo grid, for the owner's review. */
+/** V2 COPY: heading and link for the client logo grid, for the owner's review. */
 export const clientGrid = {
-  heading: "Organisations we work with.",
+  heading: "Some of our clients",
+  link: "Read client stories",
   /** How many marks the grid shows: six rows of four. */
   count: 24,
   /**
@@ -89,7 +93,8 @@ export const clientGrid = {
 /** DRAFT — the industries grid (drawn sector illustrations, no photographs). Names are the industry pages' own. */
 export const industriesBand = {
   heading: "Find your sector.",
-  lede: "Nine industries, each with a page written for the people who run them.",
+  /** V2 COPY. The "All industries" link follows it. */
+  lede: "We work across nine industries.",
 };
 
 /** Section 5 — brought together from the existing claims band and partner row; edited later. */
@@ -130,9 +135,9 @@ export const clientTone: Record<string, number> = {
   "jindal-steel-power": 0.541,
 };
 
-/** DRAFT — partnerships band (round 10): the partnerships page's own heading is page-length. */
+/** V2 COPY: partnerships band (round 10). The partnerships page's own heading is page-length. */
 export const partnersBand = {
-  heading: "Our technology partners.",
+  heading: "Our technology partners",
 };
 
 /** News and articles, merged under one heading (owner's brief). */

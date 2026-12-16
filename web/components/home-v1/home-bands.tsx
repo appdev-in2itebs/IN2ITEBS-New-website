@@ -79,7 +79,7 @@ export function ClientLogoGrid() {
             {clientGrid.heading}
           </h2>
           <Link href="/our-work/" className="v1-u v1-clients__more">
-            Our clients and their stories
+            {clientGrid.link}
           </Link>
         </div>
         <ul className="v1-logos">

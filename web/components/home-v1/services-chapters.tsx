@@ -74,12 +74,12 @@ export function ServicesChapters() {
             <h2 id="glance-title" className="v1-h2">
               <span className="v1-mask">
                 <span className="v1-line__rise" data-rise="1">
-                  From strategy
+                  {glance.headingLines[0]}
                 </span>
               </span>{" "}
               <span className="v1-mask">
                 <span className="v1-line__rise" data-rise="2">
-                  to steady state.
+                  {glance.headingLines[1]}
                 </span>
               </span>
             </h2>

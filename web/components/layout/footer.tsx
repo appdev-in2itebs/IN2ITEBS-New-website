@@ -102,9 +102,10 @@ export function Footer() {
         <div className="ft-top">
           <Reveal className="ft-intro">
             <Logo variant="white" asLink={false} className="ft-logo" />
-            <p className="ft-statement">Transforming and running the technology at the heart of your business.</p>
+            <p className="ft-statement">Change with confidence. Run without compromise.</p>
             <p className="ft-pillars">
-              Advisory, Enterprise Platforms, and Digital, Data &amp; AI, with delivery across 30+ countries.
+              Our practices cover Advisory, Enterprise Platforms, and Digital, Data &amp; AI, with projects delivered in
+              30+ countries.
             </p>
             <a href={`mailto:${site.primaryEmail}`} className="ft-mail">
               <span className="ft-mail__text">{site.primaryEmail}</span>

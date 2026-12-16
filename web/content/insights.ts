@@ -21,56 +21,60 @@ import { insightBodies } from "./insight-bodies";
 export const insights: Insight[] = [
   {
     slug: "revolutionizing-hr-with-sap-successfactors-a-strategic-approach-to-modern-hcm-solutions",
-    title: "The SuccessFactors sequencing decision most HR teams get backwards",
+    title: "Why a SuccessFactors rollout should start with Employee Central",
     date: "2026-11-18",
     dateLabel: "18 Nov 2026",
     category: "SuccessFactors",
     pillar: "enterprise-platforms",
     format: "Point of view",
-    standfirst: "Programmes are usually sequenced around what hurts most. That is the wrong input.",
+    standfirst:
+      "Other modules read their structure and employee records from Employee Central, so settling it first saves rework later.",
     excerpt:
-      "Programmes are usually sequenced around what hurts most. That is the wrong input, and it is why rollouts stall at module three.",
+      "SuccessFactors modules read their structure and employee records from Employee Central, so agree the organisational model before you configure anything else.",
     topics: ["SuccessFactors"],
   },
   {
     // Pillar: the piece is about what the AI capabilities in the suite do and how to pilot them,
     // so it sits with Digital, Data & AI (Applied AI, AI feasibility) rather than with the platform.
     slug: "igniting-organizational-potential-sap-successfactors-ai-innovations-revealed-at-sap-successconnect-las-vegas",
-    title: "SuccessFactors AI: what is generally available, and what is still a roadmap",
+    title: "Where to start with AI in SuccessFactors",
     date: "2026-11-18",
     dateLabel: "18 Nov 2026",
     category: "AI",
     pillar: "digital-data-ai",
     format: "Article",
-    standfirst: "Three capabilities worth understanding, and the one metric that predicts whether a pilot survives.",
+    standfirst:
+      "Pick a process where a wrong answer is cheap, and judge the pilot by who still uses it after ninety days.",
     excerpt:
-      "Three capabilities worth understanding, our own position stated narrowly, and the one metric that predicts whether a pilot survives.",
+      "SuccessFactors AI is at different stages across the suite. Pilot it where a wrong answer is cheap, and judge it by who still uses it after ninety days.",
     topics: ["AI", "vision", "Analytics", "Data"],
   },
   {
     slug: "grow-with-sap",
-    title: "What GROW with SAP commits to, and three questions to settle first",
+    title: "What GROW with SAP asks of your business",
     date: "2026-11-18",
     dateLabel: "18 Nov 2026",
     category: "SAP",
     pillar: "enterprise-platforms",
     format: "Article",
-    standfirst: "The constraint is the point of it, and it is the thing most buyers do not price properly.",
+    standfirst:
+      "Go-live comes in weeks if you adopt SAP's standard processes. Test that fit, and the full price, before you sign.",
     excerpt:
-      "The constraint is the point of it, and it is the thing most buyers do not price properly. What the model trades, and how to test the fit.",
+      "GROW with SAP puts a business on S/4HANA Cloud Public Edition in weeks if it adopts SAP's standard processes. Check the fit and the full price before you sign.",
     topics: ["GROW", "Public Edition", "Cloud ERP", "ByDesign"],
   },
   {
     slug: "how-rise-with-sap-s-4hana-cloud-can-transform-your-business",
-    title: "What RISE actually changes, and what it does not",
+    title: "What a RISE with SAP subscription covers",
     date: "2026-11-18",
     dateLabel: "18 Nov 2026",
     category: "SAP",
     pillar: "enterprise-platforms",
     format: "Point of view",
-    standfirst: "RISE is sold as a destination. It is closer to a contracting model.",
+    standfirst:
+      "One contract covers the software, its hosting and a set of SAP services. The conversion stays with you and your partner.",
     excerpt:
-      "RISE is sold as a destination. It is closer to a contracting model, and the difference decides how much of your migration it covers.",
+      "RISE with SAP brings S/4HANA Cloud Private Edition, its hosting and a defined set of SAP services into one contract. Your conversion work sits outside it.",
     authorName: "Sridhar Ayalam",
     authorRole: "Chief Solutions Officer, In2IT EBS",
     industries: ["power-utilities", "government-public-sector"],

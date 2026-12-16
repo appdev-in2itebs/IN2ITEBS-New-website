@@ -15,9 +15,9 @@ import { getLiveHome } from "@/lib/builder/store";
 import { defaultHomeBlocks } from "@/lib/builder/blocks";
 
 export const metadata = pageMetadata("/", {
-  title: { absolute: "In2IT EBS — Enterprise transformation under control" },
+  title: { absolute: "In2IT EBS · Enterprise technology, data and AI consulting" },
   description:
-    "SAP-led enterprise transformation, advisory, digital engineering and managed operations across more than 30 countries.",
+    "In2IT EBS is an enterprise technology consultancy. We advise on transformation, implement SAP, Salesforce and Workday, and build data and AI systems.",
 });
 
 export default async function HomePage() {

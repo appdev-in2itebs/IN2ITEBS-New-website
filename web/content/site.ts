@@ -216,7 +216,7 @@ export const site = {
   cin: "U72900KA2016PTC147788",
   tagline: "Converged Intelligence",
   description:
-    "An SAP Gold Partner with 380+ SAP consultants across eleven practices, delivering enterprise platforms, advisory and digital engineering in more than thirty countries.",
+    "In2IT EBS is an enterprise technology consultancy. We advise on transformation, implement SAP, Salesforce and Workday, and build data and AI systems.",
   primaryEmail: "info@in2itebs.com",
   copyrightYear: 2026,
   primaryCta: { label: "Talk to us", href: "/contact/" },

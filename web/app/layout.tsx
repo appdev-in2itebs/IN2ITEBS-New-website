@@ -50,15 +50,15 @@ const newsreader = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "In2IT EBS — Enterprise transformation, delivered globally",
+    default: "In2IT EBS · Enterprise technology, data and AI consulting",
     template: "%s · In2IT EBS",
   },
   description:
-    "An SAP Gold Partner with 380+ SAP consultants across eleven practices, delivering enterprise platforms, advisory and digital engineering in more than thirty countries.",
+    "In2IT EBS is an enterprise technology consultancy. We advise on transformation, implement SAP, Salesforce and Workday, and build data and AI systems.",
   // Declared site-wide so aggregators and retrieval pipelines find the articles without scraping
   // the listing page and guessing at dates. See app/insights/feed.xml/route.ts.
   alternates: {
-    types: { "application/rss+xml": [{ url: "/insights/feed.xml", title: "In2IT EBS — Insights" }] },
+    types: { "application/rss+xml": [{ url: "/insights/feed.xml", title: "In2IT EBS Insights" }] },
   },
   // Preview builds (the demo host) also carry a noindex tag in the page, not only the server's
   // X-Robots-Tag header: a reviewer reading the source should see it too (review, 1 Dec 2026).
