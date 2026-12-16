@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import type { Pillar, Region, SectorSlug } from "@/content/our-work";
+import { FilterSelect } from "./filter-select";
 import { StoryRow, type StoryRowItem } from "./story-rows";
 
 type Option<T extends string> = { id: T; name: string };
@@ -92,6 +93,32 @@ export function WorkFinder({
       ...Object.fromEntries(pillars.map((p) => [p.id, base.filter((c) => c.pillar === p.id).length])),
     } as Record<Pillar | "all", number>;
   }, [items, pillars, sector, region, needle]);
+  // what each industry and each region would show, given the other filters
+  const sectorBase = useMemo(
+    () =>
+      items.filter(
+        (c) =>
+          (!pillar || c.pillar === pillar) &&
+          (!region || c.regions.includes(region)) &&
+          (!needle || c.client.toLowerCase().includes(needle)),
+      ),
+    [items, pillar, region, needle],
+  );
+  const regionBase = useMemo(
+    () =>
+      items.filter(
+        (c) =>
+          (!pillar || c.pillar === pillar) &&
+          (!sector || c.sector === sector) &&
+          (!needle || c.client.toLowerCase().includes(needle)),
+      ),
+    [items, pillar, sector, needle],
+  );
+  const sectorOptions = sectors.map((s) => ({ ...s, count: sectorBase.filter((c) => c.sector === s.id).length }));
+  const regionOptions = regions.map((r) => ({
+    ...r,
+    count: regionBase.filter((c) => c.regions.includes(r.id)).length,
+  }));
 
   const shown = filtered || all ? matches : matches.slice(0, FIRST);
   const clear = () => {
@@ -134,40 +161,28 @@ export function WorkFinder({
       </div>
 
       <div className="ow-fields">
-        <label className="ow-field">
-          <span className="sr-only">Industry</span>
-          <select
-            value={sector}
-            onChange={(e) => {
-              touch();
-              setSector(e.target.value as SectorSlug | "");
-            }}
-          >
-            <option value="">{copy.allIndustries}</option>
-            {sectors.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="ow-field">
-          <span className="sr-only">Region</span>
-          <select
-            value={region}
-            onChange={(e) => {
-              touch();
-              setRegion(e.target.value as Region | "");
-            }}
-          >
-            <option value="">{copy.allRegions}</option>
-            {regions.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <FilterSelect
+          label="Industry"
+          allLabel={copy.allIndustries}
+          allCount={sectorBase.length}
+          value={sector}
+          options={sectorOptions}
+          onChange={(v) => {
+            touch();
+            setSector(v);
+          }}
+        />
+        <FilterSelect
+          label="Region"
+          allLabel={copy.allRegions}
+          allCount={regionBase.length}
+          value={region}
+          options={regionOptions}
+          onChange={(v) => {
+            touch();
+            setRegion(v);
+          }}
+        />
         <label className="ow-field ow-field--search">
           <span className="sr-only">{copy.search}</span>
           <input

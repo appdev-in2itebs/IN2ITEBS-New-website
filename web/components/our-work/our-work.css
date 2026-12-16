@@ -88,16 +88,17 @@ main .ow-row--note .iv-row__title,
   }
 }
 @media (min-width: 1024px) {
+  /* wide enough that the longest industry name shows whole once picked */
   .ow-fields {
-    grid-template-columns: repeat(2, minmax(0, 16rem)) minmax(0, 20rem);
+    grid-template-columns: minmax(0, 22rem) minmax(0, 15rem) minmax(0, 20rem);
   }
 }
 .ow-field {
   position: relative;
   display: block;
 }
-.ow-field select,
-.ow-field input {
+.ow-field input,
+.ow-select__trigger {
   width: 100%;
   min-height: var(--ow-field-h);
   padding: 0.6rem 1.15rem;
@@ -110,33 +111,183 @@ main .ow-row--note .iv-row__title,
   color: var(--iv-navy);
   transition:
     border-color 200ms ease,
-    box-shadow 200ms ease;
-}
-.ow-field select {
-  appearance: none;
-  padding-right: 2.75rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%233f75a3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 1.1rem;
-  cursor: pointer;
+    box-shadow 200ms ease,
+    transform 160ms var(--iv-ease);
 }
 .ow-field input::placeholder {
   color: var(--iv-grey);
   font-weight: 400;
 }
-.ow-field select:focus-visible,
 .ow-field input:focus-visible,
+.ow-select__trigger:focus-visible,
 .ow-clear:focus-visible,
 .ow-more__btn:focus-visible {
   outline: 2px solid var(--iv-accent);
   outline-offset: 3px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .ow-field select:hover,
-  .ow-field input:hover {
+  .ow-field input:hover,
+  .ow-select__trigger:hover {
     border-color: var(--iv-accent);
   }
+}
+
+/* ---------------------------------------------------------------- custom select (industry, region) */
+.ow-select {
+  position: relative;
+}
+.ow-select__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+}
+.ow-select__trigger:active {
+  transform: scale(0.98);
+}
+.ow-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ow-select__chevron {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: var(--iv-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 220ms var(--iv-ease);
+}
+.ow-select[data-open] .ow-select__chevron {
+  transform: rotate(180deg);
+}
+/* a filter in use reads as set, in the same navy as a pressed chip's ground */
+.ow-select[data-set] .ow-select__trigger,
+.ow-select[data-open] .ow-select__trigger {
+  border-color: var(--iv-navy);
+}
+
+.ow-select__menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 2.5rem));
+  max-height: min(22.5rem, 60vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 0.375rem;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--iv-hair);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 2px rgb(18 30 59 / 0.06),
+    0 12px 32px -8px rgb(18 30 59 / 0.18);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(18 30 59 / 0.2) transparent;
+  /* closed: out of view and out of the accessibility tree; it leaves a touch faster than it came */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+  transform-origin: top left;
+  pointer-events: none;
+  transition:
+    opacity 120ms ease,
+    transform 140ms var(--iv-ease),
+    visibility 0s linear 140ms;
+}
+.ow-select[data-side="top"] .ow-select__menu {
+  top: auto;
+  bottom: calc(100% + 0.5rem);
+  transform: translateY(4px) scale(0.97);
+  transform-origin: bottom left;
+}
+.ow-select[data-open] .ow-select__menu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 160ms ease,
+    transform 200ms var(--iv-ease),
+    visibility 0s;
+}
+/* opened from the keyboard: there at once */
+.ow-select[data-instant] .ow-select__menu {
+  transition: none;
+}
+
+.ow-select__option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1.1rem;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem 0.55rem 0.9rem;
+  border-radius: 0.875rem;
+  font-family: var(--iv-sans);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--iv-navy);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms ease;
+}
+.ow-select__option[data-active] {
+  background: rgb(63 117 163 / 0.1);
+}
+.ow-select__option[aria-selected="true"] {
+  font-weight: 600;
+}
+.ow-select__n {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--iv-grey);
+}
+.ow-select__check {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: var(--iv-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+.ow-select__option[aria-selected="true"] .ow-select__check {
+  visibility: visible;
+}
+/* the "All …" row sits apart from the list it clears */
+.ow-select__option:first-child {
+  margin-bottom: 0.25rem;
+  position: relative;
+}
+.ow-select__option:first-child::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: -0.1875rem;
+  height: 1px;
+  background: var(--iv-hair);
+}
+.ow-select__option[aria-disabled="true"] {
+  color: rgb(18 30 59 / 0.38);
+  cursor: default;
+}
+.ow-select__option[aria-disabled="true"] .ow-select__n {
+  color: inherit;
 }
 
 .ow-finder .iv-count {
@@ -334,9 +485,15 @@ main .ow-row--note .iv-row__title,
     animation: iv-fade 200ms ease both !important;
     animation-delay: 0ms !important;
   }
-  .ow-field select,
   .ow-field input,
+  .ow-select__trigger,
+  .ow-select__chevron,
   .ow-more__btn {
     transition: none !important;
+  }
+  /* the menu still fades, but does not move */
+  .ow-select__menu,
+  .ow-select[data-side="top"] .ow-select__menu {
+    transform: none;
   }
 }
