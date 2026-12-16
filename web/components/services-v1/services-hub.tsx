@@ -105,7 +105,7 @@ export function ServicesHub() {
         <Container>
           <div className="sv-head sv-head--split" data-sv-reveal>
             <h2 id="sv-all" className="sv-h2">
-              {`All ${countWord(total)} services.`}
+              {`All ${countWord(total)} services`}
             </h2>
             <p className="sv-lede">{hub.catalogue.lede}</p>
           </div>

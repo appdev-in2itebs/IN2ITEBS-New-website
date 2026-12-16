@@ -243,7 +243,7 @@ test("every counted heading matches the list it counts", () => {
     {
       // The Services hub (v1, 16 Dec 2026) counts every service under the three practices.
       file: "components/services-v1/services-hub.tsx",
-      phrase: /All (\w+) services\./i,
+      phrase: /All (\w+) services/i,
       actual: servicesHub.practices.reduce((sum, p) => sum + p.services.length, 0),
       what: "services listed under the practices",
       // Preferred state: the heading counts the array, so there is no word to go stale.

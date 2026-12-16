@@ -32,22 +32,36 @@ const practice = (pillar: PillarPage, visual: HubPractice["visual"], line: strin
 });
 
 export const servicesHub = {
+  // V2 COPY (16 Dec 2026): every line below was rewritten to remove AI-sounding phrasing, for the
+  // owner's review. The practice lines match the homepage's (content/home-v1.ts glance).
   metaDescription:
-    "Advisory, Enterprise Platforms and Digital, Data & AI: every In2IT EBS service, and the Fast tracks with scope, duration and price set out before you sign.",
-  h1: "Our services.",
+    "See every In2IT EBS service, grouped under Advisory, Enterprise Platforms, and Digital, Data & AI, and the packaged Fast track offers.",
+  h1: "Our services",
   accent: "services",
-  sub: "Three practices, each with its own services. Use one, or bring them together on a single programme.",
+  sub: "Our services sit in three practices. You can use one on its own, or combine them on a single programme.",
   practices: [
-    practice(advisoryPillar, "course", "Strategy, architecture, data protection and AI governance."),
-    practice(enterprisePlatformsPillar, "core", "SAP, Salesforce and Workday, implemented, modernised and run."),
-    practice(digitalDataAiPillar, "neural", "Applications, data platforms and applied AI, built to run in production."),
+    practice(
+      advisoryPillar,
+      "course",
+      "We help leadership teams decide what to change first, and set up the architecture and governance to see it through.",
+    ),
+    practice(
+      enterprisePlatformsPillar,
+      "core",
+      "Our consultants implement and support SAP, Salesforce and Workday, including SAP ECC migrations to S/4HANA.",
+    ),
+    practice(
+      digitalDataAiPillar,
+      "neural",
+      "Our engineers build applications and data platforms around your core systems, and apply AI where the payback is clear.",
+    ),
   ],
   catalogue: {
-    lede: "Each has its own page: what the work covers, how it runs and what you receive.",
+    lede: "Open a service to see its scope and what you receive.",
   },
   tracks: {
-    heading: "Fast tracks.",
-    lede: "Scope, duration and price set out before you sign.",
+    heading: "Fast tracks",
+    lede: "These are packaged offers with a defined scope, and most have a fixed timeline or price agreed before you sign.",
     more: { label: "How we price", href: "/services/how-we-price/" },
     items: [
       {
@@ -58,7 +72,7 @@ export const servicesHub = {
       },
       {
         name: "The Application Estate Review",
-        body: "What runs, what it costs, what is at risk, and what to change first.",
+        body: "A review of your applications, their cost and risk, and where to start.",
         term: "Fixed price",
         href: "/services/application-estate-review/",
       },
@@ -89,8 +103,8 @@ export const servicesHub = {
     ],
   },
   closing: {
-    heading: "Not sure which practice you need?",
-    accent: "practice",
-    body: "Tell us what you are changing, and we will bring the right people from each practice to the first conversation.",
+    heading: "Tell us what you want to change.",
+    accent: "change",
+    body: "We will bring a lead from each relevant practice to the first meeting.",
   },
 };

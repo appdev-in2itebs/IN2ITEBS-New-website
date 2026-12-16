@@ -127,7 +127,7 @@ export const servicesMenuPractices = {
   ],
   offers: {
     heading: "Fast tracks",
-    body: "Scope, duration and price set out before you sign.",
+    body: "Packaged offers with a defined scope.",
     links: [
       { label: "ECC Prism", href: "/services/ecc-prism/" },
       { label: "The Application Estate Review", href: "/services/application-estate-review/" },
