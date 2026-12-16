@@ -1,25 +1,27 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Arrow, SvClosing } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { AboutMore, SubHead, SubHero } from "@/components/about-v1/sub/parts";
+import { ConvergeStory, HeroPieces, PieceMarker } from "@/components/about-v1/sub/converge";
 import { aboutWho } from "@/content/about-v1";
-import { whoClosing, whoHero, whoIndustries, whoPractices, whoProfile } from "@/content/about-sub";
-import { industriesV1 } from "@/content/industries-v1";
-import { pillarStills } from "@/content/home-v1";
+import { whoBelief, whoClosing, whoCommitments, whoCompany, whoHero, whoPractices } from "@/content/about-sub";
 import { advisoryPillar } from "@/content/services-v1/advisory";
 import { enterprisePlatformsPillar } from "@/content/services-v1/enterprise-platforms";
 import { digitalDataAiPillar } from "@/content/services-v1/digital-data-ai";
+import "@/components/about-v1/who-v1.css";
 
 /**
- * Who we are (v1, December 2026): the company profile. The About hub tells the story in brief;
- * this page is the reference a buyer, a bid team or a new colleague comes back to: the registered
- * facts, every service by practice, and the industries we publish work for.
+ * Who we are (v2, 16 December 2026): what the firm stands for, then the company behind it.
  *
- * Grounds: navy hero -> white profile -> navy practices (the pillar stills are cut to sit on the
- * navy) -> white industries -> off-white index -> navy close.
+ * The page leads with the point of view, Converged intelligence, as four convictions read against
+ * the brand device (The Converge: the mark's four pieces settle into place one by one). The three
+ * practices follow, each with how it applies the view; then what clients can hold us to; then the
+ * registered facts, kept short because Where we operate and Awards carry the detail.
+ *
+ * Grounds: navy hero -> white convictions -> navy practices -> off-white commitments -> white
+ * company -> off-white index -> navy close. No photographs (owner, 14 December).
  */
 const PILLARS = [advisoryPillar, enterprisePlatformsPillar, digitalDataAiPillar] as const;
 
@@ -28,67 +30,35 @@ export function WhoPage() {
   return (
     <>
       <SvMotion />
-      <SubHero page="who" h1={whoHero.h1} accent={whoHero.accent} sub={whoHero.sub} />
+      <SubHero page="who" h1={whoHero.h1} accent={whoHero.accent} sub={whoHero.sub}
+        visual={<HeroPieces />}
+        className="wy-hero"
+      />
 
-      {/* COMPANY PROFILE: the facts, grouped, as a register */}
-      <section aria-labelledby="as-profile" className="sv as-profile">
+      {/* CONVERGED INTELLIGENCE: four convictions, read against the mark assembling */}
+      <section aria-labelledby="wy-belief" className="sv wy-belief-section">
         <Container>
-          <SubHead id="as-profile" heading={whoProfile.heading} body={whoProfile.body} />
-          <div className="as-profile__grid">
-            {whoProfile.groups.map((group, n) => (
-              <div key={group.title} className="as-profile__group" data-sv-reveal style={i(n)}>
-                <h3 className="as-profile__title">{group.title}</h3>
-                <dl className={group.figures ? "as-profile__rows as-profile__rows--figures" : "as-profile__rows"}>
-                  {group.rows.map((row) => (
-                    <div key={row.label} className="as-profile__row">
-                      <dt>{row.label}</dt>
-                      <dd>
-                        <span className="as-profile__value">{row.value}</span>
-                        {row.note ? <span className="as-profile__note">{row.note}</span> : null}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                {group.link ? (
-                  <Link href={group.link.href} className="as-link">
-                    {group.link.label}
-                    <Arrow />
-                  </Link>
-                ) : null}
-              </div>
-            ))}
-          </div>
-          <p className="as-note">{whoProfile.reviewed}</p>
+          <SubHead id="wy-belief" heading={whoBelief.heading} body={whoBelief.body} />
+          <ConvergeStory items={whoBelief.items} />
         </Container>
       </section>
 
-      {/* THREE PRACTICES: each pillar's still, its line and every service in it */}
-      <section aria-labelledby="as-practices" className="sv sv--navy as-practices" data-theme="dark">
+      {/* THE THREE PRACTICES: how each applies the view, and every service in it */}
+      <section aria-labelledby="wy-practices" className="sv sv--navy wy-practices" data-theme="dark">
         <Container>
-          <SubHead id="as-practices" heading={whoPractices.heading} body={whoPractices.body} />
-          <ul className="as-practices__grid">
+          <SubHead id="wy-practices" heading={whoPractices.heading} body={whoPractices.body} />
+          <ul className="wy-practices__grid">
             {PILLARS.map((pillar, n) => {
               const meta = aboutWho.pillars[n];
-              const still = pillarStills[pillar.slug as keyof typeof pillarStills];
               return (
-                <li key={pillar.slug} className="as-practice" data-sv-reveal style={i(n)}>
-                  <Link href={meta.href} className="as-practice__head">
-                    <span className="as-practice__still">
-                      <Image
-                        src={still.square}
-                        alt=""
-                        width={640}
-                        height={640}
-                        sizes="(min-width: 1024px) 26vw, 70vw"
-                      />
-                    </span>
-                    <span className="as-practice__name">
-                      {meta.name}
-                      <Arrow />
-                    </span>
+                <li key={pillar.slug} className="wy-practice" data-sv-reveal style={i(n)}>
+                  <PieceMarker index={n} size={56} />
+                  <Link href={meta.href} className="wy-practice__name">
+                    {meta.name}
+                    <Arrow />
                   </Link>
-                  <p className="as-practice__line">{meta.line}</p>
-                  <ul className="as-practice__services" aria-label={`${meta.name} services`}>
+                  <p className="wy-practice__line">{whoPractices.lines[n]}</p>
+                  <ul className="wy-practice__services" aria-label={`${meta.name} services`}>
                     {pillar.services.items.map((s) => (
                       <li key={s.href}>
                         <Link href={s.href}>{s.name}</Link>
@@ -102,21 +72,36 @@ export function WhoPage() {
         </Container>
       </section>
 
-      {/* NINE INDUSTRIES */}
-      <section aria-labelledby="as-industries" className="sv as-industries">
+      {/* COMMITMENTS: what the view means for a client, in specifics */}
+      <section aria-labelledby="wy-commitments" className="sv sv--off wy-commitments">
         <Container>
-          <SubHead id="as-industries" heading={whoIndustries.heading} body={whoIndustries.body} />
-          <ul className="as-industries__grid">
-            {industriesV1.sectors.items.map((s, n) => (
-              <li key={s.slug} data-sv-reveal style={i(n % 3)}>
-                <Link href={`/industries/${s.slug}/`} className="as-industry">
-                  <span className="as-industry__name">{s.name}</span>
-                  <span className="as-industry__line">{s.line}</span>
-                  <Arrow />
-                </Link>
+          <h2 id="wy-commitments" className="sv-h2 wy-commitments__heading" data-sv-reveal>
+            {whoCommitments.heading}
+          </h2>
+          <ul className="wy-commitments__list">
+            {whoCommitments.items.map((item, n) => (
+              <li key={item.title} className="wy-commitment" data-sv-reveal style={i(n % 2)}>
+                <h3 className="sv-h3">{item.title}</h3>
+                <p className="sv-body">{item.body}</p>
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      {/* THE COMPANY: the registered facts, as one short register */}
+      <section aria-labelledby="wy-company" className="sv wy-company">
+        <Container>
+          <SubHead id="wy-company" heading={whoCompany.heading} body={whoCompany.body} />
+          <dl className="wy-facts" data-sv-reveal>
+            {whoCompany.facts.map((f) => (
+              <div key={f.label} className="wy-fact">
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="as-note">{whoCompany.reviewed}</p>
         </Container>
       </section>
 

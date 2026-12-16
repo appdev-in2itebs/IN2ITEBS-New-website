@@ -43,7 +43,7 @@ export const aboutPages: { key: AboutPageKey; label: string; href: string; line:
     key: "who",
     label: "Who we are",
     href: "/about/who-we-are/",
-    line: "The company profile: what we do, who we do it for, and the figures behind it.",
+    line: "Converged intelligence, the view behind our work, and the company in brief.",
   },
   {
     key: "leadership",
@@ -69,83 +69,99 @@ export const aboutMoreHeading = "More about us.";
 
 // ------------------------------------------------------------------ Who we are
 
+/**
+ * Who we are (v2, 16 December 2026): the firm's point of view, Converged intelligence, then the
+ * company behind it. Refined from the owner's own statement (OT and IT unified, data that is not
+ * siloed, a synchronised organisation, a route to the autonomous enterprise). All headings and
+ * body lines in this block are NEW WORDING for the owner's sign-off. The figures are the ones the
+ * site already publishes in content/site.ts; no AI delivery record is claimed.
+ */
 export const whoHero = {
-  h1: "In2IT EBS, in brief.",
-  accent: "in brief",
-  sub: "The facts people ask for first: what we do, who we do it for, where we work from and how we are assessed.",
+  h1: "The intelligent enterprise is a converged one.",
+  accent: "converged",
+  sub: "Converged intelligence is the view behind every programme we run. An enterprise acts with intelligence when its operations, its business systems and its people work from the same data.",
 };
 
-type ProfileRow = { label: string; value: string; note?: string };
-type ProfileGroup = { title: string; figures?: boolean; rows: ProfileRow[]; link?: { label: string; href: string } };
+export type WhoBelief = { title: string; body: string };
 
-export const whoProfile: { heading: string; body: string; groups: ProfileGroup[]; reviewed: string } = {
-  heading: "Company profile.",
-  body: `${headquarters.legalName} is an enterprise technology firm, incorporated in ${incorporatedYear} and headquartered in ${headquarters.city}. We advise on, implement and run the platforms, data and AI that organisations depend on.`,
-  groups: [
+export const whoBelief: { heading: string; body: string; items: WhoBelief[] } = {
+  heading: "Converged intelligence",
+  body: "We hold four convictions about how an enterprise should be built. Read in order, they describe where we believe the organisations we work with are heading.",
+  items: [
     {
-      title: "The company",
-      rows: [
-        { label: "Registered name", value: headquarters.legalName },
-        { label: "Incorporated", value: String(incorporatedYear) },
-        { label: "Headquarters", value: `${headquarters.city}, ${headquarters.country}` },
-        {
-          label: "Legal entities",
-          value: `${legalEntities.length}, in ${legalEntities.map((e) => e.country).join(", ")}`,
-        },
-        {
-          label: "Delivery centres",
-          value: `${deliveryCentres.length}, all in India: ${deliveryCentres.join(", ")}`,
-        },
-        { label: "Offices", value: internationalOffices.join(", ") },
-      ],
+      title: "Operations and information on one estate",
+      body: "Operational technology controls equipment on the plant floor and in the field. Information technology runs finance, HR and procurement. Most organisations built the two apart, on different timelines and under different owners. We plan them as one estate, under a common architecture and security model, so that data can pass between them.",
     },
     {
-      title: "People and clients",
-      figures: true,
-      rows: [
-        { label: "People", value: stat("People") },
-        {
-          label: "SAP consultants",
-          value: stat("SAP consultants, across eleven practices"),
-          note: "across eleven practices",
-        },
-        {
-          label: "Engineers",
-          value: stat("Engineers in development, data, cloud and quality"),
-          note: "in development, data, cloud and quality",
-        },
-        { label: "Clients", value: stat("Global customers") },
-        { label: "SAP clients", value: stat("SAP clients") },
-        { label: "Countries delivered in", value: stat("Countries delivered in") },
-      ],
+      title: "Data that every function can use",
+      body: "A sensor alarm, a work order and a cost line often describe the same event. When each sits in a separate system, people reconcile them by hand and decisions wait for the reconciliation. We design data so that each record is created once, keeps its business context and is available to every system and team that acts on it.",
     },
     {
-      title: "Assessed by others",
-      rows: [
-        { label: "SAP", value: "Gold Partner" },
-        { label: "Delivery process", value: "CMMI Level 3" },
-        { label: "Quality management", value: "ISO 9001" },
-        { label: "Information security", value: "ISO/IEC 27001" },
-      ],
+      title: "A synchronised organisation",
+      body: "When operations, finance and planning work from the same data, they respond to the same facts at the same time. A shift in demand reaches procurement while it can still be acted on, and a failing asset appears in the maintenance plan and the financial forecast together.",
     },
+    {
+      title: "A path to the autonomous enterprise",
+      body: "Automation and AI agents are as reliable as the data and processes beneath them. A converged organisation can let software make routine decisions within limits it sets, with people accountable for the exceptions and for the limits themselves. We regard this as the next stage for the enterprises we serve, and we design platform and data programmes so they can support it.",
+    },
+  ],
+};
+
+export const whoPractices = {
+  heading: "The view in our three practices",
+  body: "Every service we offer sits in Advisory, Enterprise Platforms or Digital, Data & AI. Each practice applies converged intelligence to its own part of a programme.",
+  /** One line per practice, in pillar order. */
+  lines: [
+    "We design the target architecture for operational and business systems together, and set the governance under which data and AI are used across both.",
+    "We implement and run SAP, Salesforce and Workday as connected parts of one estate, with integration to operational systems planned at the start of the programme.",
+    "We build data platforms and applied AI on the same data model as the core systems, so that each recommendation can be traced to its source and acted on.",
+  ],
+};
+
+export const whoCommitments: { heading: string; items: WhoBelief[] } = {
+  heading: "What clients can hold us to",
+  items: [
+    {
+      title: "We learn how the business runs before we propose a design.",
+      body: "Discovery covers operating processes, plant and field systems and the decisions each team makes, alongside the software estate.",
+    },
+    {
+      title: "The team that designs a programme stays accountable for its results.",
+      body: "Adoption, process performance and the value case are tracked once the system is live, by the leaders who signed off the design.",
+    },
+    {
+      title: "Delivery runs to certified processes.",
+      body: "CMMI Level 3 for delivery, ISO 9001 for quality management and ISO/IEC 27001 for information security. We are an SAP Gold Partner.",
+    },
+    {
+      title: "Every recommendation states its cost and its dependencies.",
+      body: "Where a programme should wait for a prerequisite, the recommendation says so at the start.",
+    },
+  ],
+};
+
+type Fact = { label: string; value: string };
+
+export const whoCompany: { heading: string; body: string; facts: Fact[]; reviewed: string } = {
+  heading: "The company behind the view",
+  body: `${headquarters.legalName} is an enterprise technology firm, incorporated in ${incorporatedYear} and headquartered in ${headquarters.city}.`,
+  facts: [
+    { label: "Founded", value: String(incorporatedYear) },
+    { label: "Headquarters", value: `${headquarters.city}, ${headquarters.country}` },
+    { label: "People", value: stat("People") },
+    { label: "Clients", value: stat("Global customers") },
+    { label: "Countries delivered in", value: stat("Countries delivered in") },
+    { label: "Delivery centres", value: `${deliveryCentres.length}, in India` },
+    { label: "Offices", value: internationalOffices.join(", ") },
+    { label: "Legal entities", value: `${legalEntities.length}, in ${legalEntities.map((e) => e.country).join(", ")}` },
   ],
   reviewed: `Figures last checked ${longDay(statsReviewed)}.`,
 };
 
-export const whoPractices = {
-  heading: "Three practices.",
-  body: "Every service we offer sits in one of three practices. One team owns each programme, whichever practices it draws on.",
-};
-
-export const whoIndustries = {
-  heading: "Nine industries.",
-  body: "The sectors we publish work for. Each page shows the programmes we have delivered there.",
-};
-
 export const whoClosing = {
-  heading: "Tell us what you are planning.",
-  accent: "planning",
-  body: "One conversation is usually enough to tell whether we are the right firm for it, and which practice should lead.",
+  heading: "Start where your data is divided.",
+  accent: "divided",
+  body: "A first conversation maps where your operational and business data sit today, and which of our practices should lead the work.",
 };
 
 // ------------------------------------------------------------------ Leadership

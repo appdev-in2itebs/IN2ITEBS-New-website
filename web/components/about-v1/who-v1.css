@@ -1,0 +1,282 @@
+/*
+ * Who we are (v2, 16 December 2026). Builds on services-v1.css ("sv") and about-sub.css ("as");
+ * every class here starts "wy-". One authored moment: The Converge, where the mark's four pieces
+ * settle as the four convictions are read. Transform and opacity only; hover gated to fine
+ * pointers; reduced motion and narrow screens get the assembled mark and no movement.
+ */
+
+/* ================================================================ hero */
+.wy-hero .sv-h1 {
+  max-width: 14ch;
+}
+.wy-hero .sv-hero__sub {
+  max-width: 58ch;
+}
+
+.wy-hero-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.wy-hero-art__piece {
+  transform: translate(var(--dx), var(--dy));
+  animation: wy-pieces-in 1600ms var(--sv-ease) both;
+  animation-delay: calc(500ms + var(--k) * 110ms);
+}
+@keyframes wy-pieces-in {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 2.4), calc(var(--dy) * 2.4));
+  }
+}
+@media (min-width: 1024px) {
+  .wy-hero .sv-hero__object--live {
+    width: min(100%, 30rem);
+    margin: 3rem 0 0 auto;
+  }
+}
+
+/* ================================================================ convictions */
+.wy-story {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+.wy-stage {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .wy-story {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+  .wy-stage {
+    display: block;
+    position: sticky;
+    top: clamp(6.5rem, 14vh, 9rem);
+  }
+}
+.wy-stage__panel {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--sv-navy);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.wy-stage__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wy-piece {
+  transform: translate(var(--dx), var(--dy));
+  transition: transform 1100ms var(--sv-ease);
+}
+.wy-piece[data-placed] {
+  transform: none;
+}
+.wy-piece__ghost {
+  fill: none;
+  stroke: #94b8d0;
+  stroke-opacity: 0.4;
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+.wy-piece__fill {
+  opacity: 0;
+  transition: opacity 700ms var(--sv-ease);
+}
+.wy-piece[data-placed] .wy-piece__fill {
+  opacity: 1;
+}
+.wy-stage__guides {
+  vector-effect: non-scaling-stroke;
+}
+
+.wy-beliefs {
+  display: grid;
+  border-top: 1px solid var(--sv-hair);
+}
+.wy-belief {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1.25rem;
+  row-gap: 0.85rem;
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--sv-hair);
+}
+.wy-marker {
+  align-self: start;
+  border-radius: 3px;
+}
+.wy-belief__body {
+  grid-column: 1 / -1;
+}
+main .sv .wy-belief__title {
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.wy-belief__body {
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.1vw, 1.0625rem);
+  line-height: 1.7;
+  color: var(--sv-grey);
+}
+@media (min-width: 1024px) {
+  /* on wide screens the large mark carries the pieces, so the markers step back, and each
+     conviction takes most of a screen so the mark assembles at reading pace */
+  .wy-belief {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 54vh;
+    align-content: center;
+    padding-block: 3rem;
+  }
+  .wy-belief .wy-marker {
+    display: none;
+  }
+  .wy-belief {
+    transition: opacity 500ms var(--sv-ease);
+  }
+  /* while the mark is assembling, the conviction being read is the one at full strength */
+  .wy-story:not([data-step="4"]) .wy-belief:not([data-current]) {
+    opacity: 0.38;
+  }
+}
+
+/* ================================================================ practices */
+.wy-practices__grid {
+  display: grid;
+  gap: clamp(3rem, 6vw, 4rem) clamp(2rem, 3vw, 3rem);
+}
+@media (min-width: 900px) {
+  .wy-practices__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.wy-practice {
+  display: grid;
+  align-content: start;
+}
+.wy-practice .wy-marker {
+  margin-bottom: 1.75rem;
+  outline: 1px solid rgb(148 184 208 / 0.22);
+}
+.wy-practice__name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sv-hair);
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.wy-practice__name .sv-arrow {
+  color: var(--sv-light-blue);
+  border-color: rgb(148 184 208 / 0.4);
+}
+.wy-practice__line {
+  margin-top: 0.9rem;
+  max-width: 42ch;
+  line-height: 1.65;
+  color: rgb(247 248 250 / 0.78);
+}
+.wy-practice__services {
+  margin-top: 1.75rem;
+  display: grid;
+}
+.wy-practice__services a {
+  display: block;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--sv-hair);
+  color: rgb(247 248 250 / 0.9);
+  transition: color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wy-practice__name:hover .sv-arrow {
+    background: var(--sv-white);
+    border-color: var(--sv-white);
+    color: var(--sv-scene);
+    transform: rotate(-45deg);
+  }
+  .wy-practice__services a:hover {
+    color: var(--sv-pale);
+  }
+}
+
+/* ================================================================ commitments */
+main .sv .wy-commitments__heading {
+  max-width: 18ch;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+.wy-commitments__list {
+  display: grid;
+  column-gap: clamp(2rem, 5vw, 5rem);
+}
+@media (min-width: 800px) {
+  .wy-commitments__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.wy-commitment {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--sv-hair);
+}
+.wy-commitment .sv-h3 {
+  max-width: 26ch;
+  text-wrap: balance;
+}
+.wy-commitment .sv-body {
+  max-width: 48ch;
+}
+
+/* ================================================================ company */
+.wy-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--sv-hair);
+}
+@media (min-width: 900px) {
+  .wy-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.wy-fact {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1.5rem 1.5rem 1.75rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+}
+.wy-fact dt {
+  font-size: 0.875rem;
+  color: var(--sv-grey);
+}
+.wy-fact dd {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wy-hero-art__piece {
+    animation: none;
+  }
+  .wy-piece,
+  .wy-piece__fill,
+  .wy-belief {
+    transition: none;
+  }
+}
