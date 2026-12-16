@@ -297,11 +297,11 @@ export function Header() {
           floating pill inside it: its outer edge sits a few pixels outside the page's content
           lines, so the logo and the button land exactly on them. */}
       <div className="container flex h-20 items-center md:h-24">
-        <div className="site-pill pointer-events-auto relative -mx-2 flex h-14 flex-1 items-center justify-between gap-2 rounded-full pl-2 pr-2 sm:gap-4 lg:-mx-3 lg:pl-3 xl:h-[3.75rem]">
+        <div className="site-pill pointer-events-auto relative -mx-2 flex h-14 flex-1 items-center justify-between gap-2 rounded-full pl-3 pr-2 sm:gap-4 lg:-mx-3 lg:pl-5 xl:h-[3.75rem]">
           {/* Left: the logo */}
           <div className="flex shrink-0 items-center pl-1 lg:pl-0">
             {/* The logo is the only "home" affordance, so it carries the accessible name. */}
-            <Link href="/" aria-label="In2IT EBS home" className="shrink-0 rounded-md">
+            <Link href="/" aria-label="In2IT EBS home" className="flex shrink-0 rounded-md">
               {/* Both marks share one box, so the swap over dark sections moves nothing. */}
               <span className="site-logo">
                 <Logo priority asLink={false} variant="navy" className="site-logo__navy h-8 w-auto xl:h-9" />
