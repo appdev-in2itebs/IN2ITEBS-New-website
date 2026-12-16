@@ -43,7 +43,7 @@ export const servicesHub = {
     practice(
       advisoryPillar,
       "course",
-      "We help leadership teams decide what to change first, and set up the architecture and governance to see it through.",
+      "We help leadership teams plan a major change, including where AI and data fit in, and design the architecture to deliver it.",
     ),
     practice(
       enterprisePlatformsPillar,
@@ -53,7 +53,7 @@ export const servicesHub = {
     practice(
       digitalDataAiPillar,
       "neural",
-      "Our engineers build applications and data platforms around your core systems, and apply AI where the payback is clear.",
+      "Our engineers build the applications, data platforms and AI tools that sit alongside your core business systems.",
     ),
   ],
   catalogue: {

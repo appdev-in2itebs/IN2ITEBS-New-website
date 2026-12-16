@@ -19,13 +19,13 @@ export type GlancePillar = {
 export const glance = {
   /** Owner, 16 Dec 2026 (round 2 of homepage edits): "Our services", one line. */
   heading: "Our services",
-  /** V2 COPY. */
-  lede: "We start with what your business needs to achieve, and plan the technology around that. Once it is live, we can stay on to run and improve it.",
+  /* No intro line under the heading: the owner chose to lead straight into the practices (16 Dec 2026). */
   pillars: [
     {
       slug: "advisory",
       name: "Advisory",
-      body: "We help leadership teams decide what to change first, and set up the architecture and governance to see it through.",
+      /** From the owner's pick, reworked to name AI and data (16 Dec 2026). Also the services hub practice line. */
+      body: "We help leadership teams plan a major change, including where AI and data fit in, and design the architecture to deliver it.",
       href: "/services/advisory/",
       links: [
         {
@@ -54,7 +54,8 @@ export const glance = {
     {
       slug: "digital-data-ai",
       name: "Digital, Data & AI",
-      body: "Our engineers build applications and data platforms around your core systems, and apply AI where the payback is clear.",
+      /** Owner picked, 16 Dec 2026 (round 2). Also the services hub practice line. */
+      body: "Our engineers build the applications, data platforms and AI tools that sit alongside your core business systems.",
       href: "/services/digital-data-ai/",
       links: [
         { label: "Application Engineering", href: "/services/application-engineering/" },

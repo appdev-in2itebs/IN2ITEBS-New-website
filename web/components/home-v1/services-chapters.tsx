@@ -14,7 +14,7 @@ const PINNED = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced
  * pattern, behind the pillar visuals too (owner, 16 Dec 2026).
  *
  * From 1024px, with motion allowed, the section holds for about two screens of scroll. At the left:
- * the heading, the lede and the three pillars as numbered steps; the one being read is at full
+ * the heading and the three pillars as numbered steps; the one being read is at full
  * white with its description and links, the others dimmed to their names, and a thin line fills
  * with the scroll. At the right: one frame with a photograph of the kind of work each pillar covers;
  * the next photograph crossfades in and settles from 1.04 to 1, and a navy foot carries the
@@ -79,11 +79,7 @@ export function ServicesChapters() {
                 </span>
               </span>
             </h2>
-            <p className="v1-lede" data-rise="3">
-              {glance.lede}
-            </p>
-
-            <div className="v1-chapters__steps" data-rise="4">
+            <div className="v1-chapters__steps" data-rise="3">
               <span aria-hidden className="v1-chapters__rail">
                 <span className="v1-chapters__rail-fill" />
               </span>
