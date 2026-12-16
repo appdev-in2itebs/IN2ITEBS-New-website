@@ -9,8 +9,8 @@ import { leadershipClosing, leadershipHero } from "@/content/about-sub";
 import type { Leader } from "@/content/types";
 
 /**
- * Leadership (v1, December 2026). The four leaders sit in the hero as a 2x2 index (the grid of
- * the logo mark), each linking to a full profile below. Portraits are shown as supplied (owner,
+ * Leadership (v1, December 2026). A short typographic hero with nothing beside it (owner,
+ * 16 December 2026: the portrait index and names were removed from the hero), then the profiles. Portraits are shown as supplied (owner,
  * 15 December 2026); they are small files, so they are never drawn larger than they hold up.
  *
  * Each profile keeps the leader's slug as its id: the assistant links to /about/our-leadership/#slug.
@@ -24,34 +24,6 @@ export function LeadershipPage({ leaders }: { leaders: Leader[] }) {
         h1={leadershipHero.h1}
         accent={leadershipHero.accent}
         sub={leadershipHero.sub}
-        className="as-hero--leaders"
-        aside={
-          <ul className="as-team" aria-label="Our leaders">
-            {leaders.map((leader) => (
-              <li key={leader.slug}>
-                <a href={`#${leader.slug}`} className="as-team__link">
-                  <span className="as-team__photo">
-                    {leader.photo ? (
-                      <Image
-                        src={leader.photo}
-                        alt=""
-                        width={240}
-                        height={240}
-                        sizes="(min-width: 1024px) 15rem, 42vw"
-                      />
-                    ) : (
-                      <span className="as-team__mono" aria-hidden>
-                        {leader.name.charAt(0)}
-                      </span>
-                    )}
-                  </span>
-                  <span className="as-team__name">{leader.name}</span>
-                  <span className="as-team__title">{leader.title}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        }
       />
 
       <section aria-label="Leadership profiles" className="sv as-profiles">

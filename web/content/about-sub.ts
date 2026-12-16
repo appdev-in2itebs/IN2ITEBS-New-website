@@ -144,9 +144,9 @@ export const whoClosing = {
 // ------------------------------------------------------------------ Leadership
 
 export const leadershipHero = {
-  h1: "The people who lead In2IT EBS.",
-  accent: "lead",
-  sub: "Our Managing Director, with the leaders of revenue, operations and global business.",
+  h1: "Leadership at In2IT EBS",
+  accent: "Leadership",
+  sub: "The people who set the firm's direction and answer for the work we deliver.",
 };
 
 export const leadershipClosing = {
