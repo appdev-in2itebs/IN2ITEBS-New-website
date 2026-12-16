@@ -184,7 +184,7 @@ export const sectorPagesV1: SectorPageV1[] = [
       "SAP for power distribution, transmission and generation companies and water utilities, from meter to cash and asset maintenance.",
     h1: "SAP for power and water utilities.",
     accent: "water utilities",
-    sub: "We run SAP for distribution, transmission and generation companies, including TGNPDCL, POWERGRID, APTRANSCO and Delhi Transco.",
+    sub: "We run SAP for distribution, transmission and generation companies, including POWERGRID, APTRANSCO and Delhi Transco.",
     work: {
       heading: "What we cover in power and water.",
       items: [
@@ -389,16 +389,10 @@ export const sectorPagesV1: SectorPageV1[] = [
         body: "SuccessFactors, SAP support and specialist engineers across the group.",
       },
       {
-        slug: "waaree-energies",
-        client: "Waaree Energies",
-        place: "Mumbai, India",
-        body: "Eight SuccessFactors modules, from Recruiting to Employee Central Payroll.",
-      },
-      {
         slug: "lumax",
         client: "Lumax group",
         place: "India and Taiwan",
-        body: "SuccessFactors and SAP HCM Payroll, from licences to support.",
+        body: "SuccessFactors and SAP HCM Payroll, including licences and support.",
       },
     ],
     related: [svc.rise, svc.successfactors, svc.managed],
@@ -602,12 +596,6 @@ export const sectorPagesV1: SectorPageV1[] = [
         client: "Physics Wallah",
         place: "India",
         body: "S/4HANA Cloud Public Edition built for very high invoice volumes.",
-      },
-      {
-        slug: "bookmyshow",
-        client: "BookMyShow",
-        place: "Six countries",
-        body: "S/4HANA Cloud Public Edition across 19 legal entities, with payment gateway interfaces.",
       },
       {
         slug: "avaya",

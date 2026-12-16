@@ -129,11 +129,9 @@ const storyMeta: Record<string, { sector: SectorSlug; pillar: Pillar; regions: R
   },
   "acg-worldwide": { sector: "pharma-healthcare-life-sciences", pillar: "enterprise-platforms", regions: ["india"] },
   jubilee: { sector: "banking-financial-services", pillar: "enterprise-platforms", regions: ["africa"] },
-  bookmyshow: { sector: "technology-digital-natives", pillar: "enterprise-platforms", regions: ["india"] },
   "physics-wallah": { sector: "technology-digital-natives", pillar: "enterprise-platforms", regions: ["india"] },
   avaya: { sector: "technology-digital-natives", pillar: "digital-data-ai", regions: ["americas"] },
   "arjas-steel": { sector: "metals-mining-steel", pillar: "enterprise-platforms", regions: ["india"] },
-  "waaree-energies": { sector: "manufacturing", pillar: "enterprise-platforms", regions: ["india"] },
   lumax: { sector: "manufacturing", pillar: "enterprise-platforms", regions: ["india"] },
   swiggy: { sector: "technology-digital-natives", pillar: "enterprise-platforms", regions: ["india"] },
   redington: {
@@ -234,7 +232,7 @@ export const shortEntries: ShortEntry[] = [
     regions: ["india"],
     what: "SAP SuccessFactors",
     detail:
-      "The full suite, from Employee Central to Succession & Development, for more than 4,000 associates across six group companies in India.",
+      "SuccessFactors Employee Central through Succession & Development, for more than 4,000 associates across six group companies in India.",
   },
   {
     client: "Wipro Kawasaki Precision Machinery",
@@ -260,7 +258,7 @@ export const shortEntries: ShortEntry[] = [
     pillar: "enterprise-platforms",
     regions: ["india"],
     what: "SAP SuccessFactors",
-    detail: "Employee Central, Recruiting and Onboarding for a fast-growing automotive electronics maker.",
+    detail: "Employee Central, Recruiting and Onboarding for an automotive electronics maker.",
   },
   {
     client: "PSA AVTEC Powertrain",
@@ -268,7 +266,7 @@ export const shortEntries: ShortEntry[] = [
     pillar: "enterprise-platforms",
     regions: ["india"],
     what: "SAP SuccessFactors and support",
-    detail: "Employee Central with self-service, workflows and alerts, set up to grow with the plant's ramp-up.",
+    detail: "Employee Central with self-service, workflows and alerts, sized for the plant's planned growth.",
   },
   {
     client: "Indo Autotech",
@@ -278,15 +276,6 @@ export const shortEntries: ShortEntry[] = [
     what: "SAP SuccessFactors and SAP HCM Payroll",
     detail:
       "Employee Central, Performance & Goals, Learning and Time Management feeding SAP HCM Payroll, contracted in December 2024 as a six-month implementation.",
-  },
-  {
-    client: "Himatsingka Seide",
-    sector: "manufacturing",
-    pillar: "enterprise-platforms",
-    regions: ["india"],
-    what: "SAP SuccessFactors",
-    detail:
-      "Employee Central, Recruiting, Onboarding, Performance & Goals and Compensation for a home textiles maker with global operations.",
   },
   {
     client: "KARAM Group",
@@ -322,7 +311,7 @@ export const shortEntries: ShortEntry[] = [
     regions: ["india"],
     what: "SAP SuccessFactors",
     detail:
-      "Employee Central, Recruiting, Onboarding, Performance & Goals, Compensation and Succession for a fast-growing SaaS company.",
+      "Employee Central, Recruiting, Onboarding, Performance & Goals, Compensation and Succession for a subscription billing software company.",
   },
   {
     client: "MX Business Media",
@@ -400,84 +389,58 @@ export const shortEntries: ShortEntry[] = [
     pillar: "enterprise-platforms",
     regions: ["india"],
     what: "SAP SuccessFactors",
-    detail:
-      "Employee Central with self-service, Recruiting, Onboarding and Performance & Goals for one of India's leading law firms.",
+    detail: "Employee Central with self-service, Recruiting, Onboarding and Performance & Goals for a law firm.",
   },
 ];
 
-/** Long-running accounts, shown as engagement lists on the index. Years only where the library gives them. */
-export const relationships: {
-  slug: string;
-  client: string;
-  since: string;
-  steps: { when?: string; what: string }[];
-}[] = [
-  {
-    slug: "varun-beverages",
-    client: "Varun Beverages",
-    since: "2020",
-    steps: [
-      { when: "2021", what: "SuccessFactors and SAP HCM live in Zimbabwe, Zambia and Sri Lanka" },
-      { when: "2021", what: "Annual support begins" },
-      { what: "SAP Ariba for sourcing, contracts and invoicing" },
-      { what: "SAP Concur across six countries" },
-      { what: "E-invoicing for revenue authorities in Zambia, Kenya and DR Congo" },
-    ],
-  },
-  {
-    slug: "welspun-group",
-    client: "Welspun Group",
-    since: "2018",
-    steps: [
-      { when: "2018", what: "Two ABAP consultants on a data-entry automation project" },
-      { what: "SuccessFactors across the group" },
-      { when: "2020", what: "SuccessFactors support, renewed each year to 2023" },
-      { what: "SAP Analytics Cloud across India, the USA and Saudi Arabia" },
-    ],
-  },
-  {
-    slug: "vahdam-india",
-    client: "VAHDAM India",
-    since: "2022",
-    steps: [
-      { when: "2022", what: "S/4HANA Cloud Public Edition ordered" },
-      { when: "2023", what: "Support begins" },
-      { when: "2024", what: "Support renewed" },
-      { when: "2025", what: "Support renewed" },
-      { when: "2026", what: "Support renewed, to January 2027" },
-    ],
-  },
+/**
+ * The first rows of the list, before "Show all": one story from each industry where there is one,
+ * all three services, and four regions. The story beside the headline is left out of them.
+ */
+export const storyOrder = [
+  "nmdc-steel",
+  "varun-beverages",
+  "proximus-nxt",
+  "manipal-hospitals",
+  "wipro-infrastructure-engineering",
+  "avaya",
+  "airports-authority-of-india",
+  "jubilee",
+  "welspun-group",
+  "ecc-prism-mining-psu",
 ];
 
-/** One featured story per pillar. */
-export const featuredSlugs: Record<Pillar, string> = {
-  advisory: "ecc-prism-mining-psu",
-  "enterprise-platforms": "kenya-railways",
-  "digital-data-ai": "avaya",
-};
+/** The story set beside the headline on the index. */
+export const leadSlug = "kenya-railways";
 
+/** Words on the index (v2 copy rules, 16 Dec 2026: plain, no kickers, no full stop on noun headings). */
 export const ourWorkCopy = {
   metaTitle: "Our work",
   metaDescription:
-    "Client stories from In2IT EBS: SAP, SuccessFactors, data and application work for organisations in India, Africa, the Middle East, Europe and South-East Asia.",
-  h1: "Our work.",
-  sub: "Projects we have delivered and systems we still run, for clients in nine industries across India, Africa, the Middle East, Europe and South-East Asia.",
-  wallLabel: "Clients in these stories",
-  featured: { heading: "Featured stories.", lede: "One from each part of what we do." },
+    "How In2IT EBS has implemented and supported SAP, SuccessFactors and data platforms for clients in India, Africa, the Middle East, Europe and South-East Asia.",
+  h1: "Client work across nine industries",
+  accent: "nine industries",
+  sub: "We implement and support SAP, SuccessFactors and data platforms for clients in India, Africa, the Middle East, Europe and South-East Asia.",
+  lead: { more: "Read the story" },
   all: {
-    heading: "All client stories.",
+    heading: "All client stories",
     search: "Search by client",
-    empty: "No stories match these filters.",
+    allIndustries: "All industries",
+    allRegions: "All regions",
+    empty: "No clients match these filters.",
     clear: "Clear filters",
-    shortNote: "Short entry",
+    more: (n: number) => `Show all ${n} clients`,
   },
-  relationships: {
-    heading: "Long-running accounts.",
-    lede: "Some clients started with one piece of work and kept adding more. Three examples.",
-  },
-  numbers: {
-    heading: "How we report numbers.",
-    body: "A figure goes into a story as a result only when we can say what it measures, over what period, and who measured it. Figures the client or the project records state without those details stay in the text, worded as they were given to us.",
+  story: {
+    background: "Background",
+    did: "What we did",
+    scope: "In scope",
+    engagements: "Engagements",
+    figures: "Figures",
+    result: "Result",
+    how: "How we worked",
+    more: "More client stories",
+    all: "All client stories",
   },
 };
 
@@ -490,6 +453,8 @@ export type WorkCard = {
   regions: Region[];
   what: string;
   line: string;
+  /** Where the work was, as the story or note words it. */
+  place: string;
   href?: string;
   account?: boolean;
 };
@@ -515,6 +480,7 @@ export function workCards(): WorkCard[] {
         regions: meta.regions,
         what: study.featuredSolution,
         line: study.summary ?? study.scenario,
+        place: study.region,
         href: `/our-work/${study.slug}/`,
         account: Boolean(study.chapters?.length),
       },
@@ -529,9 +495,22 @@ export function workCards(): WorkCard[] {
     regions: e.regions,
     what: e.what,
     line: e.detail,
+    place: e.regions.map((r) => regions.find((o) => o.id === r)?.name ?? r).join(", "),
   }));
-  return [...full, ...short].sort((a, b) => Number(Boolean(b.href)) - Number(Boolean(a.href)));
+  const rank = (c: WorkCard) => {
+    const k = storyOrder.indexOf(c.key);
+    return k >= 0 ? k : storyOrder.length;
+  };
+  // stories first, the chosen few at the top in their order (Array.sort is stable), short notes last
+  return [...full.sort((a, b) => rank(a) - rank(b)), ...short];
 }
+
+/** Industry, service and place for a story row's side column. */
+export const rowMeta = (sector: SectorSlug | null, pillar: Pillar, where?: string) => [
+  sectorName(sector),
+  pillarName(pillar),
+  ...(where ? [where] : []),
+];
 
 export const sectorName = (id: SectorSlug | null) => sectors.find((s) => s.id === id)?.name ?? "Other";
 export const pillarName = (id: Pillar) => pillars.find((p) => p.id === id)?.name ?? id;

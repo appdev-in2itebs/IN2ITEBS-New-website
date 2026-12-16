@@ -925,13 +925,17 @@ export const EXPLAINERS = {
     title: "The reference book,",
     titleAccent: "by sector.",
     summary:
-      "Twenty-five clients by sector, twenty-three of them named: power, utilities and energy; metals, mining and heavy industry; consumer, retail and food; government, transport and logistics; technology, telecom and services. Each one has a written engagement behind it.",
+      "Twenty-five clients by sector, twenty-one of them named: power, utilities and energy; metals, mining and heavy industry; consumer, retail and food; government, transport and logistics; technology, telecom and services. Each one has a written engagement behind it.",
     layers: [
       {
         label: "Power, utilities and energy",
         tone: "navy",
         entries: [
-          { name: "TGNPDCL", text: "State discom · ECC to RISE with S/4HANA", href: "/our-work/tgnpdcl/" },
+          {
+            name: "A state power distribution utility",
+            text: "State discom · ECC to RISE with S/4HANA",
+            href: "/our-work/state-power-distribution-south-india/",
+          },
           { name: "APTRANSCO", text: "Transmission · three-year onsite AMS", href: "/our-work/aptransco/" },
           { name: "Delhi Transco", text: "Transmission · full-estate AMS", href: "/our-work/delhi-transco/" },
           { name: "POWERGRID", text: "Maharatna PSU · SuccessFactors succession", href: "/our-work/powergrid/" },
@@ -972,9 +976,9 @@ export const EXPLAINERS = {
             href: "/our-work/hero-motocorp/",
           },
           {
-            name: "Bata India",
+            name: "A national retail chain",
             text: "Footwear retail · SuccessFactors in six months",
-            href: "/our-work/bata-india/",
+            href: "/our-work/national-retail-chain-india/",
           },
           {
             name: "Varun Beverages",
@@ -1036,7 +1040,7 @@ export const EXPLAINERS = {
       },
     ],
     closing: {
-      title: "Twenty-three named clients. Not a logo wall.",
+      title: "Twenty-one named clients. Not a logo wall.",
       body: "Each one has a written engagement behind it. Each one publishes only with that client's consent: name, figures and logo asked for separately.",
     },
   },
@@ -1091,7 +1095,7 @@ export const EXPLAINERS = {
     title: "What an account looks like",
     titleAccent: "after seven years.",
     summary:
-      "The Welspun account after seven years: eighty-nine purchase orders across thirteen group companies, five service types under one account, the share each kind of work takes, and the entities it spread to.",
+      "The Welspun account over seven years, shown as eighty-nine purchase orders across thirteen group companies and five service types, with the share each kind of work takes and the entities it spread to.",
     stats: [
       { value: "89", label: "purchase orders and change requests" },
       { value: "13", label: "group companies in the register" },

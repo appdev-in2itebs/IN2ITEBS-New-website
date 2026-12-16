@@ -5,7 +5,8 @@ import { Arrow, SvClosing } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { PackageScope } from "@/components/sections/package-scope";
 import { relatedServices, relatedStories, toListItem } from "@/content/insights-v1";
-import { pillarName, sectorName } from "@/content/our-work";
+import { pillarName, rowMeta } from "@/content/our-work";
+import { StoryRows } from "@/components/our-work/story-rows";
 import type { InsightBlock } from "@/content/insight-bodies";
 import type { Article } from "@/lib/cms/content";
 import "@/components/services-v1/services-v1.css";
@@ -182,22 +183,15 @@ export function ArticlePage({ article }: { article: Article }) {
                 </Link>
               </p>
             </div>
-            <ul className="ow-featured">
-              {stories.map((s) => (
-                <li key={s.key}>
-                  <Link href={s.href!} className="ow-feature">
-                    <span className="ow-feature__pillar">{s.what}</span>
-                    <span className="ow-feature__client">{s.client}</span>
-                    <span className="ow-feature__meta">{sectorName(s.sector)}</span>
-                    <span className="ow-feature__line">{s.line}</span>
-                    <span className="ow-feature__more">
-                      Read the story
-                      <Arrow />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <StoryRows
+              items={stories.map((s) => ({
+                key: s.key,
+                client: s.client,
+                line: s.line,
+                meta: rowMeta(s.sector, s.pillar, s.place),
+                href: s.href,
+              }))}
+            />
           </Container>
         </section>
       ) : null}

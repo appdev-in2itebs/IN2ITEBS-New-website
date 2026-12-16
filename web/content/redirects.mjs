@@ -184,8 +184,9 @@ export const redirects = [
   // anonymous. Each old address goes straight to its final page, not through a second redirect.
   p("/case-studies/global-it-services-provider", "/our-work/global-it-infrastructure-provider/"),
   p("/case-studies/avaso-technology", "/our-work/global-it-infrastructure-provider/"),
-  p("/case-studies/global-footwear-retailer", "/our-work/bata-india/"),
-  p("/case-studies/national-retail-chain-india", "/our-work/bata-india/"),
+  p("/case-studies/global-footwear-retailer", "/our-work/national-retail-chain-india/"),
+  p("/case-studies/national-retail-chain-india", "/our-work/national-retail-chain-india/"),
+  p("/case-studies/tgnpdcl", "/our-work/state-power-distribution-south-india/"),
   p("/case-studies/edtech-unicorn", "/our-work/physics-wallah/"),
   p("/case-studies/global-engineering-consultancy", "/our-work/nippon-koei-india/"),
   p("/case-studies/state-port-operator-south-africa", "/our-work/transnet-port-terminals/"),

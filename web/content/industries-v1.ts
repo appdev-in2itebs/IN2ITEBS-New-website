@@ -72,7 +72,7 @@ export const industriesV1 = {
         name: "Power and utilities",
         line: "SAP for power distribution, transmission and generation companies.",
         stories: 4,
-        clients: ["POWERGRID", "TGNPDCL", "APTRANSCO", "Delhi Transco"],
+        clients: ["POWERGRID", "APTRANSCO", "Delhi Transco"],
         art: sectorArt("power-utilities"),
       },
       {

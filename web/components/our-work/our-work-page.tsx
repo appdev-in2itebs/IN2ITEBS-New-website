@@ -3,59 +3,55 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Arrow, SvClosing, Words } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
-import { NameWall } from "@/components/our-work/name-wall";
-import { WorkFinder } from "@/components/our-work/work-finder";
+import { WorkFinder, type FinderItem } from "@/components/our-work/work-finder";
 import { getCaseStudy } from "@/content/case-studies";
 import {
-  featuredSlugs,
+  leadSlug,
   ourWorkCopy as copy,
   pillarName,
   pillars,
   regions,
-  relationships,
+  rowMeta,
   sectorName,
   sectors,
   storyPlacement,
   workCards,
 } from "@/content/our-work";
 import "@/components/services-v1/services-v1.css";
+import "@/components/insights-v1/insights-v1.css";
 import "@/components/our-work/our-work.css";
 
-const i = (n: number) => ({ "--i": n }) as CSSProperties;
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 /**
- * Our work (December 2026). Navy hero with every named client set in type; one featured story per
- * pillar; the finder over all stories and short entries; three long-running accounts; how we report
- * numbers; closing. Grounds: navy, white, off-white, white, off-white, navy. No images anywhere.
+ * Our work (v1, refined 16 Dec 2026). Built as the same editorial system as Insights: a navy,
+ * text-only hero with one story beside the headline; the service filter over a list of rows, full
+ * stories first, short notes after; the closing band. One authored motion moment (the headline
+ * rising in); nothing fades in on scroll. No kickers, card grids, big-number panels or images.
  */
 export function OurWorkPage() {
-  const cards = workCards().map((c) => ({
-    ...c,
-    sectorName: sectorName(c.sector),
-    pillarName: pillarName(c.pillar),
-    regionNames: c.regions.map((r) => regions.find((x) => x.id === r)?.name ?? r).join(", "),
+  const lead = getCaseStudy(leadSlug);
+  const leadPlace = lead ? storyPlacement(lead.slug) : undefined;
+  const items: FinderItem[] = workCards().map((c) => ({
+    key: c.key,
+    client: c.client,
+    line: c.line,
+    meta: rowMeta(c.sector, c.pillar, c.place),
+    href: c.href,
+    sector: c.sector,
+    pillar: c.pillar,
+    regions: c.regions,
   }));
-  const wall = cards
-    .filter((c) => c.named)
-    .map((c) => ({ client: c.client, sector: c.sector, href: c.href }))
-    .sort(
-      (a, b) =>
-        sectors.findIndex((s) => s.id === a.sector) - sectors.findIndex((s) => s.id === b.sector) ||
-        a.client.localeCompare(b.client),
-    );
-  const featured = pillars.flatMap((p) => {
-    const study = getCaseStudy(featuredSlugs[p.id]);
-    return study ? [{ pillar: p, study, place: storyPlacement(study.slug) }] : [];
-  });
+  const words = copy.h1.split(" ").length;
 
   return (
     <>
       <SvMotion />
-      <section aria-labelledby="sv-hero-title" className="sv sv--navy sv-hero ow-hero" data-theme="dark">
+      <section aria-labelledby="sv-hero-title" className="sv sv--navy sv-hero iv-hero ow-hero" data-theme="dark">
         <span aria-hidden className="sv-hero__glow" />
         <span aria-hidden className="sv-hero__dots" />
         <Container>
-          <nav aria-label="Breadcrumb" className="sv-enter" style={{ "--d": "150ms" } as CSSProperties}>
+          <nav aria-label="Breadcrumb" className="sv-enter" style={d(150)}>
             <ol className="sv-crumbs">
               <li>
                 <Link href="/">Home</Link>
@@ -65,123 +61,63 @@ export function OurWorkPage() {
               </li>
             </ol>
           </nav>
-          <div className="ow-hero__head">
-            <h1 id="sv-hero-title" className="sv-h1" aria-label={copy.h1}>
-              <Words text={copy.h1} />
-            </h1>
-            <p className="sv-hero__sub sv-enter" style={{ "--d": "450ms" } as CSSProperties}>
-              {copy.sub}
-            </p>
-          </div>
-          <NameWall names={wall} sectors={sectors} label={copy.wallLabel} />
-        </Container>
-      </section>
-
-      <section aria-labelledby="ow-featured" className="sv">
-        <Container>
-          <div className="sv-head sv-head--split" data-sv-reveal>
-            <h2 id="ow-featured" className="sv-h2">
-              {copy.featured.heading}
-            </h2>
-            <p className="sv-lede">{copy.featured.lede}</p>
-          </div>
-          <ul className="ow-featured">
-            {featured.map(({ pillar, study, place }, n) => (
-              <li key={pillar.id} data-sv-reveal style={i(n)}>
-                <Link href={`/our-work/${study.slug}/`} className="ow-feature">
-                  <span className="ow-feature__pillar">{pillar.name}</span>
-                  <span className="ow-feature__client">{study.client}</span>
-                  <span className="ow-feature__meta">
-                    {sectorName(place?.sector ?? null)} · {study.region}
-                  </span>
-                  <span className="ow-feature__line">{study.summary}</span>
-                  <span className="ow-feature__more">
-                    Read the story
-                    <Arrow />
-                  </span>
+          <div className="iv-hero__grid">
+            <div>
+              <h1 id="sv-hero-title" className="sv-h1 iv-hero__h1" aria-label={copy.h1}>
+                <Words text={copy.h1} accent={copy.accent} />
+              </h1>
+              <p className="sv-hero__sub sv-enter" style={d(400 + words * 55)}>
+                {copy.sub}
+              </p>
+            </div>
+            {lead && leadPlace ? (
+              <article className="iv-lead sv-enter" style={d(560 + words * 55)} aria-labelledby="ow-lead-title">
+                <h2 id="ow-lead-title" className="iv-lead__title">
+                  <Link href={`/our-work/${lead.slug}/`}>{lead.client}</Link>
+                </h2>
+                <p className="iv-lead__stand">{lead.summary ?? lead.featuredSolution}</p>
+                <p className="iv-meta">
+                  <span className="iv-meta__pillar">{pillarName(leadPlace.pillar)}</span>
+                </p>
+                <p className="iv-meta iv-meta--second ow-lead-where">
+                  <span>{sectorName(leadPlace.sector)}</span>
+                  <span>{lead.region}</span>
+                </p>
+                <Link
+                  href={`/our-work/${lead.slug}/`}
+                  className="iv-lead__more"
+                  aria-label={`${copy.lead.more}: ${lead.client}`}
+                >
+                  {copy.lead.more}
+                  <Arrow />
                 </Link>
-              </li>
-            ))}
-          </ul>
+              </article>
+            ) : null}
+          </div>
         </Container>
       </section>
 
-      <section id="all" aria-labelledby="ow-all" className="sv sv--off">
+      <section aria-labelledby="ow-all" className="sv ow-list">
         <Container>
-          <div className="sv-head" data-sv-reveal>
+          <div className="sv-head">
             <h2 id="ow-all" className="sv-h2">
               {copy.all.heading}
             </h2>
           </div>
           <WorkFinder
-            cards={cards}
+            items={items}
             sectors={sectors}
-            pillars={pillars.map(({ id, name }) => ({ id, name }))}
+            pillars={pillars}
             regions={regions}
-            copy={copy.all}
+            copy={{
+              search: copy.all.search,
+              allIndustries: copy.all.allIndustries,
+              allRegions: copy.all.allRegions,
+              empty: copy.all.empty,
+              clear: copy.all.clear,
+              moreLabel: copy.all.more(items.length),
+            }}
           />
-        </Container>
-      </section>
-
-      <section aria-labelledby="ow-accounts" className="sv">
-        <Container>
-          <div className="sv-head sv-head--split" data-sv-reveal>
-            <h2 id="ow-accounts" className="sv-h2">
-              {copy.relationships.heading}
-            </h2>
-            <p className="sv-lede">{copy.relationships.lede}</p>
-          </div>
-          <ul className="ow-accounts">
-            {relationships.map((r, n) => (
-              <li key={r.slug} className="ow-account" data-sv-reveal style={i(n)}>
-                <p className="ow-account__since">
-                  <span>Since</span> {r.since}
-                </p>
-                <h3 className="ow-account__client">
-                  <Link href={`/our-work/${r.slug}/`}>{r.client}</Link>
-                </h3>
-                <ol className="ow-account__steps">
-                  {r.steps.map((s, k) => (
-                    <li key={k} style={i(k)}>
-                      <span className="ow-account__when">{s.when ?? ""}</span>
-                      <span className="ow-account__what">{s.what}</span>
-                    </li>
-                  ))}
-                </ol>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section aria-labelledby="ow-numbers" className="sv sv--off ow-numbers">
-        <Container className="ow-numbers__grid">
-          <div data-sv-reveal>
-            <h2 id="ow-numbers" className="sv-h2">
-              {copy.numbers.heading}
-            </h2>
-            <p className="sv-lede ow-numbers__body">{copy.numbers.body}</p>
-          </div>
-          <figure className="ow-figure" data-sv-reveal aria-label="What a published figure carries">
-            <span className="ow-figure__value">70–75%</span>
-            <dl className="ow-figure__slots">
-              <div>
-                <dt>Of what</dt>
-                <dd>700+ requirements tested against standard</dd>
-              </div>
-              <div>
-                <dt>Over what</dt>
-                <dd>The fit-to-standard assessment</dd>
-              </div>
-              <div>
-                <dt>Measured by</dt>
-                <dd>Us, requirement by requirement</dd>
-              </div>
-            </dl>
-            <figcaption>
-              From the <Link href="/our-work/proximus-nxt/">Proximus NXT</Link> story.
-            </figcaption>
-          </figure>
         </Container>
       </section>
 

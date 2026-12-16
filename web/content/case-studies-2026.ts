@@ -74,7 +74,7 @@ export const caseStudies2026: CaseStudy[] = [
       "Basis for data centre and disaster recovery",
     ],
     differentiator:
-      "Won through open competitive bidding on the Government e-Marketplace. One partner covers functional, technical, Basis and helpdesk work, so a change request does not pass between suppliers.",
+      "Won through open competitive bidding on the Government e-Marketplace. One partner covers functional, technical, Basis and helpdesk work, so each change request stays with one team.",
     outcome:
       "Payroll, finance, procurement and project systems kept running through the handover, with budget, legal and audit changes handled inside the support scope and the landscape kept ready for the EHP8 upgrade.",
   },
@@ -100,7 +100,7 @@ export const caseStudies2026: CaseStudy[] = [
     ],
     solution: ["SAP PS", "SAP MM", "ABAP", "SRM and FICO (follow-on)"],
     differentiator:
-      "A mix of on-site work in Kochi and secure offsite work over VPN, with every consultant screened and interviewed by the shipyard before joining.",
+      "Work is split between Kochi and secure offsite access over VPN, and the shipyard screens and interviews every consultant before they join.",
     outcome:
       "Draft invoices are generated straight from the WBS, management can see project progress by vertical, and the shipyard's own IT team runs the new build.",
   },
@@ -110,7 +110,7 @@ export const caseStudies2026: CaseStudy[] = [
     named: true,
     industry: "Pharma, healthcare and life sciences",
     sapPath: "SuccessFactors",
-    featuredSolution: "SAP SuccessFactors, from implementation to support",
+    featuredSolution: "SAP SuccessFactors implementation and support",
     employees: "About 11,000",
     region: "India",
     scenario:
@@ -134,7 +134,7 @@ export const caseStudies2026: CaseStudy[] = [
       "Learning",
     ],
     differentiator:
-      "An offshore delivery model kept cost down for a large workforce, and the team that built the system now supports it.",
+      "An offshore delivery model kept cost down for a large workforce, and the consultants who built the system now support it.",
     outcome: "One SuccessFactors platform for the hospital network's workforce, with support renewed year on year.",
   },
   {
@@ -158,9 +158,10 @@ export const caseStudies2026: CaseStudy[] = [
       "Offshore support for Recruiting, Recruiting Marketing and Onboarding, 9 AM to 10 PM India time",
     ],
     solution: ["Recruiting", "Recruiting Marketing", "Onboarding and Offboarding", "Performance & Goals"],
-    differentiator: "One career site and one hiring process for a company that recruits in many countries.",
+    differentiator:
+      "ACG recruits in many countries and now runs one career site and one hiring process for all of them.",
     outcome:
-      "Recruitment and onboarding run end to end on SuccessFactors, with a career site that reaches candidates worldwide.",
+      "Recruitment and onboarding run on SuccessFactors, with a career site linked to job boards in the countries where ACG hires.",
   },
   {
     slug: "jubilee",
@@ -172,14 +173,14 @@ export const caseStudies2026: CaseStudy[] = [
     region: "Kenya, Uganda and Tanzania",
     markets: ["ke"],
     scenario:
-      "Jubilee is an insurance group with businesses in Kenya, Uganda and Tanzania. HR ran on a legacy system with no single source of employee data across the three countries. Hiring, onboarding, performance and pay were separate processes, and payroll meant re-keying data from HR.",
+      "Jubilee is an insurance group with businesses in Kenya, Uganda and Tanzania. HR ran on a legacy system, with employee data held separately in each country. Hiring, onboarding, performance and pay were separate processes, and payroll meant re-keying data from HR.",
     summary:
       "Jubilee moved from a legacy HR system to six SAP SuccessFactors modules, including Employee Central Payroll, in Kenya, Uganda and Tanzania.",
     scale: "Six modules live in three countries",
     benefits: [
       "Legacy HR system replaced by SAP SuccessFactors",
       "Employee Central as the record of employee data and organisation structure",
-      "Recruiting and Onboarding, from requisition to offer and first day",
+      "Recruiting and Onboarding, covering requisitions, offers and the first day",
       "Performance & Goals and Compensation for goal setting, reviews and annual pay planning",
       "Employee Central Payroll, run directly from core HR data",
     ],
@@ -194,31 +195,6 @@ export const caseStudies2026: CaseStudy[] = [
     differentiator: "Payroll runs from the same employee record as the rest of HR, in all three countries.",
     outcome:
       "The legacy HR system is retired. Employee data has one source in Kenya, Uganda and Tanzania, hiring to onboarding is paperless, and pay is linked to goals and ratings.",
-  },
-  {
-    slug: "bookmyshow",
-    client: "BookMyShow",
-    named: true,
-    industry: "Technology and digital natives",
-    sapPath: "GROW",
-    featuredSolution: "SAP S/4HANA Cloud Public Edition",
-    employees: "1,000+",
-    region: "India and five other countries",
-    scenario:
-      "Bigtree Entertainment owns BookMyShow, India's first online entertainment ticketing portal, covering cinema, plays, concerts and live events. It handles very high volumes across many payment methods and gateways, needed vendor payments to run without errors, and had to consolidate group accounts across 19 legal entities in six countries.",
-    summary:
-      "SAP S/4HANA Cloud Public Edition for BookMyShow, with payment gateway interfaces and group accounts across 19 legal entities in six countries.",
-    scale: "19 legal entities in six countries",
-    benefits: [
-      "S/4HANA Cloud Public Edition across finance, sales and procurement",
-      "A custom application layer that consolidates sales and financial transactions",
-      "Interfaces with several payment gateways",
-      "Group accounts and statutory reporting for 19 legal entities",
-    ],
-    solution: ["S/4HANA Cloud Public Edition", "FICO, SD, MM", "Payment gateway interfaces", "Group consolidation"],
-    differentiator: "Custom extensions built around a standard public-cloud core, so the core stays upgradeable.",
-    outcome:
-      "High-volume payments managed on one platform, a vendor payment process built to run without errors, and financial consolidation across 19 entities in six countries.",
   },
   {
     slug: "physics-wallah",
@@ -248,7 +224,7 @@ export const caseStudies2026: CaseStudy[] = [
     ],
     differentiator: "The integration work done in the build carried straight into support, by the same team.",
     outcome:
-      "A finance platform designed for more than 300,000 invoices a month per sales channel and more than 100,000 student transactions a day, with real-time dashboards and root-cause analysis within four days of any major incident.",
+      "A finance platform designed for more than 300,000 invoices a month per sales channel and more than 100,000 student transactions a day, with live dashboards and root-cause analysis within four days of any major incident.",
   },
   {
     slug: "avaya",
@@ -276,9 +252,9 @@ export const caseStudies2026: CaseStudy[] = [
       "Finance cost hierarchy",
     ],
     differentiator:
-      "Knowledge of SuccessFactors data and of Analytics Cloud modelling in one team, at a fixed price with every milestone signed off on plan.",
+      "One team knew both the SuccessFactors data and Analytics Cloud modelling, and delivered at a fixed price with every milestone signed off on plan.",
     outcome:
-      "One view of the workforce across SuccessFactors modules, refreshed on schedule rather than by manual extracts, and an in-house team able to run it.",
+      "One view of the workforce across SuccessFactors modules, refreshed on a schedule from the source systems, and an in-house team able to run it.",
   },
   {
     slug: "arjas-steel",
@@ -290,7 +266,7 @@ export const caseStudies2026: CaseStudy[] = [
     employees: "About 2,000",
     region: "India",
     scenario:
-      "Arjas Steel makes special alloy and engineering steels, billets, bars and wire rods for automotive, defence and railway customers. It needed SAP across the whole plant, from raw material to finished goods, with production, quality, maintenance and logistics working to one process and users on board in both the plant and the corporate office.",
+      "Arjas Steel makes special alloy and engineering steels, billets, bars and wire rods for automotive, defence and railway customers. It needed SAP across the whole plant, covering raw material and finished goods, with production, quality, maintenance and logistics working to one process, and users at the plant and the corporate office trained to use it.",
     summary: "SAP ERP across eight modules and SuccessFactors for Arjas Steel's integrated steel plant, live in 2022.",
     timeline: "12-month programme, live 2022",
     scale: "500+ users, one plant",
@@ -307,45 +283,9 @@ export const caseStudies2026: CaseStudy[] = [
       "BW, Fiori, ABAP, Basis",
       "SuccessFactors EC and Performance & Goals",
     ],
-    differentiator: "One partner from blueprint to support, with its own ABAP and technical team.",
+    differentiator: "The partner that ran the implementation now runs support, with its own ABAP and technical team.",
     outcome:
-      "All core business functions went live, with one source of figures for finance, production, logistics, HR and projects, and better production planning, material traceability and quality control.",
-  },
-  {
-    slug: "waaree-energies",
-    client: "Waaree Energies",
-    named: true,
-    industry: "Manufacturing",
-    sapPath: "SuccessFactors",
-    featuredSolution: "The full SAP SuccessFactors suite, with Employee Central Payroll",
-    region: "Mumbai, India",
-    scenario:
-      "Waaree Energies is one of India's largest makers of solar PV modules. HR needed one platform from hiring to pay. Pay, bonus and succession decisions needed structured data by business unit and location, and time and attendance had to feed payroll.",
-    summary:
-      "Eight SAP SuccessFactors modules for Waaree Energies, from Recruiting to Employee Central Payroll, with Joule switched on for each.",
-    timeline: "Agreement May 2025; live",
-    benefits: [
-      "Employee Central set up with locations, grades, departments, business units and legal entities",
-      "Recruiting with background-verification integration, and Onboarding",
-      "Performance & Goals and Compensation, with salary and bonus budgets by business unit",
-      "Succession & Development and Learning",
-      "Employee Central Payroll with gross-to-net, payroll audit and general-ledger integration, fed by time capture",
-      "Joule, SAP's AI assistant, switched on for each module",
-    ],
-    solution: [
-      "Employee Central",
-      "Recruiting",
-      "Onboarding",
-      "Performance & Goals",
-      "Compensation",
-      "Succession & Development",
-      "Learning",
-      "Employee Central Payroll",
-      "Joule",
-    ],
-    differentiator: "Delivered from templates in iterations, with user acceptance sign-off at each stage.",
-    outcome:
-      "One cloud HR suite from requisition to payroll, with pay and bonus planned against budget for each business unit.",
+      "All core business functions went live, with finance, production, logistics, HR and projects reporting from one set of figures, and production planning, material traceability and quality control run in SAP.",
   },
   {
     slug: "lumax",
@@ -358,7 +298,7 @@ export const caseStudies2026: CaseStudy[] = [
     scenario:
       "Lumax is an Indian automotive lighting and components group operating through several companies. HR, recruiting and payroll ran as separate processes across those companies, an operation in Taiwan needed its own employee and payroll set-up, and the group wanted one partner for licences, implementation and support.",
     summary:
-      "SAP SuccessFactors and SAP HCM Payroll for the Lumax group in India and Taiwan, from licences to support.",
+      "SAP SuccessFactors and SAP HCM Payroll for the Lumax group in India and Taiwan, including licences and support.",
     timeline: "Implementation from May 2019; second phase and support from October 2020",
     scale: "About 3,950 Employee Central users",
     benefits: [
@@ -375,7 +315,7 @@ export const caseStudies2026: CaseStudy[] = [
       "Compensation",
       "SAP HCM Payroll (India, Taiwan)",
     ],
-    differentiator: "One accountable partner for licences, implementation, roll-out and support.",
+    differentiator: "One partner handled licences, implementation, the Taiwan roll-out and support.",
     outcome:
       "One HR platform across the group's companies, with payroll linked to SuccessFactors in India and Taiwan and support renewed through March 2023.",
   },
@@ -398,7 +338,7 @@ export const caseStudies2026: CaseStudy[] = [
       "Train-the-trainer sessions and one month of post-go-live support",
     ],
     solution: ["SAP Concur Expense", "Darwinbox integration", "Oracle integration", "Single sign-on"],
-    differentiator: "Concur delivered into a landscape with no SAP HR or ERP, inside three months.",
+    differentiator: "Concur went live in under three months, in a landscape with no SAP HR or ERP.",
     outcome:
       "Expense claims follow policy, with mobile receipt capture and an audit trail, and the data reaches HR and ERP without being typed in again.",
   },
@@ -422,7 +362,7 @@ export const caseStudies2026: CaseStudy[] = [
       "Maintenance agreement from September 2021, extended beyond September 2023",
     ],
     solution: ["SuccessFactors Learning", "LinkedIn Learning integration"],
-    differentiator: "Part of a longer relationship that also covers S/4HANA work.",
+    differentiator: "The Learning work sits within a longer relationship with Redington that also covers S/4HANA.",
     outcome:
       "Employees learn through self-service, administrators manage courses in one system, and training effectiveness can be measured.",
   },
@@ -435,14 +375,14 @@ export const caseStudies2026: CaseStudy[] = [
     featuredSolution: "SAP SuccessFactors with SAP HCM Payroll",
     region: "India",
     scenario:
-      "Kolte Patil is a real estate developer. Its core HR work needed streamlining, and HR and payroll needed to run to one set of rules.",
+      "Kolte Patil is a real estate developer. It wanted core HR on one system, with HR and payroll running to the same rules.",
     summary: "SAP SuccessFactors and SAP HCM Payroll for Kolte Patil Developers.",
     benefits: [
       "SuccessFactors Employee Central, Performance & Goals, Recruiting and Onboarding",
       "SAP HCM Payroll for personnel administration, payroll and applicant management",
     ],
     solution: ["Employee Central", "Performance & Goals", "Recruiting", "Onboarding", "SAP HCM Payroll"],
-    differentiator: "Cloud HR on SuccessFactors and on-premise payroll on SAP HCM, delivered as one programme.",
-    outcome: "One HR system, payroll run under control, and management reports from the same data.",
+    differentiator: "Cloud HR on SuccessFactors and on-premise payroll on SAP HCM were delivered as one programme.",
+    outcome: "Core HR on one system, payroll linked to it, and management reports drawn from the same data.",
   },
 ];
