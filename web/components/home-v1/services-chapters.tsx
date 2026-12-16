@@ -9,8 +9,9 @@ import { glance, pillarStills } from "@/content/home-v1";
 const PINNED = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
 
 /**
- * "Our services at a glance" as pinned chapters, on the hero's own navy (round 4: hero and
- * services read as one scene, in the manner of Apple's product pages).
+ * "Our services" as pinned chapters, on the hero's own navy (round 4: hero and services read as
+ * one scene, in the manner of Apple's product pages). The ground is one solid navy with no
+ * pattern, behind the pillar visuals too (owner, 16 Dec 2026).
  *
  * From 1024px, with motion allowed, the section holds for about two screens of scroll. At the left:
  * the heading, the lede and the three pillars as numbered steps; the one being read is at full
@@ -70,16 +71,11 @@ export function ServicesChapters() {
       <div className="v1-chapters__stage">
         <Container className="v1-chapters__grid">
           <div className="v1-chapters__text">
-            {/* the heading's two lines rise out of their own masks, 70ms of scroll apart */}
+            {/* the heading rises out of its own mask */}
             <h2 id="glance-title" className="v1-h2">
               <span className="v1-mask">
                 <span className="v1-line__rise" data-rise="1">
-                  {glance.headingLines[0]}
-                </span>
-              </span>{" "}
-              <span className="v1-mask">
-                <span className="v1-line__rise" data-rise="2">
-                  {glance.headingLines[1]}
+                  {glance.heading}
                 </span>
               </span>
             </h2>

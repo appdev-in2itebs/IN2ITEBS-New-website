@@ -1,70 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import { Container } from "@/components/ui/container";
 import { closing } from "@/content/home-v1";
 
 /**
- * The closing line, set very large, with taste-skill's `letters-assemble` moment (the page's
- * second moment): the letters start scattered, shifted and turned, and fly into the line once, the
- * first letters first, when the line comes into view. A one-time entrance rather than the kit's
- * scroll-scrubbed version, so it never runs backwards.
+ * The closing line, set very large. Until 16 Dec 2026 its letters flew in from a scatter
+ * (taste-skill's `letters-assemble`); the owner found that too much, so the line and its actions
+ * now rise 24px and fade in once, when they come into view (home-v1.css). The accent word keeps
+ * its sand colour and is set upright, like the hero's.
  *
  * The server renders the line whole. Only when the script runs, the line is still below the
- * screen, motion is allowed and the screen is wider than a phone does it scatter the letters, so
- * phones, reduced motion and no-script visitors see the line standing as written.
+ * screen, motion is allowed and the screen is wider than a phone is it armed for the fade, so
+ * phones, reduced motion and no-script visitors see it standing as written.
  */
-type Part = { text: string; accent?: boolean };
-
-// a small seeded generator: the same line scatters the same way every time
-function seeded() {
-  let a = 0x9e3779b1;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-export function ClosingAssemble() {
+export function ClosingLine() {
   const root = useRef<HTMLElement>(null);
-  const parts: Part[] = [
-    { text: closing.heading.before },
-    { text: closing.heading.accent, accent: true },
-    { text: closing.heading.after },
-  ];
-  const label = parts.map((p) => p.text).join("");
-
-  // letters, grouped by word so the line wraps only between words
-  const rnd = seeded();
-  let index = 0;
-  const words: { chars: { ch: string; accent?: boolean; style: CSSProperties }[] }[] = [];
-  let current: (typeof words)[number] = { chars: [] };
-  for (const part of parts) {
-    for (const ch of part.text) {
-      if (ch === " ") {
-        if (current.chars.length) words.push(current);
-        current = { chars: [] };
-        continue;
-      }
-      const x = (rnd() * 2 - 1) * 1.4;
-      const y = (0.5 + rnd() * 1.2) * (rnd() < 0.55 ? 1 : -1);
-      const r = (rnd() * 2 - 1) * 40;
-      current.chars.push({
-        ch,
-        accent: part.accent,
-        style: {
-          "--x": `${x.toFixed(3)}em`,
-          "--y": `${y.toFixed(3)}em`,
-          "--r": `${r.toFixed(1)}deg`,
-          "--i": index++,
-        } as CSSProperties,
-      });
-    }
-  }
-  if (current.chars.length) words.push(current);
 
   useEffect(() => {
     const el = root.current;
@@ -79,7 +31,7 @@ export function ClosingAssemble() {
           el.dataset.go = "true";
         }
       },
-      { rootMargin: "0px 0px -30% 0px" },
+      { rootMargin: "0px 0px -20% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -88,19 +40,10 @@ export function ClosingAssemble() {
   return (
     <section ref={root} aria-labelledby="closing-title" className="v1 v1--navy v1-closing" data-theme="dark">
       <Container>
-        <h2 id="closing-title" className="v1-closing__type" aria-label={label}>
-          {words.map((word, w) => (
-            <Fragment key={w}>
-              {w > 0 ? " " : null}
-              <span className="v1-closing__word" aria-hidden>
-                {word.chars.map((c, i) => (
-                  <span key={i} className={c.accent ? "v1-ch v1-ch--accent" : "v1-ch"} style={c.style}>
-                    {c.ch}
-                  </span>
-                ))}
-              </span>
-            </Fragment>
-          ))}
+        <h2 id="closing-title" className="v1-closing__type">
+          {closing.heading.before}
+          <span className="v1-accent">{closing.heading.accent}</span>
+          {closing.heading.after}
         </h2>
         <div className="v1-closing__actions">
           <Link href="/contact/" className="v1-btn v1-btn--primary">

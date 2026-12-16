@@ -13,9 +13,9 @@ import { SheetScroll } from "@/components/home-v1/sheet-scroll";
  * between the five office cities. On a phone the globe rises from the foot of the screen under
  * the copy.
  *
- * Scrolling on, the hero and the services section are one navy scene: the copy lifts away, the
- * globe drifts off and fades, and a muted blue dot pattern becomes the services background
- * (sheet-scroll.tsx).
+ * Scrolling on, the hero and the services section are one navy scene: the copy lifts away and the
+ * globe drifts off and fades, leaving one solid navy behind the services (sheet-scroll.tsx). The
+ * accent word "Run" keeps its colour but is set upright: no italics in the hero (owner, 16 Dec 2026).
  *
  * Entrance, once, CSS only so it runs before hydration: the h1's lines rise out of their own masks
  * 80ms apart, then the sub-line and the buttons, then the globe settles in. Under
@@ -29,7 +29,6 @@ export function HomeHero() {
     <div className="v1-hero-track" data-hero-track data-theme="dark">
       <section aria-labelledby="home-hero-title" className="v1 v1--navy v1-hero">
         <span aria-hidden className="v1-hero__glow" />
-        <span aria-hidden className="v1-hero__dots" />
         <HeroGlobe />
         <HeroChrome logo="white" flat />
         <Container className="v1-hero__inner">
@@ -46,7 +45,7 @@ export function HomeHero() {
             </span>{" "}
             <span className="v1-line">
               <span className="v1-line__in" style={step(2)}>
-                <em className="v1-accent">Run</em> without
+                <span className="v1-accent">Run</span> without
               </span>
             </span>{" "}
             <span className="v1-line">

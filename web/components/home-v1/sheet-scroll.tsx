@@ -12,10 +12,10 @@ import { GLOBE_RUN } from "@/components/home-v1/hero-globe";
  *   track to it) and the section is see-through, so hero and services are one navy surface with
  *   no seam, edge or sheet.
  * - The hero's object carries on, then hands over. Over the first screen of scroll the copy lifts
- *   80px and fades (gone by 45%) while the globe glides towards the centre, grows and fades out;
- *   a muted blue dot pattern (CSS) comes up in its place as the services background, and the
- *   globe stops drawing once it is gone (GLOBE_RUN).
- * - Content arrives with one soft fade-up, once: the heading's two lines, the lede and the steps,
+ *   80px and fades (gone by 45%) while the globe glides towards the centre, grows and fades out,
+ *   leaving the plain navy as the services background, and the globe stops drawing once it is
+ *   gone (GLOBE_RUN).
+ * - Content arrives with one soft fade-up, once: the heading, the lede and the steps,
  *   40px and 1s on a long ease, about 120ms apart (CSS, triggered here); the logos band's heading
  *   and grid the same way. The photo frame grows from 0.9 to 1 with the scroll as it comes up.
  * - The services end and the off-white logos band begins with a clean edge (round 7).
@@ -46,7 +46,6 @@ export function SheetScroll() {
     const chrome = track.querySelector<HTMLElement>(".v1-hero > div:not(.v1-globe-lift)");
     const glow = track.querySelector<HTMLElement>(".v1-hero__glow");
     const frameEl = services.querySelector<HTMLElement>("[data-frame]");
-    const dots = track.querySelector<HTMLElement>(".v1-hero__dots");
     const clients = services.nextElementSibling?.classList.contains("v1-clients")
       ? (services.nextElementSibling as HTMLElement)
       : null;
@@ -145,9 +144,8 @@ export function SheetScroll() {
           window.dispatchEvent(new CustomEvent(GLOBE_RUN, { detail: run }));
         }
       }
-      // the dot pattern comes up in its place; the hero's glow goes with the globe, so the
-      // services ground is one solid navy
-      if (dots) dots.style.opacity = smooth(0.35, 1, p).toFixed(3);
+      // the hero's glow goes with the globe, so the services ground is one solid navy (no dot
+      // pattern since 16 Dec 2026: the owner asked for a plain navy behind the pillar visuals)
       if (glow) glow.style.opacity = p ? (1 - smooth(0, 0.8, p)).toFixed(3) : "";
       // the photo frame scales in as it comes up (pinned layout only)
       if (frameEl && wide.matches) {

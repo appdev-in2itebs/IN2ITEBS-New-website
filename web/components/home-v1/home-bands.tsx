@@ -109,7 +109,6 @@ export function IndustryGrid() {
             {industriesBand.heading}
           </h2>
           <p className="v1-lede">
-            {industriesBand.lede}{" "}
             <Link href="/industries/" className="v1-u">
               All industries
             </Link>

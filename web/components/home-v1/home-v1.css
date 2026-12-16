@@ -119,11 +119,11 @@ main .v1 .v1-h2 {
   text-wrap: balance;
 }
 
-/* The one italic accent word, kept in the hero h1 and the closing line only. */
-main .v1 em.v1-accent,
-main .v1 .v1-ch--accent {
+/* The one accent word, kept in the hero h1 and the closing line only. Upright: no italics in
+   the hero or the closing (owner, 16 Dec 2026). */
+main .v1 .v1-accent {
   font-family: var(--v1-display);
-  font-style: italic;
+  font-style: normal;
   font-weight: inherit;
   color: var(--v1-light-blue);
   -webkit-text-fill-color: currentColor;
@@ -254,19 +254,8 @@ main .v1 .v1-ch--accent {
   pointer-events: none;
   background: radial-gradient(48% 62% at 74% 62%, rgb(30 74 140 / 0.42), rgb(30 74 140 / 0) 72%);
 }
-/* Round 6: the services section's background art, a muted blue dot grid (CSS only); sheet-scroll.tsx brings it up as the
-   globe fades out. Static. */
-.v1-hero__dots {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0;
-  pointer-events: none;
-  /* uniform: one strength everywhere, no mask (round 8) */
-  background-image: radial-gradient(circle, rgb(148 184 208 / 0.12) 0 1px, rgb(148 184 208 / 0) 1.6px);
-  background-size: 24px 24px;
-  background-position: 12px 12px;
-}
+/* The services ground has no pattern: the round 6 dot grid was removed on 16 Dec 2026 (owner: one
+   solid navy across section two, behind the pillar visuals too). */
 .v1-globe-lift {
   position: absolute;
   inset: 0;
@@ -1171,7 +1160,7 @@ main .v1-trust .v1-h2 {
   text-decoration: underline;
 }
 
-/* ================================================================ 7. closing: letters assemble */
+/* ================================================================ 7. closing: one fade-up */
 .v1-closing {
   display: flex;
   align-items: center;
@@ -1189,13 +1178,6 @@ main .v1 .v1-closing__type {
   line-height: 0.95;
   letter-spacing: -0.04em;
 }
-.v1-closing__word {
-  display: inline-block;
-  white-space: nowrap;
-}
-.v1-ch {
-  display: inline-block;
-}
 .v1-closing__actions {
   margin-top: clamp(2.5rem, 5vw, 4rem);
   display: flex;
@@ -1203,18 +1185,24 @@ main .v1 .v1-closing__type {
   align-items: center;
   gap: 1rem 2rem;
 }
-/* armed by the script only when the line is still below the screen and motion is allowed */
-.v1-closing[data-armed] .v1-ch {
-  opacity: 0.08;
-  transform: translate(var(--x), var(--y)) rotate(var(--r));
+/* Armed by the script only when the line is still below the screen and motion is allowed: the
+   line and then its actions rise 24px and fade in, once (owner, 16 Dec 2026: the scattered
+   letters were too much). */
+.v1-closing[data-armed] .v1-closing__type,
+.v1-closing[data-armed] .v1-closing__actions {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
 }
-.v1-closing[data-armed][data-go] .v1-ch {
+.v1-closing[data-armed][data-go] .v1-closing__type,
+.v1-closing[data-armed][data-go] .v1-closing__actions {
   opacity: 1;
   transform: none;
   transition:
-    transform 1100ms var(--v1-ease),
-    opacity 700ms var(--v1-ease);
-  transition-delay: calc(var(--i) * 28ms);
+    transform 900ms var(--v1-ease),
+    opacity 900ms var(--v1-ease);
+}
+.v1-closing[data-armed][data-go] .v1-closing__actions {
+  transition-delay: 150ms;
 }
 
 /* ================================================================ reduced motion: everything rests */
@@ -1318,7 +1306,7 @@ main .v1 .v1-closing__type {
     background: var(--v1-sand);
   }
 }
-main .v1-closing .v1-ch--accent {
+main .v1-closing .v1-accent {
   color: var(--v1-sand);
 }
 .v1--navy .v1-u {
@@ -1437,6 +1425,17 @@ main .v1-partners__head .v1-h2 {
 }
 .v1-partners .v1-partner--own {
   filter: none;
+}
+/* SAP Gold Partner in one tone with the other marks (owner, 16 Dec 2026): a white version of the
+   badge, no plate, at the marks' 70%. The link to our sap.com profile stays. */
+.v1-partners .v1-partner-link {
+  display: block;
+  border-radius: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v1-partners .v1-partner-link:hover .v1-partner {
+    opacity: 1;
+  }
 }
 
 /* ---------------------------------------------------------------- round 11 */

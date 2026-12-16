@@ -48,6 +48,8 @@ const MARKS: Record<string, { ratio: number; density: number; src?: string }> = 
   HP: { ratio: 1, density: 0.532 },
   OpenText: { ratio: 5.298, density: 0.414 },
   Qualtrics: { ratio: 2.778, density: 0.221 },
+  // one-tone badge (owner, 16 Dec 2026): white shapes with the lettering in the band navy
+  "SAP Gold Partner": { ratio: 97.7 / 57.3, density: 0.62, src: "/logos/sap/sap-gold-partner-mono.svg" },
 };
 function markSize(ratio: number, density: number) {
   const weight = Math.min(1.05, Math.max(0.85, Math.pow(0.4 / density, 0.25)));
@@ -56,11 +58,39 @@ function markSize(ratio: number, density: number) {
 }
 
 /**
- * Every mark in white on the navy, except SAP's, which keep SAP's own colours and sizing rules on
- * a small white plate (content/sap-logos.ts), linking to our profile on sap.com as SAP asks.
+ * Every mark in white on the navy at 70%. The SAP Gold Partner badge joins them in one tone
+ * (owner, 16 Dec 2026: it stood out in colour) and still links to our profile on sap.com. Any other
+ * SAP mark keeps SAP's own colours on a small white plate (content/sap-logos.ts).
  */
 function PartnerMark({ name, logo }: { name: string; logo: string | null }) {
   if (!logo) return <span className="v1-partners__name">{name}</span>;
+  if (logo === SAP_LOGOS.goldPartner) {
+    const gold = MARKS["SAP Gold Partner"];
+    // a badge, not a wordmark: it sits taller than the 46px cap so its lettering stays legible
+    const h = 56;
+    const w = Math.round(h * gold.ratio);
+    return (
+      <a
+        href={SAP_PROFILE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="SAP Gold Partner: our profile on sap.com (opens in a new tab)"
+        className="v1-partner-link"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={gold.src}
+          alt=""
+          width={w}
+          height={h}
+          loading="lazy"
+          decoding="async"
+          className="v1-partner v1-partner--own"
+          style={{ "--mh": `${h}px` } as CSSProperties}
+        />
+      </a>
+    );
+  }
   if (isSapLogo(logo)) {
     const img = (
       // eslint-disable-next-line @next/next/no-img-element

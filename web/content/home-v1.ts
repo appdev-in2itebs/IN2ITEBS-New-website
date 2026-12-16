@@ -17,9 +17,8 @@ export type GlancePillar = {
 };
 
 export const glance = {
-  label: "Our services at a glance",
-  /** V2 COPY. The owner's own name for this section (12 Dec), shown as two lines that rise in turn. */
-  headingLines: ["Our services", "at a glance"],
+  /** Owner, 16 Dec 2026 (round 2 of homepage edits): "Our services", one line. */
+  heading: "Our services",
   /** V2 COPY. */
   lede: "We start with what your business needs to achieve, and plan the technology around that. Once it is live, we can stay on to run and improve it.",
   pillars: [
@@ -69,7 +68,8 @@ export const glance = {
 
 /** V2 COPY: heading and link for the client logo grid, for the owner's review. */
 export const clientGrid = {
-  heading: "Some of our clients",
+  /** Owner's wording, 16 Dec 2026. */
+  heading: "A glimpse of our clientele",
   link: "Read client stories",
   /** How many marks the grid shows: six rows of four. */
   count: 24,
@@ -93,8 +93,7 @@ export const clientGrid = {
 /** DRAFT — the industries grid (drawn sector illustrations, no photographs). Names are the industry pages' own. */
 export const industriesBand = {
   heading: "Find your sector.",
-  /** V2 COPY. The "All industries" link follows it. */
-  lede: "We work across nine industries.",
+  /* The line under the heading was removed (owner, 16 Dec 2026); the "All industries" link stays. */
 };
 
 /** Section 5 — brought together from the existing claims band and partner row; edited later. */

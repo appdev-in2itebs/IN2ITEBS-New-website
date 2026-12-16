@@ -20,7 +20,7 @@ import { HomeHero } from "@/components/home-v1/home-hero";
 import { ClientLogoGrid, IndustryGrid, InsightsBand } from "@/components/home-v1/home-bands";
 import { ServicesChapters } from "@/components/home-v1/services-chapters";
 import { PartnershipsBand } from "@/components/home-v1/partnerships-band";
-import { ClosingAssemble } from "@/components/home-v1/closing-assemble";
+import { ClosingLine } from "@/components/home-v1/closing-assemble";
 import "@/components/home-v1/home-v1.css";
 import { clientIdentityApproved } from "@/content/compliance";
 import type { Cms } from "@/lib/cms/content";
@@ -42,7 +42,7 @@ export function homeSections(cms: Cms): Record<HomeSection, ReactNode> {
     trust: <PartnershipsBand />,
     insights: <InsightsBand insights={cms.articles} />,
     industryGrid: <IndustryGrid />,
-    closing: <ClosingAssemble />,
+    closing: <ClosingLine />,
     // Restored 12 November 2026 with the identity flag. The remediation commits hardcoded this to
     // null as an emergency brake; now that client names and logos are approved, the block comes
     // back and LogoMarquee itself honours content/compliance.ts.
