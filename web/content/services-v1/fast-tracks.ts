@@ -30,7 +30,7 @@ export type FastTrackPage = ServicePageV1 & {
   boundary?: { heading: string; intro: string; items: string[]; note: string };
 };
 
-const EP = { name: "Enterprise Platforms", href: "/services/enterprise-platforms/" };
+const EP = { name: "Enterprise Systems", href: "/services/enterprise-systems/" };
 const DDAI = { name: "Digital, Data & AI", href: "/services/digital-data-ai/" };
 
 /** The three Converged packages share their delivery plan and their scope boundary. */
@@ -340,7 +340,7 @@ const fastTrackPages: FastTrackPage[] = [
       },
       {
         q: "Can you carry out the plan afterwards?",
-        a: "Yes, through Application Engineering or Enterprise Platforms. The review is priced and completed on its own, so the plan can also go to another partner.",
+        a: "Yes, through Application Engineering or Enterprise Systems. The review is priced and completed on its own, so the plan can also go to another partner.",
       },
     ],
     related: [],

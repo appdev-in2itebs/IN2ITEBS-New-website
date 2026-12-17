@@ -267,9 +267,9 @@ export const advisoryPages: AdvisoryPage[] = [
       },
       {
         label: "SAP",
-        group: "Enterprise Platforms",
+        group: "Enterprise Systems",
         body: "Where the roadmap is built — implementation, migration and managed service.",
-        href: "/services/sap/",
+        href: "/services/erp-transformation/",
       },
     ],
     cta: {

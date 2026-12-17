@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import type { PillarPage as Pillar } from "@/content/services-v1/types";
-import { Arrow, SvClosing, SvHero, two } from "@/components/services-v1/parts";
+import { Arrow, SvClosing, SvHero, SvPlatforms, two } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { NeuralHero } from "@/components/services-v1/neural-hero";
 import { PlatformsHero } from "@/components/services-v1/platforms-hero";
@@ -14,7 +14,7 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
 const LIVE = { course: AdvisoryHero, core: PlatformsHero, neural: NeuralHero };
 
 /**
- * The v1 pillar page (Advisory, Enterprise Platforms, Digital, Data & AI): hero, the services as an
+ * The v1 pillar page (Advisory, Enterprise Systems, Digital, Data & AI): hero, the services as an
  * index, where each service fits across a programme, selected work, standards, closing. Blocks
  * without content are left out. People and Insights wait for content (owner, 13 Dec 2026).
  */
@@ -63,6 +63,9 @@ export function PillarPageV1({ page }: { page: Pillar }) {
               </li>
             ))}
           </ol>
+          {page.services.platforms ? (
+            <SvPlatforms label={page.services.platforms.heading} items={page.services.platforms.items} />
+          ) : null}
         </Container>
       </section>
 

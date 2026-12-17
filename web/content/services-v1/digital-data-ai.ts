@@ -3,7 +3,7 @@ import type { PillarPage, ServicePageV1 } from "@/content/services-v1/types";
 /**
  * DIGITAL, DATA & AI on the v1 services templates (December 2026).
  *
- * Same rules as Advisory and Enterprise Platforms: professional, future-looking copy; no
+ * Same rules as Advisory and Enterprise Systems: professional, future-looking copy; no
  * failure-led openings or promises about our own honesty; no comparison with other firms; only
  * confirmed figures. Facts come from the previous pages (content/legacy-services.ts), the case
  * studies (content/our-work.ts) and the capability register (content/capability-status.ts).
@@ -235,8 +235,8 @@ export const digitalDataAiServices: ServicePageV1[] = [
         href: `${S}data-engineering-analytics/`,
       },
       {
-        name: "Managed Services",
-        pillar: "Enterprise Platforms",
+        name: "Managed services and support",
+        pillar: "Enterprise Systems",
         body: "Support after go-live, under published service levels.",
         href: `${S}managed-services/`,
       },
@@ -368,10 +368,10 @@ export const digitalDataAiServices: ServicePageV1[] = [
         href: `${S}applied-ai/`,
       },
       {
-        name: "SAP",
-        pillar: "Enterprise Platforms",
-        body: "S/4HANA, SuccessFactors, BTP and analytics from an SAP Gold Partner.",
-        href: `${S}sap/`,
+        name: "ERP transformation",
+        pillar: "Enterprise Systems",
+        body: "S/4HANA implementation and the move from ECC, on the route that fits your estate.",
+        href: `${S}erp-transformation/`,
       },
     ],
     closing: {
@@ -478,10 +478,10 @@ export const digitalDataAiServices: ServicePageV1[] = [
     ],
     related: [
       {
-        name: "RISE and S/4HANA",
-        pillar: "Enterprise Platforms",
-        body: "The move from ECC to S/4HANA, on the route that fits your estate.",
-        href: `${S}rise-s4hana/`,
+        name: "ERP transformation",
+        pillar: "Enterprise Systems",
+        body: "S/4HANA implementation and the move from ECC, on the route that fits your estate.",
+        href: `${S}erp-transformation/`,
       },
       {
         name: "Data Engineering and Analytics",

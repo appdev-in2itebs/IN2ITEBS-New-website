@@ -57,7 +57,7 @@ export const services: ServiceCard[] = [
     brand: { logo: "/logos/sap/rise-with-sap.svg", product: "RISE with SAP", lockup: true },
     blurb:
       "SAP S/4HANA is a real-time enterprise resource management suite for digital business, built on the in-memory SAP HANA platform and deployable on-premise, in the cloud or hybrid.",
-    href: "/services/rise-s4hana/",
+    href: "/services/erp-transformation/",
   },
   {
     slug: "sap-successfactors",
@@ -66,7 +66,7 @@ export const services: ServiceCard[] = [
     brand: { product: "SAP SuccessFactors" },
     blurb:
       "The SAP SuccessFactors HXM Suite provides cloud-based solutions for core HR and payroll, talent management and the everyday experience of working in your organisation.",
-    href: "/services/successfactors/",
+    href: "/services/hr-and-payroll/",
   },
   {
     slug: "sap-sac",
@@ -90,7 +90,7 @@ export const services: ServiceCard[] = [
     slug: "other-enterprise-solutions",
     // The object, not the people scene: every other card in this row is an object (illustration
     // rule, owner's option A, 1 December 2026). The people scene stays as the hub page's hero.
-    heroImage: "/hero/service-enterprise-platforms.webp",
+    heroImage: "/hero/service-enterprise-systems.webp",
     name: "Other Enterprise Solutions",
     // "Oracle, Microsoft and SAP" removed 19 November 2026 — see content/home-hero.ts. We hold no
     // designation from Oracle or Microsoft Dynamics and do not implement them; naming them beside
@@ -99,7 +99,7 @@ export const services: ServiceCard[] = [
     // the distinction /about/partnerships/ already draws.
     blurb:
       "Enterprises keep changing with the market. We implement the platforms we are designated for and integrate to the systems around them — and the capability register says which is which, line by line.",
-    href: "/services/enterprise-platforms/",
+    href: "/services/enterprise-systems/",
   },
   {
     slug: "data-analytics-ai",

@@ -36,28 +36,23 @@ export type SectorPageV1 = {
 
 const S = "/services/";
 const svc = {
-  sap: {
-    name: "SAP",
-    pillar: "Enterprise Platforms",
-    body: "S/4HANA, SuccessFactors and BTP, backed by 380+ SAP consultants.",
-    href: `${S}sap/`,
+  // Enterprise Systems capabilities (17 Dec 2026): the SAP and RISE cards became ERP transformation.
+  erp: {
+    name: "ERP transformation",
+    pillar: "Enterprise Systems",
+    body: "We implement S/4HANA and move ECC estates to it, on RISE with SAP, GROW with SAP or your own hosting.",
+    href: `${S}erp-transformation/`,
   },
-  rise: {
-    name: "RISE and S/4HANA",
-    pillar: "Enterprise Platforms",
-    body: "Move from ECC to S/4HANA and run it on RISE with SAP.",
-    href: `${S}rise-s4hana/`,
-  },
-  successfactors: {
-    name: "SuccessFactors",
-    pillar: "Enterprise Platforms",
-    body: "HR, payroll and talent on one platform, set up for every country you employ in.",
-    href: `${S}successfactors/`,
+  hr: {
+    name: "HR and payroll",
+    pillar: "Enterprise Systems",
+    body: "We implement and support SuccessFactors and Workday, with payroll reconciled before go-live.",
+    href: `${S}hr-and-payroll/`,
   },
   managed: {
-    name: "Managed Services",
-    pillar: "Enterprise Platforms",
-    body: "One team supporting every platform we run, against agreed service levels.",
+    name: "Managed services and support",
+    pillar: "Enterprise Systems",
+    body: "One team supports every system we run, against published service levels.",
     href: `${S}managed-services/`,
   },
   appEng: {
@@ -173,7 +168,7 @@ export const sectorPagesV1: SectorPageV1[] = [
         body: "A six-week, fixed-price audit of its SAP ECC estate, with two-year savings signed off.",
       },
     ],
-    related: [svc.sap, svc.managed, svc.appliedAi],
+    related: [svc.erp, svc.managed, svc.appliedAi],
     closingWho: "mining and steel companies",
   },
   {
@@ -241,7 +236,7 @@ export const sectorPagesV1: SectorPageV1[] = [
       },
     ],
     related: [
-      svc.rise,
+      svc.erp,
       {
         name: "Smart Meter to Cash",
         pillar: "Fast track",
@@ -395,7 +390,7 @@ export const sectorPagesV1: SectorPageV1[] = [
         body: "SuccessFactors and SAP HCM Payroll, including licences and support.",
       },
     ],
-    related: [svc.rise, svc.successfactors, svc.managed],
+    related: [svc.erp, svc.hr, svc.managed],
     closingWho: "manufacturers",
   },
   {
@@ -470,7 +465,7 @@ export const sectorPagesV1: SectorPageV1[] = [
         body: "SuccessFactors Learning linked to LinkedIn Learning, supported since 2021.",
       },
     ],
-    related: [svc.successfactors, svc.rise, svc.dataEng],
+    related: [svc.hr, svc.erp, svc.dataEng],
     closingWho: "consumer businesses",
   },
   {
@@ -525,7 +520,7 @@ export const sectorPagesV1: SectorPageV1[] = [
         body: "SuccessFactors Recruiting, Onboarding and Performance and Goals, supported since 2020.",
       },
     ],
-    related: [svc.successfactors, svc.managed, svc.privacy],
+    related: [svc.hr, svc.managed, svc.privacy],
     closingWho: "life sciences companies",
   },
   {
@@ -604,7 +599,7 @@ export const sectorPagesV1: SectorPageV1[] = [
         body: "Talent analytics on SAP Analytics Cloud, built on SuccessFactors data, in eight months.",
       },
     ],
-    related: [svc.rise, svc.successfactors, svc.appEng],
+    related: [svc.erp, svc.hr, svc.appEng],
     closingWho: "technology companies",
   },
   {
@@ -641,7 +636,7 @@ export const sectorPagesV1: SectorPageV1[] = [
         body: "Six SuccessFactors modules, including Employee Central Payroll, replacing a legacy HR system.",
       },
     ],
-    related: [svc.rise, svc.strategy, svc.managed],
+    related: [svc.erp, svc.strategy, svc.managed],
     closingWho: "financial services clients",
   },
   {
@@ -680,7 +675,7 @@ export const sectorPagesV1: SectorPageV1[] = [
         body: "SuccessFactors and SAP HCM Payroll.",
       },
     ],
-    related: [svc.rise, svc.managed, svc.dataEng],
+    related: [svc.erp, svc.managed, svc.dataEng],
     closingWho: "property companies",
   },
 ];

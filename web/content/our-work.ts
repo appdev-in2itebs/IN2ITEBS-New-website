@@ -12,10 +12,10 @@
  */
 import { caseStudies, publicCaseStudies, type CaseStudy } from "./case-studies";
 
-export type Pillar = "advisory" | "enterprise-platforms" | "digital-data-ai";
+export type Pillar = "advisory" | "enterprise-systems" | "digital-data-ai";
 export const pillars: { id: Pillar; name: string; href: string }[] = [
   { id: "advisory", name: "Advisory", href: "/services/advisory/" },
-  { id: "enterprise-platforms", name: "Enterprise Platforms", href: "/services/enterprise-platforms/" },
+  { id: "enterprise-systems", name: "Enterprise Systems", href: "/services/enterprise-systems/" },
   { id: "digital-data-ai", name: "Digital, Data & AI", href: "/services/digital-data-ai/" },
 ];
 
@@ -54,92 +54,92 @@ export const regions: { id: Region; name: string }[] = [
 
 /** Where each full story sits. Keyed by the named slug; anonymous versions resolve through it. */
 const storyMeta: Record<string, { sector: SectorSlug; pillar: Pillar; regions: Region[] }> = {
-  "nippon-koei-india": { sector: "real-estate-infrastructure", pillar: "enterprise-platforms", regions: ["india"] },
+  "nippon-koei-india": { sector: "real-estate-infrastructure", pillar: "enterprise-systems", regions: ["india"] },
   "proximus-nxt": { sector: "technology-digital-natives", pillar: "advisory", regions: ["europe"] },
-  tgnpdcl: { sector: "power-utilities", pillar: "enterprise-platforms", regions: ["india"] },
+  tgnpdcl: { sector: "power-utilities", pillar: "enterprise-systems", regions: ["india"] },
   "wipro-infrastructure-engineering": {
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india", "europe", "americas"],
   },
-  "waycool-foods": { sector: "consumer-goods-distribution", pillar: "enterprise-platforms", regions: ["india"] },
+  "waycool-foods": { sector: "consumer-goods-distribution", pillar: "enterprise-systems", regions: ["india"] },
   "vahdam-india": {
     sector: "consumer-goods-distribution",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india", "americas"],
   },
-  "triveni-turbines": { sector: "manufacturing", pillar: "enterprise-platforms", regions: ["india"] },
-  "kenya-railways": { sector: "government-public-sector", pillar: "enterprise-platforms", regions: ["africa"] },
+  "triveni-turbines": { sector: "manufacturing", pillar: "enterprise-systems", regions: ["india"] },
+  "kenya-railways": { sector: "government-public-sector", pillar: "enterprise-systems", regions: ["africa"] },
   "devyani-food-industries-kenya": {
     sector: "consumer-goods-distribution",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["africa"],
   },
-  aptransco: { sector: "power-utilities", pillar: "enterprise-platforms", regions: ["india"] },
-  "delhi-transco": { sector: "power-utilities", pillar: "enterprise-platforms", regions: ["india"] },
+  aptransco: { sector: "power-utilities", pillar: "enterprise-systems", regions: ["india"] },
+  "delhi-transco": { sector: "power-utilities", pillar: "enterprise-systems", regions: ["india"] },
   "welspun-group": {
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india", "americas", "middle-east"],
   },
   "odisha-mining-corporation": { sector: "metals-mining-steel", pillar: "digital-data-ai", regions: ["india"] },
   "varun-beverages": {
     sector: "consumer-goods-distribution",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india", "africa"],
   },
-  nalco: { sector: "metals-mining-steel", pillar: "enterprise-platforms", regions: ["india"] },
-  powergrid: { sector: "power-utilities", pillar: "enterprise-platforms", regions: ["india"] },
-  nmdc: { sector: "metals-mining-steel", pillar: "enterprise-platforms", regions: ["india"] },
-  "nmdc-steel": { sector: "metals-mining-steel", pillar: "enterprise-platforms", regions: ["india"] },
-  "hero-motocorp": { sector: "manufacturing", pillar: "enterprise-platforms", regions: ["india"] },
-  "bata-india": { sector: "consumer-goods-distribution", pillar: "enterprise-platforms", regions: ["india"] },
+  nalco: { sector: "metals-mining-steel", pillar: "enterprise-systems", regions: ["india"] },
+  powergrid: { sector: "power-utilities", pillar: "enterprise-systems", regions: ["india"] },
+  nmdc: { sector: "metals-mining-steel", pillar: "enterprise-systems", regions: ["india"] },
+  "nmdc-steel": { sector: "metals-mining-steel", pillar: "enterprise-systems", regions: ["india"] },
+  "hero-motocorp": { sector: "manufacturing", pillar: "enterprise-systems", regions: ["india"] },
+  "bata-india": { sector: "consumer-goods-distribution", pillar: "enterprise-systems", regions: ["india"] },
   "transnet-port-terminals": {
     sector: "government-public-sector",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["africa"],
   },
-  "ceda-botswana": { sector: "government-public-sector", pillar: "enterprise-platforms", regions: ["africa"] },
+  "ceda-botswana": { sector: "government-public-sector", pillar: "enterprise-systems", regions: ["africa"] },
   tredence: {
     sector: "technology-digital-natives",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india", "americas", "europe"],
   },
   livspace: {
     sector: "technology-digital-natives",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india", "south-east-asia", "middle-east"],
   },
   "avaso-technology": {
     sector: "technology-digital-natives",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india", "americas", "europe"],
   },
   "ecc-prism-mining-psu": { sector: "metals-mining-steel", pillar: "advisory", regions: ["india"] },
   "airports-authority-of-india": {
     sector: "government-public-sector",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
   },
-  "cochin-shipyard": { sector: "government-public-sector", pillar: "enterprise-platforms", regions: ["india"] },
+  "cochin-shipyard": { sector: "government-public-sector", pillar: "enterprise-systems", regions: ["india"] },
   "manipal-hospitals": {
     sector: "pharma-healthcare-life-sciences",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
   },
-  "acg-worldwide": { sector: "pharma-healthcare-life-sciences", pillar: "enterprise-platforms", regions: ["india"] },
-  jubilee: { sector: "banking-financial-services", pillar: "enterprise-platforms", regions: ["africa"] },
-  "physics-wallah": { sector: "technology-digital-natives", pillar: "enterprise-platforms", regions: ["india"] },
+  "acg-worldwide": { sector: "pharma-healthcare-life-sciences", pillar: "enterprise-systems", regions: ["india"] },
+  jubilee: { sector: "banking-financial-services", pillar: "enterprise-systems", regions: ["africa"] },
+  "physics-wallah": { sector: "technology-digital-natives", pillar: "enterprise-systems", regions: ["india"] },
   avaya: { sector: "technology-digital-natives", pillar: "digital-data-ai", regions: ["americas"] },
-  "arjas-steel": { sector: "metals-mining-steel", pillar: "enterprise-platforms", regions: ["india"] },
-  lumax: { sector: "manufacturing", pillar: "enterprise-platforms", regions: ["india"] },
-  swiggy: { sector: "technology-digital-natives", pillar: "enterprise-platforms", regions: ["india"] },
+  "arjas-steel": { sector: "metals-mining-steel", pillar: "enterprise-systems", regions: ["india"] },
+  lumax: { sector: "manufacturing", pillar: "enterprise-systems", regions: ["india"] },
+  swiggy: { sector: "technology-digital-natives", pillar: "enterprise-systems", regions: ["india"] },
   redington: {
     sector: "consumer-goods-distribution",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india", "middle-east"],
   },
-  "kolte-patil": { sector: "real-estate-infrastructure", pillar: "enterprise-platforms", regions: ["india"] },
+  "kolte-patil": { sector: "real-estate-infrastructure", pillar: "enterprise-systems", regions: ["india"] },
 };
 
 /** Short entries: a card that opens in place, no page. Thin library studies go here. */
@@ -156,7 +156,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Valvoline Cummins",
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors",
     detail:
@@ -165,7 +165,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Gulbrandsen Technologies",
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors and support",
     detail:
@@ -183,7 +183,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Deepak Fertilisers",
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors support",
     detail:
@@ -192,7 +192,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "PCBL",
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors support",
     detail:
@@ -201,7 +201,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "RA Chem Pharma",
     sector: "pharma-healthcare-life-sciences",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors",
     detail:
@@ -210,7 +210,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Tide Water Oil",
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors",
     detail:
@@ -219,7 +219,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "MCPI",
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors and support",
     detail:
@@ -228,7 +228,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "DENSO International India",
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors",
     detail:
@@ -237,7 +237,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Wipro Kawasaki Precision Machinery",
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP S/4HANA",
     detail:
@@ -246,7 +246,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Maini Precision Products",
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india", "europe"],
     what: "SAP SuccessFactors and support",
     detail:
@@ -255,7 +255,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Napino Auto & Electronics",
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors",
     detail: "Employee Central, Recruiting and Onboarding for an automotive electronics maker.",
@@ -263,7 +263,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "PSA AVTEC Powertrain",
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors and support",
     detail: "Employee Central with self-service, workflows and alerts, sized for the plant's planned growth.",
@@ -271,7 +271,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Indo Autotech",
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors and SAP HCM Payroll",
     detail:
@@ -280,7 +280,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "KARAM Group",
     sector: "manufacturing",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors and support",
     detail:
@@ -289,7 +289,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Synaptics",
     sector: "technology-digital-natives",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors and support",
     detail:
@@ -298,7 +298,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Accion Labs",
     sector: "technology-digital-natives",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["americas", "india"],
     what: "SAP SuccessFactors",
     detail:
@@ -307,7 +307,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Chargebee",
     sector: "technology-digital-natives",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors",
     detail:
@@ -316,7 +316,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "MX Business Media",
     sector: "technology-digital-natives",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP Business ByDesign",
     detail: "Business ByDesign as one cloud ERP across every function of a technical publishing business.",
@@ -324,7 +324,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "STL Networks",
     sector: "technology-digital-natives",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors migration and support",
     detail:
@@ -333,7 +333,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "ARAI",
     sector: "government-public-sector",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP S/4HANA support",
     detail:
@@ -342,7 +342,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "BHEL Solar Business Division",
     sector: "power-utilities",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP functional, ABAP and Basis capacity",
     detail:
@@ -351,7 +351,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Sentiss Pharma",
     sector: "pharma-healthcare-life-sciences",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors",
     detail:
@@ -360,7 +360,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Narayan Seva Sansthan",
     sector: "pharma-healthcare-life-sciences",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP S/4HANA and SAP HCM Payroll",
     detail:
@@ -369,7 +369,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "NCDEX",
     sector: "banking-financial-services",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors and support",
     detail:
@@ -378,7 +378,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Pavai Infra Geotech",
     sector: "real-estate-infrastructure",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP Business ByDesign",
     detail: "Business ByDesign as one cloud ERP for an infrastructure projects business working in India and Bhutan.",
@@ -386,7 +386,7 @@ export const shortEntries: ShortEntry[] = [
   {
     client: "Trilegal",
     sector: null,
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     regions: ["india"],
     what: "SAP SuccessFactors",
     detail: "Employee Central with self-service, Recruiting, Onboarding and Performance & Goals for a law firm.",

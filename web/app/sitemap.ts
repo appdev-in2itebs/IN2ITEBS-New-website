@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { servicePages } from "@/content/legacy-services";
+import { enterpriseSystemsServices, retiredServiceSlugs } from "@/content/services-v1/enterprise-systems";
 import { advisoryPages } from "@/content/advisory";
 import { industries } from "@/content/industries";
 import { legacyIndustries } from "@/content/legacy-industries";
@@ -51,7 +52,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const dynamicPaths = [
-    ...servicePages.map((p) => `/services/${p.slug}/`), // every service page, pillar hubs included
+    // every service page, pillar hubs included; the Enterprise Systems capabilities replaced five
+    // product pages on 17 Dec 2026
+    ...[
+      ...new Set([
+        ...servicePages.map((p) => p.slug).filter((slug) => !retiredServiceSlugs.includes(slug)),
+        ...enterpriseSystemsServices.map((p) => p.slug),
+      ]),
+    ].map((slug) => `/services/${slug}/`),
     ...advisoryPages.map((p) => `/services/advisory/${p.slug}/`), // the four Advisory service pages
     ...industries.map((i) => `/industries/${i.slug}/`),
     ...legacyIndustries.map((i) => `/industries/${i.slug}/`),

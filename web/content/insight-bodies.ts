@@ -105,7 +105,7 @@ export const insightBodies: Record<
         type: "paragraph",
         text: "Employee Central with the organisational model agreed and signed, one payroll integration, and one downstream module chosen because it shares the most data with Employee Central rather than because it is the loudest complaint. Everything else follows more cheaply once that is stable.",
       },
-      { type: "link", text: "Our SuccessFactors practice", href: "/services/successfactors/" },
+      { type: "link", text: "Our SuccessFactors practice", href: "/services/hr-and-payroll/" },
     ],
   },
 
@@ -250,7 +250,7 @@ export const insightBodies: Record<
         type: "paragraph",
         text: "Those five answers move a RISE estimate more than any other input. If a partner quotes you without asking them, the number is a placeholder.",
       },
-      { type: "link", text: "Our RISE and S/4HANA practice", href: "/services/rise-s4hana/" },
+      { type: "link", text: "Our RISE and S/4HANA practice", href: "/services/erp-transformation/" },
     ],
   },
 };

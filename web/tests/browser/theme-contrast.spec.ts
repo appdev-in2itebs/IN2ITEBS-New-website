@@ -143,7 +143,7 @@ test("gold text clears 4.5:1 on bg-subtle, and axe finds nothing on the key rout
   // Scan the settled page, as all-routes.spec does: with motion on, axe catches words and cards
   // mid-fade and reports their half-transparent colours.
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const route of ["/", "/contact/", "/services/advisory/", "/services/enterprise-platforms/", "/about/awards/"]) {
+  for (const route of ["/", "/contact/", "/services/advisory/", "/services/enterprise-systems/", "/about/awards/"]) {
     await page.goto(route);
     expect(await axeViolations(page), route).toEqual([]);
   }

@@ -7,13 +7,22 @@ import { ServicePageV1 } from "@/components/services-v1/service-page";
 import { OfferPageV1 } from "@/components/services-v1/offer-page";
 import { getFastTrack } from "@/content/services-v1/fast-tracks";
 import { servicePages } from "@/content/legacy-services";
-import { enterprisePlatformsPillar, getEnterprisePlatformsService } from "@/content/services-v1/enterprise-platforms";
+import {
+  enterpriseSystemsPillar,
+  enterpriseSystemsServices,
+  getEnterpriseSystemsService,
+  retiredServiceSlugs,
+} from "@/content/services-v1/enterprise-systems";
 import { digitalDataAiPillar, getDigitalDataAiService } from "@/content/services-v1/digital-data-ai";
 import { getService } from "@/lib/cms/content";
 
 export async function generateStaticParams() {
   // /services/advisory/ has its own static route (app/services/advisory/page.tsx).
-  return servicePages.filter((page) => page.slug !== "advisory").map((page) => ({ slug: page.slug }));
+  const legacy = servicePages
+    .map((page) => page.slug)
+    .filter((slug) => slug !== "advisory" && !retiredServiceSlugs.includes(slug));
+  const v1 = enterpriseSystemsServices.map((page) => page.slug);
+  return [...new Set([...legacy, ...v1])].map((slug) => ({ slug }));
 }
 
 /**
@@ -21,10 +30,10 @@ export async function generateStaticParams() {
  * content/services-v1/ and is not overlaid by /admin/content edits.
  */
 function v1Page(slug: string) {
-  for (const pillar of [enterprisePlatformsPillar, digitalDataAiPillar]) {
+  for (const pillar of [enterpriseSystemsPillar, digitalDataAiPillar]) {
     if (slug === pillar.slug) return { kind: "pillar" as const, page: pillar };
   }
-  const service = getEnterprisePlatformsService(slug) ?? getDigitalDataAiService(slug);
+  const service = getEnterpriseSystemsService(slug) ?? getDigitalDataAiService(slug);
   if (service) return { kind: "service" as const, page: service };
   // the six Fast tracks (16 Dec 2026), content/services-v1/fast-tracks.ts
   const offer = getFastTrack(slug);

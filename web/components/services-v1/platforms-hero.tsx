@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { camera, glowSprite, useLiveCanvas, type LiveScene, type V3 } from "@/components/services-v1/live-canvas";
 
 /**
- * The Enterprise Platforms hero visual (December 2026): a live platform core.
+ * The Enterprise Systems hero visual (December 2026): a live platform core.
  *
  * Three platform layers stand one above the other, each a slab of module tiles. Data arrives at
  * the edges, runs across a layer from module to module, and climbs to the layer above; the top

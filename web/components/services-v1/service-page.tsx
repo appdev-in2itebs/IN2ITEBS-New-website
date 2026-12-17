@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import type { ServicePageV1 as Service } from "@/content/services-v1/types";
-import { Arrow, DocIcon, SvClosing, SvHero, two } from "@/components/services-v1/parts";
+import { Arrow, DocIcon, SvClosing, SvHero, SvPlatforms, two } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { safeJsonLd } from "@/lib/json-ld";
 import { SectorField } from "@/components/industries-v1/sector-field";
@@ -80,6 +80,7 @@ export function ServicePageV1({ page }: { page: Service }) {
               </div>
             ) : null}
           </dl>
+          {page.platforms ? <SvPlatforms label="Platforms we work on" items={page.platforms} /> : null}
         </Container>
       </section>
 

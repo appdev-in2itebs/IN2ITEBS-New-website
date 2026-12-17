@@ -25,7 +25,7 @@ export const insights: Insight[] = [
     date: "2026-11-18",
     dateLabel: "18 Nov 2026",
     category: "SuccessFactors",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     format: "Point of view",
     standfirst:
       "Other modules read their structure and employee records from Employee Central, so settling it first saves rework later.",
@@ -55,7 +55,7 @@ export const insights: Insight[] = [
     date: "2026-11-18",
     dateLabel: "18 Nov 2026",
     category: "SAP",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     format: "Article",
     standfirst:
       "Go-live comes in weeks if you adopt SAP's standard processes. Test that fit, and the full price, before you sign.",
@@ -69,7 +69,7 @@ export const insights: Insight[] = [
     date: "2026-11-18",
     dateLabel: "18 Nov 2026",
     category: "SAP",
-    pillar: "enterprise-platforms",
+    pillar: "enterprise-systems",
     format: "Point of view",
     standfirst:
       "One contract covers the software, its hosting and a set of SAP services. The conversion stays with you and your partner.",

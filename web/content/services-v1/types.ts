@@ -25,7 +25,12 @@ export type PillarPage = {
   /** Words of the h1 set in the italic accent. */
   accent?: string;
   sub: string;
-  services: { heading: string; items: Link[] };
+  services: {
+    heading: string;
+    items: Link[];
+    /** Vendor products shown as tags under the services, never as services (owner, 17 Dec 2026). */
+    platforms?: { heading: string; items: string[] };
+  };
   /** Where each service sits across the life of a programme; bars span phase indices [from, to). */
   fit?: {
     heading: string;
@@ -52,6 +57,8 @@ export type ServicePageV1 = {
   /** Words of the h1 set in the italic accent. */
   accent?: string;
   sub: string;
+  /** Vendor products this service works on, shown as tags in the overview (owner, 17 Dec 2026). */
+  platforms?: string[];
   overview: { for: string; receive: string };
   /** Optional context block, e.g. a regulatory timetable. */
   keyDates?: {

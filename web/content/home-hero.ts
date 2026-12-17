@@ -44,7 +44,7 @@ export const homeHeroSlides: HeroSlide[] = [
     label: "SAP enterprise solutions",
     heading: ["Transform your enterprise with SAP."],
     body: "From S/4HANA and cloud migration to SuccessFactors, analytics and managed services. Connect the platform to the way your business operates.",
-    cta: { href: "/services/sap/", label: "See our SAP practice" },
+    cta: { href: "/services/erp-transformation/", label: "See our SAP practice" },
     secondary: { href: "/contact/", label: "Talk to us" },
   },
   {
@@ -73,7 +73,7 @@ export const homeHeroSlides: HeroSlide[] = [
      * the most. The register is the least copyable asset here and not the one to undermine.
      */
     body: "Explore our SuccessFactors, Salesforce and Workday practices for the systems your teams rely on every day.",
-    cta: { href: "/services/enterprise-platforms/", label: "See our platform practices" },
+    cta: { href: "/services/enterprise-systems/", label: "See our platform practices" },
     secondary: { href: "/contact/", label: "Talk to us" },
   },
   {

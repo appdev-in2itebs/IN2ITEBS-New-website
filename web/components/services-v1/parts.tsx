@@ -199,3 +199,22 @@ export function SvClosing({
 }
 
 export const two = (n: number) => String(n).padStart(2, "0");
+
+/**
+ * Vendor products as quiet tags (owner, 17 Dec 2026): products are what we work on, the services
+ * are what clients buy, so platforms never appear as services or menu items.
+ */
+export function SvPlatforms({ label, items }: { label: string; items: string[] }) {
+  return (
+    <div className="sv-platforms" data-sv-reveal>
+      <p className="sv-platforms__label">{label}</p>
+      <ul className="sv-platforms__list">
+        {items.map((item) => (
+          <li key={item} className="sv-platforms__tag">
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

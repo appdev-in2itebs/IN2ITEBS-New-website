@@ -8,7 +8,7 @@ import { ConvergeStory, HeroPieces } from "@/components/about-v1/sub/converge";
 import { aboutWho } from "@/content/about-v1";
 import { whoBelief, whoClosing, whoCompany, whoHero, whoPractices } from "@/content/about-sub";
 import { advisoryPillar } from "@/content/services-v1/advisory";
-import { enterprisePlatformsPillar } from "@/content/services-v1/enterprise-platforms";
+import { enterpriseSystemsPillar } from "@/content/services-v1/enterprise-systems";
 import { digitalDataAiPillar } from "@/content/services-v1/digital-data-ai";
 import "@/components/about-v1/who-v1.css";
 
@@ -21,14 +21,18 @@ import "@/components/about-v1/who-v1.css";
  *
  * Grounds: navy hero -> white convictions -> navy practices -> white company -> off-white index -> navy close. No photographs (owner, 14 December).
  */
-const PILLARS = [advisoryPillar, enterprisePlatformsPillar, digitalDataAiPillar] as const;
+const PILLARS = [advisoryPillar, enterpriseSystemsPillar, digitalDataAiPillar] as const;
 
 export function WhoPage() {
   const i = (n: number) => ({ "--i": n }) as CSSProperties;
   return (
     <>
       <SvMotion />
-      <SubHero page="who" h1={whoHero.h1} accent={whoHero.accent} sub={whoHero.sub}
+      <SubHero
+        page="who"
+        h1={whoHero.h1}
+        accent={whoHero.accent}
+        sub={whoHero.sub}
         visual={<HeroPieces />}
         className="wy-hero"
       />

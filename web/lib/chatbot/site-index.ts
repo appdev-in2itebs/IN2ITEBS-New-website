@@ -1,4 +1,5 @@
 import { servicePages, type ServicePage } from "@/content/legacy-services";
+import { enterpriseSystemsServices, retiredServiceSlugs } from "@/content/services-v1/enterprise-systems";
 import { legacyIndustries, type LegacyIndustry } from "@/content/legacy-industries";
 import { partnerPages, type PartnerPage } from "@/content/partner-pages";
 import { offices as shippedOffices } from "@/content/offices";
@@ -61,13 +62,31 @@ const titleShort = (title: string) => {
 export function siteIndex(sources: Sources = shipped): SiteEntry[] {
   const { services, industries, partners, offices, leadership = shippedLeadership } = sources;
   const entries: SiteEntry[] = [];
-  for (const page of services)
+  for (const page of services) {
+    // The five product pages became Enterprise Systems capabilities (17 Dec 2026); see below.
+    if (retiredServiceSlugs.includes(page.slug)) continue;
     entries.push({
       title: page.name,
       summary: clip(page.metaDescription || page.intro[0] || ""),
       url: `/services/${page.slug}/`,
       detail: detailOf(page.intro, page.sections),
       keywords: [...tokens(page.slug.replace(/-/g, " ")), ...page.sections.flatMap((s) => tokens(s.title))],
+    });
+  }
+  // The Enterprise Systems capability pages live in content/services-v1, with the products they
+  // cover as keywords so "RISE with SAP" or "Workday" still finds the right page.
+  const legacySlugs = new Set(services.map((page) => page.slug));
+  for (const page of enterpriseSystemsServices.filter((p) => !legacySlugs.has(p.slug)))
+    entries.push({
+      title: page.name,
+      summary: clip(page.metaDescription),
+      url: `/services/${page.slug}/`,
+      detail: clip([page.sub, ...page.whatWeDo.items.map((i) => `${i.title}. ${i.body}`)].join(" "), 900),
+      keywords: [
+        ...tokens(page.slug.replace(/-/g, " ")),
+        ...(page.platforms ?? []).flatMap((p) => tokens(p)),
+        ...page.whatWeDo.items.flatMap((i) => tokens(i.title)),
+      ],
     });
   for (const industry of industries)
     entries.push({

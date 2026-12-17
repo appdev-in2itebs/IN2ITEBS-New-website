@@ -104,7 +104,7 @@ export function Footer() {
             <Logo variant="white" asLink={false} className="ft-logo" />
             <p className="ft-statement">Change with confidence. Run without compromise.</p>
             <p className="ft-pillars">
-              Our practices cover Advisory, Enterprise Platforms, and Digital, Data &amp; AI, with projects delivered in
+              Our practices cover Advisory, Enterprise Systems, and Digital, Data &amp; AI, with projects delivered in
               30+ countries.
             </p>
             <a href={`mailto:${site.primaryEmail}`} className="ft-mail">

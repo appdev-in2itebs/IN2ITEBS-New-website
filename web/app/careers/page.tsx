@@ -9,7 +9,7 @@ import { kekaPortalUrl } from "@/lib/keka";
 export const metadata = pageMetadata("/careers/", {
   title: "Careers",
   description:
-    "Open roles at In2IT EBS, read live from our hiring system, and what it is like to work across Advisory, Enterprise Platforms and Digital, Data & AI.",
+    "Open roles at In2IT EBS, read live from our hiring system, and what it is like to work across Advisory, Enterprise Systems and Digital, Data & AI.",
 });
 
 /** The roles are read live from Keka Hire, so the page renders per request. */

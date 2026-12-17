@@ -91,10 +91,10 @@ test("breadcrumbs skip intermediate levels that are not pages", () => {
   assert.equal(legal[1].item, "https://www.in2itebs.com/legal/privacy-policy/");
   // Flat service URLs: the pillar groups the page in the menu but is not a path segment, so a
   // service page has exactly one crumb above it.
-  const sap = breadcrumbItems("/services/sap/", undefined, isKnownPage);
+  const sap = breadcrumbItems("/services/erp-transformation/", undefined, isKnownPage);
   assert.deepEqual(
     sap.map((i) => i.name),
-    ["Home", "Services", "SAP"],
+    ["Home", "Services", "ERP transformation"],
   );
   const study = breadcrumbItems(
     "/our-work/wipro-infrastructure-engineering/",
@@ -111,7 +111,7 @@ test("nav labels do not depend on collection order", () => {
   for (const [p, label] of [
     ["/services/advisory/", "Advisory"],
     ["/services/digital-data-ai/", "Digital, Data & AI"],
-    ["/services/enterprise-platforms/", "Enterprise Platforms"],
+    ["/services/enterprise-systems/", "Enterprise Systems"],
   ] as const) {
     assert.deepEqual(
       breadcrumbItems(p).map((i) => i.name),
@@ -120,10 +120,10 @@ test("nav labels do not depend on collection order", () => {
     );
   }
   // Deep nav children are still known, so intermediate crumbs survive.
-  assert.ok(isKnownPage("/services/rise-s4hana/"));
+  assert.ok(isKnownPage("/services/erp-transformation/"));
   assert.deepEqual(
-    breadcrumbItems("/services/rise-s4hana/").map((i) => i.name),
-    ["Home", "Services", "RISE and S/4HANA"],
+    breadcrumbItems("/services/erp-transformation/").map((i) => i.name),
+    ["Home", "Services", "ERP transformation"],
   );
   // The default predicate applies the no-404 guard; an explicit passthrough restores the old behaviour.
   assert.deepEqual(

@@ -55,7 +55,7 @@ export function GET() {
     <title>${escape(site.name)} Insights</title>
     <link>${SITE_URL}/insights/</link>
     <atom:link href="${SITE_URL}/insights/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Points of view from our Advisory, Enterprise Platforms and Digital, Data &amp; AI practices.</description>
+    <description>Points of view from our Advisory, Enterprise Systems and Digital, Data &amp; AI practices.</description>
     <language>en</language>
 ${items}
   </channel>

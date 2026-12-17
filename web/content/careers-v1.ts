@@ -88,9 +88,9 @@ export const careersPractices = {
       line: "Strategy, architecture, data protection and AI governance for organisations planning their next major change.",
     },
     {
-      name: "Enterprise Platforms",
-      href: "/services/enterprise-platforms/",
-      line: "SAP, Salesforce and Workday, implemented, modernised and run as one connected platform.",
+      name: "Enterprise Systems",
+      href: "/services/enterprise-systems/",
+      line: "We implement, modernise, connect and support the ERP and HR systems at the centre of your operations.",
     },
     {
       name: "Digital, Data & AI",

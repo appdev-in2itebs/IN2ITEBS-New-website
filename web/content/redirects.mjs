@@ -5,18 +5,25 @@
 const p = (source, destination) => ({ source, destination, permanent: true });
 
 export const redirects = [
+  // --- Enterprise Platforms renamed Enterprise Systems, products folded into capabilities (17 Dec 2026) ---
+  p("/services/enterprise-platforms", "/services/enterprise-systems/"),
+  p("/services/sap", "/services/erp-transformation/"),
+  p("/services/rise-s4hana", "/services/erp-transformation/"),
+  p("/services/successfactors", "/services/hr-and-payroll/"),
+  p("/services/workday", "/services/hr-and-payroll/"),
+  p("/services/salesforce", "/services/integration-and-automation/"),
   // --- Retired v1 hubs -> new pillar IA ---
   p("/application-development-managed-services", "/services/application-engineering/"),
 
   // --- SAP cluster -> SAP deep-dive sub-pages ---
-  p("/sap-rise-with-sap", "/services/rise-s4hana/"),
+  p("/sap-rise-with-sap", "/services/erp-transformation/"),
   // /sap-concur/ is the *partner* page on the existing site; /sap-concur-2/ is the service page.
   p("/sap-concur", "/about/"),
-  p("/sap-concur-2", "/services/sap/"),
+  p("/sap-concur-2", "/services/erp-transformation/"),
   p("/sap-sac", "/services/data-engineering-analytics/"),
   p("/sap-qualtrics", "/about/"),
-  p("/simplifytalent", "/services/successfactors/"),
-  p("/simplifyhiring", "/services/successfactors/"),
+  p("/simplifytalent", "/services/hr-and-payroll/"),
+  p("/simplifyhiring", "/services/hr-and-payroll/"),
   // ECC Prism retained at /ecc-prism/
 
   // --- ADMS / app engineering ---
@@ -30,12 +37,12 @@ export const redirects = [
   // --- Digital services -> Digital, Data & AI ---
   p("/digital-services", "/services/digital-data-ai/"),
   p("/digital-transformation-services", "/services/advisory/"),
-  p("/other-enterprise-solutions", "/services/enterprise-platforms/"),
+  p("/other-enterprise-solutions", "/services/enterprise-systems/"),
 
   // --- Cloud / infra / security (no dedicated page) -> nearest tech home ---
   p("/cloud-strategy", "/services/advisory/"),
-  p("/cloud-migration", "/services/rise-s4hana/"),
-  p("/cloud-migration-2", "/services/rise-s4hana/"),
+  p("/cloud-migration", "/services/cloud-migration/"),
+  p("/cloud-migration-2", "/services/cloud-migration/"),
   p("/cloud-hosting-services", "/services/managed-services/"),
   p("/cloud-and-infra-security", "/services/advisory/"),
   // The existing site's "Cloud Infrastructure Services" heading links to this slug (a Cloud Services page).
@@ -45,8 +52,8 @@ export const redirects = [
   // --- Future platforms (Oracle / Microsoft) -> Platform Services ---
   // -2 slugs are the existing site's *partner* pages; -3 and the bare slug are its service pages.
   p("/microsoft-2", "/about/"),
-  p("/ms-office-365", "/services/enterprise-platforms/"),
-  p("/microsoft-dynamics-365", "/services/enterprise-platforms/"),
+  p("/ms-office-365", "/services/enterprise-systems/"),
+  p("/microsoft-dynamics-365", "/services/enterprise-systems/"),
 
   // --- Data / AI / automation -> Digital, Data & AI ---
   p("/data-analytics-ai", "/services/data-engineering-analytics/"),
@@ -120,19 +127,19 @@ export const redirects = [
   ),
   p("/grow-with-sap", "/insights/grow-with-sap/"),
   p("/sap-grow-fast", "/services/converged-pulse/"),
-  p("/grow-with-sap-leadership-forum-event", "/services/rise-s4hana/"),
+  p("/grow-with-sap-leadership-forum-event", "/services/erp-transformation/"),
   // --- SuccessFactors local landing pages and campaigns ---
   // SimplifyHiring and SimplifyTalent are SAP qualified partner packages, not articles (v1 Insights,
   // 15 Dec 2026). Their article pages went; the legacy URLs and the old /insights/ URLs land on the
   // SuccessFactors service page, which carries the packages.
-  p("/in2it-ebs-simplify-hiring", "/services/successfactors/"),
-  p("/in2it-ebs-simplify-talent-2", "/services/successfactors/"),
-  p("/insights/in2it-ebs-simplify-hiring", "/services/successfactors/"),
-  p("/insights/in2it-ebs-simplify-talent-2", "/services/successfactors/"),
-  p("/sap-successfactors-partner-in-delhi", "/services/successfactors/"),
-  p("/unlock-the-power-of-hr-technology-transformation", "/services/successfactors/"),
-  p("/unlock-the-power-of-hr-technology-transformation-register-now", "/services/successfactors/"),
-  p("/unlock-the-power-of-hr-technology-transformation-register-now1", "/services/successfactors/"),
+  p("/in2it-ebs-simplify-hiring", "/services/hr-and-payroll/"),
+  p("/in2it-ebs-simplify-talent-2", "/services/hr-and-payroll/"),
+  p("/insights/in2it-ebs-simplify-hiring", "/services/hr-and-payroll/"),
+  p("/insights/in2it-ebs-simplify-talent-2", "/services/hr-and-payroll/"),
+  p("/sap-successfactors-partner-in-delhi", "/services/hr-and-payroll/"),
+  p("/unlock-the-power-of-hr-technology-transformation", "/services/hr-and-payroll/"),
+  p("/unlock-the-power-of-hr-technology-transformation-register-now", "/services/hr-and-payroll/"),
+  p("/unlock-the-power-of-hr-technology-transformation-register-now1", "/services/hr-and-payroll/"),
   // --- Careers, FAQ, leadership profiles, news archive ---
   p("/our-culture", "/careers/"),
   p("/faq", "/contact/"),
@@ -201,52 +208,52 @@ export const redirects = [
   p("/dharmendra-sharma", "/about/our-leadership/"),
 
   // --- The parallel /sap-enterprise-solutions/ tree collapses into /services/sap/ ---
-  p("/sap-enterprise-solutions", "/services/sap/"),
-  p("/sap-enterprise-solutions/rise-with-sap", "/services/rise-s4hana/"),
-  p("/sap-enterprise-solutions/migrations", "/services/rise-s4hana/"),
+  p("/sap-enterprise-solutions", "/services/erp-transformation/"),
+  p("/sap-enterprise-solutions/rise-with-sap", "/services/erp-transformation/"),
+  p("/sap-enterprise-solutions/migrations", "/services/erp-transformation/"),
   p("/sap-enterprise-solutions/grow-fast", "/services/converged-pulse/"),
-  p("/sap-enterprise-solutions/successfactors", "/services/successfactors/"),
-  p("/sap-enterprise-solutions/rise-vs-grow", "/services/rise-s4hana/"),
+  p("/sap-enterprise-solutions/successfactors", "/services/hr-and-payroll/"),
+  p("/sap-enterprise-solutions/rise-vs-grow", "/services/erp-transformation/"),
   p("/sap-enterprise-solutions/health-check-360", "/services/application-estate-review/"),
   p("/sap-enterprise-solutions/syniti", "/services/enterprise-data-management/"),
   p("/sap-enterprise-solutions/analytics-cloud", "/services/data-engineering-analytics/"),
   p("/sap-enterprise-solutions/joule", "/services/applied-ai/"),
-  p("/sap-enterprise-solutions/clean-core", "/services/sap/"),
-  p("/sap-enterprise-solutions/abap-factory", "/services/sap/"),
-  p("/sap-enterprise-solutions/concur", "/services/sap/"),
-  p("/sap-enterprise-solutions/ariba", "/services/sap/"),
+  p("/sap-enterprise-solutions/clean-core", "/services/erp-transformation/"),
+  p("/sap-enterprise-solutions/abap-factory", "/services/erp-transformation/"),
+  p("/sap-enterprise-solutions/concur", "/services/erp-transformation/"),
+  p("/sap-enterprise-solutions/ariba", "/services/erp-transformation/"),
 
   // --- Legacy SAP landing pages, including the city-targeted SuccessFactors set ---
-  p("/sap", "/services/sap/"),
-  p("/sap-success-factors", "/services/successfactors/"),
-  p("/sap-success-factors-in-bangalore", "/services/successfactors/"),
-  p("/sap-success-factors-in-hyderabad", "/services/successfactors/"),
-  p("/sap-success-factors-in-bhubaneswar", "/services/successfactors/"),
-  p("/sap-successfactors-partner-in-india", "/services/successfactors/"),
-  p("/sap-successfactors-partner-in-chennai", "/services/successfactors/"),
-  p("/sap-successfactors-partner-in-mumbai", "/services/successfactors/"),
-  p("/sap-successfactors-partner-in-kolkata", "/services/successfactors/"),
+  p("/sap", "/services/erp-transformation/"),
+  p("/sap-success-factors", "/services/hr-and-payroll/"),
+  p("/sap-success-factors-in-bangalore", "/services/hr-and-payroll/"),
+  p("/sap-success-factors-in-hyderabad", "/services/hr-and-payroll/"),
+  p("/sap-success-factors-in-bhubaneswar", "/services/hr-and-payroll/"),
+  p("/sap-successfactors-partner-in-india", "/services/hr-and-payroll/"),
+  p("/sap-successfactors-partner-in-chennai", "/services/hr-and-payroll/"),
+  p("/sap-successfactors-partner-in-mumbai", "/services/hr-and-payroll/"),
+  p("/sap-successfactors-partner-in-kolkata", "/services/hr-and-payroll/"),
 
   // --- Hand-built pillar routes replaced by /services/<slug>/ ---
-  p("/platform-services", "/services/enterprise-platforms/"),
-  p("/platform-services/other-enterprise-solutions", "/services/enterprise-platforms/"),
+  p("/platform-services", "/services/enterprise-systems/"),
+  p("/platform-services/other-enterprise-solutions", "/services/enterprise-systems/"),
   p("/advisory", "/services/advisory/"),
   p("/digital-data-ai", "/services/digital-data-ai/"),
   p("/digital-data-ai/application-engineering", "/services/application-engineering/"),
   p("/digital-data-ai/ai-automation", "/services/applied-ai/"),
   p("/ecc-prism", "/services/ecc-prism/"),
-  p("/salesforce", "/services/salesforce/"),
-  p("/workday", "/services/workday/"),
+  p("/salesforce", "/services/integration-and-automation/"),
+  p("/workday", "/services/hr-and-payroll/"),
   p("/what-we-do", "/services/"),
   p("/delivery-excellence", "/services/"),
   p("/why-in2it-ebs", "/about/who-we-are/"),
 
   // --- Platforms we hold no designation from. The pillar hub says so in plain words. ---
-  p("/oracle", "/services/enterprise-platforms/"),
-  p("/oracle-2", "/services/enterprise-platforms/"),
-  p("/oracle-3", "/services/enterprise-platforms/"),
-  p("/oracle-netsuite-2", "/services/enterprise-platforms/"),
-  p("/microsoft", "/services/enterprise-platforms/"),
+  p("/oracle", "/services/enterprise-systems/"),
+  p("/oracle-2", "/services/enterprise-systems/"),
+  p("/oracle-3", "/services/enterprise-systems/"),
+  p("/oracle-netsuite-2", "/services/enterprise-systems/"),
+  p("/microsoft", "/services/enterprise-systems/"),
   p("/ibm", "/about/"),
   p("/newgen-2", "/about/"),
   p("/open-text-2", "/about/"),
@@ -318,22 +325,22 @@ export const redirects = [
   p("/industries/textiles-apparel", "/industries/consumer-goods-distribution/"),
 
   // --- The parallel /services/ tree collapses onto the three pillars ---
-  p("/services/sap-enterprise-solutions", "/services/sap/"),
-  p("/services/sap-concur", "/services/sap/"),
-  p("/services/sap-successfactors", "/services/successfactors/"),
-  p("/services/cloud-hcm-solution", "/services/successfactors/"),
+  p("/services/sap-enterprise-solutions", "/services/erp-transformation/"),
+  p("/services/sap-concur", "/services/erp-transformation/"),
+  p("/services/sap-successfactors", "/services/hr-and-payroll/"),
+  p("/services/cloud-hcm-solution", "/services/hr-and-payroll/"),
   p("/services/sap-grow-fast", "/services/converged-pulse/"),
   // Renamed 18 Nov 2026 — SAP ships a product called SAP GROW Fast. See content/legacy-services.ts.
   p("/services/grow-fast", "/services/converged-pulse/"),
   // Renamed again 18 Nov 2026 to the name SAP has qualified. See content/legacy-services.ts.
   p("/services/fixed-start", "/services/converged-pulse/"),
-  p("/services/rise-with-sap", "/services/rise-s4hana/"),
-  p("/services/cloud-migration", "/services/rise-s4hana/"),
-  p("/services/other-enterprise-solutions", "/services/enterprise-platforms/"),
-  p("/services/microsoft", "/services/enterprise-platforms/"),
-  p("/services/microsoft-dynamics-365", "/services/enterprise-platforms/"),
-  p("/services/ms-office-365", "/services/enterprise-platforms/"),
-  p("/services/oracle", "/services/enterprise-platforms/"),
+  p("/services/rise-with-sap", "/services/erp-transformation/"),
+  // /services/cloud-migration is a live page again (Enterprise Systems, 17 Dec 2026).
+  p("/services/other-enterprise-solutions", "/services/enterprise-systems/"),
+  p("/services/microsoft", "/services/enterprise-systems/"),
+  p("/services/microsoft-dynamics-365", "/services/enterprise-systems/"),
+  p("/services/ms-office-365", "/services/enterprise-systems/"),
+  p("/services/oracle", "/services/enterprise-systems/"),
 
   // Application work, however it was labelled
   p("/services/application-development-maintenance-services-adms", "/services/application-engineering/"),

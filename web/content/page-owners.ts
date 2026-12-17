@@ -35,7 +35,7 @@
 export type OwnerRole =
   | "Marketing and Communications"
   | "Alliances"
-  | "Practice — Enterprise Platforms"
+  | "Practice — Enterprise Systems"
   | "Practice — Digital, Data and AI"
   | "Practice — Advisory"
   | "Sales and Bid Management"
@@ -53,7 +53,7 @@ export type OwnerRole =
 export const mailboxes: Record<OwnerRole, string> = {
   "Marketing and Communications": "marketing@in2itebs.com",
   Alliances: "alliances@in2itebs.com",
-  "Practice — Enterprise Platforms": "apps@in2itebs.com",
+  "Practice — Enterprise Systems": "apps@in2itebs.com",
   "Practice — Digital, Data and AI": "engineering@in2itebs.com",
   "Practice — Advisory": "advisory@in2itebs.com",
   "Sales and Bid Management": "sales@in2itebs.com",
@@ -109,22 +109,22 @@ export const publicMailboxes = {
 
 /**
  * Ownership by route prefix, most specific first. A route takes the first prefix it matches, so
- * `/services/sap/` is owned by Enterprise Platforms even though `/services/` is owned by Marketing.
+ * `/services/erp-transformation/` is owned by Enterprise Systems even though `/services/` is owned by Marketing.
  */
 export const ownerRules: { prefix: string; owner: OwnerRole; why?: string }[] = [
   // ── Service pages belong to the practice that has to deliver what they promise ──
-  { prefix: "/services/sap/", owner: "Practice — Enterprise Platforms" },
-  { prefix: "/services/converged-pulse/", owner: "Practice — Enterprise Platforms" },
-  { prefix: "/services/converged-flow/", owner: "Practice — Enterprise Platforms" },
-  { prefix: "/services/converged-momentum/", owner: "Practice — Enterprise Platforms" },
-  { prefix: "/services/ecc-prism/", owner: "Practice — Enterprise Platforms" },
-  { prefix: "/services/rise-s4hana/", owner: "Practice — Enterprise Platforms" },
-  { prefix: "/services/successfactors/", owner: "Practice — Enterprise Platforms" },
-  { prefix: "/services/smart-meter-to-cash/", owner: "Practice — Enterprise Platforms" },
-  { prefix: "/services/managed-services/", owner: "Practice — Enterprise Platforms" },
-  { prefix: "/services/salesforce/", owner: "Practice — Enterprise Platforms" },
-  { prefix: "/services/workday/", owner: "Practice — Enterprise Platforms" },
-  { prefix: "/services/enterprise-platforms/", owner: "Practice — Enterprise Platforms" },
+  { prefix: "/services/erp-transformation/", owner: "Practice — Enterprise Systems" },
+  { prefix: "/services/hr-and-payroll/", owner: "Practice — Enterprise Systems" },
+  { prefix: "/services/cloud-migration/", owner: "Practice — Enterprise Systems" },
+  { prefix: "/services/integration-and-automation/", owner: "Practice — Enterprise Systems" },
+  { prefix: "/services/managed-services/", owner: "Practice — Enterprise Systems" },
+  { prefix: "/services/industry-solutions/", owner: "Practice — Enterprise Systems" },
+  { prefix: "/services/converged-pulse/", owner: "Practice — Enterprise Systems" },
+  { prefix: "/services/converged-flow/", owner: "Practice — Enterprise Systems" },
+  { prefix: "/services/converged-momentum/", owner: "Practice — Enterprise Systems" },
+  { prefix: "/services/ecc-prism/", owner: "Practice — Enterprise Systems" },
+  { prefix: "/services/smart-meter-to-cash/", owner: "Practice — Enterprise Systems" },
+  { prefix: "/services/enterprise-systems/", owner: "Practice — Enterprise Systems" },
 
   { prefix: "/services/application-engineering/", owner: "Practice — Digital, Data and AI" },
   { prefix: "/services/application-estate-review/", owner: "Practice — Digital, Data and AI" },

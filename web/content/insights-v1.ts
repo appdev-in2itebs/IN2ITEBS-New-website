@@ -2,7 +2,7 @@ import type { InsightBlock } from "./insight-bodies";
 import type { Insight } from "./types";
 import { pillars as workPillars, workCards, type Pillar } from "./our-work";
 import { advisoryPillar } from "./services-v1/advisory";
-import { enterprisePlatformsPillar } from "./services-v1/enterprise-platforms";
+import { enterpriseSystemsPillar } from "./services-v1/enterprise-systems";
 import { digitalDataAiPillar } from "./services-v1/digital-data-ai";
 
 /**
@@ -97,7 +97,7 @@ export function pillarCounts(items: { pillar?: Pillar }[]) {
   const counts: Record<Pillar | "all", number> = {
     all: items.length,
     advisory: 0,
-    "enterprise-platforms": 0,
+    "enterprise-systems": 0,
     "digital-data-ai": 0,
   };
   for (const i of items) if (i.pillar) counts[i.pillar] += 1;
@@ -120,7 +120,7 @@ export const flagshipSeries: FlagshipSeries | null = null;
 
 const pillarPages = {
   advisory: advisoryPillar,
-  "enterprise-platforms": enterprisePlatformsPillar,
+  "enterprise-systems": enterpriseSystemsPillar,
   "digital-data-ai": digitalDataAiPillar,
 } as const;
 

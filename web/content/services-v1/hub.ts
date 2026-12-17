@@ -1,6 +1,6 @@
 import { advisoryPillar } from "./advisory";
 import { digitalDataAiPillar } from "./digital-data-ai";
-import { enterprisePlatformsPillar } from "./enterprise-platforms";
+import { enterpriseSystemsPillar } from "./enterprise-systems";
 import type { PillarPage } from "./types";
 
 /**
@@ -35,7 +35,7 @@ export const servicesHub = {
   // V2 COPY (16 Dec 2026): every line below was rewritten to remove AI-sounding phrasing, for the
   // owner's review. The practice lines match the homepage's (content/home-v1.ts glance).
   metaDescription:
-    "See every In2IT EBS service, grouped under Advisory, Enterprise Platforms, and Digital, Data & AI, and the packaged Fast track offers.",
+    "See every In2IT EBS service, grouped under Advisory, Enterprise Systems, and Digital, Data & AI, and the packaged Fast track offers.",
   h1: "Our services",
   // set upright, in colour (owner, 16 Dec 2026: no italics in the hero)
   accent: "services",
@@ -47,9 +47,9 @@ export const servicesHub = {
       "We help leadership teams plan a major change, including where AI and data fit in, and design the architecture to deliver it.",
     ),
     practice(
-      enterprisePlatformsPillar,
+      enterpriseSystemsPillar,
       "core",
-      "Our consultants implement and support SAP, Salesforce and Workday, including SAP ECC migrations to S/4HANA.",
+      "Our consultants implement, modernise and support your ERP and HR systems, including SAP ECC migrations to S/4HANA.",
     ),
     practice(
       digitalDataAiPillar,

@@ -54,7 +54,7 @@ test("a reasoning model's thinking never reaches the visitor", () => {
 
 test("site search finds the right page", () => {
   const hits = searchSite(siteIndex(), [], "RISE with SAP");
-  assert.ok(hits.some((h) => h.url === "/services/rise-s4hana/"));
+  assert.ok(hits.some((h) => h.url === "/services/erp-transformation/"));
 });
 
 test("assistant settings have safe defaults and reject nonsense", () => {
@@ -99,19 +99,19 @@ test("the CV upload button appears only at the CV step of a job application", ()
 
 test("answers link the website's own pages", () => {
   const index = siteIndex();
-  const linked = addLinks("We offer Enterprise Platforms and Managed Services. Our RISE and S/4HANA team can help.", {
+  const linked = addLinks("We offer Enterprise Systems and Managed Services. Our ERP transformation team can help.", {
     index,
     faqs: [],
   });
-  assert.match(linked, /\[Enterprise Platforms\]\(\/[^)]+\)/);
+  assert.match(linked, /\[Enterprise Systems\]\(\/[^)]+\)/);
   assert.match(linked, /\[Managed Services\]\(\/[^)]+\)/);
-  assert.match(linked, /\[RISE and S\/4HANA\]\(\/services\/rise-s4hana\/\)/);
+  assert.match(linked, /\[ERP transformation\]\(\/services\/erp-transformation\/\)/);
   // Not twice, and never inside an existing link.
-  const once = addLinks("See [RISE and S/4HANA](/services/rise-s4hana/). RISE and S/4HANA is our offer.", {
+  const once = addLinks("See [ERP transformation](/services/erp-transformation/). ERP transformation is our offer.", {
     index,
     faqs: [],
   });
-  assert.equal(once.match(/\(\/services\/rise-s4hana\/\)/g)?.length, 1);
+  assert.equal(once.match(/\(\/services\/erp-transformation\/\)/g)?.length, 1);
   // A bare path becomes a proper link.
   assert.match(addLinks("The contact page lists every office. [/contact/]", { index, faqs: [] }), /\]\(\/contact\/\)/);
   // A question answered without links gets one; a non-question does not.

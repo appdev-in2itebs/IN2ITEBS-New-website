@@ -65,8 +65,8 @@ test("the packages and the six theme-demo bodies are gone", () => {
 test("the packages' URLs redirect to the SuccessFactors service page, with no chain", () => {
   const map = new Map(redirects.map((r) => [r.source, r.destination]));
   for (const slug of PACKAGES) {
-    assert.equal(map.get(`/insights/${slug}`), "/services/successfactors/");
-    assert.equal(map.get(`/${slug}`), "/services/successfactors/");
+    assert.equal(map.get(`/insights/${slug}`), "/services/hr-and-payroll/");
+    assert.equal(map.get(`/${slug}`), "/services/hr-and-payroll/");
   }
   // The theme-demo URLs stay 410 Gone rather than redirecting.
   for (const slug of blockedInsightSlugs) assert.ok(goneSources.includes(`/${slug}`), slug);
@@ -102,14 +102,14 @@ test("list items: newest first, ties keep content order, dates print with the ye
 test("pillar counts cover every pillar, so an empty one can say so", () => {
   const counts = pillarCounts(insights);
   assert.equal(counts.all, 4);
-  assert.equal(counts.advisory + counts["enterprise-platforms"] + counts["digital-data-ai"], 4);
+  assert.equal(counts.advisory + counts["enterprise-systems"] + counts["digital-data-ai"], 4);
   assert.equal(counts.advisory, 0);
 });
 
 test("related services come from the article's pillar, the ones it links to first", () => {
   const sequencing = insightBodies[KEPT[0]].blocks;
-  const services = relatedServices("enterprise-platforms", sequencing);
-  assert.equal(services[0].href, "/services/successfactors/");
+  const services = relatedServices("enterprise-systems", sequencing);
+  assert.equal(services[0].href, "/services/hr-and-payroll/");
   assert.ok(services.length > 1);
   assert.deepEqual(relatedServices(undefined), []);
 });

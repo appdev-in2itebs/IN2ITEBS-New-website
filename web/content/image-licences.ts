@@ -545,7 +545,7 @@ export const imageLicences: ImageLicence[] = [
     approvedBy: "Rudra Shatapathy",
   },
   {
-    file: "public/hero/service-enterprise-platforms-team.webp",
+    file: "public/hero/service-enterprise-systems-team.webp",
     source: "licensed-generative",
     provider: "Adobe Firefly",
     reference: "firefly-image5-2026-11-30-ep-1",
@@ -1144,7 +1144,7 @@ export const imageLicences: ImageLicence[] = [
     approvedBy: "Rudra Shatapathy",
   },
   {
-    file: "public/hero/service-enterprise-platforms.webp",
+    file: "public/hero/service-enterprise-systems.webp",
     source: "licensed-generative",
     provider: "Adobe Firefly",
     reference: "firefly-image5-2026-11-26-spec63-15 (Firefly Upscaler 4x)",

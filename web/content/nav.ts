@@ -26,11 +26,11 @@ export const pillars: PracticeSummary[] = [
     href: "/services/advisory/",
   },
   {
-    slug: "enterprise-platforms",
-    name: "Enterprise Platforms",
+    slug: "enterprise-systems",
+    name: "Enterprise Systems",
     tagline:
-      "SAP, Salesforce and Workday — implementing, migrating, extending and running the packaged platforms that carry your core business processes.",
-    href: "/services/enterprise-platforms/",
+      "ERP transformation, HR and payroll, cloud migration, integration and managed services for the systems your core business processes run on.",
+    href: "/services/enterprise-systems/",
   },
   {
     slug: "digital-data-ai",
@@ -40,19 +40,22 @@ export const pillars: PracticeSummary[] = [
   },
 ];
 
-/** Enterprise Platforms — nine pages. Managed Services is its own page, not a paragraph on four others. */
-export const enterprisePlatformsChildren: NavItem[] = [
-  { label: "SAP", href: "/services/sap/" },
+/**
+ * Enterprise Systems: six capabilities, then the four Fast tracks that belong to the pillar
+ * (owner, 17 Dec 2026). Vendor products are not menu items; they appear as platform tags.
+ */
+export const enterpriseSystemsChildren: NavItem[] = [
+  { label: "ERP transformation", href: "/services/erp-transformation/" },
+  { label: "HR and payroll", href: "/services/hr-and-payroll/" },
+  { label: "Cloud migration and modernisation", href: "/services/cloud-migration/" },
+  { label: "Integration and automation", href: "/services/integration-and-automation/" },
+  { label: "Managed services and support", href: "/services/managed-services/" },
+  { label: "Industry solutions", href: "/services/industry-solutions/" },
   { label: "Converged Pulse", href: "/services/converged-pulse/" },
   { label: "Converged Flow", href: "/services/converged-flow/" },
   { label: "Converged Momentum", href: "/services/converged-momentum/" },
   { label: "ECC Prism", href: "/services/ecc-prism/" },
-  { label: "RISE and S/4HANA", href: "/services/rise-s4hana/" },
-  { label: "SuccessFactors", href: "/services/successfactors/" },
   { label: "Smart Meter to Cash", href: "/services/smart-meter-to-cash/" },
-  { label: "Managed Services", href: "/services/managed-services/" },
-  { label: "Salesforce", href: "/services/salesforce/" },
-  { label: "Workday", href: "/services/workday/" },
 ];
 
 /**
@@ -103,15 +106,15 @@ export const servicesMenuPractices = {
       ],
     },
     {
-      name: "Enterprise Platforms",
-      href: "/services/enterprise-platforms/",
+      name: "Enterprise Systems",
+      href: "/services/enterprise-systems/",
       links: [
-        { label: "SAP", href: "/services/sap/" },
-        { label: "RISE and S/4HANA", href: "/services/rise-s4hana/" },
-        { label: "SuccessFactors", href: "/services/successfactors/" },
-        { label: "Salesforce", href: "/services/salesforce/" },
-        { label: "Workday", href: "/services/workday/" },
-        { label: "Managed Services", href: "/services/managed-services/" },
+        { label: "ERP transformation", href: "/services/erp-transformation/" },
+        { label: "HR and payroll", href: "/services/hr-and-payroll/" },
+        { label: "Cloud migration and modernisation", href: "/services/cloud-migration/" },
+        { label: "Integration and automation", href: "/services/integration-and-automation/" },
+        { label: "Managed services and support", href: "/services/managed-services/" },
+        { label: "Industry solutions", href: "/services/industry-solutions/" },
       ],
     },
     {
@@ -143,7 +146,7 @@ export const servicesMenuPractices = {
 /** The Services mega-menu, grouped by pillar. */
 export const whatWeDoMenu: NavItem[] = [
   { label: "Advisory", href: "/services/advisory/", children: advisoryChildren },
-  { label: "Enterprise Platforms", href: "/services/enterprise-platforms/", children: enterprisePlatformsChildren },
+  { label: "Enterprise Systems", href: "/services/enterprise-systems/", children: enterpriseSystemsChildren },
   { label: "Digital, Data & AI", href: "/services/digital-data-ai/", children: digitalDataAiChildren },
 ];
 
@@ -204,7 +207,7 @@ export const platformPractices: PracticeSummary[] = pillars;
 export const practices = platformPractices;
 
 /** Back-compat for components that still import the SAP deep-dive list. */
-export const sapChildren: NavItem[] = enterprisePlatformsChildren;
+export const sapChildren: NavItem[] = enterpriseSystemsChildren;
 
 /**
  * The site footer's three link columns (v1, 15 Dec 2026). Services lists the three pillars, the one
@@ -215,7 +218,7 @@ export const sapChildren: NavItem[] = enterprisePlatformsChildren;
 export const footerNav = {
   services: [
     { label: "Advisory", href: "/services/advisory/" },
-    { label: "Enterprise Platforms", href: "/services/enterprise-platforms/" },
+    { label: "Enterprise Systems", href: "/services/enterprise-systems/" },
     { label: "Digital, Data & AI", href: "/services/digital-data-ai/" },
     { label: "How we price", href: "/services/how-we-price/" },
   ],

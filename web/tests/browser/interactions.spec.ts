@@ -50,7 +50,7 @@ test("offer, result and region are carried into the preview form", async ({ page
 });
 test("wide diagrams scroll sideways at 320px without widening the page", async ({ page }) => {
   // The RISE vs GROW comparison table went with the content restructure (its URL now redirects to
-  // /services/rise-s4hana/). The advisory diagrams are the wide figures now: on a phone they keep
+  // /services/erp-transformation/). The advisory diagrams are the wide figures now: on a phone they keep
   // a 760px minimum and scroll inside their own frame rather than shrinking or widening the page.
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/services/advisory/");

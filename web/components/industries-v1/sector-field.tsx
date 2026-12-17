@@ -91,12 +91,9 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
       const steps = 2 + Math.floor(Math.random() * 3);
       for (let s = 0; s < steps; s++) {
         const t = tiles[cur];
-        const options = [
-          at(t.i - 1, t.j),
-          at(t.i + 1, t.j),
-          at(t.i, t.j - 1),
-          at(t.i, t.j + 1),
-        ].filter((k) => k >= 0 && k !== route[route.length - 2]);
+        const options = [at(t.i - 1, t.j), at(t.i + 1, t.j), at(t.i, t.j - 1), at(t.i, t.j + 1)].filter(
+          (k) => k >= 0 && k !== route[route.length - 2],
+        );
         cur = options[Math.floor(Math.random() * options.length)];
         route.push(cur);
       }
@@ -116,7 +113,8 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
   const bounds: V3[] = [];
   const spanX = ((cols - 1) / 2) * GAP + HALF;
   const spanZ = ((rows - 1) / 2) * GAP + HALF + 0.4;
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (const y of [-THICK, 0.5]) bounds.push({ x: sx * spanX, y, z: sz * spanZ });
+  for (const sx of [-1, 1])
+    for (const sz of [-1, 1]) for (const y of [-THICK, 0.5]) bounds.push({ x: sx * spanX, y, z: sz * spanZ });
 
   let since = 0;
   let w = 0;
@@ -192,9 +190,7 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
       ctx.setLineDash([]);
 
       // Tiles, far to near.
-      const order = tiles
-        .map((t, n) => ({ t, n, z: project(t.c).z }))
-        .sort((a, b) => b.z - a.z);
+      const order = tiles.map((t, n) => ({ t, n, z: project(t.c).z })).sort((a, b) => b.z - a.z);
       const hits: State["hits"] = [];
       const labels: { text: string; x: number; y: number; size: number; bold: boolean; alpha: number }[] = [];
       for (const { t, n } of order) {
@@ -243,7 +239,7 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
         const gap = HALF * 0.07;
         for (let r = 0; r < 2; r++) {
           for (let c = 0; c < 2; c++) {
-            // The far edge reads as the top, +x as the right (as on the Enterprise Platforms hero).
+            // The far edge reads as the top, +x as the right (as on the Enterprise Systems hero).
             const x0 = t.c.x - cell - gap / 2 + c * (cell + gap);
             const x1 = x0 + cell;
             const zTop = t.c.z + cell + gap / 2 - r * (cell + gap);

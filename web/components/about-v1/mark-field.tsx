@@ -36,7 +36,7 @@ type Piece = {
 
 const QUAD: [number, number, number][] = [
   [148, 184, 208], // top left: Advisory, Light Blue
-  [92, 140, 186], // top right: Enterprise Platforms, a lifted Accent Blue so it reads on the navy
+  [92, 140, 186], // top right: Enterprise Systems, a lifted Accent Blue so it reads on the navy
   [163, 203, 230], // bottom left: Digital, Data & AI, Pale Blue
   [236, 214, 170], // bottom right: the client, sand
 ];

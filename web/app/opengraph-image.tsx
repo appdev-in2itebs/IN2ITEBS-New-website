@@ -32,7 +32,7 @@ export default function Image() {
           <div>Change with confidence.</div>
           <div>Run without compromise.</div>
         </div>
-        <div style={{ fontSize: 24, color: "#285d85" }}>Advisory · Enterprise Platforms · Digital, Data &amp; AI</div>
+        <div style={{ fontSize: 24, color: "#285d85" }}>Advisory · Enterprise Systems · Digital, Data &amp; AI</div>
       </div>
     ),
     size,

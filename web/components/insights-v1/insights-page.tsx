@@ -109,7 +109,7 @@ export function InsightsPage({ articles }: { articles: Article[] }) {
               All insights
             </h2>
             <p className="sv-lede">
-              Filed under the three practices that do the work: Advisory, Enterprise Platforms, and Digital, Data &amp;
+              Filed under the three practices that do the work: Advisory, Enterprise Systems, and Digital, Data &amp;
               AI.
             </p>
           </div>

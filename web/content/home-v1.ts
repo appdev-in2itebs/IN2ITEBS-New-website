@@ -4,12 +4,12 @@
  * phrasing and are awaiting the owner's review. The hero (components/home-v1/home-hero.tsx), its
  * buttons and the three pillar names are owner-approved and were not changed.
  *
- * The three pillars appear in the owner's order: Advisory, Enterprise Platforms, Digital, Data & AI.
+ * The three pillars appear in the owner's order: Advisory, Enterprise Systems, Digital, Data & AI.
  * Every link points at an existing /services/ route; ids and slugs are unchanged.
  */
 
 export type GlancePillar = {
-  slug: "advisory" | "enterprise-platforms" | "digital-data-ai";
+  slug: "advisory" | "enterprise-systems" | "digital-data-ai";
   name: string;
   body: string;
   href: string;
@@ -38,17 +38,17 @@ export const glance = {
       ],
     },
     {
-      slug: "enterprise-platforms",
-      name: "Enterprise Platforms",
-      body: "Our consultants implement and support SAP, Salesforce and Workday, including SAP ECC migrations to S/4HANA.",
-      href: "/services/enterprise-platforms/",
+      slug: "enterprise-systems",
+      name: "Enterprise Systems",
+      body: "Our consultants implement, modernise and support your ERP and HR systems, including SAP ECC migrations to S/4HANA.",
+      href: "/services/enterprise-systems/",
       links: [
-        { label: "SAP", href: "/services/sap/" },
-        { label: "RISE and S/4HANA", href: "/services/rise-s4hana/" },
-        { label: "SuccessFactors", href: "/services/successfactors/" },
-        { label: "Salesforce", href: "/services/salesforce/" },
-        { label: "Workday", href: "/services/workday/" },
-        { label: "Managed Services", href: "/services/managed-services/" },
+        { label: "ERP transformation", href: "/services/erp-transformation/" },
+        { label: "HR and payroll", href: "/services/hr-and-payroll/" },
+        { label: "Cloud migration and modernisation", href: "/services/cloud-migration/" },
+        { label: "Integration and automation", href: "/services/integration-and-automation/" },
+        { label: "Managed services and support", href: "/services/managed-services/" },
+        { label: "Industry solutions", href: "/services/industry-solutions/" },
       ],
     },
     {
@@ -158,9 +158,9 @@ export const closing = {
  */
 export const pillarStills: Record<GlancePillar["slug"], { square: string; wide: string }> = {
   advisory: { square: "/home/pillars/advisory.webp", wide: "/home/pillars/advisory-wide.webp" },
-  "enterprise-platforms": {
-    square: "/home/pillars/enterprise-platforms.webp",
-    wide: "/home/pillars/enterprise-platforms-wide.webp",
+  "enterprise-systems": {
+    square: "/home/pillars/enterprise-systems.webp",
+    wide: "/home/pillars/enterprise-systems-wide.webp",
   },
   "digital-data-ai": {
     square: "/home/pillars/digital-data-ai.webp",

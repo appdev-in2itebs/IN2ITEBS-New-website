@@ -33,9 +33,9 @@ import { cn } from "@/lib/utils";
  * photography made, with extra steps.
  *
  * ── WHY IT IS DETERMINISTIC ──────────────────────────────────────────────────────────────────
- * The composition is derived from a hash of the page key, so `/services/sap/` draws the same
+ * The composition is derived from a hash of the page key, so `/services/erp-transformation/` draws the same
  * figure today, next year and in a screenshot taken by a bid team — but a different one from
- * `/services/workday/`. Randomness at render time would mean a page that looks different on every
+ * `/services/hr-and-payroll/`. Randomness at render time would mean a page that looks different on every
  * visit and a diff that never settles. One key, one figure, forever.
  *
  * ── WHY INLINE SVG ───────────────────────────────────────────────────────────────────────────

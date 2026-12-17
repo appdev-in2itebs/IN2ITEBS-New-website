@@ -6,7 +6,7 @@ import { getCms } from "@/lib/cms/content";
 export const metadata = pageMetadata("/insights/", {
   title: "Insights",
   description:
-    "Points of view from our Advisory, Enterprise Platforms and Digital, Data & AI practices on SAP, SuccessFactors and enterprise programmes.",
+    "Points of view from our Advisory, Enterprise Systems and Digital, Data & AI practices on SAP, SuccessFactors and enterprise programmes.",
 });
 
 /** v1 (December 2026): see components/insights-v1/insights-page.tsx. */

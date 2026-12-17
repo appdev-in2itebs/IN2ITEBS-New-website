@@ -1,0 +1,962 @@
+import type { PillarPage, ServicePageV1 } from "@/content/services-v1/types";
+
+/**
+ * ENTERPRISE SYSTEMS on the v1 services templates (renamed from Enterprise Systems, 17 Dec 2026).
+ *
+ * Owner, 17 Dec 2026: the pillar is named for what clients buy, so its services are capabilities
+ * and the vendor products (SAP, RISE, SuccessFactors, Salesforce, Workday) appear only as
+ * "Platforms we work on" tags and in client stories. Six capabilities, HR and payroll included
+ * (owner's pick on the same day). Salesforce has no page of its own: its implementation and SAP
+ * integration work sit under Integration and automation.
+ *
+ * Same rules as Advisory (content/services-v1/advisory.ts) and memory copy-rules-v2: plain,
+ * professional copy; no comparison with other firms; only confirmed figures. Facts come from the
+ * previous six pages, the case studies (content/case-studies.ts), the company facts
+ * (content/site.ts) and SAP's qualified packages (content/qpps.ts).
+ *
+ * The capability register (content/capability-status.ts) still applies: Ariba and Joule are work
+ * we take on, never reference programmes, and Salesforce and Workday carry no client story until
+ * there is a referenceable client.
+ *
+ * URLs stay flat (/services/<slug>/). The old product URLs (sap, rise-s4hana, successfactors,
+ * salesforce, workday) redirect to the capability that now covers them (content/redirects.mjs).
+ */
+
+const S = "/services/";
+const PILLAR = { name: "Enterprise Systems", href: `${S}enterprise-systems/` };
+const ES = "Enterprise Systems";
+
+export const enterpriseSystemsPillar: PillarPage = {
+  slug: "enterprise-systems",
+  name: "Enterprise Systems",
+  metaTitle: "Enterprise Systems: ERP, HR, cloud and integration | In2IT EBS",
+  metaDescription:
+    "ERP transformation, HR and payroll, cloud migration, integration and managed services for the systems that run finance, operations and people.",
+  // A live drawing of the platform core replaces the photograph (14 Dec 2026).
+  heroVisual: "core",
+  h1: "Build the core your business runs on.",
+  accent: "core",
+  sub: "We implement, modernise, connect and support the ERP and HR systems at the centre of your operations.",
+  services: {
+    heading: "Enterprise Systems services",
+    items: [
+      {
+        name: "ERP transformation",
+        body: "We implement S/4HANA and move ECC estates to it, on RISE with SAP, GROW with SAP or your own hosting.",
+        href: `${S}erp-transformation/`,
+      },
+      {
+        name: "HR and payroll",
+        body: "We implement and support SuccessFactors and Workday, with payroll reconciled before go-live.",
+        href: `${S}hr-and-payroll/`,
+      },
+      {
+        name: "Cloud migration and modernisation",
+        body: "We move SAP systems to RISE with SAP or Microsoft Azure, and keep custom code outside the core.",
+        href: `${S}cloud-migration/`,
+      },
+      {
+        name: "Integration and automation",
+        body: "We connect your ERP to CRM, e-commerce, plant systems and tax portals, and automate the routine steps.",
+        href: `${S}integration-and-automation/`,
+      },
+      {
+        name: "Managed services and support",
+        body: "One team supports every system we run, against published service levels.",
+        href: `${S}managed-services/`,
+      },
+      {
+        name: "Industry solutions",
+        body: "SAP-qualified packages for mills and project-based firms, and Smart Meter to Cash for utilities.",
+        href: `${S}industry-solutions/`,
+      },
+    ],
+    platforms: {
+      heading: "Platforms we work on",
+      items: [
+        "SAP S/4HANA",
+        "SAP ECC",
+        "RISE with SAP",
+        "GROW with SAP",
+        "SAP SuccessFactors",
+        "SAP BTP",
+        "SAP Ariba",
+        "Salesforce",
+        "Workday",
+        "Microsoft Azure",
+      ],
+    },
+  },
+  fit: {
+    heading: "Across the programme",
+    intro:
+      "ERP, HR and cloud work carry a programme to go-live. Integration links the core to the systems around it, and managed services keeps everything running once it is live.",
+    phases: ["Plan", "Implement", "Connect", "Run"],
+    rows: [
+      { label: "ERP transformation", from: 0, to: 2, strong: true, href: `${S}erp-transformation/` },
+      { label: "HR and payroll", from: 0, to: 2, href: `${S}hr-and-payroll/` },
+      { label: "Cloud migration and modernisation", from: 0, to: 2, href: `${S}cloud-migration/` },
+      { label: "Integration and automation", from: 1, to: 3, href: `${S}integration-and-automation/` },
+      { label: "Managed services and support", from: 3, to: 4, strong: true, href: `${S}managed-services/` },
+      { label: "Industry solutions", from: 0, to: 4, href: `${S}industry-solutions/` },
+    ],
+  },
+  work: {
+    heading: "Selected work",
+    items: [
+      {
+        figure: "5 months",
+        detail: "from ECC to S/4HANA 2022 on RISE with SAP, across 20+ facilities on four continents",
+        client: "Wipro Infrastructure Engineering",
+        service: "ERP transformation",
+        href: "/our-work/wipro-infrastructure-engineering/",
+      },
+      {
+        figure: "14,000 employees",
+        detail: "on SAP SuccessFactors Employee Central, supported by the same team since 2019–20",
+        client: "Hero MotoCorp",
+        service: "HR and payroll",
+        href: "/our-work/hero-motocorp/",
+      },
+      {
+        figure: "8 weeks",
+        detail: "to move an SAP ECC production system from the client's own servers to Microsoft Azure",
+        client: "Devyani Food Industries, Kenya",
+        service: "Cloud migration and modernisation",
+        href: "/our-work/devyani-food-industries-kenya/",
+      },
+      {
+        figure: "24x7",
+        detail: "onsite S/4HANA application management for a newly commissioned integrated steel plant",
+        client: "NMDC Steel Limited",
+        service: "Managed services and support",
+        href: "/our-work/nmdc-steel/",
+      },
+    ],
+  },
+  standards: {
+    heading: "Partnerships and standards",
+    note: "SAP has qualified five In2IT packaged solutions. All five are listed on our SAP partner profile.",
+    items: [
+      { code: "SAP", name: "Gold Partner" },
+      {
+        code: "Salesforce",
+        name: "Partner. Our consultants hold Sales Cloud, Service Cloud and Platform certifications.",
+      },
+      { code: "Workday", name: "Partner. Our consultants hold HCM and Financials certifications." },
+      { code: "ISO/IEC 27001", name: "Information security management" },
+      { code: "ISO 9001", name: "Quality management" },
+      { code: "CMMI Level 3", name: "Process maturity" },
+    ],
+  },
+  closing: {
+    heading: "Talk to us about your next go-live.",
+    accent: "go-live",
+    body: "Or about the systems you already run. We will suggest a first step.",
+  },
+};
+
+export const enterpriseSystemsServices: ServicePageV1[] = [
+  // ─────────────────────────────────────────── ERP transformation (was SAP + RISE and S/4HANA)
+  {
+    slug: "erp-transformation",
+    pillar: PILLAR,
+    name: "ERP transformation",
+    metaTitle: "ERP transformation: S/4HANA, RISE and GROW with SAP | In2IT EBS",
+    metaDescription:
+      "S/4HANA implementation and ECC migration by system conversion, selective data transition or greenfield, on RISE with SAP, GROW with SAP or your own hosting.",
+    h1: "Move to S/4HANA on the route that fits.",
+    accent: "route",
+    sub: "An SAP Gold Partner with 380+ SAP consultants. We implement S/4HANA and migrate ECC estates by system conversion, selective data transition or greenfield.",
+    platforms: ["SAP S/4HANA", "SAP ECC", "RISE with SAP", "GROW with SAP", "SAP Ariba", "SAP BTP"],
+    overview: {
+      for: "CIOs, CFOs and SAP leads running ECC, planning the move to S/4HANA, or putting in a first ERP.",
+      receive:
+        "A route chosen on evidence, a migration plan with a rehearsed cutover, and a live S/4HANA system with support in place.",
+    },
+    keyDates: {
+      heading: "Key dates for SAP ECC",
+      intro: "SAP has set the end of maintenance for ECC 6.0 and the rest of SAP Business Suite 7.",
+      dates: [
+        { when: "31 Dec 2027", what: "Mainstream maintenance ends." },
+        { when: "31 Dec 2030", what: "Optional extended maintenance ends, available for an additional fee." },
+        {
+          when: "31 Dec 2035",
+          what: "The SAP ERP, private edition, transition option ends, for customers who qualify for it.",
+        },
+      ],
+    },
+    whatWeDo: {
+      heading: "What the work covers",
+      items: [
+        {
+          title: "System conversion",
+          body: "Your ECC system becomes an S/4HANA system, keeping configuration, history and custom code. The fastest route, with custom code reviewed and remediated on the way.",
+        },
+        {
+          title: "Selective data transition",
+          body: "A new S/4HANA system that takes only the configuration and data you choose, so you keep what works and retire the rest.",
+        },
+        {
+          title: "Greenfield",
+          body: "A new implementation on standard processes, with opening balances and master data migrated. For a growing business, this can be S/4HANA Cloud on GROW with SAP.",
+        },
+        {
+          title: "The scope we cover",
+          body: "Finance and controlling, materials, sales and distribution, production planning, quality, plant maintenance and project systems, with Ariba for procurement and ABAP where the standard needs extending.",
+        },
+      ],
+    },
+    steps: [
+      {
+        title: "Assess",
+        body: "Custom code, data quality and process fit are analysed first, and the route follows from the evidence.",
+      },
+      {
+        title: "Prepare",
+        body: "Pre-projects such as the new general ledger and customer-vendor integration are completed before conversion.",
+      },
+      { title: "Migrate", body: "Mock loads and test cycles, with a quality gate between each." },
+      {
+        title: "Cut over",
+        body: "A rehearsed cutover in a window placed away from year-end and payroll, followed by hypercare.",
+      },
+    ],
+    receive: {
+      heading: "What you receive",
+      items: [
+        {
+          title: "Assessment",
+          detail: "Custom code analysis, readiness check results and the recommended route with its reasoning",
+        },
+        { title: "Plan", detail: "Migration plan, landscape design and sizing, and the cutover runbook" },
+        { title: "Evidence", detail: "Mock load results, test evidence and sign-off at each quality gate" },
+        { title: "Run", detail: "Hypercare report and handover into support under agreed service levels" },
+      ],
+    },
+    story: {
+      client: "Wipro Infrastructure Engineering",
+      facts: ["Industrial engineering", "20+ facilities on four continents", "5,000+ employees"],
+      results: [
+        { figure: "5 months", detail: "end to end, from ECC to S/4HANA 2022 on RISE with SAP (Azure)" },
+        {
+          figure: "Four continents",
+          detail: "of manufacturing operations, with the cutover run to plan and production kept running",
+        },
+      ],
+      situation:
+        "Wipro Infrastructure Engineering spans hydraulics, industrial automation, aerospace, water treatment and additive manufacturing. It needed to move its SAP ECC system to S/4HANA without interrupting production at sites on four continents.",
+      whatWeDid: [
+        {
+          title: "Landscape and sizing",
+          body: "Landscape design, sizing and technical migration planned around a manufacturer working across time zones, on RISE with SAP private cloud on Azure.",
+        },
+        {
+          title: "Brownfield conversion",
+          body: "A system conversion to S/4HANA 2022 covering quality, production, materials management, and sales and distribution.",
+        },
+        { title: "Cutover", body: "A cutover that ran to plan, with production continuing at every site." },
+      ],
+      href: "/our-work/wipro-infrastructure-engineering/",
+    },
+    faqs: [
+      {
+        q: "Which route is right for us?",
+        a: "It depends on your custom code, data quality, appetite for process change and timing. We establish the route in the assess stage, from evidence gathered in your own system.",
+      },
+      {
+        q: "Which SAP products do you work with?",
+        a: "S/4HANA and ECC, SuccessFactors and SAP HCM, Ariba and SRM, BTP and Integration Suite, Analytics Cloud and Business Data Cloud, with Basis, security and Fiori.",
+      },
+      {
+        q: "Do you have SAP-qualified packages?",
+        a: "Yes. SAP has qualified five of our packaged solutions, including In2IT Converged Pulse for SAP GROW Fast and SimplifyTalent for SuccessFactors. All five are listed on our SAP partner profile.",
+      },
+    ],
+    related: [
+      {
+        name: "Cloud migration and modernisation",
+        pillar: ES,
+        body: "SAP systems moved to RISE with SAP or Microsoft Azure, with custom code kept outside the core.",
+        href: `${S}cloud-migration/`,
+      },
+      {
+        name: "Managed services and support",
+        pillar: ES,
+        body: "Support for the system after go-live, under published service levels.",
+        href: `${S}managed-services/`,
+      },
+      {
+        name: "Enterprise architecture",
+        pillar: "Advisory",
+        body: "Our architects plan where your systems need to go and sequence the migration so operations keep running.",
+        href: "/services/advisory/enterprise-architecture/",
+      },
+    ],
+    closing: {
+      heading: "Plan your move to S/4HANA.",
+      accent: "S/4HANA",
+      body: "Tell us about your ECC system and we will suggest what to assess first.",
+    },
+  },
+
+  // ─────────────────────────────────────────── HR and payroll (was SuccessFactors + Workday)
+  {
+    slug: "hr-and-payroll",
+    pillar: PILLAR,
+    name: "HR and payroll",
+    metaTitle: "HR and payroll systems: SuccessFactors and Workday | In2IT EBS",
+    metaDescription:
+      "SAP SuccessFactors and Workday implemented, integrated and supported, with payroll reconciled before go-live and Health Check 360 for existing systems.",
+    h1: "HR and payroll ready for every change ahead.",
+    accent: "every change",
+    sub: "SuccessFactors from our largest SAP practice and Workday from a certified team, with payroll, statutory compliance and support included.",
+    platforms: ["SAP SuccessFactors", "SAP HCM", "Workday HCM", "Workday Financials"],
+    overview: {
+      for: "HR, payroll and IT leaders implementing SuccessFactors or Workday, or running an existing system that needs a review or support.",
+      receive:
+        "A configured and integrated HR system, payroll reconciled before go-live, and support from the same team.",
+    },
+    keyDates: {
+      heading: "Key dates for HR systems in India",
+      intro: "Two changes land inside the HR system. Both affect how pay is calculated and how employee data is kept.",
+      dates: [
+        {
+          when: "21 Nov 2025",
+          what: "India's four Labour Codes apply. The new definition of wages changes what provident fund and gratuity are calculated on.",
+        },
+        {
+          when: "May 2027",
+          what: "Employer obligations under the DPDP Rules apply: what employee data you may keep, for how long, and who you may share it with.",
+        },
+      ],
+    },
+    whatWeDo: {
+      heading: "What the work covers",
+      items: [
+        {
+          title: "SuccessFactors",
+          body: "Employee Central and Payroll, Time, Recruiting and Onboarding, Performance and Goals, Compensation, Succession and Learning, integrated with S/4HANA and the general ledger.",
+        },
+        {
+          title: "Workday",
+          body: "Workday HCM and Financials, with payroll and benefits interfaces and integration with an SAP core where one exists. Each twice-yearly release is regression tested before it reaches your users.",
+        },
+        {
+          title: "Payroll and statutory reporting",
+          body: "Three parallel payroll runs reconciled before go-live, and statutory reporting for provident fund, TDS, professional tax, Form 16 and gratuity, with the equivalents in each market.",
+        },
+        {
+          title: "Health Check 360",
+          body: "A fixed three-week review of an existing SuccessFactors system across six areas: solution, process, data, integration, adoption and governance.",
+        },
+      ],
+    },
+    steps: [
+      {
+        title: "Discover",
+        body: "Requirements and current processes are mapped market by market, including statutory rules.",
+      },
+      {
+        title: "Configure",
+        body: "Modules are set up to the agreed designs, with permissions and workflows built in.",
+      },
+      {
+        title: "Parallel run",
+        body: "Payroll runs alongside the current system for three cycles and is reconciled before go-live.",
+      },
+      { title: "Go live and support", body: "Go-live and hypercare, then support under published severity bands." },
+    ],
+    receive: {
+      heading: "What you receive",
+      items: [
+        { title: "Design", detail: "Module designs, the permission model and the integration architecture" },
+        {
+          title: "Configured system",
+          detail: "Configured modules, integrations and migrated employee data, with test evidence",
+        },
+        { title: "Payroll assurance", detail: "Parallel run reconciliations and statutory report sign-off" },
+        { title: "Support", detail: "Runbooks, a support handbook and service levels after go-live" },
+      ],
+    },
+    story: {
+      client: "Hero MotoCorp",
+      facts: ["Automotive", "India", "14,000 employees"],
+      results: [
+        {
+          figure: "14,000 employees",
+          detail: "with their records on one platform, SAP SuccessFactors Employee Central",
+        },
+        {
+          figure: "Since 2019–20",
+          detail: "the same team has owned SuccessFactors support end to end, under an annual contract",
+        },
+      ],
+      situation:
+        "Hero MotoCorp, the world's largest two-wheeler manufacturer, wanted to modernise HR operations for its 14,000-strong workforce. Employee data sat across several systems, which made HR processes slow and hard to keep accurate.",
+      whatWeDid: [
+        {
+          title: "Employee Central",
+          body: "Employee data brought onto SAP SuccessFactors Employee Central as the single record.",
+        },
+        { title: "Integrations", body: "The integrations that connect Employee Central with the systems around it." },
+        {
+          title: "Support and advisory",
+          body: "End-to-end HR consulting, and full ownership of SuccessFactors support under an annual contract since 2019–20.",
+        },
+      ],
+      href: "/our-work/hero-motocorp/",
+    },
+    faqs: [
+      {
+        q: "Can you review a SuccessFactors system someone else implemented?",
+        a: "Yes. Health Check 360 is a fixed three-week review across solution, process, data, integration, adoption and governance. It ends with a prioritised gap register and a 30, 60 and 90-day plan.",
+      },
+      {
+        q: "How do you make sure payroll is right at go-live?",
+        a: "We run three payroll cycles in parallel with your current system and reconcile each one before go-live.",
+      },
+      {
+        q: "Can you implement SuccessFactors across several countries?",
+        a: "Yes. Recent programmes have covered India, the USA and Canada for one client, and India, Singapore, Malaysia and Saudi Arabia for another, each with its own country requirements.",
+      },
+      {
+        q: "Can Workday run alongside SAP?",
+        a: "Yes. We integrate Workday with an SAP core where one exists, so people and finance data stay consistent across both.",
+      },
+    ],
+    related: [
+      {
+        name: "Managed services and support",
+        pillar: ES,
+        body: "Support for your HR system after go-live, under published service levels.",
+        href: `${S}managed-services/`,
+      },
+      {
+        name: "Data protection and privacy",
+        pillar: "Advisory",
+        body: "DPDP requirements built into the systems that hold employee data.",
+        href: "/services/advisory/data-protection-and-privacy/",
+      },
+      {
+        name: "ERP transformation",
+        pillar: ES,
+        body: "S/4HANA implementation and the move from ECC, on the route that fits your estate.",
+        href: `${S}erp-transformation/`,
+      },
+    ],
+    closing: {
+      heading: "Get your HR platform ready for 2027.",
+      accent: "2027",
+      body: "Tell us where your HR system stands and we will suggest a first step.",
+    },
+  },
+
+  // ─────────────────────────────────────────── Cloud migration and modernisation (new, 17 Dec)
+  {
+    slug: "cloud-migration",
+    pillar: PILLAR,
+    name: "Cloud migration and modernisation",
+    metaTitle: "SAP cloud migration to RISE with SAP and Azure | In2IT EBS",
+    metaDescription:
+      "SAP systems moved to RISE with SAP or Microsoft Azure, with landscape design, sizing, migration and support, and custom code moved onto SAP BTP.",
+    h1: "Take your core systems to the cloud.",
+    accent: "cloud",
+    sub: "We design, size and migrate SAP landscapes to RISE with SAP or Microsoft Azure, and move custom code onto SAP BTP so the core stays standard.",
+    platforms: ["RISE with SAP", "Microsoft Azure", "SAP BTP", "SAP ECC", "SAP S/4HANA"],
+    overview: {
+      for: "IT leaders running SAP on their own servers or in a hosted data centre, and organisations moving to RISE with SAP.",
+      receive: "A sized cloud landscape, a migration run to plan, and support from the team that moved it.",
+    },
+    whatWeDo: {
+      heading: "What the work covers",
+      items: [
+        {
+          title: "Landscape design and sizing",
+          body: "The target landscape on RISE with SAP or Azure, sized for your volumes, with disaster recovery and the hosting location agreed before the move.",
+        },
+        {
+          title: "Move to RISE with SAP",
+          body: "ECC or S/4HANA systems moved onto RISE with SAP private cloud, with the split between SAP's responsibilities and yours written down first.",
+        },
+        {
+          title: "Lift and shift to Azure",
+          body: "An SAP system moved as it is from your own servers to Microsoft Azure, with any functional changes you need made alongside.",
+        },
+        {
+          title: "Clean core",
+          body: "Custom code reviewed, retired where the standard now covers it, and rebuilt as SAP BTP extensions where it is still needed.",
+        },
+      ],
+    },
+    steps: [
+      {
+        title: "Assess",
+        body: "The current landscape, volumes, interfaces and custom code are reviewed, and the target is agreed.",
+      },
+      {
+        title: "Design",
+        body: "The target landscape is designed and sized, with the move planned around your business calendar.",
+      },
+      { title: "Migrate", body: "The technical migration, with test cycles and a rehearsed cutover." },
+      {
+        title: "Run",
+        body: "System performance is tuned after the move, then support begins under agreed service levels.",
+      },
+    ],
+    receive: {
+      heading: "What you receive",
+      items: [
+        {
+          title: "Landscape design",
+          detail: "Target architecture, sizing, disaster recovery and the hosting location",
+        },
+        { title: "Migration plan", detail: "The migration sequence, the cutover runbook and the rollback plan" },
+        { title: "Evidence", detail: "Test results and sign-off before and after the cutover" },
+        { title: "Run", detail: "Performance tuning and handover into support under agreed service levels" },
+      ],
+    },
+    story: {
+      client: "Devyani Food Industries (K) Ltd",
+      facts: ["Food, beverages and dairy", "Kenya", "Part of RJ Corp"],
+      results: [
+        {
+          figure: "8 weeks",
+          detail: "to move the SAP ECC 6.0 production system from the company's own servers to Microsoft Azure",
+        },
+        {
+          figure: "First in, first out",
+          detail: "stock delivery set up to SAP standard alongside the move, so older stock ships first",
+        },
+      ],
+      situation:
+        "Devyani Food Industries runs beverages, ice cream and dairy businesses in Kenya, including the Daima dairy brand. Its SAP ECC 6.0 production system had to move from its own servers to the cloud on a tight deadline, while products close to their sell-by date needed to move faster.",
+      whatWeDid: [
+        {
+          title: "Migration to Azure",
+          body: "The SAP ECC 6.0 production system moved from on-premise servers to Microsoft Azure in eight weeks.",
+        },
+        {
+          title: "Sales and logistics",
+          body: "First-in, first-out stock delivery, available-to-promise checks across customers and a simpler sales process for larger data volumes.",
+        },
+        {
+          title: "Ongoing support",
+          body: "Sales and distribution, logistics and planning support after the move.",
+        },
+      ],
+      href: "/our-work/devyani-food-industries-kenya/",
+    },
+    faqs: [
+      {
+        q: "Do we have to move to S/4HANA at the same time?",
+        a: "No. An ECC system can move to the cloud as it is and convert to S/4HANA later, as Devyani Food Industries did. The two can also be combined, as Wipro Infrastructure Engineering did on RISE with SAP.",
+      },
+      {
+        q: "What stays with us under RISE with SAP?",
+        a: "SAP takes on infrastructure, patching, and database and operating system upgrades. Configuration, custom code, master data, interfaces, authorisations and business cycles such as month-end stay with you. Our managed service can cover those.",
+      },
+      {
+        q: "Can the system be hosted in India?",
+        a: "Yes. For public-sector and regulated clients we deliver on MeitY-compliant hosting, with the data centre and disaster recovery inside India, aligned to the DPDP Act and the IT Act. In other markets we deliver to the equivalent local requirement.",
+      },
+    ],
+    related: [
+      {
+        name: "ERP transformation",
+        pillar: ES,
+        body: "S/4HANA implementation and the move from ECC, on the route that fits your estate.",
+        href: `${S}erp-transformation/`,
+      },
+      {
+        name: "Managed services and support",
+        pillar: ES,
+        body: "Support for the system after the move, under published service levels.",
+        href: `${S}managed-services/`,
+      },
+      {
+        name: "Application Engineering",
+        pillar: "Digital, Data & AI",
+        body: "Web, mobile and enterprise applications, integrated with your core systems and supported after go-live.",
+        href: `${S}application-engineering/`,
+      },
+    ],
+    closing: {
+      heading: "Plan your move to the cloud.",
+      accent: "cloud",
+      body: "Tell us where your SAP systems run today and we will suggest what to assess first.",
+    },
+  },
+
+  // ─────────────────────────────────────────── Integration and automation (new, 17 Dec; takes Salesforce)
+  {
+    slug: "integration-and-automation",
+    pillar: PILLAR,
+    name: "Integration and automation",
+    metaTitle: "SAP integration, Salesforce and automation | In2IT EBS",
+    metaDescription:
+      "ERP integration with Salesforce, e-commerce, plant systems and government portals on SAP Integration Suite, with e-invoicing and routine steps automated.",
+    h1: "Keep every system on the same numbers.",
+    accent: "same numbers",
+    sub: "We connect your ERP to CRM, e-commerce, plant-floor systems and government portals, and automate the routine steps between them.",
+    platforms: ["SAP Integration Suite", "SAP PI/PO", "SAP MII", "SAP BTP", "Salesforce"],
+    overview: {
+      for: "IT and finance leaders whose ERP has to exchange data with CRM, marketplaces, plant systems, banks or tax portals.",
+      receive:
+        "Tested interfaces with monitoring and error handling, and routine steps automated where the rules allow.",
+    },
+    whatWeDo: {
+      heading: "What the work covers",
+      items: [
+        {
+          title: "Salesforce and the ERP",
+          body: "Customers, orders, pricing and invoices kept in step between Salesforce and SAP, so sales and finance work from the same figures. We also implement and administer Sales Cloud, Service Cloud and Platform.",
+        },
+        {
+          title: "Commerce, banks and tax",
+          body: "Orders from Amazon and Shopify reconciled in the ERP, with e-invoicing, e-way bills and banking processes running automatically through connected services.",
+        },
+        {
+          title: "Plant and group systems",
+          body: "SAP MII links to shop-floor and building management systems, inter-company links between group companies, and public procurement through GeM.",
+        },
+        {
+          title: "The integration layer",
+          body: "SAP Integration Suite and SAP PI/PO, with monitoring that flags any interface that fails.",
+        },
+      ],
+    },
+    steps: [
+      {
+        title: "Map",
+        body: "Every interface, the data it carries and its owner are listed, and the target design is agreed.",
+      },
+      { title: "Build", body: "Interfaces are built on the agreed integration layer, with error handling in place." },
+      { title: "Test", body: "End-to-end tests run with the systems on both sides of each interface." },
+      { title: "Run", body: "Interfaces are monitored and supported under agreed service levels." },
+    ],
+    receive: {
+      heading: "What you receive",
+      items: [
+        {
+          title: "Integration design",
+          detail: "The interface catalogue, data mappings and the integration architecture",
+        },
+        { title: "Interfaces", detail: "Built and documented interfaces, with error handling" },
+        { title: "Evidence", detail: "End-to-end test results signed off by both system owners" },
+        { title: "Monitoring", detail: "Alerts for failed interfaces and a runbook for each one" },
+      ],
+    },
+    story: {
+      client: "VAHDAM India",
+      facts: ["Tea and wellness, direct to consumer", "India and the USA", "100+ employees"],
+      results: [
+        { figure: "18%", detail: "reduction in manpower cost" },
+        {
+          figure: "Since 2023",
+          detail: "the team that implemented the system has supported it, renewed every January since 2024",
+        },
+      ],
+      situation:
+        "VAHDAM is an online-first tea brand that sources from more than 150 plantations and sells to consumers in 130 countries. It needed procurement, manufacturing, finance and sales on one cloud system for its entities in India and the USA, connected to the channels it sells through.",
+      whatWeDid: [
+        {
+          title: "One cloud core",
+          body: "SAP S/4HANA Cloud Public Edition for procurement, manufacturing, finance and B2B and B2C sales, with financial close under IFRS and US GAAP.",
+        },
+        {
+          title: "Integrations",
+          body: "Integration with a GST service provider, Amazon and Shopify, with orders reconciled in one place.",
+        },
+        { title: "Automation", body: "E-invoicing, e-way billing and banking processes automated." },
+      ],
+      href: "/our-work/vahdam-india/",
+    },
+    faqs: [
+      {
+        q: "Can Salesforce and SAP share customer and order data?",
+        a: "Yes. We integrate the two so customers, orders, pricing and invoices stay in step, with monitoring that flags any interface that fails.",
+      },
+      {
+        q: "Do you implement Salesforce itself?",
+        a: "Yes. Sales Cloud, Service Cloud and the Salesforce Platform, with configuration, data migration and support after go-live. Our consultants hold Sales Cloud, Service Cloud and Platform certifications.",
+      },
+      {
+        q: "Which integration tools do you use?",
+        a: "SAP Integration Suite and SAP PI/PO for most interfaces, and SAP MII for plant-floor systems.",
+      },
+    ],
+    related: [
+      {
+        name: "Managed services and support",
+        pillar: ES,
+        body: "Interfaces monitored and supported after go-live, under published service levels.",
+        href: `${S}managed-services/`,
+      },
+      {
+        name: "ERP transformation",
+        pillar: ES,
+        body: "S/4HANA implementation and the move from ECC, on the route that fits your estate.",
+        href: `${S}erp-transformation/`,
+      },
+      {
+        name: "Application Engineering",
+        pillar: "Digital, Data & AI",
+        body: "Web, mobile and enterprise applications, integrated with your core systems and supported after go-live.",
+        href: `${S}application-engineering/`,
+      },
+    ],
+    closing: {
+      heading: "Connect sales, operations and finance.",
+      accent: "Connect",
+      body: "Tell us which systems need to talk to each other and we will suggest where to start.",
+    },
+  },
+
+  // ─────────────────────────────────────────── Managed services and support
+  {
+    slug: "managed-services",
+    pillar: PILLAR,
+    name: "Managed services and support",
+    metaTitle: "SAP managed services and application support | In2IT EBS",
+    metaDescription:
+      "Application management for SAP, SuccessFactors, Salesforce and Workday, with published severity bands, response targets, monthly reporting and service credits.",
+    h1: "Support you can measure, month after month.",
+    accent: "measure",
+    sub: "Application management for SAP, SuccessFactors, Salesforce and Workday, with published severity bands, monthly reporting and a named service manager.",
+    platforms: ["SAP S/4HANA", "SAP ECC", "SAP SuccessFactors", "Salesforce", "Workday"],
+    overview: {
+      for: "IT and business leaders who need dependable support for their enterprise systems, including systems another partner implemented.",
+      receive:
+        "Support under published response and resolution targets, a monthly service report and a quarterly review.",
+    },
+    whatWeDo: {
+      heading: "Four severity bands",
+      items: [
+        {
+          title: "S1 Critical",
+          body: "Production down, a payroll run blocked or a statutory deadline at risk. Response in 30 minutes, resolution the same business day.",
+        },
+        {
+          title: "S2 High",
+          body: "A major function unavailable, or the financial close at risk. Response in 2 hours, resolution in 1 working day.",
+        },
+        {
+          title: "S3 Medium",
+          body: "A limited function or a few users affected. Response in 8 hours, resolution in 3 working days.",
+        },
+        {
+          title: "S4 Low",
+          body: "How-to questions, minor data edits and enhancement requests. Response in 1 working day, reviewed monthly.",
+        },
+      ],
+    },
+    steps: [
+      {
+        title: "Transition",
+        body: "Documentation, open tickets and known issues are handed over, with a shadow period before we take full responsibility.",
+      },
+      { title: "Classify", body: "Every incident is classified within 15 minutes of logging, by business impact." },
+      {
+        title: "Resolve and report",
+        body: "A monthly report covers volume by severity, compliance in each band, recurring incidents and corrective actions.",
+      },
+      { title: "Review", body: "A quarterly review covers trends, root causes and any service credits." },
+    ],
+    receive: {
+      heading: "What you receive",
+      items: [
+        {
+          title: "Service levels",
+          detail: "Severity definitions, response and resolution targets, and the service credit scale",
+        },
+        { title: "Reporting", detail: "A monthly service report and a quarterly review" },
+        { title: "People", detail: "A named Service Delivery Manager, with at least two people covering every skill" },
+        { title: "Exit plan", detail: "A three-month structured exit, written into the contract from the start" },
+      ],
+    },
+    story: {
+      client: "NMDC Steel Limited",
+      facts: ["Integrated steel", "Nagarnar, Chhattisgarh", "Public sector undertaking"],
+      results: [
+        {
+          figure: "24x7",
+          detail:
+            "onsite application management across finance, materials, production, maintenance, projects, sales and quality",
+        },
+        {
+          figure: "Plant to ERP",
+          detail:
+            "shop-floor, quality and dispatch systems integrated with SAP, with inter-company links to NMDC and SAIL",
+        },
+      ],
+      situation:
+        "NMDC Steel operates a newly commissioned integrated steel plant at Nagarnar. It needed stable SAP operations at all hours, integration between the ERP and its plant-floor and third-party systems, and knowledge transfer to build its own SAP team.",
+      whatWeDid: [
+        {
+          title: "Onsite support",
+          body: "24x7 application management across S/4HANA, HCM and EHS, with fixes and changes passed on to the plant's own team as knowledge transfer.",
+        },
+        {
+          title: "Integrations",
+          body: "Inter-company integration with NMDC and SAIL, GeM integration, and SAP MII links to shop-floor and building management systems.",
+        },
+        {
+          title: "Upgrade and roadmap",
+          body: "A system and version upgrade, with a roadmap covering SAP BTP automation and SAP Analytics Cloud.",
+        },
+      ],
+      href: "/our-work/nmdc-steel/",
+    },
+    faqs: [
+      {
+        q: "Can you take over support from another partner?",
+        a: "Yes. A structured transition covers documentation, open tickets, known issues and a shadow period. The system is then supported under the same service levels as the ones we implemented.",
+      },
+      {
+        q: "What happens if service levels are missed?",
+        a: "If compliance on the critical and high bands falls below the agreed threshold for two consecutive months, service credits apply against that month's fee on a published scale.",
+      },
+      {
+        q: "Do you provide onsite support?",
+        a: "Yes, where the contract requires it, including at plants and remote sites.",
+      },
+    ],
+    related: [
+      {
+        name: "ERP transformation",
+        pillar: ES,
+        body: "S/4HANA implementation and the move from ECC, on the route that fits your estate.",
+        href: `${S}erp-transformation/`,
+      },
+      {
+        name: "Cloud migration and modernisation",
+        pillar: ES,
+        body: "SAP systems moved to RISE with SAP or Microsoft Azure, with custom code kept outside the core.",
+        href: `${S}cloud-migration/`,
+      },
+      {
+        name: "HR and payroll",
+        pillar: ES,
+        body: "SuccessFactors and Workday, implemented and supported, with payroll reconciled before go-live.",
+        href: `${S}hr-and-payroll/`,
+      },
+    ],
+    closing: {
+      heading: "Talk to us about support.",
+      accent: "support",
+      body: "Tell us what you run and how it is supported today. We will suggest a model that fits.",
+    },
+  },
+
+  // ─────────────────────────────────────────── Industry solutions (new, 17 Dec)
+  {
+    slug: "industry-solutions",
+    pillar: PILLAR,
+    name: "Industry solutions",
+    metaTitle: "Industry solutions on SAP: mills, projects, utilities | In2IT EBS",
+    metaDescription:
+      "SAP-qualified packages for mill products and professional services firms, and Smart Meter to Cash for electricity and water utilities.",
+    h1: "Start from a solution built for your industry.",
+    accent: "your industry",
+    sub: "SAP has qualified our packages for mills and for firms that bill against projects. For utilities, Smart Meter to Cash runs metering, billing and collections as one service.",
+    platforms: ["GROW with SAP", "SAP S/4HANA Cloud", "SAP S/4HANA"],
+    overview: {
+      for: "Mill products manufacturers, professional services firms, and electricity and water utilities.",
+      receive:
+        "A pre-configured starting point for your industry, with a set scope and, for the SAP packages, SAP's published time to go live.",
+    },
+    whatWeDo: {
+      heading: "What the work covers",
+      items: [
+        {
+          title: "Mill products",
+          body: "In2IT Converged Flow for SAP GROW Fast, for sugar, rice, wheat, textile and metal producers, with batch traceability. Live in 16 weeks.",
+        },
+        {
+          title: "Professional services",
+          body: "In2IT Converged Momentum for SAP GROW Fast, for firms that bill against projects. Live in 16 weeks.",
+        },
+        {
+          title: "Electricity and water utilities",
+          body: "Smart Meter to Cash runs meter integration, billing and collections as one service, on our pre-configured Utility Billing package.",
+        },
+        {
+          title: "A first ERP",
+          body: "In2IT Converged Pulse for SAP GROW Fast covers finance, sales and procurement for a growing business putting in its first ERP. Live in 12 weeks.",
+        },
+      ],
+    },
+    steps: [
+      {
+        title: "Fit check",
+        body: "Your processes are compared with the package scope, and what is in and out is agreed.",
+      },
+      {
+        title: "Configure",
+        body: "The package is set up with your data, organisation structure and approvals.",
+      },
+      { title: "Test", body: "Business users test the processes they will run." },
+      { title: "Go live and support", body: "Go-live and hypercare, then support from the same team." },
+    ],
+    receive: {
+      heading: "What you receive",
+      items: [
+        { title: "Scope", detail: "The agreed package scope, with anything outside it listed" },
+        { title: "Configured system", detail: "The package set up with your data, with test evidence" },
+        { title: "Training", detail: "Training for the people who will run each process" },
+        { title: "Support", detail: "Hypercare, then support under agreed service levels" },
+      ],
+    },
+    faqs: [
+      {
+        q: "What does SAP qualification mean?",
+        a: "SAP reviews a partner's package before qualifying it, and lists qualified packages on the partner's profile. All five of ours are listed there.",
+      },
+      {
+        q: "How long do the packages take?",
+        a: "SAP lists Converged Flow and Converged Momentum as live in 16 weeks, and Converged Pulse as live in 12 weeks. Smart Meter to Cash starts with a pilot on one circle, zone or division.",
+      },
+      {
+        q: "Do utilities need to replace their meter data or billing systems?",
+        a: "No. We integrate with head-end and meter data systems, and billing applications still in service can stay until you retire them.",
+      },
+    ],
+    related: [
+      {
+        name: "Converged Flow",
+        pillar: "Fast tracks",
+        body: "SAP Cloud ERP for mills, with batch traceability from field to invoice.",
+        href: `${S}converged-flow/`,
+      },
+      {
+        name: "Converged Momentum",
+        pillar: "Fast tracks",
+        body: "SAP Cloud ERP for firms that bill against projects.",
+        href: `${S}converged-momentum/`,
+      },
+      {
+        name: "Smart Meter to Cash",
+        pillar: "Fast tracks",
+        body: "Meter reads through to billed and collected revenue, for electricity and water utilities.",
+        href: `${S}smart-meter-to-cash/`,
+      },
+    ],
+    closing: {
+      heading: "Find the package for your industry.",
+      accent: "your industry",
+      body: "Tell us what your business does and we will suggest where to start.",
+    },
+  },
+];
+
+export function getEnterpriseSystemsService(slug: string) {
+  return enterpriseSystemsServices.find((page) => page.slug === slug);
+}
+
+/**
+ * The product pages the capabilities replaced (17 Dec 2026). Their legacy copy stays in
+ * content/legacy-services.ts as an archive, but the URLs redirect (content/redirects.mjs), so the
+ * sitemap and static params leave them out.
+ */
+export const retiredServiceSlugs = ["sap", "rise-s4hana", "successfactors", "salesforce", "workday"];

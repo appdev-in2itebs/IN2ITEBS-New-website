@@ -73,7 +73,7 @@ test("tokens drop punctuation and filler words", () => {
 
 test("the site index covers services, industries, partners and the contact page", () => {
   const urls = siteIndex().map((e) => e.url);
-  for (const url of ["/services/sap/", "/industries/manufacturing/", "/about/", "/contact/"])
+  for (const url of ["/services/erp-transformation/", "/industries/manufacturing/", "/about/", "/contact/"])
     assert.ok(urls.includes(url), url);
 });
 

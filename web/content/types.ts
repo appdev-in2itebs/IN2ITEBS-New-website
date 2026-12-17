@@ -105,7 +105,7 @@ export interface Insight {
    * v1 Insights (December 2026). The three service pillars are the only categorisation; an entry
    * added in /admin without one shows under "All" only.
    */
-  pillar?: "advisory" | "enterprise-platforms" | "digital-data-ai";
+  pillar?: "advisory" | "enterprise-systems" | "digital-data-ai";
   format?: "Article" | "Point of view" | "Report";
   /** One line under the title. Falls back to `excerpt` where an entry has none. */
   standfirst?: string;

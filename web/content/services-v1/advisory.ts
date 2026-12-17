@@ -246,9 +246,9 @@ export const advisoryServices: ServicePageV1[] = [
       },
       {
         name: "SAP",
-        pillar: "Enterprise Platforms",
+        pillar: "Enterprise Systems",
         body: "Implementation, migration and managed services for the roadmap's SAP work.",
-        href: "/services/sap/",
+        href: "/services/erp-transformation/",
       },
     ],
     closing: {
