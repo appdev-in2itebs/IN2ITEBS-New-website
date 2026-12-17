@@ -50,6 +50,12 @@ export type PillarPage = {
 export type ServicePageV1 = {
   slug: string;
   pillar: { name: string; href: string };
+  /** A page one level below a service, e.g. an ERP transformation business area (17 Dec 2026). */
+  parent?: { name: string; href: string };
+  /** Which family of tiles the hero field shows, when not the pillar's (defaults to pillar.href). */
+  familyHref?: string;
+  /** Sub-pages of this service, listed as an index under the overview (17 Dec 2026). */
+  areas?: { heading: string; intro?: string; items: Link[] };
   name: string;
   metaTitle: string;
   metaDescription: string;

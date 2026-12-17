@@ -20,7 +20,7 @@ import { camera, glowSprite, useLiveCanvas, type LiveScene, type V3 } from "@/co
  * page belongs to (the nine sectors, or a pillar's services). The page's own tile stands raised,
  * its mark in sand, and the signals converge on it; clicking another tile opens that page
  * (the same links are in the page's own navigation for keyboard and screen-reader users).
- * Any count lays out on a grid: four as 2x2, six as 3x2, nine as 3x3.
+ * Any count lays out on a grid: four as 2x2, six as 3x2, nine as 3x3 (seven leaves cells empty).
  */
 
 export const PICK_EVENT = "industries:pick";
@@ -80,10 +80,16 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
     if (state.picked >= 0 && state.picked !== cur) {
       // Converge: one step at a time towards the chosen tile.
       const goal = tiles[state.picked];
-      while (cur !== state.picked) {
+      // A grid with an empty cell (seven tiles on 3x3) can block one axis: take the other step,
+      // and give up after a few tries rather than loop.
+      for (let guard = 0; cur !== state.picked && guard < 12; guard++) {
         const t = tiles[cur];
-        const moveI = t.i !== goal.i && (t.j === goal.j || Math.random() < 0.5);
-        cur = moveI ? at(t.i + Math.sign(goal.i - t.i), t.j) : at(t.i, t.j + Math.sign(goal.j - t.j));
+        const stepI = t.i !== goal.i ? at(t.i + Math.sign(goal.i - t.i), t.j) : -1;
+        const stepJ = t.j !== goal.j ? at(t.i, t.j + Math.sign(goal.j - t.j)) : -1;
+        const preferI = t.j === goal.j || Math.random() < 0.5;
+        const next = preferI ? (stepI >= 0 ? stepI : stepJ) : stepJ >= 0 ? stepJ : stepI;
+        if (next < 0) break;
+        cur = next;
         route.push(cur);
       }
     } else {
@@ -94,6 +100,7 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
         const options = [at(t.i - 1, t.j), at(t.i + 1, t.j), at(t.i, t.j - 1), at(t.i, t.j + 1)].filter(
           (k) => k >= 0 && k !== route[route.length - 2],
         );
+        if (!options.length) break;
         cur = options[Math.floor(Math.random() * options.length)];
         route.push(cur);
       }

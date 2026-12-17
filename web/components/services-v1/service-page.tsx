@@ -18,7 +18,7 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
  * 13 Dec 2026).
  */
 export function ServicePageV1({ page }: { page: Service }) {
-  const family = serviceFamily(page.pillar.href);
+  const family = serviceFamily(page.familyHref ?? page.pillar.href);
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -37,6 +37,7 @@ export function ServicePageV1({ page }: { page: Service }) {
           { label: "Home", href: "/" },
           { label: "Services", href: "/services/" },
           { label: page.pillar.name, href: page.pillar.href },
+          ...(page.parent ? [{ label: page.parent.name, href: page.parent.href }] : []),
           { label: page.name },
         ]}
         h1={page.h1}
@@ -83,6 +84,33 @@ export function ServicePageV1({ page }: { page: Service }) {
           {page.platforms ? <SvPlatforms label="Platforms we work on" items={page.platforms} /> : null}
         </Container>
       </section>
+
+      {page.areas ? (
+        <section aria-labelledby="sv-areas" className="sv">
+          <Container>
+            <div className="sv-head sv-head--split" data-sv-reveal>
+              <h2 id="sv-areas" className="sv-h2">
+                {page.areas.heading}
+              </h2>
+              {page.areas.intro ? <p className="sv-lede">{page.areas.intro}</p> : null}
+            </div>
+            <ol className="sv-index">
+              {page.areas.items.map((item, n) => (
+                <li key={item.href} data-sv-reveal style={{ "--i": n } as CSSProperties}>
+                  <Link href={item.href} className="sv-index__row">
+                    <span className="sv-index__num" aria-hidden>
+                      {two(n + 1)}
+                    </span>
+                    <span className="sv-index__name">{item.name}</span>
+                    <span className="sv-index__body">{item.body}</span>
+                    <Arrow />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </Container>
+        </section>
+      ) : null}
 
       {page.keyDates ? (
         <section aria-labelledby="sv-dates" className="sv sv--off">

@@ -90,7 +90,7 @@ export const careersPractices = {
     {
       name: "Enterprise Systems",
       href: "/services/enterprise-systems/",
-      line: "We implement, modernise, connect and support the ERP and HR systems at the centre of your operations.",
+      line: "We implement, modernise, connect and support the systems that run your finance, supply chain, operations and people.",
     },
     {
       name: "Digital, Data & AI",

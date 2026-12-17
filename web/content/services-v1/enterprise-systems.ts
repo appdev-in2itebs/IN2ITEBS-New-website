@@ -1,4 +1,5 @@
 import type { PillarPage, ServicePageV1 } from "@/content/services-v1/types";
+import { erpAreaLinks } from "@/content/services-v1/erp-areas";
 
 /**
  * ENTERPRISE SYSTEMS on the v1 services templates (renamed from Enterprise Systems, 17 Dec 2026).
@@ -36,13 +37,13 @@ export const enterpriseSystemsPillar: PillarPage = {
   heroVisual: "core",
   h1: "Build the core your business runs on.",
   accent: "core",
-  sub: "We implement, modernise, connect and support the ERP and HR systems at the centre of your operations.",
+  sub: "We implement, modernise, connect and support the systems that run your finance, supply chain, operations and people.",
   services: {
     heading: "Enterprise Systems services",
     items: [
       {
         name: "ERP transformation",
-        body: "We implement S/4HANA and move ECC estates to it, on RISE with SAP, GROW with SAP or your own hosting.",
+        body: "We implement S/4HANA across finance, procurement, supply chain, manufacturing, sales and more, and move ECC estates to it.",
         href: `${S}erp-transformation/`,
       },
       {
@@ -174,6 +175,10 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       receive:
         "A route chosen on evidence, a migration plan with a rehearsed cutover, and a live S/4HANA system with support in place.",
     },
+    areas: {
+      heading: "Business areas we cover",
+      items: erpAreaLinks,
+    },
     keyDates: {
       heading: "Key dates for SAP ECC",
       intro: "SAP has set the end of maintenance for ECC 6.0 and the rest of SAP Business Suite 7.",
@@ -187,7 +192,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       ],
     },
     whatWeDo: {
-      heading: "What the work covers",
+      heading: "Routes to S/4HANA",
       items: [
         {
           title: "System conversion",
@@ -202,8 +207,8 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
           body: "A new implementation on standard processes, with opening balances and master data migrated. For a growing business, this can be S/4HANA Cloud on GROW with SAP.",
         },
         {
-          title: "The scope we cover",
-          body: "Finance and controlling, materials, sales and distribution, production planning, quality, plant maintenance and project systems, with Ariba for procurement and ABAP where the standard needs extending.",
+          title: "Operation on RISE",
+          body: "RISE with SAP moves infrastructure, patching and upgrades to SAP. Configuration, custom code, interfaces and month-end stay with you, and our managed service covers them.",
         },
       ],
     },

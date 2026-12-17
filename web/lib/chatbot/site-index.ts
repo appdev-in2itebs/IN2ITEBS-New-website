@@ -1,5 +1,6 @@
 import { servicePages, type ServicePage } from "@/content/legacy-services";
 import { enterpriseSystemsServices, retiredServiceSlugs } from "@/content/services-v1/enterprise-systems";
+import { erpAreaPages } from "@/content/services-v1/erp-areas";
 import { legacyIndustries, type LegacyIndustry } from "@/content/legacy-industries";
 import { partnerPages, type PartnerPage } from "@/content/partner-pages";
 import { offices as shippedOffices } from "@/content/offices";
@@ -82,8 +83,22 @@ export function siteIndex(sources: Sources = shipped): SiteEntry[] {
       summary: clip(page.metaDescription),
       url: `/services/${page.slug}/`,
       detail: clip([page.sub, ...page.whatWeDo.items.map((i) => `${i.title}. ${i.body}`)].join(" "), 900),
+      // the products a capability covers count as strongly as its name, so "RISE with SAP" lands here
+      aliases: (page.platforms ?? []).flatMap((p) => tokens(p)),
       keywords: [
         ...tokens(page.slug.replace(/-/g, " ")),
+        ...(page.platforms ?? []).flatMap((p) => tokens(p)),
+        ...page.whatWeDo.items.flatMap((i) => tokens(i.title)),
+      ],
+    });
+  for (const page of erpAreaPages)
+    entries.push({
+      title: page.name,
+      summary: clip(page.metaDescription),
+      url: `/services/erp-transformation/${page.slug}/`,
+      detail: clip([page.sub, ...page.whatWeDo.items.map((i) => `${i.title}. ${i.body}`)].join(" "), 900),
+      keywords: [
+        ...tokens(page.name),
         ...(page.platforms ?? []).flatMap((p) => tokens(p)),
         ...page.whatWeDo.items.flatMap((i) => tokens(i.title)),
       ],

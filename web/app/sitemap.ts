@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { servicePages } from "@/content/legacy-services";
 import { enterpriseSystemsServices, retiredServiceSlugs } from "@/content/services-v1/enterprise-systems";
+import { erpAreaPages } from "@/content/services-v1/erp-areas";
 import { advisoryPages } from "@/content/advisory";
 import { industries } from "@/content/industries";
 import { legacyIndustries } from "@/content/legacy-industries";
@@ -61,6 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ]),
     ].map((slug) => `/services/${slug}/`),
     ...advisoryPages.map((p) => `/services/advisory/${p.slug}/`), // the four Advisory service pages
+    ...erpAreaPages.map((p) => `/services/erp-transformation/${p.slug}/`), // ERP business areas (17 Dec 2026)
     ...industries.map((i) => `/industries/${i.slug}/`),
     ...legacyIndustries.map((i) => `/industries/${i.slug}/`),
     ...articles.map((p) => `/insights/${p.slug}/`),

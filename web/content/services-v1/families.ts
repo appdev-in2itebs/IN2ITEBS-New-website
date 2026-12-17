@@ -1,6 +1,7 @@
 import { advisoryPillar } from "./advisory";
 import { digitalDataAiPillar } from "./digital-data-ai";
 import { enterpriseSystemsPillar } from "./enterprise-systems";
+import { erpAreaLinks } from "./erp-areas";
 
 /**
  * Each pillar's services as one family, for the "you are here" field on the service page heroes
@@ -19,9 +20,24 @@ const SHORT: Record<string, string> = {
   "managed-services": "Managed services",
 };
 
+const AREA_SHORT: Record<string, string> = { manufacturing: "Manufacturing", sales: "Sales" };
+
 const slugOf = (href: string) => href.split("/").filter(Boolean).pop() ?? href;
 
 export function serviceFamily(pillarHref: string) {
+  // ERP transformation's business areas are a family of their own (17 Dec 2026).
+  if (pillarHref.endsWith("/erp-transformation/")) {
+    const areas = erpAreaLinks.filter((a) => a.href.includes("/erp-transformation/"));
+    const items = areas.map((a) => ({
+      slug: slugOf(a.href),
+      label: AREA_SHORT[slugOf(a.href)] ?? a.name,
+      href: a.href,
+    }));
+    return {
+      tiles: items.map(({ slug, label }) => ({ slug, label })),
+      links: Object.fromEntries(items.map((s) => [s.slug, s.href])),
+    };
+  }
   const pillar = [advisoryPillar, enterpriseSystemsPillar, digitalDataAiPillar].find((p) =>
     pillarHref.endsWith(`/${p.slug}/`),
   );
