@@ -41,12 +41,11 @@ export const pillars: PracticeSummary[] = [
 ];
 
 /**
- * Enterprise Systems: six capabilities, then the four Fast tracks that belong to the pillar
+ * Enterprise Systems: five capabilities (HR and payroll left out of the menu, owner 17 Dec 2026), then the Fast tracks that belong to the pillar
  * (owner, 17 Dec 2026). Vendor products are not menu items; they appear as platform tags.
  */
 export const enterpriseSystemsChildren: NavItem[] = [
   { label: "ERP transformation", href: "/services/erp-transformation/" },
-  { label: "HR and payroll", href: "/services/hr-and-payroll/" },
   { label: "Cloud migration and modernisation", href: "/services/cloud-migration/" },
   { label: "Integration and automation", href: "/services/integration-and-automation/" },
   { label: "Managed services and support", href: "/services/managed-services/" },
@@ -110,7 +109,6 @@ export const servicesMenuPractices = {
       href: "/services/enterprise-systems/",
       links: [
         { label: "ERP transformation", href: "/services/erp-transformation/" },
-        { label: "HR and payroll", href: "/services/hr-and-payroll/" },
         { label: "Cloud migration and modernisation", href: "/services/cloud-migration/" },
         { label: "Integration and automation", href: "/services/integration-and-automation/" },
         { label: "Managed services and support", href: "/services/managed-services/" },
