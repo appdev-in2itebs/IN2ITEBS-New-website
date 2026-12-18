@@ -611,7 +611,7 @@ export const erpAreaPages: AreaPage[] = [
     closing: {
       heading: "Show us how a project gets billed.",
       accent: "billed",
-      body: "Start with one project type, from the first budget to the final invoice.",
+      body: "Pick one project type and walk us through its budget and its invoices.",
     },
   },
 ];
