@@ -302,6 +302,8 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
   {
     slug: "hr-and-payroll",
     pillar: PILLAR,
+    parent: { name: "ERP transformation", href: "/services/erp-transformation/" },
+    familyHref: "/services/erp-transformation/",
     name: "HR and payroll",
     metaTitle: "HR and payroll systems: SuccessFactors and Workday | In2IT EBS",
     metaDescription:

@@ -8,9 +8,10 @@ import { camera, glowSprite, useLiveCanvas, type LiveScene, type V3 } from "@/co
  * The Industries hero visual (December 2026): the nine sectors as a live field.
  *
  * Nine tiles stand on a tilted plane, three by three, each carrying the logo mark (four half-square
- * triangles, right angle top-right) and the sector's short name. Signals run along the lines
- * between them. Choose a sector in the picker beside it, or click a tile, and that tile rises and
- * lights while the signals converge on it. Same drawing engine and palette as the pillar heroes.
+ * triangles, right angle top-right) and the sector's short name, joined by lines. Choose a sector
+ * in the picker beside it, or click a tile, and that tile rises and lights. Same drawing engine
+ * and palette as the pillar heroes. The moving light signals along the lines are off unless
+ * `signals` is set (owner, 18 Dec 2026: remove them).
  *
  * Decorative and pointer-only: the figure around it is aria-hidden, and the picker is the
  * accessible control. The two talk through one window event, PICK_EVENT.
@@ -18,8 +19,8 @@ import { camera, glowSprite, useLiveCanvas, type LiveScene, type V3 } from "@/co
  * The same field also stands in for photographs on the sector and service page heroes (owner,
  * 14 Dec 2026: no real-world photos): given `focus`, it is a "you are here" map of the family the
  * page belongs to (the nine sectors, or a pillar's services). The page's own tile stands raised,
- * its mark in sand, and the signals converge on it; clicking another tile opens that page
- * (the same links are in the page's own navigation for keyboard and screen-reader users).
+ * its mark in sand; clicking another tile opens that page (the same links are in the page's own
+ * navigation for keyboard and screen-reader users).
  * Any count lays out on a grid: four as 2x2, six as 3x2, nine as 3x3 (seven leaves cells empty).
  */
 
@@ -41,7 +42,7 @@ const THICK = 0.09;
 const BASE_YAW = 0.6;
 const BASE_PITCH = -0.74;
 
-function createFieldScene(sectors: Sector[], state: State): LiveScene {
+function createFieldScene(sectors: Sector[], state: State, signals: boolean): LiveScene {
   const { cam, project, fit } = camera(8);
   const blue = glowSprite("110,176,255");
   const pale = glowSprite("190,224,250");
@@ -155,7 +156,7 @@ function createFieldScene(sectors: Sector[], state: State): LiveScene {
       const every = state.picked >= 0 ? 170 : 360;
       while (since > every) {
         since -= every;
-        if (pulses.length < 26) spawn();
+        if (signals && pulses.length < 26) spawn();
       }
       for (let n = pulses.length - 1; n >= 0; n--) {
         const p = pulses[n];
@@ -336,18 +337,21 @@ export function SectorField({
   sectors,
   focus,
   links,
+  signals = false,
 }: {
   sectors: Sector[];
   /** The page's own slug: the field becomes a fixed "you are here" map. */
   focus?: string;
   /** Where clicking each other tile goes, by slug (with focus). */
   links?: Record<string, string>;
+  /** The moving light signals along the lines. Off everywhere since the owner asked (18 Dec 2026). */
+  signals?: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const router = useRouter();
   const fixedAt = focus ? sectors.findIndex((s) => s.slug === focus) : -1;
   const state = useRef<State>({ picked: fixedAt, hover: -1, hits: [], fixed: fixedAt >= 0 });
-  const create = useCallback(() => createFieldScene(sectors, state.current), [sectors]);
+  const create = useCallback(() => createFieldScene(sectors, state.current, signals), [sectors, signals]);
   useLiveCanvas(ref, create);
 
   useEffect(() => {
