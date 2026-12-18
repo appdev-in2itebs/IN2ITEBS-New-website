@@ -28,7 +28,7 @@ export const pillars: PracticeSummary[] = [
   {
     slug: "enterprise-systems",
     name: "Enterprise Systems",
-    tagline: "ERP, HR and payroll systems implemented, moved to the cloud, connected and supported.",
+    tagline: "The systems behind finance, supply chain, manufacturing, sales and HR, implemented and supported.",
     href: "/services/enterprise-systems/",
   },
   {

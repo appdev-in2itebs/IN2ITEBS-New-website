@@ -40,7 +40,7 @@ export const glance = {
     {
       slug: "enterprise-systems",
       name: "Enterprise Systems",
-      body: "Our consultants implement, connect and support the ERP, HR and payroll systems your business runs on, including moves from ECC to S/4HANA.",
+      body: "Our consultants implement and support the systems behind finance, supply chain, manufacturing, sales and HR, including moves from ECC to S/4HANA.",
       href: "/services/enterprise-systems/",
       links: [
         { label: "ERP transformation", href: "/services/erp-transformation/" },

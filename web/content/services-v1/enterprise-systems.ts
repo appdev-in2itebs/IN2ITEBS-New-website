@@ -36,12 +36,12 @@ export const enterpriseSystemsPillar: PillarPage = {
   name: "Enterprise Systems",
   metaTitle: "Enterprise Systems: ERP, HR, cloud and integration | In2IT EBS",
   metaDescription:
-    "S/4HANA, SuccessFactors and Workday programmes, SAP moves to the cloud, integration and application support, from an SAP Gold Partner.",
+    "We implement and support S/4HANA, SuccessFactors and Workday for finance, supply chain, manufacturing, sales and HR, and move SAP systems to the cloud.",
   // A live drawing of the platform core replaces the photograph (14 Dec 2026).
   heroVisual: "core",
   h1: "Build the core your business runs on.",
   accent: "core",
-  sub: "We implement ERP, HR and payroll systems, move them to the cloud, connect them to the rest of your business and support them after go-live.",
+  sub: "We implement the systems your finance, supply chain, manufacturing, sales and HR teams work in, connect them and support them after go-live.",
   services: {
     heading: "Enterprise Systems services",
     items: [
@@ -52,7 +52,7 @@ export const enterpriseSystemsPillar: PillarPage = {
       },
       {
         name: "HR and payroll",
-        body: "SuccessFactors and Workday, set up for each country you employ people in, with three parallel payroll runs before go-live.",
+        body: "We set up SuccessFactors and Workday for each country you employ people in, with three parallel payroll runs before go-live.",
         href: `${S}hr-and-payroll/`,
       },
       {
@@ -62,17 +62,17 @@ export const enterpriseSystemsPillar: PillarPage = {
       },
       {
         name: "Integration and automation",
-        body: "Interfaces between your ERP and Salesforce, Amazon, Shopify, plant systems and tax portals, built on SAP Integration Suite.",
+        body: "We build the interfaces between your ERP and Salesforce, Amazon, Shopify, plant systems and tax portals on SAP Integration Suite.",
         href: `${S}integration-and-automation/`,
       },
       {
         name: "Managed services and support",
-        body: "Application support with four severity bands, a 30-minute response to critical incidents and a monthly service report.",
+        body: "We support your systems against four severity bands, with a 30-minute response to critical incidents and a monthly service report.",
         href: `${S}managed-services/`,
       },
       {
         name: "Industry solutions",
-        body: "SAP-qualified packages for mill products and professional services firms, and Smart Meter to Cash for electricity and water utilities.",
+        body: "We offer SAP-qualified packages for mill products and professional services firms, and Smart Meter to Cash for electricity and water utilities.",
         href: `${S}industry-solutions/`,
       },
     ],
@@ -275,13 +275,13 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       {
         name: "Cloud migration and modernisation",
         pillar: ES,
-        body: "SAP systems moved to RISE with SAP or Microsoft Azure, with or without a move to S/4HANA.",
+        body: "We move SAP systems to RISE with SAP or Microsoft Azure, with or without a move to S/4HANA.",
         href: `${S}cloud-migration/`,
       },
       {
         name: "Managed services and support",
         pillar: ES,
-        body: "Application support with four severity bands, monthly reporting and a named service manager.",
+        body: "We support your systems against four severity bands, with monthly reporting and a named service manager.",
         href: `${S}managed-services/`,
       },
       {
@@ -427,7 +427,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       {
         name: "Managed services and support",
         pillar: ES,
-        body: "Application support with four severity bands, monthly reporting and a named service manager.",
+        body: "We support your systems against four severity bands, with monthly reporting and a named service manager.",
         href: `${S}managed-services/`,
       },
       {
@@ -439,7 +439,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       {
         name: "ERP transformation",
         pillar: ES,
-        body: "S/4HANA implementations and ECC conversions, by system conversion, selective data transition or greenfield.",
+        body: "We implement S/4HANA and convert ECC systems by system conversion, selective data transition or greenfield.",
         href: `${S}erp-transformation/`,
       },
     ],
@@ -559,13 +559,13 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       {
         name: "ERP transformation",
         pillar: ES,
-        body: "S/4HANA implementations and ECC conversions, by system conversion, selective data transition or greenfield.",
+        body: "We implement S/4HANA and convert ECC systems by system conversion, selective data transition or greenfield.",
         href: `${S}erp-transformation/`,
       },
       {
         name: "Managed services and support",
         pillar: ES,
-        body: "Application support with four severity bands, monthly reporting and a named service manager.",
+        body: "We support your systems against four severity bands, with monthly reporting and a named service manager.",
         href: `${S}managed-services/`,
       },
       {
@@ -684,13 +684,13 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       {
         name: "Managed services and support",
         pillar: ES,
-        body: "Application support with four severity bands, monthly reporting and a named service manager.",
+        body: "We support your systems against four severity bands, with monthly reporting and a named service manager.",
         href: `${S}managed-services/`,
       },
       {
         name: "ERP transformation",
         pillar: ES,
-        body: "S/4HANA implementations and ECC conversions, by system conversion, selective data transition or greenfield.",
+        body: "We implement S/4HANA and convert ECC systems by system conversion, selective data transition or greenfield.",
         href: `${S}erp-transformation/`,
       },
       {
@@ -815,19 +815,19 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       {
         name: "ERP transformation",
         pillar: ES,
-        body: "S/4HANA implementations and ECC conversions, by system conversion, selective data transition or greenfield.",
+        body: "We implement S/4HANA and convert ECC systems by system conversion, selective data transition or greenfield.",
         href: `${S}erp-transformation/`,
       },
       {
         name: "Cloud migration and modernisation",
         pillar: ES,
-        body: "SAP systems moved to RISE with SAP or Microsoft Azure, with or without a move to S/4HANA.",
+        body: "We move SAP systems to RISE with SAP or Microsoft Azure, with or without a move to S/4HANA.",
         href: `${S}cloud-migration/`,
       },
       {
         name: "HR and payroll",
         pillar: ES,
-        body: "SuccessFactors and Workday implemented and supported, with three parallel payroll runs before go-live.",
+        body: "We implement and support SuccessFactors and Workday, with three parallel payroll runs before go-live.",
         href: `${S}hr-and-payroll/`,
       },
     ],

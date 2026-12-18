@@ -49,7 +49,7 @@ export const servicesHub = {
     practice(
       enterpriseSystemsPillar,
       "core",
-      "Our consultants implement, connect and support the ERP, HR and payroll systems your business runs on, including moves from ECC to S/4HANA.",
+      "Our consultants implement and support the systems behind finance, supply chain, manufacturing, sales and HR, including moves from ECC to S/4HANA.",
     ),
     practice(
       digitalDataAiPillar,
