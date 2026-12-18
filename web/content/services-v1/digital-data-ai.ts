@@ -237,7 +237,7 @@ export const digitalDataAiServices: ServicePageV1[] = [
       {
         name: "Managed services and support",
         pillar: "Enterprise Systems",
-        body: "Support after go-live, under published service levels.",
+        body: "Application support with four severity bands, monthly reporting and a named service manager.",
         href: `${S}managed-services/`,
       },
       {
@@ -370,7 +370,7 @@ export const digitalDataAiServices: ServicePageV1[] = [
       {
         name: "ERP transformation",
         pillar: "Enterprise Systems",
-        body: "S/4HANA implementation and the move from ECC, on the route that fits your estate.",
+        body: "S/4HANA implementations and ECC conversions, by system conversion, selective data transition or greenfield.",
         href: `${S}erp-transformation/`,
       },
     ],
@@ -480,7 +480,7 @@ export const digitalDataAiServices: ServicePageV1[] = [
       {
         name: "ERP transformation",
         pillar: "Enterprise Systems",
-        body: "S/4HANA implementation and the move from ECC, on the route that fits your estate.",
+        body: "S/4HANA implementations and ECC conversions, by system conversion, selective data transition or greenfield.",
         href: `${S}erp-transformation/`,
       },
       {

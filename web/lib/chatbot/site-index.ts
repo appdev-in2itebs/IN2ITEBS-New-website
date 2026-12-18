@@ -96,11 +96,11 @@ export function siteIndex(sources: Sources = shipped): SiteEntry[] {
       title: page.name,
       summary: clip(page.metaDescription),
       url: `/services/erp-transformation/${page.slug}/`,
-      detail: clip([page.sub, ...page.whatWeDo.items.map((i) => `${i.title}. ${i.body}`)].join(" "), 900),
+      detail: clip([page.sub, ...page.scope.items.map((i) => `${i.title}. ${i.body}`)].join(" "), 900),
       keywords: [
         ...tokens(page.name),
-        ...(page.platforms ?? []).flatMap((p) => tokens(p)),
-        ...page.whatWeDo.items.flatMap((i) => tokens(i.title)),
+        ...page.platforms.flatMap((p) => tokens(p)),
+        ...page.scope.items.flatMap((i) => tokens(i.title)),
       ],
     });
   for (const industry of industries)

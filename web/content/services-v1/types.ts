@@ -6,6 +6,16 @@
 
 export type Link = { name: string; body: string; href: string };
 
+/** A business area of ERP transformation, as the area tiles show it (18 Dec 2026). */
+export type AreaLink = {
+  name: string;
+  /** The processes in scope, as a short list. */
+  scope: string;
+  /** The client whose story the area page tells. */
+  client: string;
+  href: string;
+};
+
 export type PillarPage = {
   slug: string;
   name: string;
@@ -22,7 +32,7 @@ export type PillarPage = {
    */
   heroVisual?: "course" | "core" | "neural";
   h1: string;
-  /** Words of the h1 set in the italic accent. */
+  /** Words of the h1 set in the accent colour (upright: no italics on the site). */
   accent?: string;
   sub: string;
   services: {
@@ -31,6 +41,11 @@ export type PillarPage = {
     /** Vendor products shown as tags under the services, never as services (owner, 17 Dec 2026). */
     platforms?: { heading: string; items: string[] };
   };
+  /**
+   * The business areas the pillar's ERP work covers, each with its client story (Enterprise Systems,
+   * 18 Dec 2026). Shown as a navy band of tiles in place of `fit`.
+   */
+  areas?: { heading: string; intro?: string; items: AreaLink[] };
   /** Where each service sits across the life of a programme; bars span phase indices [from, to). */
   fit?: {
     heading: string;
@@ -54,13 +69,13 @@ export type ServicePageV1 = {
   parent?: { name: string; href: string };
   /** Which family of tiles the hero field shows, when not the pillar's (defaults to pillar.href). */
   familyHref?: string;
-  /** Sub-pages of this service, listed as an index under the overview (17 Dec 2026). */
-  areas?: { heading: string; intro?: string; items: Link[] };
+  /** Sub-pages of this service, shown as tiles under the overview (17 Dec 2026). */
+  areas?: { heading: string; intro?: string; items: AreaLink[] };
   name: string;
   metaTitle: string;
   metaDescription: string;
   h1: string;
-  /** Words of the h1 set in the italic accent. */
+  /** Words of the h1 set in the accent colour (upright: no italics on the site). */
   accent?: string;
   sub: string;
   /** Vendor products this service works on, shown as tags in the overview (owner, 17 Dec 2026). */
@@ -88,5 +103,28 @@ export type ServicePageV1 = {
   };
   faqs: { q: string; a: string }[];
   related: (Link & { pillar: string })[];
+  closing: { heading: string; accent?: string; body: string };
+};
+
+/**
+ * A business-area page under a service (/services/erp-transformation/<area>/, 18 Dec 2026). Shorter
+ * than a service page: the programme steps and deliverables live on the parent service, so an area
+ * page holds the scope, the client story, questions and the other areas.
+ */
+export type AreaPage = {
+  slug: string;
+  pillar: { name: string; href: string };
+  parent: { name: string; href: string };
+  name: string;
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  /** Words of the h1 set in the accent colour. */
+  accent?: string;
+  sub: string;
+  platforms: string[];
+  scope: { heading: string; intro: string; items: { title: string; body: string }[] };
+  story: NonNullable<ServicePageV1["story"]> & { href: string };
+  faqs: { q: string; a: string }[];
   closing: { heading: string; accent?: string; body: string };
 };

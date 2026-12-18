@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import type { ServicePageV1 as Service } from "@/content/services-v1/types";
-import { Arrow, DocIcon, SvClosing, SvHero, SvPlatforms, two } from "@/components/services-v1/parts";
+import { Arrow, DocIcon, SvAreas, SvClosing, SvHero, SvPlatforms, two } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { safeJsonLd } from "@/lib/json-ld";
 import { SectorField } from "@/components/industries-v1/sector-field";
@@ -88,26 +88,13 @@ export function ServicePageV1({ page }: { page: Service }) {
       {page.areas ? (
         <section aria-labelledby="sv-areas" className="sv">
           <Container>
-            <div className="sv-head sv-head--split" data-sv-reveal>
+            <div className={page.areas.intro ? "sv-head sv-head--split" : "sv-head"} data-sv-reveal>
               <h2 id="sv-areas" className="sv-h2">
                 {page.areas.heading}
               </h2>
               {page.areas.intro ? <p className="sv-lede">{page.areas.intro}</p> : null}
             </div>
-            <ol className="sv-index">
-              {page.areas.items.map((item, n) => (
-                <li key={item.href} data-sv-reveal style={{ "--i": n } as CSSProperties}>
-                  <Link href={item.href} className="sv-index__row">
-                    <span className="sv-index__num" aria-hidden>
-                      {two(n + 1)}
-                    </span>
-                    <span className="sv-index__name">{item.name}</span>
-                    <span className="sv-index__body">{item.body}</span>
-                    <Arrow />
-                  </Link>
-                </li>
-              ))}
-            </ol>
+            <SvAreas items={page.areas.items} />
           </Container>
         </section>
       ) : null}

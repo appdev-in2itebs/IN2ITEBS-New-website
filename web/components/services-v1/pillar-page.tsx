@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import type { PillarPage as Pillar } from "@/content/services-v1/types";
-import { Arrow, SvClosing, SvHero, SvPlatforms, two } from "@/components/services-v1/parts";
+import { Arrow, SvAreas, SvClosing, SvHero, SvPlatforms, two } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { NeuralHero } from "@/components/services-v1/neural-hero";
 import { PlatformsHero } from "@/components/services-v1/platforms-hero";
@@ -15,7 +15,8 @@ const LIVE = { course: AdvisoryHero, core: PlatformsHero, neural: NeuralHero };
 
 /**
  * The v1 pillar page (Advisory, Enterprise Systems, Digital, Data & AI): hero, the services as an
- * index, where each service fits across a programme, selected work, standards, closing. Blocks
+ * index, where each service fits across a programme (Enterprise Systems shows its business areas
+ * there instead, 18 Dec 2026), selected work, standards, closing. Blocks
  * without content are left out. People and Insights wait for content (owner, 13 Dec 2026).
  */
 export function PillarPageV1({ page }: { page: Pillar }) {
@@ -68,6 +69,20 @@ export function PillarPageV1({ page }: { page: Pillar }) {
           ) : null}
         </Container>
       </section>
+
+      {page.areas ? (
+        <section aria-labelledby="sv-areas" className="sv sv--navy" data-theme="dark">
+          <Container>
+            <div className={page.areas.intro ? "sv-head sv-head--split" : "sv-head"} data-sv-reveal>
+              <h2 id="sv-areas" className="sv-h2">
+                {page.areas.heading}
+              </h2>
+              {page.areas.intro ? <p className="sv-lede">{page.areas.intro}</p> : null}
+            </div>
+            <SvAreas items={page.areas.items} />
+          </Container>
+        </section>
+      ) : null}
 
       {page.fit ? (
         <section aria-labelledby="sv-fit" className="sv sv--navy" data-theme="dark">

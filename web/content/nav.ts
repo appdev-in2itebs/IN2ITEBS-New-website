@@ -28,8 +28,7 @@ export const pillars: PracticeSummary[] = [
   {
     slug: "enterprise-systems",
     name: "Enterprise Systems",
-    tagline:
-      "ERP transformation, HR and payroll, cloud migration, integration and managed services for the systems your core business processes run on.",
+    tagline: "ERP, HR and payroll systems implemented, moved to the cloud, connected and supported.",
     href: "/services/enterprise-systems/",
   },
   {

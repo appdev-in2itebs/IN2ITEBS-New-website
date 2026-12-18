@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { ServicePageV1 } from "@/components/services-v1/service-page";
+import { AreaPageV1 } from "@/components/services-v1/area-page";
 import { erpAreaPages, getErpAreaPage } from "@/content/services-v1/erp-areas";
 
 /**
@@ -37,7 +37,7 @@ export default async function ServiceArea({ params }: { params: Promise<{ slug: 
   return (
     <>
       <BreadcrumbJsonLd path={`/services/${PARENT}/${page.slug}/`} name={page.name} />
-      <ServicePageV1 page={page} />
+      <AreaPageV1 page={page} />
     </>
   );
 }

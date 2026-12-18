@@ -987,6 +987,22 @@ main .sv--navy em.sv-accent {
   grid-column: 2;
   max-width: 60ch;
 }
+/* the area pages' scope: the items are not a sequence, so no numbers (18 Dec 2026) */
+.sv-list--plain li {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sv-list--plain .sv-body {
+  grid-column: 1;
+}
+.sv-scope__intro {
+  margin-top: 1.5rem;
+  max-width: 40ch;
+}
+.sv-sticky .sv-platforms {
+  flex-direction: column;
+  align-items: start;
+  margin-top: 2rem;
+}
 
 /* ================================================================ service: how it runs */
 .sv-steps {
@@ -1103,7 +1119,6 @@ main .sv--navy em.sv-accent {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 15rem;
   padding: 1.75rem;
   border-radius: 1rem;
   background: var(--sv-white);
@@ -1136,8 +1151,7 @@ main .sv--navy em.sv-accent {
   color: var(--sv-accent);
 }
 .sv-doc .sv-h3 {
-  margin-top: auto;
-  padding-top: 2.5rem;
+  margin-top: 1.75rem;
   font-size: clamp(1.3rem, 1.7vw, 1.5rem);
 }
 .sv-doc .sv-body {
@@ -1737,5 +1751,156 @@ main .sv .sv-catalog__head {
   .sv *::after {
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
+  }
+}
+
+/* ================================================================ business areas (18 Dec 2026)
+ * ERP's business areas as tiles: a hairline above each, the area, its scope and the client whose
+ * story the area page tells. Used on the Enterprise Systems pillar (navy), ERP transformation and
+ * each area page. Hover draws the hairline in the accent from the left. */
+.sv-areas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+@media (min-width: 640px) {
+  .sv-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .sv-areas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: clamp(2.5rem, 4vw, 3.5rem);
+  }
+}
+.sv-areas > li {
+  display: flex;
+}
+.sv-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-block: 1.5rem 1.75rem;
+  border-top: 1px solid var(--sv-hair);
+}
+.sv-area::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--sv-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 550ms var(--sv-ease);
+}
+.sv-area__name {
+  padding-right: 3.5rem;
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  transition: color 300ms ease;
+}
+/* two lines held for every name in the four-column grid, so the scope lines start level across a row */
+@media (min-width: 1024px) {
+  .sv-area__name {
+    min-height: 2.2em;
+  }
+}
+.sv-area__scope {
+  margin-top: 0.75rem;
+  max-width: 34ch;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+.sv-area__client {
+  margin-top: auto;
+  padding-top: 1.75rem;
+  font-weight: 600;
+}
+.sv-area__label {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  color: var(--sv-grey);
+}
+.sv-area .sv-arrow {
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  color: var(--sv-accent);
+  border-color: rgb(63 117 163 / 0.35);
+}
+.sv--navy .sv-area::before {
+  background: var(--sv-light-blue);
+}
+.sv--navy .sv-area__scope {
+  color: rgb(247 248 250 / 0.74);
+}
+.sv--navy .sv-area__label {
+  color: rgb(247 248 250 / 0.6);
+}
+.sv--navy .sv-area .sv-arrow {
+  color: var(--sv-light-blue);
+  border-color: rgb(148 184 208 / 0.4);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-area:hover::before {
+    transform: scaleX(1);
+  }
+  .sv-area:hover .sv-area__name {
+    color: var(--sv-accent);
+  }
+  .sv-area:hover .sv-arrow {
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
+    color: var(--sv-white);
+    transform: rotate(-45deg);
+  }
+  .sv--navy .sv-area:hover .sv-area__name {
+    color: var(--sv-light-blue);
+  }
+  .sv--navy .sv-area:hover .sv-arrow {
+    background: var(--sv-light-blue);
+    border-color: var(--sv-light-blue);
+    color: var(--sv-scene);
+  }
+}
+
+/* ================================================================ client story on navy (area pages) */
+.sv-story--navy .sv-facts {
+  color: rgb(247 248 250 / 0.72);
+}
+.sv-story--navy .sv-result {
+  border-top-color: var(--sv-light-blue);
+}
+.sv-story--navy .sv-result__figure {
+  color: #ecd6aa;
+}
+.sv-story--navy .sv-result__detail {
+  color: rgb(247 248 250 / 0.78);
+}
+.sv-story--navy .sv-story__sub,
+.sv-story--navy .sv-story__more {
+  color: var(--sv-light-blue);
+}
+.sv-story--navy .sv-story__situation {
+  color: var(--sv-white);
+}
+.sv-story--navy .sv-story__more .sv-arrow {
+  border-color: rgb(148 184 208 / 0.4);
+}
+@media (hover: hover) {
+  .sv-story--navy .sv-story__more:hover .sv-arrow {
+    background: var(--sv-light-blue);
+    border-color: var(--sv-light-blue);
+    color: var(--sv-scene);
   }
 }

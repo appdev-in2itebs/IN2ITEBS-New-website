@@ -1,157 +1,142 @@
-import type { ServicePageV1 } from "@/content/services-v1/types";
+import type { AreaLink, AreaPage } from "@/content/services-v1/types";
 
 /**
  * ERP TRANSFORMATION BY BUSINESS AREA (owner, 17 Dec 2026): "lets put all the business areas
  * under ERP Transformation, and create sub pages for them", so the pillar no longer reads as
  * "we do ERP and HR". URLs: /services/erp-transformation/<area>/. HR and payroll stays its own
- * capability (/services/hr-and-payroll/) and is linked from the area list, not given a sub-page.
+ * capability (/services/hr-and-payroll/) and is linked from the area tiles, not given a sub-page.
  *
- * Every claim and figure comes from a client story published on /our-work/ (content/case-studies.ts,
- * from the Case Study Library v10). The Varun Beverages Ariba story was removed by the owner and is
- * not used. Ariba is work we take on, never a reference programme (content/capability-status.ts).
+ * Every claim and figure comes from a client story published on /our-work/ (content/case-studies.ts
+ * and content/case-studies-2026.ts, from the Case Study Library v10). The Varun Beverages Ariba
+ * story was removed by the owner and is not used. Ariba is work we take on, never a reference
+ * programme (content/capability-status.ts).
+ *
+ * 18 Dec 2026 (owner: "deslop the new pages, refine the design"): area pages are shorter than a
+ * service page. The programme steps and deliverables were the same on all seven and now live only
+ * on ERP transformation. Story results show real figures only.
  */
 
 const S = "/services/";
 const E = `${S}erp-transformation/`;
 const PILLAR = { name: "Enterprise Systems", href: `${S}enterprise-systems/` };
 const PARENT = { name: "ERP transformation", href: E };
-const ES = "Enterprise Systems";
 
-/** The areas as the ERP transformation page lists them, HR and payroll included. */
-export const erpAreaLinks = [
+/** The business areas, HR and payroll included, as the pillar, ERP transformation and area pages show them. */
+export const erpAreaLinks: AreaLink[] = [
   {
     name: "Finance",
-    body: "General ledger, controlling, receivables and payables, and group reporting across legal entities.",
+    scope: "Ledger, controlling, receivables, payables and group reporting",
+    client: "CEDA Botswana",
     href: `${E}finance/`,
   },
   {
     name: "Procurement",
-    body: "Purchase requisitions, approvals, sourcing and supplier invoices, with every approval on record.",
+    scope: "Requisitions, approval workflows, sourcing and contracts",
+    client: "Kenya Railways",
     href: `${E}procurement/`,
   },
   {
     name: "Supply chain",
-    body: "Demand and supply planning, inventory, stores and delivery, with traceability where recalls matter.",
+    scope: "Demand and supply planning, inventory, delivery and traceability",
+    client: "Triveni Turbine",
     href: `${E}supply-chain/`,
   },
   {
     name: "Manufacturing and quality",
-    body: "Production planning, shop-floor links and quality control for discrete and process plants.",
+    scope: "Production planning, quality control and shop-floor links",
+    client: "Arjas Steel",
     href: `${E}manufacturing/`,
   },
   {
     name: "Sales and distribution",
-    body: "Pricing, orders, delivery, billing and e-invoicing, connected to the channels you sell through.",
+    scope: "Pricing, orders, billing, e-invoicing and sales channels",
+    client: "Physics Wallah",
     href: `${E}sales/`,
   },
   {
     name: "Asset maintenance",
-    body: "Maintenance plans, work orders and permits to work for plants, mines and networks.",
+    scope: "Maintenance plans, work orders and permits to work",
+    client: "NALCO",
     href: `${E}asset-maintenance/`,
   },
   {
     name: "Projects",
-    body: "Project structures, budgets, progress and milestone billing for project-based businesses.",
+    scope: "Project structures, budgets, subcontracts and milestone billing",
+    client: "Cochin Shipyard",
     href: `${E}projects/`,
   },
   {
     name: "HR and payroll",
-    body: "SuccessFactors and Workday, with payroll reconciled before go-live.",
+    scope: "SuccessFactors and Workday, with payroll for each country",
+    client: "Hero MotoCorp",
     href: `${S}hr-and-payroll/`,
   },
 ];
 
-const link = (slug: string) => {
-  const item = erpAreaLinks.find((a) => a.href === `${E}${slug}/`)!;
-  return { ...item, pillar: "ERP transformation" };
+/** ERP transformation itself, as the last tile on an area page. */
+export const erpParentLink: AreaLink = {
+  name: "ERP transformation",
+  scope: "Routes to S/4HANA, the ECC deadlines and how a programme runs",
+  client: "Wipro Infrastructure Engineering",
+  href: E,
 };
 
-const managed = {
-  name: "Managed services and support",
-  pillar: ES,
-  body: "Support after go-live from the team that built the system, under published service levels.",
-  href: `${S}managed-services/`,
-};
-const integration = {
-  name: "Integration and automation",
-  pillar: ES,
-  body: "The ERP connected to CRM, e-commerce, plant systems and tax portals.",
-  href: `${S}integration-and-automation/`,
-};
-
-export const erpAreaPages: ServicePageV1[] = [
+export const erpAreaPages: AreaPage[] = [
   // ─────────────────────────────────────────── Finance
   {
     slug: "finance",
     pillar: PILLAR,
     parent: PARENT,
-    familyHref: E,
     name: "Finance",
     metaTitle: "SAP finance: S/4HANA Finance implementation | In2IT EBS",
     metaDescription:
       "S/4HANA Finance and controlling, receivables, payables and group reporting across legal entities, implemented and converted by an SAP Gold Partner.",
-    h1: "Close the books on one set of figures.",
-    accent: "one set of figures",
-    sub: "We implement and convert SAP finance: general ledger, controlling, receivables, payables, cash and group reporting, for one company or many.",
+    h1: "Close the books for every entity on S/4HANA.",
+    accent: "every entity",
+    sub: "We set up and convert SAP finance for single companies and groups, covering the ledger, controlling, receivables, payables, cash and group reporting.",
     platforms: ["SAP S/4HANA", "SAP S/4HANA Cloud", "SAP ECC", "SAP BTP"],
-    overview: {
-      for: "CFOs, financial controllers and finance systems leads planning a new ledger, a move to S/4HANA or reporting across several legal entities.",
-      receive:
-        "A finance design agreed with your controllers, a converted or new ledger, and support through the first month-end closes.",
-    },
-    whatWeDo: {
-      heading: "What the work covers",
+    scope: {
+      heading: "What we set up",
+      intro: "Finance teams bring us in for a new ledger or for reporting across several legal entities.",
       items: [
         {
           title: "Ledger and controlling",
-          body: "General ledger, cost and profit centres, asset accounting and the New General Ledger and Customer-Vendor Integration work that a conversion to S/4HANA needs first.",
+          body: "General ledger, cost and profit centres, and asset accounting. In a conversion, the New General Ledger and Customer-Vendor Integration pre-projects come first.",
         },
         {
           title: "Receivables and payables",
-          body: "Customer and supplier accounting, cash management, bank integration, and receivables shaped to how you sell, including high-volume billing.",
+          body: "Customer and supplier accounting, cash management and bank integration, with receivables built for the number of invoices you raise.",
         },
         {
           title: "Group reporting",
-          body: "Group ledgers for IFRS and US GAAP across legal entities. One recent programme brought 46 legal entities onto one system in nine months.",
+          body: "Group ledgers for IFRS and US GAAP across legal entities. For one IT services client we brought 46 legal entities onto S/4HANA Cloud in nine months.",
         },
         {
           title: "Tax and compliance",
-          body: "GST, TDS, e-invoicing and e-way bills in India, and the local equivalents in each market, built into the posting rules.",
+          body: "GST, TDS, e-invoicing and e-way bills in India, and the local equivalents in each market, set up in the posting rules.",
         },
-      ],
-    },
-    steps: [
-      { title: "Assess", body: "Current ledgers, charts of accounts, reporting and open items are reviewed." },
-      { title: "Design", body: "The finance design is agreed with your controllers, standard processes first." },
-      { title: "Build and convert", body: "Configuration and data conversion, tested over several mock cycles." },
-      { title: "Close", body: "Cutover, then hypercare through the first month-end closes." },
-    ],
-    receive: {
-      heading: "What you receive",
-      items: [
-        { title: "Finance design", detail: "Chart of accounts, controlling structure and reporting design" },
-        { title: "Configured system", detail: "Ledgers, integrations and converted balances, with test evidence" },
-        { title: "Reconciliation", detail: "Balances reconciled between the old and new systems at each mock cycle" },
-        { title: "Close support", detail: "Hypercare through the first month-end closes" },
       ],
     },
     story: {
       client: "CEDA Botswana",
       facts: ["Development finance", "Botswana", "Government agency"],
       results: [
-        { figure: "One weekend", detail: "to cut production over from SAP ECC 6.0 to S/4HANA" },
-        { figure: "Two closes", detail: "the first two month-ends after go-live ran with hypercare" },
+        {
+          figure: "1 weekend",
+          detail: "to cut production over from SAP ECC 6.0 to S/4HANA, after a ten-month conversion",
+        },
+        { figure: "2 months", detail: "of hypercare after go-live, covering the first two month-end closes" },
       ],
       situation:
         "The Citizen Entrepreneurial Development Agency is Botswana's development finance agency. Its SAP ECC 6.0 system had to move to S/4HANA without disrupting lending, and the work had to meet its IT security policy and the Botswana Data Protection Act.",
       whatWeDid: [
         {
           title: "Pre-projects",
-          body: "New General Ledger, Customer-Vendor Integration and Asset Accounting completed before the conversion.",
+          body: "New General Ledger, Customer-Vendor Integration and Asset Accounting, completed before the conversion.",
         },
         {
           title: "Conversion",
-          body: "Finance and controlling, cash management, materials, HR and local payroll converted over several rehearsal cycles.",
+          body: "Finance and controlling, cash management, materials, HR and local payroll, converted over several rehearsal cycles.",
         },
         {
           title: "Cutover and hypercare",
@@ -167,14 +152,13 @@ export const erpAreaPages: ServicePageV1[] = [
       },
       {
         q: "What has to happen before a finance conversion to S/4HANA?",
-        a: "Usually the New General Ledger, Customer-Vendor Integration and Asset Accounting pre-projects. We complete them before the conversion so the cutover stays short.",
+        a: "Usually the New General Ledger, Customer-Vendor Integration and Asset Accounting pre-projects. We finish them before the conversion starts, which keeps the cutover short. At CEDA Botswana it took one weekend.",
       },
     ],
-    related: [link("procurement"), link("sales"), managed],
     closing: {
-      heading: "Talk to us about your finance system.",
-      accent: "finance system",
-      body: "Tell us how many entities you report on and where the close takes longest.",
+      heading: "Start with your close calendar.",
+      accent: "close calendar",
+      body: "Tell us how many entities you report on and where month-end takes longest.",
     },
   },
 
@@ -183,34 +167,30 @@ export const erpAreaPages: ServicePageV1[] = [
     slug: "procurement",
     pillar: PILLAR,
     parent: PARENT,
-    familyHref: E,
     name: "Procurement",
     metaTitle: "SAP procurement and sourcing implementation | In2IT EBS",
     metaDescription:
       "Purchase requisitions, approvals, sourcing, contracts and supplier invoices on SAP S/4HANA, ECC and Ariba, with every approval recorded in the system.",
-    h1: "Every purchase approved and on record.",
-    accent: "on record",
-    sub: "We set up purchasing, sourcing and supplier invoicing in SAP, with approval workflows that suit public bodies and private companies.",
+    h1: "Record every purchase approval in SAP.",
+    accent: "purchase approval",
+    sub: "We set up requisitions, purchase orders, sourcing and supplier invoices in SAP, with approval workflows built to your delegation of authority.",
     platforms: ["SAP S/4HANA", "SAP ECC", "SAP Ariba", "SAP SRM", "SAP BTP"],
-    overview: {
-      for: "Procurement heads, CFOs and public-sector buyers who need controlled purchasing and a full record of who approved what.",
-      receive:
-        "Purchasing processes configured to your rules, approval workflows, and supplier and contract data migrated and checked.",
-    },
-    whatWeDo: {
-      heading: "What the work covers",
+    scope: {
+      heading: "What we set up",
+      intro:
+        "Public bodies and audited companies need a record of who approved each purchase. We build that record into SAP.",
       items: [
         {
           title: "Purchasing",
-          body: "Requisitions, purchase orders, goods receipts and invoice matching, with domestic and export purchasing on one process.",
+          body: "Requisitions, purchase orders, goods receipts and invoice matching, for domestic and export purchases.",
         },
         {
           title: "Approvals",
-          body: "Workflows for requisitions, purchase orders, contracts and subcontracts, each step recorded in SAP for audit.",
+          body: "Workflows for requisitions, purchase orders, contracts and subcontracts. Each approval is recorded in SAP and can be checked at audit.",
         },
         {
           title: "Sourcing and contracts",
-          body: "Sourcing, public-sector e-tendering and contract management on SAP Ariba or SRM, including the move from SRM to Ariba.",
+          body: "Sourcing, public-sector e-tendering and contract management on SAP Ariba or SRM. We also move SRM users to Ariba.",
         },
         {
           title: "Public procurement",
@@ -218,30 +198,12 @@ export const erpAreaPages: ServicePageV1[] = [
         },
       ],
     },
-    steps: [
-      { title: "Map", body: "Purchasing processes, approval limits and supplier data are mapped." },
-      { title: "Design", body: "Workflows are designed to your delegation of authority." },
-      { title: "Build and test", body: "Configuration, workflows and data migration, tested with your buyers." },
-      { title: "Go live", body: "Go-live and hypercare, then support under agreed service levels." },
-    ],
-    receive: {
-      heading: "What you receive",
-      items: [
-        { title: "Process design", detail: "Purchasing processes and the approval matrix" },
-        { title: "Workflows", detail: "Approval workflows configured and tested" },
-        { title: "Data", detail: "Supplier, material and contract data migrated and validated" },
-        { title: "Training", detail: "Training for buyers, approvers and stores" },
-      ],
-    },
     story: {
       client: "Kenya Railways",
       facts: ["Rail transport", "Kenya and East Africa", "3,000+ employees"],
       results: [
-        {
-          figure: "10 months",
-          detail: "from legacy systems to SAP ECC 6.0, covering finance, procurement, sales, production and HR",
-        },
-        { figure: "Every approval", detail: "recorded through SAP workflows, as a government body needs" },
+        { figure: "10 months", detail: "from legacy systems to SAP ECC 6.0" },
+        { figure: "5 SAP modules", detail: "finance, materials, sales, production and HR, built to government rules" },
       ],
       situation:
         "Kenya Railways is a state corporation under the Ministry of Transport. It runs the 930 km Mombasa to Kisumu mainline within a 2,778 km network. Its legacy systems could not support the network, and it needed finance, procurement, sales and HR processes that meet government rules.",
@@ -252,11 +214,11 @@ export const erpAreaPages: ServicePageV1[] = [
         },
         {
           title: "Inventory and distribution",
-          body: "Inventory, procurement and distribution brought into one system.",
+          body: "Inventory, procurement and distribution moved into SAP from the legacy systems.",
         },
         {
           title: "Reporting",
-          body: "Reporting to the Ministry and the Treasury from the same system.",
+          body: "Reports for the Ministry and the Treasury, produced in SAP.",
         },
       ],
       href: "/our-work/kenya-railways/",
@@ -271,11 +233,10 @@ export const erpAreaPages: ServicePageV1[] = [
         a: "Yes. Approval workflows are built to your limits and roles, and every step is recorded in SAP.",
       },
     ],
-    related: [link("supply-chain"), link("finance"), integration],
     closing: {
-      heading: "Talk to us about procurement.",
-      accent: "procurement",
-      body: "Tell us how purchases are approved today and where they slow down.",
+      heading: "Bring us your approval rules.",
+      accent: "approval rules",
+      body: "Your delegation of authority and a list of the purchase types you run are enough to start.",
     },
   },
 
@@ -284,22 +245,17 @@ export const erpAreaPages: ServicePageV1[] = [
     slug: "supply-chain",
     pillar: PILLAR,
     parent: PARENT,
-    familyHref: E,
     name: "Supply chain",
     metaTitle: "SAP supply chain: planning, inventory, delivery | In2IT EBS",
     metaDescription:
       "Demand and supply planning, inventory, stores and delivery on SAP S/4HANA, with parts traceability for recall management.",
-    h1: "Plan supply against real demand.",
-    accent: "real demand",
-    sub: "We set up demand and supply planning, inventory and delivery in SAP, with traceability for parts.",
+    h1: "Match supply to demand in S/4HANA.",
+    accent: "demand",
+    sub: "We set up demand and supply planning, inventory, delivery and parts traceability in SAP, for manufacturers that plan across plants and stores.",
     platforms: ["SAP S/4HANA", "SAP ECC", "RISE with SAP", "GROW with SAP"],
-    overview: {
-      for: "Supply chain, operations and logistics leads who need planning, stock and delivery in one system.",
-      receive:
-        "Planning, inventory and delivery processes configured in SAP, with traceability and stock rules set up for your products.",
-    },
-    whatWeDo: {
-      heading: "What the work covers",
+    scope: {
+      heading: "What we set up",
+      intro: "We work with planners and logistics leads who manage stock across more than one plant or store.",
       items: [
         {
           title: "Planning",
@@ -307,42 +263,24 @@ export const erpAreaPages: ServicePageV1[] = [
         },
         {
           title: "Inventory and stores",
-          body: "Stock across plants and stores, first-in, first-out delivery so older stock ships first, and inventory linked to procurement and sales.",
+          body: "Stock across plants and stores, linked to purchasing and sales. Delivery can follow first-in, first-out rules, as it does at Devyani Food Industries in Kenya.",
         },
         {
           title: "Delivery",
-          body: "Available-to-promise checks across customers, delivery and dispatch, and distribution across a network.",
+          body: "Available-to-promise checks across customers, then delivery, dispatch and distribution across your network.",
         },
         {
           title: "Traceability",
-          body: "Parts and batch traceability for recall management, and alternate bills of materials for interchangeable parts.",
+          body: "Parts and batch traceability for recalls, including alternate bills of materials for interchangeable parts.",
         },
-      ],
-    },
-    steps: [
-      { title: "Map", body: "Planning cycles, stock locations and delivery flows are mapped." },
-      { title: "Design", body: "Planning and stock rules are agreed for each product group." },
-      { title: "Build and test", body: "Configuration and data migration, tested on real planning cycles." },
-      { title: "Go live", body: "Go-live and hypercare, then support under agreed service levels." },
-    ],
-    receive: {
-      heading: "What you receive",
-      items: [
-        { title: "Process design", detail: "Planning, inventory and delivery processes" },
-        { title: "Configured system", detail: "Planning and stock rules set up, with test evidence" },
-        { title: "Data", detail: "Materials, bills of materials and stock migrated and validated" },
-        { title: "Training", detail: "Training for planners, stores and dispatch teams" },
       ],
     },
     story: {
       client: "Triveni Turbine",
       facts: ["Industrial steam turbines", "India, with customers in 80+ countries", "1,000+ employees"],
       results: [
-        {
-          figure: "16 weeks",
-          detail: "from SAP ECC to S/4HANA 2022 on RISE with SAP (Azure), plus four weeks of hypercare",
-        },
-        { figure: "80+ countries", detail: "of customers, with domestic and export orders on one sourcing process" },
+        { figure: "16 weeks", detail: "from SAP ECC to S/4HANA 2022 on RISE with SAP (Azure)" },
+        { figure: "4 weeks", detail: "of hypercare after go-live in September 2023" },
       ],
       situation:
         "Triveni Turbine makes steam turbines of up to 100 MW for more than 20 industries. New products and alternate bills of materials needed tighter control with recall traceability, and planning, quality and maintenance had to carry over intact to S/4HANA.",
@@ -353,8 +291,8 @@ export const erpAreaPages: ServicePageV1[] = [
         },
         { title: "Traceability", body: "Parts traceability for recall management." },
         {
-          title: "One team",
-          body: "The functional scope, the technical conversion and the move to Azure handled by one team.",
+          title: "Conversion and cloud",
+          body: "The functional scope, the technical conversion and the move to Azure, handled by the same team.",
         },
       ],
       href: "/our-work/triveni-turbines/",
@@ -362,18 +300,17 @@ export const erpAreaPages: ServicePageV1[] = [
     faqs: [
       {
         q: "Can traceability cover alternate parts?",
-        a: "Yes. Alternate bills of materials for interchangeable parts can be controlled with traceability, so a recall finds every affected unit.",
+        a: "Yes. Alternate bills of materials for interchangeable parts can be controlled with traceability. A recall can then trace every unit that used an affected part.",
       },
       {
         q: "Does the planning carry over in a move to S/4HANA?",
         a: "Yes. In a system conversion, demand and supply planning carry over and are tested before cutover.",
       },
     ],
-    related: [link("manufacturing"), link("procurement"), link("sales")],
     closing: {
-      heading: "Talk to us about your supply chain.",
-      accent: "supply chain",
-      body: "Tell us where stock or planning causes the most trouble today.",
+      heading: "Show us where stock runs short.",
+      accent: "stock",
+      body: "Include how often you plan and how many plants and stores hold stock.",
     },
   },
 
@@ -382,69 +319,49 @@ export const erpAreaPages: ServicePageV1[] = [
     slug: "manufacturing",
     pillar: PILLAR,
     parent: PARENT,
-    familyHref: E,
     name: "Manufacturing and quality",
     metaTitle: "SAP manufacturing and quality management | In2IT EBS",
     metaDescription:
       "Production planning, shop-floor integration and quality management on SAP S/4HANA and ECC, for steel, engineering, food and other plants.",
-    h1: "Run the plant on one production plan.",
-    accent: "one production plan",
-    sub: "We set up production planning, quality management and shop-floor links in SAP, for steel plants, engineering works and food producers.",
+    h1: "Run production and quality in SAP.",
+    accent: "production and quality",
+    sub: "We set up production planning, quality management and shop-floor links in SAP for steel plants, engineering works and food producers.",
     platforms: ["SAP S/4HANA", "SAP ECC", "SAP MII", "GROW with SAP"],
-    overview: {
-      for: "Plant heads, operations directors and IT leads in manufacturing who want production, quality and maintenance working to one process.",
-      receive:
-        "Production and quality processes configured in SAP, shop-floor systems connected, and plant users trained.",
-    },
-    whatWeDo: {
-      heading: "What the work covers",
+    scope: {
+      heading: "What we set up",
+      intro: "We work with plant heads and IT leads who want production, quality and maintenance planned in SAP.",
       items: [
         {
           title: "Production planning",
-          body: "Production planning for discrete and process plants, including variant configuration, bills of materials and capacity planning.",
+          body: "Production planning for discrete and process plants, with variant configuration, bills of materials and capacity planning.",
         },
         {
           title: "Quality",
-          body: "Inspection plans, quality control and material traceability, with links to third-party quality systems where you run one.",
+          body: "Inspection plans, quality control and material traceability, linked to a third-party quality system if you run one.",
         },
         {
           title: "Shop floor",
-          body: "SAP MII links to shop-floor and building management systems, and integration with dispatch and yard systems.",
+          body: "SAP MII links to shop-floor and building management systems, and to dispatch and yard systems.",
         },
         {
           title: "Plant roll-outs",
-          body: "Phased roll-outs across plants, mines and new company codes, in waves that keep production running.",
+          body: "Roll-outs across plants, mines and new company codes, in waves planned around production.",
         },
-      ],
-    },
-    steps: [
-      { title: "Map", body: "Production, quality and maintenance processes are mapped at the plant." },
-      { title: "Design", body: "Processes are designed with plant and corporate users together." },
-      { title: "Build and test", body: "Configuration, integrations and reports, tested in user acceptance." },
-      { title: "Go live", body: "Cutover in planned waves, then hypercare and support." },
-    ],
-    receive: {
-      heading: "What you receive",
-      items: [
-        { title: "Process design", detail: "Production, quality and plant processes" },
-        { title: "Configured system", detail: "Modules, integrations, Fiori apps and reports, with test evidence" },
-        { title: "Cutover plan", detail: "Wave plan and cutover checklist for each plant" },
-        { title: "Training", detail: "Training for plant and corporate users" },
       ],
     },
     story: {
       client: "Arjas Steel",
       facts: ["Special alloy and engineering steel", "India", "About 2,000 employees"],
       results: [
-        { figure: "8 modules", detail: "of SAP ERP designed for steel, rolled out in two waves" },
-        { figure: "12 months", detail: "programme, live in 2022, with support from the same partner since" },
+        { figure: "8 modules", detail: "of SAP ERP designed for a steel plant, rolled out in two waves" },
+        { figure: "500+ users", detail: "at the plant and the corporate office, live in 2022" },
       ],
       situation:
-        "Arjas Steel makes special alloy and engineering steels, billets, bars and wire rods for automotive, defence and railway customers. It needed SAP across the whole plant, with production, quality, maintenance and logistics working to one process.",
+        "Arjas Steel makes special alloy and engineering steels, billets, bars and wire rods for automotive, defence and railway customers. It needed SAP across the whole plant, from raw material to finished goods, covering production, quality, maintenance and logistics.",
       whatWeDid: [
         {
           title: "Steel processes in SAP",
-          body: "Finance, sales, materials, production, projects, maintenance, quality and payroll designed for a steel plant.",
+          body: "Finance, sales, materials, production, projects, maintenance, quality and payroll, designed for a steel plant.",
         },
         {
           title: "Build",
@@ -467,11 +384,10 @@ export const erpAreaPages: ServicePageV1[] = [
         a: "Yes. We use SAP MII and interfaces to link shop-floor, building management, dispatch and quality systems to SAP.",
       },
     ],
-    related: [link("supply-chain"), link("asset-maintenance"), integration],
     closing: {
-      heading: "Talk to us about your plant.",
+      heading: "Tell us what your plant makes.",
       accent: "plant",
-      body: "Tell us what you make and which plant systems SAP needs to work with.",
+      body: "Include the shop-floor and quality systems SAP will need to work with.",
     },
   },
 
@@ -480,22 +396,17 @@ export const erpAreaPages: ServicePageV1[] = [
     slug: "sales",
     pillar: PILLAR,
     parent: PARENT,
-    familyHref: E,
     name: "Sales and distribution",
     metaTitle: "SAP sales, billing and e-invoicing | In2IT EBS",
     metaDescription:
       "Pricing, orders, delivery, billing and e-invoicing on SAP S/4HANA, connected to online and offline sales channels, marketplaces and banks.",
-    h1: "Bill every order from one system.",
-    accent: "every order",
-    sub: "We set up pricing, orders, billing and e-invoicing in SAP, and connect it to the channels you sell through, at high volumes where needed.",
+    h1: "Bill orders from every channel in S/4HANA.",
+    accent: "every channel",
+    sub: "We set up pricing, orders, billing and e-invoicing in SAP, and connect it to marketplaces, partner platforms, banks and tax portals.",
     platforms: ["SAP S/4HANA", "SAP S/4HANA Cloud", "SAP ECC", "SAP Sales Cloud", "SAP Integration Suite"],
-    overview: {
-      for: "Sales operations, finance and IT leads whose orders arrive through several channels and need to be billed and reconciled in one place.",
-      receive:
-        "Order and billing processes configured in SAP, sales channels connected, and e-invoicing and e-way bills running.",
-    },
-    whatWeDo: {
-      heading: "What the work covers",
+    scope: {
+      heading: "What we set up",
+      intro: "We set this up for businesses that take orders through several channels and bill them from SAP.",
       items: [
         {
           title: "Pricing and orders",
@@ -503,31 +414,16 @@ export const erpAreaPages: ServicePageV1[] = [
         },
         {
           title: "Billing",
-          body: "Billing, milestone billing for projects, and receivables shaped to how you sell, including platforms designed for more than 300,000 invoices a month.",
+          body: "Billing and milestone billing, with receivables set up for how you sell. One platform we built was designed for 300,000+ invoices a month per sales channel.",
         },
         {
           title: "Channels",
-          body: "Online, offline and partner sales platforms, Amazon and Shopify, and SAP Sales Cloud linking leads and opportunities to invoices.",
+          body: "Online, offline and partner sales platforms, Amazon and Shopify, and SAP Sales Cloud for leads and opportunities.",
         },
         {
           title: "E-invoicing",
-          body: "E-invoicing and e-way bills in India, and statutory e-invoicing in other markets, with customer payment automation.",
+          body: "E-invoicing and e-way bills in India, statutory e-invoicing in other markets, and customer payment automation.",
         },
-      ],
-    },
-    steps: [
-      { title: "Map", body: "Sales channels, pricing and billing flows are mapped." },
-      { title: "Design", body: "Order and billing processes are designed for your volumes." },
-      { title: "Build and test", body: "Configuration and channel integrations, tested at expected volumes." },
-      { title: "Go live", body: "Go-live and hypercare, with cover at month-end." },
-    ],
-    receive: {
-      heading: "What you receive",
-      items: [
-        { title: "Process design", detail: "Pricing, order and billing processes" },
-        { title: "Integrations", detail: "Sales channels, banks and tax portals connected" },
-        { title: "Compliance", detail: "E-invoicing and e-way bill set-up, with dashboards" },
-        { title: "Support", detail: "Support with month-end cover after go-live" },
       ],
     },
     story: {
@@ -565,14 +461,13 @@ export const erpAreaPages: ServicePageV1[] = [
       },
       {
         q: "Can orders from marketplaces flow into SAP?",
-        a: "Yes. We have integrated Amazon, Shopify and other sales platforms so orders are reconciled in one place.",
+        a: "Yes. We have integrated Amazon, Shopify and other sales platforms, and the orders are reconciled in SAP.",
       },
     ],
-    related: [link("finance"), link("supply-chain"), integration],
     closing: {
-      heading: "Talk to us about orders and billing.",
-      accent: "orders and billing",
-      body: "Tell us which channels you sell through and how orders reach billing today.",
+      heading: "List the channels you sell through.",
+      accent: "channels",
+      body: "Add how many invoices you raise in a month, and we can size the billing set-up from there.",
     },
   },
 
@@ -581,22 +476,18 @@ export const erpAreaPages: ServicePageV1[] = [
     slug: "asset-maintenance",
     pillar: PILLAR,
     parent: PARENT,
-    familyHref: E,
     name: "Asset maintenance",
     metaTitle: "SAP Plant Maintenance and asset management | In2IT EBS",
     metaDescription:
       "SAP Plant Maintenance with Work Clearance Management for mines, smelters, steel plants and power networks, implemented and supported.",
-    h1: "Keep equipment working and people safe.",
-    accent: "people safe",
-    sub: "We implement SAP Plant Maintenance, with Work Clearance Management for permits to work, for mines, plants and power networks.",
+    h1: "Plan maintenance and permits to work in SAP.",
+    accent: "permits to work",
+    sub: "We implement SAP Plant Maintenance with Work Clearance Management for mines, smelters, steel plants and power networks.",
     platforms: ["SAP S/4HANA", "SAP ECC", "SAP EHS", "SAP Fiori"],
-    overview: {
-      for: "Maintenance heads, plant managers and safety leads in metals, mining, power and heavy industry.",
-      receive:
-        "Maintenance plans, work orders and permits to work in SAP, with equipment records and support after go-live.",
-    },
-    whatWeDo: {
-      heading: "What the work covers",
+    scope: {
+      heading: "What we set up",
+      intro:
+        "Our maintenance clients include an aluminium producer, a steel plant and a state power transmission utility.",
       items: [
         {
           title: "Maintenance planning",
@@ -612,46 +503,28 @@ export const erpAreaPages: ServicePageV1[] = [
         },
         {
           title: "Safety and health",
-          body: "SAP EHS alongside maintenance, and custom Fiori apps for maintenance teams.",
+          body: "SAP EHS alongside maintenance, and custom Fiori apps for maintenance crews.",
         },
-      ],
-    },
-    steps: [
-      { title: "Survey", body: "Equipment, maintenance practices and permit rules are surveyed on site." },
-      { title: "Design", body: "Maintenance plans and the permit process are designed with your engineers." },
-      { title: "Build and test", body: "Configuration and equipment data loaded, tested with maintenance crews." },
-      {
-        title: "Go live and support",
-        body: "Go-live, a defect liability period and support under agreed service levels.",
-      },
-    ],
-    receive: {
-      heading: "What you receive",
-      items: [
-        { title: "Equipment records", detail: "Equipment and functional locations loaded and checked" },
-        { title: "Maintenance plans", detail: "Preventive plans and work order processes" },
-        { title: "Permits", detail: "Work Clearance Management set up for your isolation rules" },
-        { title: "Support", detail: "Defect liability and support after go-live" },
       ],
     },
     story: {
       client: "NALCO",
-      facts: ["Aluminium, alumina and power", "Odisha, India", "6,000+ employees"],
+      facts: ["Bauxite, alumina, aluminium and power", "Odisha, India", "Navratna public sector undertaking"],
       results: [
-        { figure: "Mines to smelter", detail: "maintenance moved from manual tracking to SAP Plant Maintenance" },
-        { figure: "Permit to work", detail: "isolations controlled through Work Clearance Management" },
+        { figure: "7 months", detail: "of defect liability after go-live, written into the original award" },
+        { figure: "6 months", detail: "of post-stabilisation support, then application management to March 2023" },
       ],
       situation:
-        "National Aluminium Company, a Navratna public sector undertaking, mines bauxite and produces alumina, aluminium and power. Maintenance across its mines and smelter was manual, with no structured tracking.",
+        "National Aluminium Company mines bauxite and produces alumina, aluminium and power. Maintenance across its mines and smelter was manual, with no structured tracking.",
       whatWeDid: [
         { title: "Plant Maintenance", body: "SAP Plant Maintenance implemented across the maintenance estate." },
         {
           title: "Work Clearance Management",
-          body: "The permit-to-work layer, so an isolation cannot be lifted while someone is still working on the equipment.",
+          body: "The permit-to-work layer. An isolation cannot be lifted while someone is still working on the equipment.",
         },
         {
           title: "Support",
-          body: "A defect liability period and post-stabilisation support written into the award, then application management to March 2023.",
+          body: "Defect liability and post-stabilisation support, then application management to March 2023.",
         },
       ],
       href: "/our-work/nalco/",
@@ -666,11 +539,10 @@ export const erpAreaPages: ServicePageV1[] = [
         a: "Yes. We support SAP maintenance, projects and materials for state power transmission utilities, with on-site teams.",
       },
     ],
-    related: [link("manufacturing"), link("projects"), managed],
     closing: {
-      heading: "Talk to us about maintenance.",
-      accent: "maintenance",
-      body: "Tell us what equipment you maintain and how work is planned today.",
+      heading: "Put your permit rules into SAP.",
+      accent: "permit rules",
+      body: "We begin with the equipment you maintain and how isolations are signed off today.",
     },
   },
 
@@ -679,22 +551,18 @@ export const erpAreaPages: ServicePageV1[] = [
     slug: "projects",
     pillar: PILLAR,
     parent: PARENT,
-    familyHref: E,
     name: "Projects",
     metaTitle: "SAP Project System: project cost and billing | In2IT EBS",
     metaDescription:
       "SAP Project System for shipyards, engineering firms and infrastructure: WBS structures, budgets, progress, subcontracts and milestone billing.",
-    h1: "See project cost and progress as it happens.",
-    accent: "as it happens",
-    sub: "We set up project structures, budgets, subcontracts and milestone billing in SAP, for shipyards, engineering firms and infrastructure businesses.",
+    h1: "Track project cost and billing in SAP.",
+    accent: "project cost",
+    sub: "We set up project structures, budgets, subcontracts and milestone billing in SAP for shipyards, engineering firms and infrastructure businesses.",
     platforms: ["SAP S/4HANA", "SAP S/4HANA Cloud", "SAP ECC"],
-    overview: {
-      for: "Project directors, finance heads and PMO leads who need project cost, progress and billing in the ERP.",
-      receive:
-        "Project structures and budgets in SAP, invoices generated from project progress, and reports by business line.",
-    },
-    whatWeDo: {
-      heading: "What the work covers",
+    scope: {
+      heading: "What we set up",
+      intro:
+        "Project directors and finance heads bring us in when cost, progress and billing need to come from the ERP.",
       items: [
         {
           title: "Project structures",
@@ -702,7 +570,7 @@ export const erpAreaPages: ServicePageV1[] = [
         },
         {
           title: "Budgets and cost",
-          body: "Budgets checked as costs are booked, capex tracking and project dashboards.",
+          body: "Budgets checked as costs are booked, with capex tracking and project dashboards.",
         },
         {
           title: "Subcontracts",
@@ -714,37 +582,19 @@ export const erpAreaPages: ServicePageV1[] = [
         },
       ],
     },
-    steps: [
-      { title: "Map", body: "Project types, structures and billing rules are mapped by business line." },
-      { title: "Design", body: "Templates and workflows are agreed with project and finance teams." },
-      { title: "Build and test", body: "Configuration, workflows and reports, tested on live projects." },
-      { title: "Go live", body: "Go-live, user manuals and knowledge transfer to your team." },
-    ],
-    receive: {
-      heading: "What you receive",
-      items: [
-        { title: "Project templates", detail: "WBS templates for each project type" },
-        { title: "Workflows", detail: "Subcontract and approval workflows" },
-        { title: "Billing", detail: "Draft and milestone invoicing from the project structure" },
-        { title: "Reporting", detail: "Reports and dashboards by business line" },
-      ],
-    },
     story: {
       client: "Cochin Shipyard",
       facts: ["Shipbuilding and ship repair", "Kochi, India", "Government of India enterprise"],
-      results: [
-        { figure: "4 days", detail: "to the project charter, with the blueprint approved within a month" },
-        { figure: "WBS level", detail: "draft invoices generated straight from the project structure" },
-      ],
+      results: [{ figure: "4 days", detail: "to the project charter, with the blueprint approved within a month" }],
       situation:
         "Cochin Shipyard has run SAP since 2014. Its ship repair project structure was struggling with volume, draft invoicing was slow and manual, subcontract invoices had no workflow, and leadership had no project reporting by business vertical.",
       whatWeDid: [
-        { title: "Leaner structure", body: "A leaner WBS structure for ship repair, generated from templates." },
+        { title: "Ship repair structure", body: "A leaner WBS structure for ship repair, generated from templates." },
         {
           title: "Subcontracts",
           body: "A subcontract approval workflow that produces online work completion certificates.",
         },
-        { title: "Reporting", body: "Reports and dashboards by business vertical." },
+        { title: "Reporting", body: "Reports and dashboards by business vertical, and draft invoices at WBS level." },
       ],
       href: "/our-work/cochin-shipyard/",
     },
@@ -758,11 +608,10 @@ export const erpAreaPages: ServicePageV1[] = [
         a: "Yes. At Cochin Shipyard we redesigned a structure in use since 2014, and the shipyard's own IT team now runs the new build.",
       },
     ],
-    related: [link("finance"), link("asset-maintenance"), managed],
     closing: {
-      heading: "Talk to us about your projects.",
-      accent: "projects",
-      body: "Tell us how projects are costed and billed today.",
+      heading: "Show us how a project gets billed.",
+      accent: "billed",
+      body: "Start with one project type, from the first budget to the final invoice.",
     },
   },
 ];

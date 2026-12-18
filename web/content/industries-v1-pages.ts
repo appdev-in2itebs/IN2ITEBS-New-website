@@ -40,19 +40,19 @@ const svc = {
   erp: {
     name: "ERP transformation",
     pillar: "Enterprise Systems",
-    body: "We implement S/4HANA and move ECC estates to it, on RISE with SAP, GROW with SAP or your own hosting.",
+    body: "S/4HANA implementations and ECC conversions, by system conversion, selective data transition or greenfield.",
     href: `${S}erp-transformation/`,
   },
   hr: {
     name: "HR and payroll",
     pillar: "Enterprise Systems",
-    body: "We implement and support SuccessFactors and Workday, with payroll reconciled before go-live.",
+    body: "SuccessFactors and Workday implemented and supported, with three parallel payroll runs before go-live.",
     href: `${S}hr-and-payroll/`,
   },
   managed: {
     name: "Managed services and support",
     pillar: "Enterprise Systems",
-    body: "One team supports every system we run, against published service levels.",
+    body: "Application support with four severity bands, monthly reporting and a named service manager.",
     href: `${S}managed-services/`,
   },
   appEng: {

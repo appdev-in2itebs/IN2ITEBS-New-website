@@ -218,3 +218,34 @@ export function SvPlatforms({ label, items }: { label: string; items: string[] }
     </div>
   );
 }
+
+/**
+ * The ERP business areas as tiles (18 Dec 2026): name, the processes in scope and the client whose
+ * story the area page tells. One component on the pillar (navy), ERP transformation and each area
+ * page. `current` marks the page you are on; it is left out of the grid by the caller.
+ */
+export function SvAreas({
+  items,
+  label = "Client story",
+}: {
+  items: { name: string; scope: string; client: string; href: string }[];
+  label?: string;
+}) {
+  return (
+    <ul className="sv-areas" data-count={items.length}>
+      {items.map((item, n) => (
+        <li key={item.href} data-sv-reveal style={{ "--i": n % 4 } as CSSProperties}>
+          <Link href={item.href} className="sv-area">
+            <span className="sv-area__name">{item.name}</span>
+            <span className="sv-area__scope">{item.scope}</span>
+            <span className="sv-area__client">
+              <span className="sv-area__label">{label}</span>
+              {item.client}
+            </span>
+            <Arrow />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
