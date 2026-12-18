@@ -31,7 +31,6 @@ import { faqs, faqRoutes } from "../content/faqs";
  * not housekeeping.
  */
 
-
 // The capability feed (/api/capabilities/) and its page, /about/where-we-stand/, were removed by
 // the owner on 15 December 2026, and with them the two tests that kept the feed reachable.
 

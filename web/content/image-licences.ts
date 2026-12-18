@@ -212,7 +212,8 @@ export const imageLicences: ImageLicence[] = [
     provider: "Adobe Firefly",
     reference: "owner upload 2026-12-14, Metals and Mining.png",
     acquired: "2026-12-14",
-    depicts: "Stacked navy ingots on a mine ledge with a small ore cart, isometric illustration; no people, no text, no logos",
+    depicts:
+      "Stacked navy ingots on a mine ledge with a small ore cart, isometric illustration; no people, no text, no logos",
     aiGenerated: true,
     approvedBy: "Rudra Shatapathy",
   },
@@ -222,7 +223,8 @@ export const imageLicences: ImageLicence[] = [
     provider: "Adobe Firefly",
     reference: "owner upload 2026-12-14, Energy and Utilities.png",
     acquired: "2026-12-14",
-    depicts: "A wind turbine beside three transmission pylons joined by lines, isometric illustration; no people, no text, no logos",
+    depicts:
+      "A wind turbine beside three transmission pylons joined by lines, isometric illustration; no people, no text, no logos",
     aiGenerated: true,
     approvedBy: "Rudra Shatapathy",
   },
@@ -252,7 +254,8 @@ export const imageLicences: ImageLicence[] = [
     provider: "Adobe Firefly",
     reference: "owner upload 2026-12-14, Consumer Goods.png",
     acquired: "2026-12-14",
-    depicts: "Strapped cartons on a wooden pallet beside a crate of bottles, isometric illustration; no people, no text, no logos",
+    depicts:
+      "Strapped cartons on a wooden pallet beside a crate of bottles, isometric illustration; no people, no text, no logos",
     aiGenerated: true,
     approvedBy: "Rudra Shatapathy",
   },
@@ -262,7 +265,8 @@ export const imageLicences: ImageLicence[] = [
     provider: "Adobe Firefly",
     reference: "owner upload 2026-12-14, Pharma.png",
     acquired: "2026-12-14",
-    depicts: "A navy flask on a plinth with a medical cross badge, isometric illustration; no people, no text, no logos",
+    depicts:
+      "A navy flask on a plinth with a medical cross badge, isometric illustration; no people, no text, no logos",
     aiGenerated: true,
     approvedBy: "Rudra Shatapathy",
   },
@@ -292,7 +296,8 @@ export const imageLicences: ImageLicence[] = [
     provider: "Adobe Firefly",
     reference: "owner upload 2026-12-14, Infrastructure.png",
     acquired: "2026-12-14",
-    depicts: "An arch bridge over a railway track beside a block building, isometric illustration; no people, no text, no logos",
+    depicts:
+      "An arch bridge over a railway track beside a block building, isometric illustration; no people, no text, no logos",
     aiGenerated: true,
     approvedBy: "Rudra Shatapathy",
   },
