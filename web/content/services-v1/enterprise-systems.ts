@@ -161,65 +161,58 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     name: "ERP transformation",
     metaTitle: "ERP transformation: S/4HANA, RISE and GROW with SAP | In2IT EBS",
     metaDescription:
-      "S/4HANA implementation and ECC migration by system conversion, selective data transition or greenfield, on RISE with SAP, GROW with SAP or your own hosting.",
-    h1: "Plan your move from ECC to S/4HANA.",
+      "S/4HANA implementations for single companies and groups, and moves from SAP ECC, on RISE with SAP, GROW with SAP or your own servers.",
+    // 18 Dec 2026 (owner: "Why is the ERP transformation page just about ECC to S/4HANA"): widened
+    // to every kind of ERP programme. The ECC dates moved into the ECC card and an FAQ; the full
+    // timetable stays on the ECC Prism fast track.
+    h1: "Run finance and operations on S/4HANA.",
     accent: "S/4HANA",
-    sub: "Our 380+ SAP consultants convert ECC systems to S/4HANA or implement it new, on RISE with SAP, GROW with SAP or your own servers.",
+    sub: "Our 380+ SAP consultants implement S/4HANA for single companies and groups, and move existing ECC systems onto it.",
     platforms: ["SAP S/4HANA", "SAP ECC", "RISE with SAP", "GROW with SAP", "SAP Ariba", "SAP BTP"],
     overview: {
-      for: "CIOs, CFOs and SAP leads with an ECC system to move, and businesses putting in their first ERP.",
-      receive:
-        "A recommended route based on your custom code and data, a rehearsed cutover, and support after go-live.",
+      for: "Businesses putting in their first ERP, groups adding companies and countries, and SAP ECC customers moving to S/4HANA.",
+      receive: "A process design for each business area, a rehearsed cutover and hypercare after go-live.",
     },
     areas: {
       heading: "Business areas",
       items: erpAreaLinks,
     },
-    keyDates: {
-      heading: "Key dates for SAP ECC",
-      intro: "SAP has set the end of maintenance for ECC 6.0 and the rest of SAP Business Suite 7.",
-      dates: [
-        { when: "31 Dec 2027", what: "Mainstream maintenance ends." },
-        { when: "31 Dec 2030", what: "Optional extended maintenance ends, available for an additional fee." },
-        {
-          when: "31 Dec 2035",
-          what: "The SAP ERP, private edition, transition option ends, for customers who qualify for it.",
-        },
-      ],
-    },
     whatWeDo: {
-      heading: "Routes to S/4HANA",
+      heading: "Programmes we run",
       items: [
         {
-          title: "System conversion",
-          body: "Your ECC system is converted in place, with its configuration, history and custom code, which we check and fix first. CEDA Botswana and Wipro Infrastructure Engineering took this route.",
+          title: "New implementations",
+          body: "We design each business area on SAP's standard processes, load master data and opening balances, and train your teams. Kenya Railways moved from legacy systems to SAP in ten months.",
         },
         {
-          title: "Selective data transition",
-          body: "A new S/4HANA system built from a copy of your current one, carrying across only the company codes, configuration and history you select.",
+          title: "S/4HANA Cloud through GROW with SAP",
+          body: "Growing businesses can start on S/4HANA Cloud, public edition, on SAP's standard processes. Physics Wallah's system is built for more than 300,000 invoices a month per sales channel.",
         },
         {
-          title: "Greenfield",
-          body: "A fresh implementation on SAP's standard processes, with master data and opening balances loaded. Growing businesses can start on S/4HANA Cloud through GROW with SAP.",
+          title: "Groups and several countries",
+          body: "One system can hold several legal entities, with group reporting under more than one accounting standard. VAHDAM India closes its books for India and the USA under IFRS and US GAAP.",
         },
         {
-          title: "Operation on RISE",
-          body: "Under RISE with SAP, SAP runs the infrastructure, patching and upgrades. Configuration, custom code, interfaces and month-end stay with you, and our managed service can take them on.",
+          title: "Moving from SAP ECC",
+          body: "By system conversion, selective data transition or a fresh start, with custom code and data checked first. Mainstream maintenance for ECC 6.0 ends on 31 December 2027. CEDA Botswana cut over in a single weekend.",
         },
       ],
     },
     steps: [
       {
-        title: "Assess",
-        body: "We analyse custom code, data quality and process fit in your own system, then recommend a route.",
+        title: "Scope",
+        body: "We compare your processes with SAP's standard, area by area, and agree the scope and the order of work. For an ECC system we also analyse custom code and data.",
       },
       {
-        title: "Prepare",
-        body: "Pre-projects such as the New General Ledger and Customer-Vendor Integration are finished before the conversion starts.",
+        title: "Design and build",
+        body: "Each business area is configured, with the interfaces, reports and data loads it needs.",
       },
-      { title: "Migrate", body: "Mock conversions and test cycles, each signed off before the next begins." },
       {
-        title: "Cut over",
+        title: "Test",
+        body: "Your teams test their own processes, and each test cycle is signed off before the next begins.",
+      },
+      {
+        title: "Go live",
         body: "The cutover is rehearsed, then run in a window clear of year-end and payroll, followed by hypercare.",
       },
     ],
@@ -227,44 +220,51 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       heading: "What you receive",
       items: [
         {
-          title: "Assessment report",
-          detail: "Custom code analysis, readiness check results and the recommended route",
+          title: "Process design",
+          detail: "The design for each business area, and the route from ECC where there is one",
         },
-        { title: "Migration plan", detail: "Landscape design, sizing and the cutover runbook" },
-        { title: "Test sign-offs", detail: "Mock conversion results and sign-off at each quality gate" },
+        { title: "Migration plan", detail: "Landscape design, sizing, data migration and the cutover runbook" },
+        { title: "Test sign-offs", detail: "Test results and sign-off at each quality gate" },
         { title: "Support handover", detail: "Hypercare report and handover to support under agreed service levels" },
       ],
     },
     story: {
-      client: "Wipro Infrastructure Engineering",
-      facts: ["Industrial engineering", "Part of Wipro Enterprises", "5,000+ employees"],
+      client: "Nippon Koei India",
+      facts: ["Infrastructure consulting", "Part of the Nippon Koei group", "1,000+ employees in India"],
       results: [
-        { figure: "5 months", detail: "end to end, from ECC to S/4HANA 2022 on RISE with SAP (Azure)" },
-        { figure: "20+ plants", detail: "on four continents, kept running through the cutover" },
+        { figure: "4 areas", detail: "finance, sales, materials and projects, on S/4HANA Cloud" },
+        { figure: "3 products", detail: "S/4HANA Cloud, SuccessFactors and Sales Cloud, live in 2023" },
       ],
       situation:
-        "Wipro Infrastructure Engineering works in hydraulics, industrial automation, aerospace, water treatment and additive manufacturing. It needed to move from SAP ECC to S/4HANA 2022 while its plants on four continents kept running.",
+        "Nippon Koei India plans, designs and supervises infrastructure projects as part of Japan's Nippon Koei group. Its legacy SAP ECC system could not keep up with a growing project portfolio. Finance and project progress were hard to see, and HR work was manual.",
       whatWeDid: [
         {
-          title: "Landscape and sizing",
-          body: "Landscape design, sizing and the technical migration, planned for plants in several time zones, on RISE with SAP private cloud on Azure.",
+          title: "S/4HANA Cloud",
+          body: "Finance, sales, materials and projects, with WBS structures, budgets checked as costs are booked, and invoices that follow project milestones.",
         },
         {
-          title: "Brownfield conversion",
-          body: "A system conversion to S/4HANA 2022 covering quality, production, materials management, and sales and distribution.",
+          title: "Sales and HR",
+          body: "SAP Sales Cloud links leads and opportunities to invoices. SuccessFactors covers employee records, recruiting, onboarding, performance, learning and succession.",
         },
-        { title: "Cutover", body: "The cutover ran to plan, and production continued at every plant." },
+        {
+          title: "Support",
+          body: "The consultants who implemented all three products now run their support, with weekly, monthly and quarterly reviews.",
+        },
       ],
-      href: "/our-work/wipro-infrastructure-engineering/",
+      href: "/our-work/nippon-koei-india/",
     },
     faqs: [
       {
-        q: "Which route is right for us?",
-        a: "It depends on your custom code, data quality, how much process change you want and your timing. We recommend a route after analysing your own system in the assess stage.",
+        q: "Which route from ECC is right for us?",
+        a: "A system conversion keeps your configuration, history and custom code. A selective data transition builds a new system and carries across only the company codes and history you choose. A fresh start puts you on SAP's standard processes, with master data and opening balances loaded. We recommend one after analysing custom code, data quality and process fit in your own system.",
       },
       {
-        q: "Which SAP products do you work with?",
-        a: "S/4HANA and ECC, SuccessFactors and SAP HCM, Ariba and SRM, BTP and Integration Suite, Analytics Cloud and Business Data Cloud, with Basis, security and Fiori.",
+        q: "When does SAP stop maintaining ECC?",
+        a: "Mainstream maintenance for SAP ECC 6.0 and the rest of Business Suite 7 ends on 31 December 2027. Extended maintenance, at an extra fee, runs to 31 December 2030, and the SAP ERP private edition transition option runs to 31 December 2035 for customers who qualify. Our ECC Prism fast track works out which date you can reach.",
+      },
+      {
+        q: "Can we start on S/4HANA Cloud?",
+        a: "Yes. Through GROW with SAP, growing businesses start on S/4HANA Cloud, public edition. Physics Wallah and VAHDAM India run on it, and we support both systems.",
       },
       {
         q: "Do you have SAP-qualified packages?",
@@ -292,9 +292,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Start with your ECC system.",
-      accent: "ECC system",
-      body: "Its release, the amount of custom code and your target go-live date are enough for a first conversation.",
+      heading: "Choose where your ERP programme starts.",
+      accent: "ERP programme",
+      body: "Bring the business areas in scope, the number of companies and users, and the system you run today, SAP ECC or another.",
     },
   },
 
@@ -439,7 +439,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       {
         name: "ERP transformation",
         pillar: ES,
-        body: "We implement S/4HANA and convert ECC systems by system conversion, selective data transition or greenfield.",
+        body: "We implement S/4HANA across finance, supply chain, manufacturing and sales, and move ECC systems onto it.",
         href: `${S}erp-transformation/`,
       },
     ],
@@ -559,7 +559,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       {
         name: "ERP transformation",
         pillar: ES,
-        body: "We implement S/4HANA and convert ECC systems by system conversion, selective data transition or greenfield.",
+        body: "We implement S/4HANA across finance, supply chain, manufacturing and sales, and move ECC systems onto it.",
         href: `${S}erp-transformation/`,
       },
       {
@@ -690,7 +690,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       {
         name: "ERP transformation",
         pillar: ES,
-        body: "We implement S/4HANA and convert ECC systems by system conversion, selective data transition or greenfield.",
+        body: "We implement S/4HANA across finance, supply chain, manufacturing and sales, and move ECC systems onto it.",
         href: `${S}erp-transformation/`,
       },
       {
@@ -815,7 +815,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       {
         name: "ERP transformation",
         pillar: ES,
-        body: "We implement S/4HANA and convert ECC systems by system conversion, selective data transition or greenfield.",
+        body: "We implement S/4HANA across finance, supply chain, manufacturing and sales, and move ECC systems onto it.",
         href: `${S}erp-transformation/`,
       },
       {

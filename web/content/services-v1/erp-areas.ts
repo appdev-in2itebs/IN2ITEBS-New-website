@@ -76,8 +76,8 @@ export const erpAreaLinks: AreaLink[] = [
 /** ERP transformation itself, as the last tile on an area page. */
 export const erpParentLink: AreaLink = {
   name: "ERP transformation",
-  scope: "Routes to S/4HANA, the ECC deadlines and how a programme runs",
-  client: "Wipro Infrastructure Engineering",
+  scope: "New implementations, moves from ECC and how a programme runs",
+  client: "Nippon Koei India",
   href: E,
 };
 

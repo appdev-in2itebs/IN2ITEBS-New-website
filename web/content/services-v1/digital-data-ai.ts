@@ -370,7 +370,7 @@ export const digitalDataAiServices: ServicePageV1[] = [
       {
         name: "ERP transformation",
         pillar: "Enterprise Systems",
-        body: "We implement S/4HANA and convert ECC systems by system conversion, selective data transition or greenfield.",
+        body: "We implement S/4HANA across finance, supply chain, manufacturing and sales, and move ECC systems onto it.",
         href: `${S}erp-transformation/`,
       },
     ],
@@ -480,7 +480,7 @@ export const digitalDataAiServices: ServicePageV1[] = [
       {
         name: "ERP transformation",
         pillar: "Enterprise Systems",
-        body: "We implement S/4HANA and convert ECC systems by system conversion, selective data transition or greenfield.",
+        body: "We implement S/4HANA across finance, supply chain, manufacturing and sales, and move ECC systems onto it.",
         href: `${S}erp-transformation/`,
       },
       {
