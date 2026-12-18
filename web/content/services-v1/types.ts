@@ -89,6 +89,16 @@ export type ServicePageV1 = {
     markets?: { lead: string; items: { market: string; law: string }[] };
   };
   whatWeDo: { heading: string; items: { title: string; body: string }[] };
+  /**
+   * Who looks after each layer of a system after a move, by hosting model (Cloud migration, 18 Dec
+   * 2026). Each cell is "provider" or "you"; the intro says who can take on the "you" cells.
+   */
+  split?: {
+    heading: string;
+    intro: string;
+    columns: { name: string; example: string }[];
+    rows: { item: string; cells: ("provider" | "you")[] }[];
+  };
   steps: { title: string; body: string }[];
   receive: { heading: string; items: { title: string; detail: string }[] };
   story?: {
@@ -100,6 +110,11 @@ export type ServicePageV1 = {
     whatWeDid: { title: string; body: string }[];
     /** The full case study, where one is published. */
     href?: string;
+  };
+  /** Several client moves as rows, in place of one story (Cloud migration, 18 Dec 2026). */
+  moves?: {
+    heading: string;
+    rows: { client: string; moved: string; to: string; result: string; href: string }[];
   };
   faqs: { q: string; a: string }[];
   related: (Link & { pillar: string })[];

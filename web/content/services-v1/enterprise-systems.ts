@@ -57,7 +57,7 @@ export const enterpriseSystemsPillar: PillarPage = {
       },
       {
         name: "Cloud migration and modernisation",
-        body: "We move SAP systems to RISE with SAP or Microsoft Azure. Devyani Food Industries in Kenya moved in eight weeks.",
+        body: "We move ERP and other business applications to private or public cloud, and modernise the code and interfaces around them.",
         href: `${S}cloud-migration/`,
       },
       {
@@ -275,7 +275,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       {
         name: "Cloud migration and modernisation",
         pillar: ES,
-        body: "We move SAP systems to RISE with SAP or Microsoft Azure, with or without a move to S/4HANA.",
+        body: "We move ERP and other business applications to the cloud, with or without an upgrade at the same time.",
         href: `${S}cloud-migration/`,
       },
       {
@@ -455,51 +455,76 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     slug: "cloud-migration",
     pillar: PILLAR,
     name: "Cloud migration and modernisation",
-    metaTitle: "SAP cloud migration to RISE with SAP and Azure | In2IT EBS",
+    metaTitle: "Cloud migration and modernisation for business systems | In2IT EBS",
     metaDescription:
-      "SAP systems moved to RISE with SAP or Microsoft Azure, with landscape design, sizing, migration and support, and custom code moved onto SAP BTP.",
-    h1: "Move your SAP systems to the cloud.",
+      "We move ERP and other business applications to private or public cloud, including RISE with SAP and Microsoft Azure, and modernise their code and interfaces.",
+    // 18 Dec 2026 revamp (owner: "make sure its generalistic"): written for any business system,
+    // with SAP as the proof. New sections: who runs what after the move (split) and recent moves
+    // (moves, in place of the single Devyani story).
+    h1: "Move your business systems to the cloud.",
     accent: "cloud",
-    sub: "We design, size and migrate SAP landscapes to RISE with SAP or Microsoft Azure, and rebuild custom code as SAP BTP extensions where it is still needed.",
-    platforms: ["RISE with SAP", "Microsoft Azure", "SAP BTP", "SAP ECC", "SAP S/4HANA"],
+    sub: "We move ERP and other business applications to private or public cloud, and modernise the code, data and interfaces around them.",
+    platforms: ["RISE with SAP", "Microsoft Azure", "AWS", "Google Cloud", "SAP BTP"],
     overview: {
-      for: "IT leaders running SAP on their own servers or in a hosted data centre, and organisations moving to RISE with SAP.",
-      receive: "A sized cloud landscape, a migration run to plan, and support from the team that moved it.",
+      for: "Organisations running business applications on their own servers or in a hosted data centre, for example when a hardware refresh or a hosting contract is due.",
+      receive: "A target landscape sized for your volumes, a rehearsed move and support from the team that ran it.",
     },
     whatWeDo: {
       heading: "What the work covers",
       items: [
         {
-          title: "Landscape design and sizing",
-          body: "The target landscape on RISE with SAP or Azure, sized for your volumes, with disaster recovery and the hosting location agreed before the move.",
+          title: "Deciding what to move",
+          body: "Before a move, our Application Estate Review rates each application for cost and risk and decides whether to keep, re-platform, rebuild, replace or retire it.",
         },
         {
-          title: "Move to RISE with SAP",
-          body: "ECC or S/4HANA systems moved onto RISE with SAP private cloud, with the split between SAP's responsibilities and yours written down first.",
+          title: "Design and sizing",
+          body: "The target landscape is designed and sized for your data volumes, with disaster recovery and the hosting location agreed before anything moves.",
         },
         {
-          title: "Lift and shift to Azure",
-          body: "An SAP system moved as it is from your own servers to Microsoft Azure, with any functional changes you need made alongside.",
+          title: "The move",
+          body: "Systems move as they are, or with an upgrade in the same programme, such as SAP ECC to S/4HANA. Every move has test cycles and a rehearsed cutover.",
         },
         {
-          title: "Clean core",
-          body: "Custom code reviewed, retired where the standard now covers it, and rebuilt as SAP BTP extensions where it is still needed.",
+          title: "Custom code",
+          body: "Code the standard software now covers is retired. Code you still need is rebuilt as extensions outside the core, on SAP BTP for SAP systems.",
         },
+        {
+          title: "Interfaces and data",
+          body: "Interfaces move onto an integration layer. Data is reconciled on every load, and rejected records go on a list with an owner to clear them.",
+        },
+      ],
+    },
+    split: {
+      heading: "Who runs what after the move",
+      intro: "It depends on the hosting model. Our managed service can take on anything marked You.",
+      columns: [
+        { name: "Managed private cloud", example: "such as RISE with SAP" },
+        { name: "Public cloud", example: "such as Microsoft Azure" },
+      ],
+      rows: [
+        { item: "Data centre, hardware and network", cells: ["provider", "provider"] },
+        { item: "Operating system and database", cells: ["provider", "you"] },
+        { item: "Technical operations, patches and upgrades", cells: ["provider", "you"] },
+        { item: "Configuration, custom code and interfaces", cells: ["you", "you"] },
+        { item: "Master data, user access and month-end", cells: ["you", "you"] },
       ],
     },
     steps: [
       {
         title: "Assess",
-        body: "The current landscape, volumes, interfaces and custom code are reviewed, and the target is agreed.",
+        body: "We review the applications, data volumes, interfaces and custom code, and agree the target with you.",
       },
       {
         title: "Design",
-        body: "The target landscape is designed and sized, with the move planned around your business calendar.",
+        body: "The target landscape is designed and sized, and the move is planned around your business calendar.",
       },
-      { title: "Migrate", body: "The technical migration, with test cycles and a rehearsed cutover." },
+      {
+        title: "Move",
+        body: "Test cycles run first. Data is reconciled on every load, and the cutover is rehearsed before the real one.",
+      },
       {
         title: "Run",
-        body: "System performance is tuned after the move, then support begins under agreed service levels.",
+        body: "Performance is tuned after the move, then support begins under agreed service levels.",
       },
     ],
     receive: {
@@ -509,46 +534,59 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
           title: "Landscape design",
           detail: "Target architecture, sizing, disaster recovery and the hosting location",
         },
-        { title: "Migration plan", detail: "The migration sequence, the cutover runbook and the rollback plan" },
-        { title: "Evidence", detail: "Test results and sign-off before and after the cutover" },
-        { title: "Run", detail: "Performance tuning and handover into support under agreed service levels" },
+        { title: "Migration plan", detail: "The move sequence, the cutover runbook and the rollback plan" },
+        { title: "Test sign-offs", detail: "Test and reconciliation results, signed off before and after the cutover" },
+        {
+          title: "Support handover",
+          detail: "Performance tuning and handover into support under agreed service levels",
+        },
       ],
     },
-    story: {
-      client: "Devyani Food Industries (K) Ltd",
-      facts: ["Food, beverages and dairy", "Kenya", "Part of RJ Corp"],
-      results: [
+    moves: {
+      heading: "Recent moves",
+      rows: [
         {
-          figure: "8 weeks",
-          detail: "to move the SAP ECC 6.0 production system from the company's own servers to Microsoft Azure",
+          client: "Devyani Food Industries, Kenya",
+          moved: "SAP ECC 6.0 production system, from its own servers",
+          to: "Microsoft Azure",
+          result: "Moved in 8 weeks",
+          href: "/our-work/devyani-food-industries-kenya/",
+        },
+        {
+          client: "Triveni Turbine",
+          moved: "SAP ECC, upgraded to S/4HANA 2022 in the same programme",
+          to: "RISE with SAP on Azure",
+          result: "Live in 16 weeks",
+          href: "/our-work/triveni-turbines/",
+        },
+        {
+          client: "Wipro Infrastructure Engineering",
+          moved: "SAP ECC, upgraded to S/4HANA 2022 in the same programme",
+          to: "RISE with SAP on Azure",
+          result: "5 months, across 20+ plants",
+          href: "/our-work/wipro-infrastructure-engineering/",
+        },
+        {
+          client: "WayCool Foods",
+          moved: "SAP S/4HANA, with landscape design and sizing",
+          to: "RISE with SAP on Azure",
+          result: "Tuned and supported",
+          href: "/our-work/waycool-foods/",
         },
       ],
-      situation:
-        "Devyani Food Industries runs beverages, ice cream and dairy businesses in Kenya, including the Daima dairy brand. Its SAP ECC 6.0 production system had to move from its own servers to the cloud on a tight deadline, while products close to their sell-by date needed to move faster.",
-      whatWeDid: [
-        {
-          title: "Migration to Azure",
-          body: "The SAP ECC 6.0 production system moved from on-premise servers to Microsoft Azure in eight weeks.",
-        },
-        {
-          title: "Sales and logistics",
-          body: "First-in, first-out stock delivery, available-to-promise checks across customers and a simpler sales process for larger data volumes.",
-        },
-        {
-          title: "Ongoing support",
-          body: "Sales and distribution, logistics and planning support after the move.",
-        },
-      ],
-      href: "/our-work/devyani-food-industries-kenya/",
     },
     faqs: [
       {
-        q: "Do we have to move to S/4HANA at the same time?",
-        a: "No. An ECC system can move to the cloud as it is and convert to S/4HANA later, as Devyani Food Industries did. The two can also be combined, as Wipro Infrastructure Engineering did on RISE with SAP.",
+        q: "Do we have to upgrade at the same time?",
+        a: "No. A system can move as it is and be upgraded later, as Devyani Food Industries did. Triveni Turbine and Wipro Infrastructure Engineering moved and upgraded to S/4HANA in one programme.",
       },
       {
-        q: "What stays with us under RISE with SAP?",
-        a: "SAP takes on infrastructure, patching, and database and operating system upgrades. Configuration, custom code, master data, interfaces, authorisations and business cycles such as month-end stay with you. Our managed service can cover those.",
+        q: "Which cloud should we choose?",
+        a: "It depends on the software you run, the licences you hold, where your data must stay and who you want running the infrastructure. We compare the options in the assessment. You contract the hosting with the provider directly.",
+      },
+      {
+        q: "How long does a move take?",
+        a: "It depends on the number of systems and whether an upgrade comes with the move. Devyani Food Industries moved one SAP production system in eight weeks. Triveni Turbine moved and upgraded in 16 weeks.",
       },
       {
         q: "Can the system be hosted in India?",
@@ -576,9 +614,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Size your cloud landscape with us.",
-      accent: "cloud landscape",
-      body: "We size it from where your systems run now, their data volumes and the hosting rules you must meet.",
+      heading: "Start with a list of what you run.",
+      accent: "what you run",
+      body: "Add where each system runs today, its data volumes and any rules on where data must stay, and we can size the move.",
     },
   },
 
@@ -821,7 +859,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       {
         name: "Cloud migration and modernisation",
         pillar: ES,
-        body: "We move SAP systems to RISE with SAP or Microsoft Azure, with or without a move to S/4HANA.",
+        body: "We move ERP and other business applications to the cloud, with or without an upgrade at the same time.",
         href: `${S}cloud-migration/`,
       },
       {

@@ -53,6 +53,10 @@ export function ServicePageV1({ page }: { page: Service }) {
               <a href="#story" className="sv-btn sv-btn--secondary">
                 Read the client story
               </a>
+            ) : page.moves ? (
+              <a href="#moves" className="sv-btn sv-btn--secondary">
+                See recent moves
+              </a>
             ) : null}
           </>
         }
@@ -76,6 +80,15 @@ export function ServicePageV1({ page }: { page: Service }) {
                 <dd>
                   <a href="#story" className="sv-overview__text">
                     {page.story.client}
+                  </a>
+                </dd>
+              </div>
+            ) : page.moves ? (
+              <div>
+                <dt className="sv-overview__label">Client stories</dt>
+                <dd>
+                  <a href="#moves" className="sv-overview__text">
+                    {page.moves.rows.length} recent moves
                   </a>
                 </dd>
               </div>
@@ -153,6 +166,46 @@ export function ServicePageV1({ page }: { page: Service }) {
           </ol>
         </Container>
       </section>
+
+      {page.split ? (
+        <section aria-labelledby="sv-split" className="sv sv--off">
+          <Container>
+            <div className="sv-head sv-head--split" data-sv-reveal>
+              <h2 id="sv-split" className="sv-h2">
+                {page.split.heading}
+              </h2>
+              <p className="sv-lede">{page.split.intro}</p>
+            </div>
+            <div className="sv-who" data-sv-reveal>
+              <table className="sv-who__table">
+                <thead>
+                  <tr>
+                    <td />
+                    {page.split.columns.map((c) => (
+                      <th key={c.name} scope="col">
+                        <span className="sv-who__model">{c.name}</span>
+                        <span className="sv-who__example">{c.example}</span>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {page.split.rows.map((r) => (
+                    <tr key={r.item}>
+                      <th scope="row">{r.item}</th>
+                      {r.cells.map((c, n) => (
+                        <td key={n} data-who={c}>
+                          <span>{c === "you" ? "You" : "Provider"}</span>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Container>
+        </section>
+      ) : null}
 
       <section aria-labelledby="sv-steps" className="sv sv--navy" data-theme="dark">
         <Container>
@@ -245,7 +298,53 @@ export function ServicePageV1({ page }: { page: Service }) {
         </section>
       ) : null}
 
-      <section aria-labelledby="sv-faq" className={page.story ? "sv sv--off" : "sv"}>
+      {page.moves ? (
+        <section
+          id="moves"
+          aria-labelledby="sv-moves"
+          className="sv sv--navy"
+          data-theme="dark"
+          style={{ scrollMarginTop: "5rem" }}
+        >
+          <Container>
+            <div className="sv-head" data-sv-reveal>
+              <h2 id="sv-moves" className="sv-h2">
+                {page.moves.heading}
+              </h2>
+            </div>
+            <div className="sv-moves__head" aria-hidden>
+              <span>Client</span>
+              <span>What moved</span>
+              <span>Now runs on</span>
+              <span>Result</span>
+            </div>
+            <ul className="sv-moves">
+              {page.moves.rows.map((m, n) => (
+                <li key={m.href} data-sv-reveal style={i(n)}>
+                  <Link href={m.href} className="sv-move">
+                    <span className="sv-move__client">{m.client}</span>
+                    <span className="sv-move__cell">
+                      <span className="sv-move__label">What moved</span>
+                      {m.moved}
+                    </span>
+                    <span className="sv-move__cell">
+                      <span className="sv-move__label">Now runs on</span>
+                      {m.to}
+                    </span>
+                    <span className="sv-move__result">
+                      <span className="sv-move__label">Result</span>
+                      {m.result}
+                    </span>
+                    <Arrow />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="sv-faq" className={page.story || page.moves ? "sv sv--off" : "sv"}>
         <Container className="sv-split sv-split--4-8">
           <div className="sv-sticky" data-sv-reveal>
             <h2 id="sv-faq" className="sv-h2">
@@ -266,7 +365,7 @@ export function ServicePageV1({ page }: { page: Service }) {
         </Container>
       </section>
 
-      <section aria-labelledby="sv-related" className={page.story ? "sv" : "sv sv--off"}>
+      <section aria-labelledby="sv-related" className={page.story || page.moves ? "sv" : "sv sv--off"}>
         <Container>
           <div className="sv-head" data-sv-reveal>
             <h2 id="sv-related" className="sv-h2">

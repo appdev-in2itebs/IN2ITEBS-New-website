@@ -1904,3 +1904,187 @@ main .sv .sv-catalog__head {
     color: var(--sv-scene);
   }
 }
+
+/* ================================================================ who runs what (Cloud migration, 18 Dec 2026)
+ * One row per layer of a running system, one column per hosting model. Provider cells sit in a
+ * grey tint, the buyer's cells in the accent tint, so reading down a column shows where the line
+ * between the provider and the buyer falls. */
+.sv-who {
+  overflow-x: auto;
+}
+.sv-who__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0.375rem;
+  margin-inline: -0.375rem;
+  table-layout: fixed;
+}
+.sv-who__table thead th,
+.sv-who__table thead td {
+  padding: 0 1.25rem 1rem;
+  text-align: left;
+  vertical-align: bottom;
+}
+.sv-who__table thead td {
+  width: 40%;
+}
+.sv-who__model {
+  display: block;
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.sv-who__example {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--sv-grey);
+}
+.sv-who__table tbody th {
+  padding: 1.25rem 1.25rem 1.25rem 0;
+  border-top: 1px solid var(--sv-hair);
+  text-align: left;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.sv-who__table td[data-who] {
+  padding: 1.25rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.sv-who__table td[data-who="provider"] {
+  background: rgb(18 30 59 / 0.05);
+  color: var(--sv-grey);
+}
+.sv-who__table td[data-who="you"] {
+  background: rgb(63 117 163 / 0.16);
+  color: #2c5a82;
+}
+@media (max-width: 639px) {
+  .sv-who__table thead td {
+    width: 38%;
+  }
+  .sv-who__table thead th,
+  .sv-who__table td[data-who] {
+    padding-inline: 0.75rem;
+  }
+  .sv-who__table tbody th {
+    padding-right: 0.5rem;
+    font-size: 0.9375rem;
+  }
+  .sv-who__model {
+    font-size: 1.0625rem;
+  }
+  .sv-who__example {
+    font-size: 0.8125rem;
+  }
+}
+
+/* ================================================================ recent moves (Cloud migration, 18 Dec 2026)
+ * Client moves as rows on navy: the client in the display face, what moved, where it runs now and
+ * the result in sand. Each row links to its story; hover draws the hairline as on the area tiles. */
+.sv-moves__head {
+  display: none;
+}
+.sv-moves > li {
+  display: flex;
+}
+.sv-move {
+  position: relative;
+  display: grid;
+  gap: 0.875rem;
+  width: 100%;
+  padding-block: 1.75rem;
+  padding-right: 3.5rem;
+  border-top: 1px solid var(--sv-hair);
+}
+.sv-moves > li:last-child .sv-move {
+  border-bottom: 1px solid var(--sv-hair);
+}
+.sv-move::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--sv-light-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 550ms var(--sv-ease);
+}
+.sv-move__client {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  transition: color 300ms ease;
+}
+.sv-move__cell {
+  line-height: 1.55;
+  color: rgb(247 248 250 / 0.78);
+}
+.sv-move__result {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.2;
+  color: #ecd6aa;
+}
+.sv-move__label {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-family: var(--sv-sans);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  color: rgb(247 248 250 / 0.6);
+}
+.sv-move .sv-arrow {
+  position: absolute;
+  top: 1.5rem;
+  right: 0;
+  color: var(--sv-light-blue);
+  border-color: rgb(148 184 208 / 0.4);
+}
+@media (min-width: 1024px) {
+  .sv-moves__head,
+  .sv-move {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 3.2fr) minmax(0, 2.4fr) minmax(0, 2.4fr);
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: baseline;
+  }
+  .sv-moves__head {
+    padding-right: 3.5rem;
+    padding-bottom: 1rem;
+    font-size: 0.8125rem;
+    color: rgb(247 248 250 / 0.6);
+  }
+  .sv-move__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-move:hover::before {
+    transform: scaleX(1);
+  }
+  .sv-move:hover .sv-move__client {
+    color: var(--sv-light-blue);
+  }
+  .sv-move:hover .sv-arrow {
+    background: var(--sv-light-blue);
+    border-color: var(--sv-light-blue);
+    color: var(--sv-scene);
+    transform: rotate(-45deg);
+  }
+}
