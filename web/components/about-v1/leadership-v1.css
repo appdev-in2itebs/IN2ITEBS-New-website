@@ -16,7 +16,14 @@
   padding-block: clamp(3rem, 6vw, 5.5rem);
 }
 
-/* ================================================================ grid */
+/* ================================================================ grid
+ * The row count follows the room the grid actually has (a container query on the section's
+ * Container), so the five tiles keep one reading order: five abreast when they fit at a
+ * readable width (from about a 1280px window), otherwise three and two, two and two and one,
+ * or one list on a phone. Never four and one: an orphan under four reads as an afterthought. */
+.ld-section > * {
+  container: ld / inline-size;
+}
 .ld-grid {
   --gap: clamp(1rem, 1.8vw, 1.5rem);
   max-width: 61rem;
@@ -57,12 +64,12 @@
   pointer-events: none;
   transition: opacity 120ms ease;
 }
-@media (min-width: 640px) {
+@container ld (min-width: 37rem) {
   .ld-tile {
     flex-basis: calc((100% - var(--gap)) / 2);
   }
 }
-@media (min-width: 1024px) {
+@container ld (min-width: 60rem) {
   .ld-tile {
     flex-basis: calc((100% - 2 * var(--gap)) / 3);
   }
@@ -186,6 +193,26 @@ main .sv .ld-tile__name {
 .ld-dialog__in:focus-visible {
   outline: 2px solid var(--sv-accent);
   outline-offset: 2px;
+}
+
+/* all five in one row: the grid widens, and the tile tightens its padding and name size so a
+ * 14rem-wide tile still sets each name on at most two lines */
+@container ld (min-width: 76rem) {
+  .ld-grid {
+    max-width: 84rem;
+  }
+  .ld-tile {
+    flex-basis: calc((100% - 4 * var(--gap)) / 5);
+  }
+  .ld-tile__photo {
+    width: min(80%, 13rem);
+  }
+  .ld-tile__text {
+    padding-inline: 1rem;
+  }
+  main .sv .ld-tile__name {
+    font-size: 1.3rem;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
