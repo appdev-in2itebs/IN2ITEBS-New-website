@@ -32,6 +32,7 @@
   grid-template-rows: auto 1fr auto;
   background: var(--sv-white);
   border: 1px solid rgb(18 30 59 / 0.07);
+  border-radius: 1.25rem;
   scroll-margin-top: 7rem;
   transition:
     transform 120ms var(--ld-out),
@@ -201,6 +202,7 @@ main .sv .ld-tile__name {
     grid-template-rows: auto auto;
     column-gap: 1rem;
     padding: 1rem;
+    border-radius: 1rem;
   }
   .ld-tile__photo {
     grid-row: 1 / span 2;
@@ -246,7 +248,7 @@ main .sv .ld-tile__name {
   margin: auto;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: 1.25rem;
   background: var(--sv-white);
   color: var(--sv-navy);
   font-family: var(--sv-sans);
