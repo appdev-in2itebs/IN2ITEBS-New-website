@@ -13,7 +13,37 @@
 .ld-section {
   --ld-out: cubic-bezier(0.23, 1, 0.32, 1);
   background: var(--sv-white);
-  padding-block: clamp(3rem, 6vw, 5.5rem);
+  padding-block: 0 clamp(3rem, 6vw, 5.5rem);
+}
+
+/* ================================================================ header
+ * A directory header: the headline and its line share one row on wide screens, and the tile
+ * grid rises into the navy by --ld-rise, so the people are on the first screen. */
+.ld-hero,
+.ld-section {
+  --ld-rise: clamp(4.5rem, 10svh, 7rem);
+}
+.as-hero.ld-hero {
+  padding-block: clamp(7.5rem, 15svh, 9.5rem) calc(var(--ld-rise) + clamp(2.5rem, 5svh, 3.5rem));
+}
+.as-hero.ld-hero .sv-hero__text {
+  max-width: none;
+}
+@media (min-width: 1024px) {
+  .as-hero.ld-hero .sv-hero__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+  .as-hero.ld-hero .sv-hero__text > nav {
+    grid-column: 1 / -1;
+  }
+  .as-hero.ld-hero .sv-hero__sub {
+    max-width: 34ch;
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+  }
 }
 
 /* ================================================================ grid
@@ -25,6 +55,9 @@
   container: ld / inline-size;
 }
 .ld-grid {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--ld-rise));
   --gap: clamp(1rem, 1.8vw, 1.5rem);
   max-width: 61rem;
   margin-inline: auto;
