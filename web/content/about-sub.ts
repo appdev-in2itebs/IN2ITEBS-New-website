@@ -49,7 +49,7 @@ export const aboutPages: { key: AboutPageKey; label: string; href: string; line:
     key: "leadership",
     label: "Leadership",
     href: "/about/our-leadership/",
-    line: "The four people who lead In2IT EBS.",
+    line: "The people who lead In2IT EBS.",
   },
   {
     key: "awards",

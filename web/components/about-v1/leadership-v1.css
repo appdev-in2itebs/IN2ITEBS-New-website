@@ -1,0 +1,276 @@
+/*
+ * Leadership (v2, 19 December 2026). Every class starts "ld-". White tiles on a cool grey ground,
+ * each portrait on white so the tile and the photograph read as one surface. Motion: the sv
+ * reveal on the tiles, a short rise on the dialog; hover gated to fine pointers.
+ */
+
+.ld-section {
+  background: #eceff3;
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+
+/* ================================================================ grid */
+.ld-grid {
+  --gap: clamp(0.5rem, 1vw, 0.875rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+}
+.ld-tile {
+  flex: 0 1 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--sv-white);
+  scroll-margin-top: 7rem;
+}
+@media (min-width: 640px) {
+  .ld-tile {
+    flex-basis: calc((100% - var(--gap)) / 2);
+  }
+}
+@media (min-width: 1024px) {
+  .ld-tile {
+    flex-basis: calc((100% - 2 * var(--gap)) / 3);
+  }
+}
+
+.ld-tile__photo {
+  position: relative;
+  aspect-ratio: 900 / 756;
+  margin: clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 2vw, 1.75rem) 0;
+  overflow: hidden;
+  background: var(--sv-white);
+}
+@media (max-width: 639px) {
+  .ld-tile__photo {
+    width: min(78%, 20rem);
+    margin-inline: auto;
+  }
+}
+.ld-tile__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--sv-ease);
+  transform-origin: 50% 100%;
+}
+.ld-tile__mono {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-family: var(--sv-display);
+  font-size: 4rem;
+  color: var(--sv-accent);
+}
+
+.ld-tile__text {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem clamp(1.25rem, 2.5vw, 2rem) 0;
+  border-top: 1px solid var(--sv-hair);
+  margin-inline: clamp(1.25rem, 2vw, 1.75rem);
+  text-align: center;
+}
+main .sv .ld-tile__name {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2vw, 1.85rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.ld-tile__role {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--sv-navy);
+}
+.ld-tile__line {
+  max-width: 34ch;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--sv-grey);
+  text-wrap: pretty;
+}
+
+.ld-tile__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1.25rem clamp(1.5rem, 2.5vw, 2rem);
+}
+.ld-tile__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid rgb(18 30 59 / 0.22);
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--sv-navy);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+.ld-tile__in {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  color: var(--sv-accent);
+  transition: background-color 200ms ease;
+}
+.ld-tile__more:focus-visible,
+.ld-tile__in:focus-visible,
+.ld-dialog__close:focus-visible,
+.ld-dialog__in:focus-visible {
+  outline: 2px solid var(--sv-accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ld-tile:hover .ld-tile__photo img {
+    transform: scale(1.025);
+  }
+  .ld-tile__more:hover {
+    background: var(--sv-navy);
+    border-color: var(--sv-navy);
+    color: var(--sv-white);
+  }
+  .ld-tile__in:hover {
+    background: rgb(63 117 163 / 0.1);
+  }
+}
+
+/* ================================================================ profile dialog */
+.ld-dialog {
+  width: min(64rem, calc(100vw - 2rem));
+  max-height: calc(100svh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--sv-white);
+  color: var(--sv-navy);
+  font-family: var(--font-plex), Calibri, Arial, sans-serif;
+  box-shadow: 0 30px 80px rgb(2 8 24 / 0.35);
+  overscroll-behavior: contain;
+}
+.ld-dialog::backdrop {
+  background: rgb(13 33 73 / 0.62);
+}
+.ld-dialog[open] {
+  animation: ld-rise 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ld-dialog[open]::backdrop {
+  animation: ld-fade 300ms ease;
+}
+@keyframes ld-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes ld-fade {
+  from {
+    opacity: 0;
+  }
+}
+.ld-dialog__panel {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+@media (min-width: 900px) {
+  .ld-dialog__panel {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+}
+.ld-dialog__photo {
+  width: min(100%, 20rem);
+  aspect-ratio: 900 / 756;
+  border-bottom: 1px solid rgb(18 30 59 / 0.14);
+}
+.ld-dialog__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ld-dialog__name {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  padding-right: 3rem;
+}
+.ld-dialog__role {
+  margin-top: 0.6rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: #3f75a3;
+}
+.ld-dialog__bio {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  max-width: 62ch;
+  line-height: 1.7;
+  color: #5a6478;
+}
+.ld-dialog__bio p:first-child {
+  font-size: 1.0625rem;
+  color: #121e3b;
+}
+.ld-dialog__in {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: #3f75a3;
+}
+.ld-dialog__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  color: #121e3b;
+  background: #f3f5f8;
+  cursor: pointer;
+}
+.ld-dialog__close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ld-dialog__close:hover {
+    background: #e4e9f0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-tile__photo img,
+  .ld-dialog[open],
+  .ld-dialog[open]::backdrop {
+    transition: none;
+    animation: none;
+  }
+}
