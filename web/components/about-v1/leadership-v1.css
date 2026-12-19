@@ -1,7 +1,8 @@
 /*
- * Leadership (v2, 19 December 2026). Every class starts "ld-". White tiles on a pale-blue ground
- * (the brand's Pale Blue, thinned), each portrait on white so the tile and the photograph read as
- * one surface. Brand values only: tokens from services-v1.css.
+ * Leadership (v2, 19 December 2026). Every class starts "ld-". White tiles on a white ground
+ * (owner: "keep it white"), held off the page by a soft navy-tinted shadow; each portrait is on
+ * white so the tile and the photograph read as one surface. Brand values only: tokens from
+ * services-v1.css.
  *
  * Motion (taste skill and Emil's rules): nothing fades in on scroll. The whole tile is the target:
  * on a fine pointer it lifts 2px, its border darkens and the portrait zooms 1.025 inside its
@@ -11,14 +12,14 @@
 
 .ld-section {
   --ld-out: cubic-bezier(0.23, 1, 0.32, 1);
-  background: color-mix(in srgb, var(--sv-pale) 28%, var(--sv-white));
+  background: var(--sv-white);
   padding-block: clamp(3rem, 6vw, 5.5rem);
 }
 
 /* ================================================================ grid */
 .ld-grid {
-  --gap: clamp(0.75rem, 1.2vw, 1rem);
-  max-width: 60rem;
+  --gap: clamp(1rem, 1.8vw, 1.5rem);
+  max-width: 61rem;
   margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
@@ -31,13 +32,30 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
   background: var(--sv-white);
-  border: 1px solid rgb(18 30 59 / 0.07);
+  border: 1px solid rgb(18 30 59 / 0.06);
   border-radius: 1.25rem;
+  /* resting depth: a contact shadow and a soft drop, both offset downward and navy-tinted */
+  box-shadow:
+    0 1px 2px rgb(18 30 59 / 0.05),
+    0 4px 10px -4px rgb(18 30 59 / 0.07),
+    0 18px 36px -18px rgb(18 30 59 / 0.16);
   scroll-margin-top: 7rem;
   transition:
     transform 120ms var(--ld-out),
-    border-color 120ms ease,
-    box-shadow 120ms ease;
+    border-color 120ms ease;
+}
+/* the deeper hover shadow lives on its own layer, so only its opacity animates */
+.ld-tile::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow:
+    0 2px 4px rgb(18 30 59 / 0.05),
+    0 28px 48px -22px rgb(18 30 59 / 0.26);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
 }
 @media (min-width: 640px) {
   .ld-tile {
@@ -173,8 +191,11 @@ main .sv .ld-tile__name {
 @media (hover: hover) and (pointer: fine) {
   .ld-tile:hover {
     transform: translateY(-2px);
-    border-color: rgb(18 30 59 / 0.16);
-    box-shadow: 0 12px 24px -10px rgb(18 30 59 / 0.1);
+    border-color: rgb(18 30 59 / 0.1);
+    transition-duration: 180ms;
+  }
+  .ld-tile:hover::before {
+    opacity: 1;
     transition-duration: 180ms;
   }
   .ld-tile:hover .ld-tile__photo img {
@@ -209,6 +230,7 @@ main .sv .ld-tile__name {
     width: 100%;
     aspect-ratio: 1;
     margin: 0;
+    border-bottom: 0;
   }
   .ld-tile__photo img {
     object-position: 50% 30%;
