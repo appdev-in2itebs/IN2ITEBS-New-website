@@ -38,7 +38,9 @@ export function leaderInitials(name: string) {
  * same photographs with the background removed on-device (Apple Vision), set at one head size.
  * Sudhansu's portrait was replaced with a new one the owner supplied, and Sridhar Ayalam, Chief
  * Solutions Architect, was added; his bio is rewritten from his own blurb. `summary` is the one
- * line on each leader's tile (new wording, for the owner's review).
+ * line on each leader's tile (new wording, for the owner's review). The order (Rudra, Kunwar,
+ * Sridhar, then Abhijit and Sudhansu) is the owner's, 19 December 2026; the leadership tiles
+ * and the homepage ribbon both follow it.
  */
 export const leadership: Leader[] = [
   {
@@ -49,24 +51,6 @@ export const leadership: Leader[] = [
     summary: "Leads the firm, and has opened and grown markets for IT companies in India, the USA, Africa and Singapore.",
     linkedin: "https://www.linkedin.com/in/rudra-shankar-shatapathy-34b798a3/",
     bio: "Rudra has provided vision and dedicated leadership in building and aligning solutions to clients across multiple geographies. His vast experience in opening up and growing large geographies for IT organizations has helped multiple IT companies expand in India, USA, Africa and Singapore within a short span of time. Rudra's unwavering focus has been towards simplifying the complex corporate world by connecting technology seamlessly to business. He is a passionate advocate of ordinary people coming together to do extraordinary things. Rudra holds an MBA in International Business and B. Tech in Mechanical Engineering.",
-  },
-  {
-    slug: "abhijit-shukla",
-    name: "Abhijit Shukla",
-    title: "Chief Revenue Officer (CRO)",
-    photo: "/team/abhijit-shukla-w.jpg",
-    summary: "Heads global sales and strategic partnerships, and the firm's entry into new markets.",
-    linkedin: "https://www.linkedin.com/in/abhijitshukla/",
-    bio: "Abhijit Shukla serves as Chief Revenue Officer (CRO) at In2IT EBS, leading global sales, revenue growth, strategic partnerships, and market expansion. With extensive experience in enterprise technology and digital transformation, he has a proven track record of building high-performing teams and delivering customer-centric outcomes across international markets. Abhijit combines strategic vision with execution excellence to accelerate sustainable growth and strengthen the company's global footprint.",
-  },
-  {
-    slug: "sudhansu-mishra",
-    name: "Sudhansu Mishra",
-    title: "Chief Operating Officer (COO)",
-    photo: "/team/sudhansu-mishra-w.jpg",
-    summary: "Runs the firm's operations. He has worked in IT and digital transformation for more than 25 years.",
-    linkedin: "https://www.linkedin.com/in/sudhansu-s-mishra/",
-    bio: "Sudhansu Mishra brings over 25 years of experience in IT, digital transformation, business strategy and technology leadership. He drives business growth, operational excellence and strategic initiatives at In2IT EBS, with a strong focus on building innovative, customer-centric technology solutions.",
   },
   {
     slug: "kunwar-krishna-menon",
@@ -86,5 +70,23 @@ export const leadership: Leader[] = [
     photo: "/team/sridhar-ayalam-w.jpg",
     summary: "Sets the solution design for client programmes, after 28 years in industry and SAP consulting with more than 160 clients in 12 countries.",
     bio: "Sridhar Ayalam is Chief Solutions Architect at In2IT EBS. He has worked in industry and SAP consulting for more than 28 years, with over 160 clients in 12 countries.\n\nHe designs business process solutions for large and mid-market organisations in automotive, retail, manufacturing, FMCG and consumer goods, utilities, EPC, metals and apparel. His specialist areas are supply chain, manufacturing, project systems, asset management and product lifecycle management, along with supplier and customer relationship management.\n\nAt In2IT EBS he leads solution architecture for client programmes and heads the SAP practice.",
+  },
+  {
+    slug: "abhijit-shukla",
+    name: "Abhijit Shukla",
+    title: "Chief Revenue Officer (CRO)",
+    photo: "/team/abhijit-shukla-w.jpg",
+    summary: "Heads global sales and strategic partnerships, and the firm's entry into new markets.",
+    linkedin: "https://www.linkedin.com/in/abhijitshukla/",
+    bio: "Abhijit Shukla serves as Chief Revenue Officer (CRO) at In2IT EBS, leading global sales, revenue growth, strategic partnerships, and market expansion. With extensive experience in enterprise technology and digital transformation, he has a proven track record of building high-performing teams and delivering customer-centric outcomes across international markets. Abhijit combines strategic vision with execution excellence to accelerate sustainable growth and strengthen the company's global footprint.",
+  },
+  {
+    slug: "sudhansu-mishra",
+    name: "Sudhansu Mishra",
+    title: "Chief Operating Officer (COO)",
+    photo: "/team/sudhansu-mishra-w.jpg",
+    summary: "Runs the firm's operations. He has worked in IT and digital transformation for more than 25 years.",
+    linkedin: "https://www.linkedin.com/in/sudhansu-s-mishra/",
+    bio: "Sudhansu Mishra brings over 25 years of experience in IT, digital transformation, business strategy and technology leadership. He drives business growth, operational excellence and strategic initiatives at In2IT EBS, with a strong focus on building innovative, customer-centric technology solutions.",
   },
 ];

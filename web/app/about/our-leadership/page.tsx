@@ -6,7 +6,7 @@ import { getCms } from "@/lib/cms/content";
 export const metadata = pageMetadata("/about/our-leadership/", {
   title: "Our Leadership",
   description:
-    "The leadership of In2IT EBS: Rudra Shankar Shatapathy, Abhijit Shukla, Sudhansu Mishra, Kunwar Krishna Menon and Sridhar Ayalam, with full profiles.",
+    "The leadership of In2IT EBS: Rudra Shankar Shatapathy, Kunwar Krishna Menon, Sridhar Ayalam, Abhijit Shukla and Sudhansu Mishra, with full profiles.",
 });
 
 /**
