@@ -39,9 +39,9 @@ export const enterpriseSystemsPillar: PillarPage = {
     "We implement and support S/4HANA, SuccessFactors and Workday for finance, supply chain, manufacturing, sales and HR, and move SAP systems to the cloud.",
   // A live drawing of the platform core replaces the photograph (14 Dec 2026).
   heroVisual: "core",
-  h1: "Build the core your business runs on.",
-  accent: "core",
-  sub: "We implement the systems your finance, supply chain, manufacturing, sales and HR teams work in, connect them and support them after go-live.",
+  h1: "Enterprise systems built around your business.",
+  accent: "your business",
+  sub: "We implement, integrate and support the platforms behind finance, supply chain, manufacturing, sales, HR and other core operations.",
   services: {
     heading: "Enterprise Systems services",
     items: [
@@ -147,9 +147,9 @@ export const enterpriseSystemsPillar: PillarPage = {
     ],
   },
   closing: {
-    heading: "Tell us which system needs to change.",
-    accent: "system",
-    body: "Your first meeting is with the people who would lead the work.",
+    heading: "Review your enterprise systems roadmap.",
+    accent: "systems roadmap",
+    body: "Whether you are replacing a platform, extending an existing system or improving support, we can help assess the work involved.",
   },
 };
 
@@ -165,9 +165,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     // 18 Dec 2026 (owner: "Why is the ERP transformation page just about ECC to S/4HANA"): widened
     // to every kind of ERP programme. The ECC dates moved into the ECC card and an FAQ; the full
     // timetable stays on the ECC Prism fast track.
-    h1: "Run finance and operations on S/4HANA.",
-    accent: "S/4HANA",
-    sub: "Our 380+ SAP consultants implement S/4HANA for single companies and groups, and move existing ECC systems onto it.",
+    h1: "Run finance and operations on SAP S/4HANA.",
+    accent: "SAP S/4HANA",
+    sub: "Our 380+ SAP consultants implement S/4HANA for individual businesses and multi-entity groups, and support organisations moving from SAP ECC.",
     platforms: ["SAP S/4HANA", "SAP ECC", "RISE with SAP", "GROW with SAP", "SAP Ariba", "SAP BTP"],
     overview: {
       for: "Businesses putting in their first ERP, groups adding companies and countries, and SAP ECC customers moving to S/4HANA.",
@@ -292,9 +292,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Choose where your ERP programme starts.",
+      heading: "Plan your ERP programme.",
       accent: "ERP programme",
-      body: "Bring the business areas in scope, the number of companies and users, and the system you run today, SAP ECC or another.",
+      body: "Share the entities, business functions and systems in scope. We will help establish the likely programme shape and key dependencies.",
     },
   },
 
@@ -308,9 +308,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     metaTitle: "HR and payroll systems: SuccessFactors and Workday | In2IT EBS",
     metaDescription:
       "SAP SuccessFactors and Workday implemented, integrated and supported, with payroll reconciled before go-live and Health Check 360 for existing systems.",
-    h1: "Run HR and payroll on SuccessFactors.",
+    h1: "Manage HR and payroll across your workforce.",
     accent: "HR and payroll",
-    sub: "We implement and support SAP SuccessFactors and Workday for one country or several, with payroll checked in parallel runs before go-live.",
+    sub: "We implement and support SAP SuccessFactors and Workday across single- and multi-country organisations. Payroll is validated through parallel runs before go-live.",
     platforms: ["SAP SuccessFactors", "SAP HCM", "Workday HCM", "Workday Financials"],
     overview: {
       for: "HR, payroll and IT leaders implementing SuccessFactors or Workday, or running an existing system that needs a review or support.",
@@ -446,9 +446,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Check your payroll against the Labour Codes.",
-      accent: "Labour Codes",
-      body: "Tell us which countries you pay people in and which HR system you run today.",
+      heading: "Review your HR and payroll systems.",
+      accent: "HR and payroll systems",
+      body: "Tell us the countries you operate in, your workforce structure and the HR platform you use today.",
     },
   },
 
@@ -463,9 +463,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     // 18 Dec 2026 revamp (owner: "make sure its generalistic"): written for any business system,
     // with SAP as the proof. New sections: who runs what after the move (split) and recent moves
     // (moves, in place of the single Devyani story).
-    h1: "Move your business systems to the cloud.",
-    accent: "cloud",
-    sub: "We move ERP and other business applications to private or public cloud, and modernise the code, data and interfaces around them.",
+    h1: "Move enterprise applications to cloud with a clear migration plan.",
+    accent: "clear migration plan",
+    sub: "We migrate ERP and other business applications to private and public cloud, modernising the code, data and integrations where the business case supports it.",
     platforms: ["RISE with SAP", "Microsoft Azure", "AWS", "Google Cloud", "SAP BTP"],
     overview: {
       for: "Organisations running business applications on their own servers or in a hosted data centre, for example when a hardware refresh or a hosting contract is due.",
@@ -616,9 +616,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Start with a list of what you run.",
-      accent: "what you run",
-      body: "Add where each system runs today, its data volumes and any rules on where data must stay, and we can size the move.",
+      heading: "Assess your cloud migration.",
+      accent: "cloud migration",
+      body: "Share your application inventory, current hosting arrangements, data volumes and residency requirements.",
     },
   },
 
@@ -630,9 +630,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     metaTitle: "SAP integration, Salesforce and automation | In2IT EBS",
     metaDescription:
       "ERP integration with Salesforce, e-commerce, plant systems and government portals on SAP Integration Suite, with e-invoicing and routine steps automated.",
-    h1: "Connect your ERP to the systems around it.",
-    accent: "Connect",
-    sub: "We build and monitor the interfaces between your ERP and Salesforce, Amazon, Shopify, plant systems, banks and tax portals.",
+    h1: "Connect enterprise systems and business applications.",
+    accent: "business applications",
+    sub: "We build and monitor integrations between ERP platforms and systems such as Salesforce, commerce platforms, plant applications, banks and tax portals.",
     platforms: ["SAP Integration Suite", "SAP PI/PO", "SAP MII", "SAP BTP", "Salesforce"],
     overview: {
       for: "IT and finance leaders whose ERP has to exchange data with CRM, marketplaces, plant systems, banks or tax portals.",
@@ -741,9 +741,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Send us your interface list.",
-      accent: "interface list",
-      body: "A rough list of the systems, their owners and the data they exchange is enough to start.",
+      heading: "Review your integration landscape.",
+      accent: "integration landscape",
+      body: "A list of the systems involved, their owners and the data they exchange will give us a useful starting point.",
     },
   },
 
@@ -755,9 +755,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     metaTitle: "SAP managed services and application support | In2IT EBS",
     metaDescription:
       "Application management for SAP, SuccessFactors, Salesforce and Workday, with published severity bands, response targets, monthly reporting and service credits.",
-    h1: "Hold support to published service levels.",
-    accent: "service levels",
-    sub: "We support SAP, SuccessFactors, Salesforce and Workday systems against four published severity bands, with monthly reporting and a named service manager.",
+    h1: "Keep business-critical systems supported and available.",
+    accent: "supported and available",
+    sub: "We support SAP, SuccessFactors, Salesforce and Workday against agreed service levels, with severity-based response, monthly reporting and a named service manager.",
     platforms: ["SAP S/4HANA", "SAP ECC", "SAP SuccessFactors", "Salesforce", "Workday"],
     overview: {
       for: "IT and business leaders who need support for their enterprise systems, including systems another partner implemented.",
@@ -872,9 +872,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Tell us what you need supported.",
-      accent: "supported",
-      body: "List the systems, the number of users and the hours you need covered, and any service levels you work to now.",
+      heading: "Discuss your support requirements.",
+      accent: "support requirements",
+      body: "Tell us which systems need support, the user base, required coverage hours and the service levels you need.",
     },
   },
 
@@ -886,9 +886,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     metaTitle: "Industry solutions on SAP: mills, projects, utilities | In2IT EBS",
     metaDescription:
       "SAP-qualified packages for mill products and professional services firms, and Smart Meter to Cash for electricity and water utilities.",
-    h1: "Start your ERP from an industry package.",
-    accent: "industry package",
-    sub: "Our SAP-qualified packages cover mills and firms that bill against projects. Smart Meter to Cash covers metering, billing and collections for utilities.",
+    h1: "Start with an ERP package designed for your industry.",
+    accent: "your industry",
+    sub: "Our SAP-qualified packages support mills and project-based businesses. Smart Meter to Cash supports utilities with meter integration, billing and collections.",
     platforms: ["GROW with SAP", "SAP S/4HANA Cloud", "SAP S/4HANA"],
     overview: {
       for: "Mill products manufacturers, professional services firms, and electricity and water utilities.",
@@ -972,9 +972,9 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "See which package fits your business.",
-      accent: "package",
-      body: "What you make or sell, the number of users and your go-live date decide which package fits.",
+      heading: "Find the right industry package.",
+      accent: "industry package",
+      body: "Tell us what your business produces or delivers, the number of users and your target go-live date.",
     },
   },
 ];

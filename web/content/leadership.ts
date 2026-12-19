@@ -33,21 +33,52 @@ export function leaderInitials(name: string) {
  * the links as sent were LinkedIn share links carrying `utm_source=share_via` tracking, which has
  * no business being published on the site. The live cards themselves link only to a leader's own
  * page. Named leadership remains a `docs/LEGAL_REVIEW.md` item.
+ *
+ * On 19 December 2026 the owner asked for every portrait on white: the `*-w.jpg` files are the
+ * same photographs with the background removed on-device (Apple Vision), set at one head size.
+ * Sudhansu's portrait was replaced with a new one the owner supplied, and Sridhar Ayalam, Chief
+ * Solutions Architect, was added; his bio is rewritten from his own blurb. `summary` is the one
+ * line on each leader's tile (new wording, for the owner's review). The order (Rudra, Kunwar,
+ * Sridhar, then Abhijit and Sudhansu) is the owner's, 19 December 2026; the leadership tiles
+ * and the homepage ribbon both follow it.
  */
 export const leadership: Leader[] = [
   {
     slug: "rudra-shankar-shatapathy",
     name: "Rudra Shankar Shatapathy",
     title: "Managing Director",
-    photo: "/team/rudra-shankar-shatapathy.png",
+    photo: "/team/rudra-shankar-shatapathy-w.jpg",
+    summary:
+      "Leads the firm, and has opened and grown markets for IT companies in India, the USA, Africa and Singapore.",
     linkedin: "https://www.linkedin.com/in/rudra-shankar-shatapathy-34b798a3/",
     bio: "Rudra has provided vision and dedicated leadership in building and aligning solutions to clients across multiple geographies. His vast experience in opening up and growing large geographies for IT organizations has helped multiple IT companies expand in India, USA, Africa and Singapore within a short span of time. Rudra's unwavering focus has been towards simplifying the complex corporate world by connecting technology seamlessly to business. He is a passionate advocate of ordinary people coming together to do extraordinary things. Rudra holds an MBA in International Business and B. Tech in Mechanical Engineering.",
+  },
+  {
+    slug: "kunwar-krishna-menon",
+    name: "Kunwar Krishna Menon",
+    title: "Managing Partner, Global Business",
+    // New portrait supplied by the owner on 2 December 2026.
+    photo: "/team/kunwar-krishna-menon-w.jpg",
+    summary: "Leads the global business across India, APAC, EMEA and Africa, with a focus on SAP-led programmes.",
+    linkedin: "https://www.linkedin.com/in/kunwar-krishna-a3a24a1a/",
+    // Bio supplied by the owner on 2026-11-30 (three paragraphs, separated by blank lines).
+    bio: "Kunwar Menon is a Managing Partner at In2IT EBS, where he leads the firm's global business. He helps organisations across India, APAC, EMEA and Africa turn enterprise technology investments into measurable business results.\n\nOver more than 16 years in enterprise technology, Kunwar has led SAP, Oracle and Microsoft engagements for large and mid-sized organisations. His work centres on SAP-led transformation, including SAP SuccessFactors, S/4HANA, HCM and payroll, and application management services. He advises senior executives on where to invest, how to sequence change, and how to build the partner ecosystems needed to deliver it.\n\nDuring his eight years at In2IT EBS, Kunwar has grown from AVP Sales – Global Business to a partner-level leadership role. He has expanded the firm's presence across regions, built strategic alliances and consortium partnerships, and strengthened long-term client relationships. His approach combines commercial rigour with a clear view of what it takes to deliver.",
+  },
+  {
+    slug: "sridhar-ayalam",
+    name: "Sridhar Ayalam",
+    title: "Chief Solutions Architect",
+    photo: "/team/sridhar-ayalam-w.jpg",
+    summary:
+      "Sets the solution design for client programmes, after 28 years in industry and SAP consulting with more than 160 clients in 12 countries.",
+    bio: "Sridhar Ayalam is Chief Solutions Architect at In2IT EBS. He has worked in industry and SAP consulting for more than 28 years, with over 160 clients in 12 countries.\n\nHe designs business process solutions for large and mid-market organisations in automotive, retail, manufacturing, FMCG and consumer goods, utilities, EPC, metals and apparel. His specialist areas are supply chain, manufacturing, project systems, asset management and product lifecycle management, along with supplier and customer relationship management.\n\nAt In2IT EBS he leads solution architecture for client programmes and heads the SAP practice.",
   },
   {
     slug: "abhijit-shukla",
     name: "Abhijit Shukla",
     title: "Chief Revenue Officer (CRO)",
-    photo: "/team/abhijit-shukla.png",
+    photo: "/team/abhijit-shukla-w.jpg",
+    summary: "Heads global sales and strategic partnerships, and the firm's entry into new markets.",
     linkedin: "https://www.linkedin.com/in/abhijitshukla/",
     bio: "Abhijit Shukla serves as Chief Revenue Officer (CRO) at In2IT EBS, leading global sales, revenue growth, strategic partnerships, and market expansion. With extensive experience in enterprise technology and digital transformation, he has a proven track record of building high-performing teams and delivering customer-centric outcomes across international markets. Abhijit combines strategic vision with execution excellence to accelerate sustainable growth and strengthen the company's global footprint.",
   },
@@ -55,18 +86,9 @@ export const leadership: Leader[] = [
     slug: "sudhansu-mishra",
     name: "Sudhansu Mishra",
     title: "Chief Operating Officer (COO)",
-    photo: "/team/sudhansu-mishra.png",
+    photo: "/team/sudhansu-mishra-w.jpg",
+    summary: "Runs the firm's operations. He has worked in IT and digital transformation for more than 25 years.",
     linkedin: "https://www.linkedin.com/in/sudhansu-s-mishra/",
     bio: "Sudhansu Mishra brings over 25 years of experience in IT, digital transformation, business strategy and technology leadership. He drives business growth, operational excellence and strategic initiatives at In2IT EBS, with a strong focus on building innovative, customer-centric technology solutions.",
-  },
-  {
-    slug: "kunwar-krishna-menon",
-    name: "Kunwar Krishna Menon",
-    title: "Managing Partner, Global Business",
-    // New portrait supplied by the owner on 2 December 2026.
-    photo: "/team/kunwar-krishna-menon.webp",
-    linkedin: "https://www.linkedin.com/in/kunwar-krishna-a3a24a1a/",
-    // Bio supplied by the owner on 2026-11-30 (three paragraphs, separated by blank lines).
-    bio: "Kunwar Menon is a Managing Partner at In2IT EBS, where he leads the firm's global business. He helps organisations across India, APAC, EMEA and Africa turn enterprise technology investments into measurable business results.\n\nOver more than 16 years in enterprise technology, Kunwar has led SAP, Oracle and Microsoft engagements for large and mid-sized organisations. His work centres on SAP-led transformation, including SAP SuccessFactors, S/4HANA, HCM and payroll, and application management services. He advises senior executives on where to invest, how to sequence change, and how to build the partner ecosystems needed to deliver it.\n\nDuring his eight years at In2IT EBS, Kunwar has grown from AVP Sales – Global Business to a partner-level leadership role. He has expanded the firm's presence across regions, built strategic alliances and consortium partnerships, and strengthened long-term client relationships. His approach combines commercial rigour with a clear view of what it takes to deliver.",
   },
 ];

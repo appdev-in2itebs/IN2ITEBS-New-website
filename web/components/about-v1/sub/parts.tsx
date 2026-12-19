@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import { Arrow, Words } from "@/components/services-v1/parts";
+import { Arrow, Words, h1Class } from "@/components/services-v1/parts";
 import { aboutMoreHeading, aboutPages, type AboutPageKey } from "@/content/about-sub";
 import "@/components/services-v1/services-v1.css";
 import "@/components/about-v1/about-v1.css";
@@ -69,7 +69,7 @@ export function SubHero({
               </li>
             </ol>
           </nav>
-          <h1 id="sv-hero-title" className="sv-h1" aria-label={h1}>
+          <h1 id="sv-hero-title" className={h1Class(h1)} aria-label={h1}>
             <Words text={h1} accent={accent} />
           </h1>
           <p className="sv-hero__sub sv-enter" style={{ "--d": `${400 + words * 55}ms` } as CSSProperties}>

@@ -32,7 +32,7 @@ export const digitalDataAiPillar: PillarPage = {
   heroVisual: "neural",
   h1: "Bring intelligence to every process.",
   accent: "intelligence",
-  sub: "Applications, data platforms and applied AI, engineered around your core systems and built to run in production.",
+  sub: "We build business applications, data platforms and AI solutions that work with your enterprise systems and meet the demands of day-to-day operations.",
   services: {
     heading: "Digital, Data & AI services",
     items: [
@@ -114,9 +114,9 @@ export const digitalDataAiPillar: PillarPage = {
     ],
   },
   closing: {
-    heading: "Show us a process worth improving.",
-    accent: "process",
-    body: "Tell us where the data sits today. We will suggest a first step.",
+    heading: "Put data and AI to work.",
+    accent: "data and AI",
+    body: "Tell us which business process or decision you want to improve. We will help assess where data, software and AI can make a practical difference.",
   },
 };
 
@@ -129,9 +129,9 @@ export const digitalDataAiServices: ServicePageV1[] = [
     metaTitle: "Application engineering and modernisation | In2IT EBS",
     metaDescription:
       "Web, mobile and enterprise applications designed, built, integrated with SAP and other core systems, modernised and supported after go-live.",
-    h1: "Applications that work as one with your core systems.",
-    accent: "as one",
-    sub: "Web, mobile and enterprise applications, designed, built, integrated and supported by a team that knows your ERP.",
+    h1: "Build applications that fit the way your business works.",
+    accent: "the way your business works",
+    sub: "We design, develop and support web, mobile and enterprise applications, integrating them with the ERP and other platforms your teams already use.",
     overview: {
       for: "IT and business leaders who need an application built, connected to SAP or another core system, or moved off an ageing platform.",
       receive:
@@ -248,9 +248,9 @@ export const digitalDataAiServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Tell us what you need to build.",
-      accent: "build",
-      body: "Share the process and the systems it touches. We will suggest an approach.",
+      heading: "Discuss your application requirements.",
+      accent: "application requirements",
+      body: "Tell us what the application needs to do, who will use it and which systems or data it must connect to.",
     },
   },
 
@@ -262,9 +262,9 @@ export const digitalDataAiServices: ServicePageV1[] = [
     metaTitle: "Data engineering and analytics | In2IT EBS",
     metaDescription:
       "Pipelines, semantic models and dashboards that reconcile to the system of record, on SAP Analytics Cloud, Datasphere or your own cloud data platform.",
-    h1: "One version of the numbers, for everyone.",
-    accent: "One version",
-    sub: "Pipelines, models and dashboards that reconcile to the system of record, on SAP or your own cloud data platform.",
+    h1: "Give teams reliable data for better decisions.",
+    accent: "better decisions",
+    sub: "We build data pipelines, models and reporting platforms that reconcile with source systems, whether your data environment runs on SAP or another cloud platform.",
     overview: {
       for: "Finance, operations and data leaders who need reporting the whole business trusts, drawn from SAP and non-SAP sources.",
       receive:
@@ -375,9 +375,9 @@ export const digitalDataAiServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Tell us which numbers matter most.",
-      accent: "numbers",
-      body: "We will start there and build out.",
+      heading: "Review your data and reporting needs.",
+      accent: "data and reporting needs",
+      body: "Tell us which decisions and performance measures matter most, and where the underlying data sits today.",
     },
   },
 
@@ -389,9 +389,9 @@ export const digitalDataAiServices: ServicePageV1[] = [
     metaTitle: "Enterprise data management for SAP estates | In2IT EBS",
     metaDescription:
       "Data strategy, governance, quality, migration and archiving for SAP estates, bought as an assessment, a delivery wave or a managed service.",
-    h1: "Data that stays clean long after go-live.",
-    accent: "long after",
-    sub: "Strategy, governance, quality, migration and archiving for SAP estates, as an assessment, a delivery wave or a managed service.",
+    h1: "Improve data quality across the enterprise.",
+    accent: "data quality",
+    sub: "We support data strategy, governance, quality, migration and archiving across SAP environments, through assessments, delivery programmes and managed services.",
     overview: {
       for: "CIOs, CFOs and data owners preparing for S/4HANA, consolidating systems or retiring legacy applications.",
       receive: "Data that is ready to move, governed once it lands, and archived to meet retention rules.",
@@ -497,9 +497,9 @@ export const digitalDataAiServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Get your data ready for S/4HANA.",
-      accent: "ready",
-      body: "Start with a readiness assessment of three to six weeks.",
+      heading: "Prepare your data for its next use.",
+      accent: "next use",
+      body: "We can assess data quality, ownership and migration readiness across the systems in scope.",
     },
   },
 
@@ -511,9 +511,9 @@ export const digitalDataAiServices: ServicePageV1[] = [
     metaTitle: "Applied AI for enterprise operations | In2IT EBS",
     metaDescription:
       "Forecasting, anomaly detection, document understanding and computer vision, built on your own data and tied to a measure you already report.",
-    h1: "AI that moves the numbers you report.",
-    accent: "AI",
-    sub: "Forecasting, detection, document understanding and computer vision, built on your own data and run inside your security policy.",
+    h1: "Apply AI to business problems with measurable value.",
+    accent: "measurable value",
+    sub: "We develop forecasting, anomaly detection, document intelligence and computer vision solutions using your data and deploying within your security and operating requirements.",
     overview: {
       for: "Operations, finance and digital leaders with a process where better prediction, or faster reading of documents, would change a reported measure.",
       receive:
@@ -632,9 +632,9 @@ export const digitalDataAiServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Start with one process.",
-      accent: "one process",
-      body: "Tell us the measure you want to move. We will suggest where AI fits.",
+      heading: "Assess an AI use case.",
+      accent: "AI use case",
+      body: "Bring a process, decision or performance measure you want to improve. We will help assess whether AI is appropriate and how to test its value.",
     },
   },
 ];

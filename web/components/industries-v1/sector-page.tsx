@@ -171,9 +171,10 @@ export function SectorPage({ page }: { page: Sector }) {
       </section>
 
       <SvClosing
-        heading="Plan your next change."
-        accent="next change"
-        body={`Tell us what you are planning. We will put you in touch with a consultant who works with ${page.closingWho}.`}
+        heading={`Discuss your technology priorities in ${page.closingArea}.`}
+        accent="technology priorities"
+        body="Tell us about your operating environment and the programme you are considering. We will connect you with a consultant familiar with the sector."
+        secondary={{ label: "Read client stories", href: hasStories ? "#stories" : "/our-work/" }}
       />
     </>
   );

@@ -243,13 +243,13 @@ test("every counted heading matches the list it counts", () => {
     // "All our services", so it no longer carries a number to check.
     {
       file: "app/about/markets/page.tsx",
-      phrase: /(\w+) entities, four delivery centres/i,
+      phrase: /(\w+) entities and four delivery centres/i,
       actual: legalEntities.length,
       what: "legal entities",
     },
     {
       file: "app/about/markets/page.tsx",
-      phrase: /entities, (\w+) delivery centres/i,
+      phrase: /entities and (\w+) delivery centres/i,
       actual: deliveryCentres.length,
       what: "delivery centres",
     },

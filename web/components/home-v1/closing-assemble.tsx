@@ -45,12 +45,13 @@ export function ClosingLine() {
           <span className="v1-accent">{closing.heading.accent}</span>
           {closing.heading.after}
         </h2>
+        <p className="v1-closing__body">{closing.body}</p>
         <div className="v1-closing__actions">
           <Link href="/contact/" className="v1-btn v1-btn--primary">
-            Contact us
+            Plan your next change
           </Link>
           <Link href="/careers/" className="v1-u">
-            Careers
+            Explore careers
           </Link>
         </div>
       </Container>

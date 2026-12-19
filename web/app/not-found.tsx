@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/components/ui/container";
-import { Eyebrow, Accent, Headline, Lead } from "@/components/ui/typography";
+import { Eyebrow, Headline, Lead } from "@/components/ui/typography";
 import { Button } from "@/components/ui/button";
 
 export const metadata = pageMetadata("/404/", {
@@ -18,13 +18,10 @@ export default function NotFound() {
       </div>
       <Container>
         <div className="flex max-w-3xl flex-col gap-7">
-          <Eyebrow onDark>Error 404</Eyebrow>
-          <Headline level={1}>
-            This page has <Accent>moved on</Accent>.
-          </Headline>
+          <Eyebrow onDark>Page not found</Eyebrow>
+          <Headline level={1}>We can’t find that page.</Headline>
           <Lead onDark>
-            The page you were looking for could not be found. It may have been relocated, or the link may be out of
-            date.
+            The address may have changed, or the link may no longer be current. Use the links below to continue.
           </Lead>
           <div className="mt-2 flex flex-wrap gap-4">
             <Button href="/" variant="on-dark" withArrow>

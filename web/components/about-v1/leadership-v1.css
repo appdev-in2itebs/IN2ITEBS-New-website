@@ -1,0 +1,495 @@
+/*
+ * Leadership (v2, 19 December 2026). Every class starts "ld-". White tiles on a white ground
+ * (owner: "keep it white"), held off the page by a soft navy-tinted shadow; each portrait is on
+ * white so the tile and the photograph read as one surface. Brand values only: tokens from
+ * services-v1.css.
+ *
+ * Motion (taste skill and Emil's rules): nothing fades in on scroll. The whole tile is the target:
+ * on a fine pointer it lifts 2px, its border darkens and the portrait zooms 1.025 inside its
+ * frame; a press settles it. The profile opens with a short rise and closes faster than it opens.
+ * Reduced motion keeps the colour and opacity changes and drops every movement.
+ */
+
+.ld-section {
+  --ld-out: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--sv-white);
+  padding-block: 0 clamp(3rem, 6vw, 5.5rem);
+}
+
+/* ================================================================ header
+ * A directory header: the headline and its line share one row on wide screens, and the tile
+ * grid rises into the navy by --ld-rise, so the people are on the first screen. */
+.ld-hero,
+.ld-section {
+  --ld-rise: clamp(4.5rem, 10svh, 7rem);
+}
+.as-hero.ld-hero {
+  padding-block: clamp(7.5rem, 15svh, 9.5rem) calc(var(--ld-rise) + clamp(2.5rem, 5svh, 3.5rem));
+}
+.as-hero.ld-hero .sv-hero__text {
+  max-width: none;
+}
+@media (min-width: 1024px) {
+  .as-hero.ld-hero .sv-hero__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+  .as-hero.ld-hero .sv-hero__text > nav {
+    grid-column: 1 / -1;
+  }
+  .as-hero.ld-hero .sv-hero__sub {
+    max-width: 34ch;
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* ================================================================ grid
+ * The row count follows the room the grid actually has (a container query on the section's
+ * Container), so the five tiles keep one reading order: five abreast when they fit at a
+ * readable width (from about a 1280px window), otherwise three and two, two and two and one,
+ * or one list on a phone. Never four and one: an orphan under four reads as an afterthought. */
+.ld-section > * {
+  container: ld / inline-size;
+}
+.ld-grid {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--ld-rise));
+  --gap: clamp(1rem, 1.8vw, 1.5rem);
+  max-width: 61rem;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+}
+.ld-tile {
+  position: relative;
+  flex: 0 1 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--sv-white);
+  border: 1px solid rgb(18 30 59 / 0.06);
+  border-radius: 1.25rem;
+  /* resting depth: a contact shadow and a soft drop, both offset downward and navy-tinted */
+  box-shadow:
+    0 1px 2px rgb(18 30 59 / 0.05),
+    0 4px 10px -4px rgb(18 30 59 / 0.07),
+    0 18px 36px -18px rgb(18 30 59 / 0.16);
+  scroll-margin-top: 7rem;
+  transition:
+    transform 120ms var(--ld-out),
+    border-color 120ms ease;
+}
+/* the deeper hover shadow lives on its own layer, so only its opacity animates */
+.ld-tile::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow:
+    0 2px 4px rgb(18 30 59 / 0.05),
+    0 28px 48px -22px rgb(18 30 59 / 0.26);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+@container ld (min-width: 37rem) {
+  .ld-tile {
+    flex-basis: calc((100% - var(--gap)) / 2);
+  }
+}
+@container ld (min-width: 60rem) {
+  .ld-tile {
+    flex-basis: calc((100% - 2 * var(--gap)) / 3);
+  }
+}
+
+.ld-tile__photo {
+  position: relative;
+  width: min(76%, 14rem);
+  aspect-ratio: 900 / 756;
+  margin: clamp(1.25rem, 2vw, 1.5rem) auto 0;
+  overflow: hidden;
+  background: var(--sv-white);
+  border-bottom: 1px solid var(--sv-hair);
+}
+.ld-tile__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 100%;
+  transition: transform 400ms var(--ld-out);
+}
+.ld-tile__mono {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-family: var(--sv-display);
+  font-size: 4rem;
+  color: var(--sv-accent);
+}
+
+.ld-tile__text {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: 1.125rem clamp(1rem, 2vw, 1.5rem) 0;
+  text-align: center;
+}
+main .sv .ld-tile__name {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 1.6vw, 1.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--sv-navy);
+  text-wrap: balance;
+}
+.ld-tile__role {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--sv-navy);
+}
+.ld-tile__line {
+  max-width: 32ch;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--sv-grey);
+  text-wrap: pretty;
+}
+
+.ld-tile__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.125rem 1rem clamp(1.25rem, 2vw, 1.5rem);
+}
+.ld-tile__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid rgb(18 30 59 / 0.22);
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--sv-navy);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+/* the whole tile opens the profile: the button's hit area covers it */
+.ld-tile__more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.ld-tile__in {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  color: var(--sv-accent);
+  transition:
+    background-color 120ms ease,
+    transform 120ms var(--ld-out);
+}
+.ld-tile__in:active {
+  transform: scale(0.95);
+  transition-duration: 90ms;
+}
+.ld-tile:has(.ld-tile__more:active) {
+  transform: scale(0.99);
+  transition-duration: 90ms;
+}
+.ld-tile:has(.ld-tile__more:focus-visible) {
+  border-color: rgb(18 30 59 / 0.2);
+}
+
+/* focus: a 2px ring in the action colour, 2px off, drawn at once */
+.ld-tile__more:focus-visible,
+.ld-tile__in:focus-visible,
+.ld-dialog__close:focus-visible,
+.ld-dialog__in:focus-visible {
+  outline: 2px solid var(--sv-accent);
+  outline-offset: 2px;
+}
+
+/* all five in one row: the grid widens, and the tile tightens its padding and name size so a
+ * 14rem-wide tile still sets each name on at most two lines */
+@container ld (min-width: 76rem) {
+  .ld-grid {
+    max-width: 84rem;
+  }
+  .ld-tile {
+    flex-basis: calc((100% - 4 * var(--gap)) / 5);
+  }
+  .ld-tile__photo {
+    width: min(80%, 13rem);
+  }
+  .ld-tile__text {
+    padding-inline: 1rem;
+  }
+  main .sv .ld-tile__name {
+    font-size: 1.3rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ld-tile:hover {
+    transform: translateY(-2px);
+    border-color: rgb(18 30 59 / 0.1);
+    transition-duration: 180ms;
+  }
+  .ld-tile:hover::before {
+    opacity: 1;
+    transition-duration: 180ms;
+  }
+  .ld-tile:hover .ld-tile__photo img {
+    transform: scale(1.025);
+    transition-duration: 600ms;
+  }
+  .ld-tile:hover .ld-tile__more {
+    background: rgb(18 30 59 / 0.04);
+    border-color: var(--sv-navy);
+    transition-duration: 150ms;
+  }
+  .ld-tile__in:hover {
+    background: color-mix(in srgb, var(--sv-pale) 30%, transparent);
+    transition-duration: 150ms;
+  }
+  .ld-tile:has(.ld-tile__more:active) {
+    transform: translateY(-1px) scale(0.99);
+  }
+}
+
+/* phones: one row a leader, the portrait beside the words, so all five sit on about one screen */
+@media (max-width: 639px) {
+  .ld-tile {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 1rem;
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+  .ld-tile__photo {
+    grid-row: 1 / span 2;
+    width: 100%;
+    aspect-ratio: 1;
+    margin: 0;
+    border-bottom: 0;
+  }
+  .ld-tile__photo img {
+    object-position: 50% 30%;
+  }
+  .ld-tile__text {
+    justify-items: start;
+    gap: 0.25rem;
+    padding: 0;
+    text-align: left;
+  }
+  main .sv .ld-tile__name {
+    font-size: 1.2rem;
+  }
+  .ld-tile__role {
+    font-size: 0.8125rem;
+  }
+  .ld-tile__line {
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .ld-tile__actions {
+    justify-content: flex-start;
+    gap: 0.25rem;
+    padding: 0.625rem 0 0;
+  }
+  .ld-tile__more {
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* ================================================================ profile dialog */
+.ld-dialog {
+  width: min(64rem, calc(100vw - 2rem));
+  max-height: calc(100svh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--sv-white);
+  color: var(--sv-navy);
+  font-family: var(--sv-sans);
+  box-shadow: 0 30px 80px -20px rgb(18 30 59 / 0.45);
+  overscroll-behavior: contain;
+  /* closing: quick, and the dialog stays in the top layer until it has faded */
+  opacity: 0;
+  transform: translateY(8px) scale(0.985);
+  transition:
+    opacity 160ms ease,
+    transform 160ms var(--ld-out),
+    overlay 160ms allow-discrete,
+    display 160ms allow-discrete;
+}
+.ld-dialog[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: 260ms;
+}
+@starting-style {
+  .ld-dialog[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+.ld-dialog::backdrop {
+  background: rgb(18 30 59 / 0);
+  transition:
+    background-color 160ms ease,
+    overlay 160ms allow-discrete,
+    display 160ms allow-discrete;
+}
+.ld-dialog[open]::backdrop {
+  background: rgb(18 30 59 / 0.62);
+  transition-duration: 260ms;
+}
+@starting-style {
+  .ld-dialog[open]::backdrop {
+    background: rgb(18 30 59 / 0);
+  }
+}
+.ld-dialog::selection,
+.ld-dialog *::selection {
+  background: color-mix(in srgb, var(--sv-pale) 55%, transparent);
+}
+
+.ld-dialog__panel {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+@media (min-width: 900px) {
+  .ld-dialog__panel {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+}
+.ld-dialog__photo {
+  width: min(100%, 20rem);
+  aspect-ratio: 900 / 756;
+  border-bottom: 1px solid var(--sv-hair);
+}
+.ld-dialog__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+main .sv .ld-dialog__name {
+  font-family: var(--sv-display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  padding-right: 3rem;
+  color: var(--sv-navy);
+}
+.ld-dialog__role {
+  margin-top: 0.6rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--sv-navy);
+}
+.ld-dialog__bio {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  max-width: 65ch;
+  line-height: 1.7;
+  color: var(--sv-grey);
+}
+.ld-dialog__bio p:first-child {
+  font-size: 1.0625rem;
+  color: var(--sv-navy);
+}
+.ld-dialog__in {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: var(--sv-accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 120ms ease;
+}
+.ld-dialog__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  color: var(--sv-navy);
+  background: var(--sv-off);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    transform 120ms var(--ld-out);
+}
+.ld-dialog__close:active {
+  transform: scale(0.95);
+  transition-duration: 90ms;
+}
+.ld-dialog__close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ld-dialog__close:hover {
+    background: color-mix(in srgb, var(--sv-pale) 35%, var(--sv-white));
+    transition-duration: 150ms;
+  }
+  .ld-dialog__in:hover {
+    text-decoration-color: currentColor;
+    transition-duration: 150ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-tile,
+  .ld-tile:hover,
+  .ld-tile:has(.ld-tile__more:active),
+  .ld-tile__photo img,
+  .ld-tile:hover .ld-tile__photo img,
+  .ld-tile__in:active,
+  .ld-dialog__close:active,
+  .ld-dialog,
+  .ld-dialog[open] {
+    transform: none;
+  }
+  @starting-style {
+    .ld-dialog[open] {
+      transform: none;
+    }
+  }
+}

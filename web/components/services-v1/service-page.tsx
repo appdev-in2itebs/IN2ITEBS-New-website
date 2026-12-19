@@ -55,7 +55,7 @@ export function ServicePageV1({ page }: { page: Service }) {
               </a>
             ) : page.moves ? (
               <a href="#moves" className="sv-btn sv-btn--secondary">
-                See recent moves
+                View recent projects
               </a>
             ) : null}
           </>

@@ -149,6 +149,8 @@ export const insightsBand = {
 /** DRAFT — closing band. */
 export const closing = {
   heading: { before: "Plan your next ", accent: "change", after: "." },
+  /* owner, 19 Dec 2026 (copy v2 doc): a supporting line under the closing heading */
+  body: "Bring us the business challenge, the systems involved and the outcome you need. We will help identify the right people to involve.",
 };
 
 /**

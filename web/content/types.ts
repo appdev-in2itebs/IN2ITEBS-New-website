@@ -138,6 +138,8 @@ export interface Leader {
   /** /team/*, or null until a cleared photograph is supplied — the card falls back to a monogram. */
   photo: string | null;
   linkedin?: string;
+  /** One line for the leader's tile on /about/our-leadership/; the full bio opens from the tile. */
+  summary?: string;
 }
 
 export interface Award {

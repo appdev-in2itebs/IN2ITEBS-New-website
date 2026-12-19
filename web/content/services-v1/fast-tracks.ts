@@ -99,9 +99,9 @@ const fastTrackPages: FastTrackPage[] = [
     metaTitle: "SAP ECC end of support: 2027, 2030 or 2035 | ECC Prism",
     metaDescription:
       "ECC Prism finds which SAP ECC support date you can reach, where running costs can come down, and what to fix to run safely to that date.",
-    h1: "Run SAP ECC safely to the date you choose.",
-    accent: "the date you choose",
-    sub: "ECC Prism starts with a six-week, read-only audit of your ECC estate. You find out which support date you can reach and where running costs can come down.",
+    h1: "Understand the cost and risk of keeping SAP ECC.",
+    accent: "keeping SAP ECC",
+    sub: "ECC Prism begins with a six-week, read-only review of your SAP ECC landscape. The assessment identifies support options, operating costs and opportunities to reduce risk.",
     terms: [
       { label: "Starts with", value: "A six-week audit" },
       { label: "Price", value: "Fixed, agreed before work starts" },
@@ -251,9 +251,9 @@ const fastTrackPages: FastTrackPage[] = [
     ],
     related: [],
     closing: {
-      heading: "Find out how far your ECC can run.",
-      accent: "how far",
-      body: "Bring your ECC version, database and user count to the first call.",
+      heading: "Assess your SAP ECC landscape.",
+      accent: "SAP ECC landscape",
+      body: "Bring your ECC version, database details and user count. We will explain the assessment scope and information required.",
     },
   },
 
@@ -266,9 +266,9 @@ const fastTrackPages: FastTrackPage[] = [
     metaTitle: "The Application Estate Review | In2IT EBS",
     metaDescription:
       "A fixed-scope review of your application estate: what each application costs, who owns it, where the risk sits and what to change first.",
-    h1: "Know what every application costs you.",
-    accent: "costs you",
-    sub: "The review covers every application you run, at a fixed scope and price. Each one gets an owner, a cost, a risk rating and a decision on what happens next.",
+    h1: "Understand the cost, ownership and risk of your applications.",
+    accent: "your applications",
+    sub: "The review covers the applications in your estate at a fixed scope and price. Each application is assessed for ownership, cost and risk, with a recommended next action.",
     terms: [
       { label: "Scope", value: "Agreed with you before work starts" },
       { label: "Price", value: "Fixed" },
@@ -345,9 +345,9 @@ const fastTrackPages: FastTrackPage[] = [
     ],
     related: [],
     closing: {
-      heading: "Start with a full view of your estate.",
-      accent: "full view",
-      body: "Tell us roughly how many applications you run and which parts of the business they serve.",
+      heading: "Review your application estate.",
+      accent: "application estate",
+      body: "Tell us approximately how many applications you run and which business functions they support.",
     },
   },
 
@@ -360,9 +360,9 @@ const fastTrackPages: FastTrackPage[] = [
     metaTitle: "Converged Pulse: SAP Cloud ERP in 12 weeks | In2IT EBS",
     metaDescription:
       "In2IT Converged Pulse for SAP GROW Fast: finance, sales, procurement and core HR on SAP Cloud ERP, live in 12 weeks at a price fixed before you sign.",
-    h1: "SAP Cloud ERP, live in 12 weeks.",
+    h1: "SAP Cloud ERP for growing businesses, live in 12 weeks.",
     accent: "live in 12 weeks",
-    sub: "Converged Pulse is our SAP-qualified package for growing businesses. Finance, sales and procurement run on SAP Cloud ERP, with SuccessFactors Employee Central for HR.",
+    sub: "Converged Pulse is our SAP-qualified package for growing businesses. It brings finance, sales and procurement onto SAP Cloud ERP, with SuccessFactors Employee Central for HR.",
     terms: [
       { label: "Live in", value: "12 weeks" },
       { label: "Scope", value: "Finance, sales, procurement and core HR" },
@@ -395,9 +395,9 @@ const fastTrackPages: FastTrackPage[] = [
     faqs: convergedFaq(12),
     related: [],
     closing: {
-      heading: "Plan your move to SAP Cloud ERP.",
-      accent: "SAP Cloud ERP",
-      body: "Tell us about your entities, users and current systems, and we will check the package fits.",
+      heading: "Check whether Converged Pulse fits.",
+      accent: "Converged Pulse",
+      body: "Share your entities, user numbers and current systems. We will review the fit, scope and assumptions behind the 12-week timeline.",
     },
   },
 
@@ -410,9 +410,9 @@ const fastTrackPages: FastTrackPage[] = [
     metaTitle: "Converged Flow: SAP Cloud ERP for mills | In2IT EBS",
     metaDescription:
       "In2IT Converged Flow for SAP GROW Fast: production planning, batch traceability and quality for sugar, rice, wheat, textile and metal mills, in 16 weeks.",
-    h1: "SAP Cloud ERP for mills, live in 16 weeks.",
-    accent: "live in 16 weeks",
-    sub: "Converged Flow is our SAP-qualified package for sugar, rice, wheat, textile and metal mills. Planning, batch traceability and quality checks run on one cloud ERP.",
+    h1: "Cloud ERP for mills, with a 16-week implementation.",
+    accent: "16-week implementation",
+    sub: "Converged Flow is our SAP-qualified package for sugar, rice, wheat, textile and metal mills. It supports planning, batch traceability and quality processes on one cloud ERP.",
     terms: [
       { label: "Live in", value: "16 weeks" },
       { label: "Built for", value: "Sugar, rice, wheat, textile and metal mills" },
@@ -461,9 +461,9 @@ const fastTrackPages: FastTrackPage[] = [
     ],
     related: [],
     closing: {
-      heading: "Trace every batch on one system.",
-      accent: "every batch",
-      body: "Tell us what your mills produce and how batches are recorded today.",
+      heading: "Review the fit for your mill.",
+      accent: "your mill",
+      body: "Tell us what you produce, how production batches are tracked and which processes need to be covered.",
     },
   },
 
@@ -476,9 +476,9 @@ const fastTrackPages: FastTrackPage[] = [
     metaTitle: "Converged Momentum: SAP ERP for services firms | In2IT EBS",
     metaDescription:
       "In2IT Converged Momentum for SAP GROW Fast: project profitability, resourcing and billing for professional services firms on SAP Cloud ERP, in 16 weeks.",
-    h1: "See project margins while the project runs.",
-    accent: "while the project runs",
-    sub: "Converged Momentum is our SAP-qualified package for firms that bill against projects. Time, cost, resourcing and billing run on SAP Cloud ERP, live in 16 weeks.",
+    h1: "Manage project delivery, cost and billing in one system.",
+    accent: "one system",
+    sub: "Converged Momentum is our SAP-qualified package for project-based businesses. It connects time, cost, resourcing and billing on SAP Cloud ERP, with a 16-week implementation timeline.",
     terms: [
       { label: "Live in", value: "16 weeks" },
       { label: "Built for", value: "Firms that bill against projects" },
@@ -523,9 +523,9 @@ const fastTrackPages: FastTrackPage[] = [
     ],
     related: [],
     closing: {
-      heading: "Put every project on one ledger.",
-      accent: "one ledger",
-      body: "Tell us how many people bill time and how projects are tracked today.",
+      heading: "Review your project operations.",
+      accent: "project operations",
+      body: "Tell us how teams record time, track project costs and raise customer invoices.",
     },
   },
 
@@ -538,9 +538,9 @@ const fastTrackPages: FastTrackPage[] = [
     metaTitle: "Smart Meter to Cash: metering to collected revenue | In2IT EBS",
     metaDescription:
       "For electricity and water utilities: meter integration, billing and collections run by one accountable partner, starting with a pilot on one division.",
-    h1: "Turn smart meter reads into collected revenue.",
-    accent: "collected revenue",
-    sub: "For electricity and water utilities, we run meter integration, billing and collections as one service, with one team accountable end to end.",
+    h1: "Connect meter data, billing and collections for utilities.",
+    accent: "billing and collections",
+    sub: "For electricity and water utilities, Smart Meter to Cash brings meter integration, billing and collections into a managed service with a single accountable team.",
     terms: [
       { label: "Scope", value: "End to end" },
       { label: "Starts with", value: "A pilot on one circle, zone or division" },
@@ -615,9 +615,9 @@ const fastTrackPages: FastTrackPage[] = [
     ],
     related: [],
     closing: {
-      heading: "Start with one division.",
-      accent: "one division",
-      body: "Tell us how many meters are installed and how reads reach billing today.",
+      heading: "Review your meter-to-cash operation.",
+      accent: "meter-to-cash operation",
+      body: "Tell us how many meters are installed, how readings reach billing and where exceptions are handled.",
     },
   },
 ];

@@ -55,6 +55,13 @@ main .sv .sv-h1 {
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
+/* Long headlines step down so the hero keeps 3 lines (owner, 19 Dec 2026); see h1Class(). */
+main .sv .sv-h1--long {
+  font-size: clamp(2.5rem, 4.7vw, 4.6rem);
+}
+main .sv .sv-h1--xlong {
+  font-size: clamp(2.25rem, 3.9vw, 3.8rem);
+}
 main .sv .sv-h2 {
   font-weight: 600;
   font-size: clamp(2.25rem, 4.4vw, 4.25rem);

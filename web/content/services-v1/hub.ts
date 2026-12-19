@@ -110,7 +110,7 @@ export const servicesHub = {
     accent: "change",
     // owner, 16 Dec 2026: asked for a better line than the one about bringing a lead from each practice
     body: "Your first meeting is with the people who would lead the work.",
-    // owner, 16 Dec 2026: the contact button on this page reads "Get in touch"
-    primary: { label: "Get in touch", href: "/contact/" },
+    // owner, 19 Dec 2026 (copy v2 doc): standard contact button, replacing "Get in touch"
+    primary: { label: "Plan your next change", href: "/contact/" },
   },
 };

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import { Arrow, SvClosing, Words } from "@/components/services-v1/parts";
+import { Arrow, SvClosing, Words, h1Class } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { FlagshipSlot } from "@/components/insights-v1/flagship-slot";
 import { InsightsFinder } from "@/components/insights-v1/insights-finder";
@@ -18,9 +18,9 @@ import "@/components/services-v1/services-v1.css";
 import "@/components/insights-v1/insights-v1.css";
 
 export const insightsCopy = {
-  h1: "Points of view from our practices.",
-  accent: "practices",
-  sub: "Short, practical pieces on SAP, SuccessFactors and the decisions that shape an enterprise programme.",
+  h1: "Insights on enterprise technology, data and AI",
+  accent: "data and AI",
+  sub: "Analysis and practical guidance on enterprise systems, software engineering, data, AI and the decisions involved in technology programmes.",
 };
 
 function Byline({ item }: { item: InsightListItem }) {
@@ -78,7 +78,7 @@ export function InsightsPage({ articles }: { articles: Article[] }) {
           </nav>
           <div className="iv-hero__grid">
             <div className="iv-hero__text">
-              <h1 id="sv-hero-title" className="sv-h1 iv-hero__h1" aria-label={insightsCopy.h1}>
+              <h1 id="sv-hero-title" className={`${h1Class(insightsCopy.h1)} iv-hero__h1`} aria-label={insightsCopy.h1}>
                 <Words text={insightsCopy.h1} accent={insightsCopy.accent} />
               </h1>
               <p className="sv-hero__sub sv-enter" style={d(400 + words * 55)}>
@@ -121,11 +121,7 @@ export function InsightsPage({ articles }: { articles: Article[] }) {
 
       <FlagshipSlot series={flagshipSeries} />
 
-      <SvClosing
-        heading="Plan your next change."
-        accent="next change"
-        body="Tell us what you are planning. We will put you in touch with a consultant who has done similar work."
-      />
+      <SvClosing heading="Plan your next change." accent="next change" body="Tell us what you need." />
     </>
   );
 }
