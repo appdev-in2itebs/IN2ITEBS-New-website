@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import { Arrow, SvClosing, Words } from "@/components/services-v1/parts";
+import { Arrow, SvClosing, Words, h1Class } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { FlagshipSlot } from "@/components/insights-v1/flagship-slot";
 import { InsightsFinder } from "@/components/insights-v1/insights-finder";
@@ -78,7 +78,7 @@ export function InsightsPage({ articles }: { articles: Article[] }) {
           </nav>
           <div className="iv-hero__grid">
             <div className="iv-hero__text">
-              <h1 id="sv-hero-title" className="sv-h1 iv-hero__h1" aria-label={insightsCopy.h1}>
+              <h1 id="sv-hero-title" className={`${h1Class(insightsCopy.h1)} iv-hero__h1`} aria-label={insightsCopy.h1}>
                 <Words text={insightsCopy.h1} accent={insightsCopy.accent} />
               </h1>
               <p className="sv-hero__sub sv-enter" style={d(400 + words * 55)}>

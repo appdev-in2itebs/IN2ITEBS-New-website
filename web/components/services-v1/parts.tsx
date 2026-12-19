@@ -7,6 +7,15 @@ import { Container } from "@/components/ui/container";
  * A headline split into words, each rising out of its own mask (CSS only, before hydration).
  * `accent` names a run of words set in the italic accent, the brand's one typographic flourish.
  */
+/**
+ * Hero headline size by length (owner, 19 Dec 2026): the copy v2 headlines are longer, so long ones
+ * step down a size to keep the 3-line hero, with the words unchanged.
+ */
+export function h1Class(text: string) {
+  const n = text.length;
+  return n > 58 ? "sv-h1 sv-h1--xlong" : n > 40 ? "sv-h1 sv-h1--long" : "sv-h1";
+}
+
 export function Words({ text, accent, start = 0 }: { text: string; accent?: string; start?: number }) {
   const words = text.split(" ");
   const strip = (w: string) => w.replace(/[.,;:!?]+$/, "");
@@ -122,7 +131,7 @@ export function SvHero({
               ))}
             </ol>
           </nav>
-          <h1 id="sv-hero-title" className="sv-h1" aria-label={h1}>
+          <h1 id="sv-hero-title" className={h1Class(h1)} aria-label={h1}>
             <Words text={h1} accent={accent} />
           </h1>
           <p className="sv-hero__sub sv-enter" style={{ "--d": `${400 + words * 55}ms` } as CSSProperties}>
