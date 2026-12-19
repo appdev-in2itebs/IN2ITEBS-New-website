@@ -72,7 +72,7 @@ export function LeaderTiles({ leaders }: { leaders: Leader[] }) {
                   alt={`Portrait of ${leader.name}`}
                   width={900}
                   height={756}
-                  sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 7rem"
+                  sizes="(min-width: 640px) 14rem, 5.5rem"
                 />
               ) : (
                 <span className="ld-tile__mono" aria-hidden>
