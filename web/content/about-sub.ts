@@ -47,9 +47,9 @@ export const aboutPages: { key: AboutPageKey; label: string; href: string; line:
   },
   {
     key: "leadership",
-    label: "Leadership",
+    label: "Leadership team",
     href: "/about/our-leadership/",
-    line: "The people who lead In2IT EBS.",
+    line: "Meet the people responsible for In2IT EBS.",
   },
   {
     key: "awards",
@@ -77,9 +77,9 @@ export const aboutMoreHeading = "More about us.";
  * site already publishes in content/site.ts; no AI delivery record is claimed.
  */
 export const whoHero = {
-  h1: "The future is converged intelligence.",
-  accent: "converged intelligence",
-  sub: "Converged intelligence is the view behind every programme we run. An enterprise acts with intelligence when its operations, its business systems and its people work from the same data.",
+  h1: "Technology expertise across the enterprise.",
+  accent: "the enterprise",
+  sub: "We help organisations connect business strategy with the systems, applications, data and AI that support their operations. Our teams work across advisory, implementation and ongoing technology services.",
 };
 
 export type WhoBelief = { title: string; body: string };
@@ -136,31 +136,31 @@ export const whoCompany: { heading: string; body: string; facts: Fact[]; reviewe
 };
 
 export const whoClosing = {
-  heading: "Start where your data is divided.",
-  accent: "divided",
-  body: "A first conversation maps where your operational and business data sit today, and which of our practices should lead the work.",
+  heading: "Discuss how your technology fits together.",
+  accent: "fits together",
+  body: "If your systems, data and applications have evolved separately, we can help assess the architecture and delivery work needed to bring them together.",
 };
 
 // ------------------------------------------------------------------ Leadership
 
 export const leadershipHero = {
-  h1: "Leadership at In2IT EBS",
-  accent: "Leadership",
-  sub: "The people who set the firm's direction and answer for the work we deliver.",
+  h1: "Meet the leadership team at In2IT EBS.",
+  accent: "leadership team",
+  sub: "Our leadership team sets the firm's direction and is accountable for the quality and delivery of our client work.",
 };
 
 export const leadershipClosing = {
-  heading: "Talk to the people who run it.",
-  accent: "run it",
-  body: "Every programme we take on has a named leader here who is accountable for it. Tell us what you are planning and we will put you in touch.",
+  heading: "Speak with our leadership team.",
+  accent: "leadership team",
+  body: "For a discussion about a strategic programme or partnership, contact us and we will direct your enquiry to the relevant leader.",
 };
 
 // ------------------------------------------------------------------ Awards
 
 export const awardsHero = {
-  h1: "Awards and memberships.",
-  accent: "memberships",
-  sub: "Five partner awards from SAP, each named as it appears on the award, and the registrations we hold in India.",
+  h1: "Industry recognition and professional memberships.",
+  accent: "professional memberships",
+  sub: "Our credentials include five SAP partner awards and the registrations held by In2IT EBS in India.",
 };
 
 /**
@@ -217,9 +217,9 @@ export const registrations = {
 };
 
 export const awardsClosing = {
-  heading: "Need one of these for a bid?",
-  accent: "bid",
-  body: "Alliances holds the originals, with current validity dates, and can send the file the same day.",
+  heading: "Request our credentials.",
+  accent: "credentials",
+  body: "Contact our team for award documentation, membership details and current registration information.",
 };
 
 // ------------------------------------------------------------------ Where we operate
@@ -250,7 +250,7 @@ export const addresses = {
 };
 
 export const marketsClosing = {
-  heading: "Operating somewhere we are not?",
-  accent: "we are not",
-  body: "We open a market when there is an entity or a delivered engagement behind it. If you need us somewhere on this page, or somewhere that is not, that is a short conversation.",
+  heading: "Discuss delivery in your market.",
+  accent: "your market",
+  body: "Tell us where your programme will operate. We will confirm the relevant In2IT EBS entity, local presence and delivery arrangements.",
 };

@@ -36,6 +36,7 @@ export async function V2Hero({
   ctaLabel = "Talk to us",
   ctaHref = site.primaryCta.href,
   exploreId = "overview",
+  secondary,
   route,
   eyebrow,
 }: {
@@ -50,6 +51,8 @@ export async function V2Hero({
   ctaLabel?: string;
   ctaHref?: string;
   exploreId?: string | null;
+  /** An optional second button (region pages: "See our work"), shown in place of the explore link. */
+  secondary?: { label: string; href: string };
   /** This page's URL path, so an edit made in /admin/pages can replace the title, intro or picture. */
   route?: string;
 }) {
@@ -100,7 +103,7 @@ export async function V2Hero({
                 {lead}
               </p>
             ) : null}
-            {cta || exploreId ? (
+            {cta || exploreId || secondary ? (
               <div
                 className="hero-fade flex flex-wrap items-center gap-4 pt-2"
                 style={{ "--hero-fade-delay": "760ms" } as CSSProperties}
@@ -109,6 +112,14 @@ export async function V2Hero({
                   <Button href={ctaHref} variant="primary" withArrow>
                     {ctaLabel}
                   </Button>
+                ) : null}
+                {secondary ? (
+                  <Link
+                    href={secondary.href}
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-strong/50 px-6 text-sm font-semibold text-foreground transition-colors hover:border-action hover:text-action"
+                  >
+                    {secondary.label}
+                  </Link>
                 ) : null}
                 {exploreId ? (
                   <a
@@ -370,7 +381,7 @@ export function V2Closing({
       <Container className="relative">
         <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <span className="label-caps text-gold-on-brand">{eyebrow}</span>
+            {eyebrow ? <span className="label-caps text-gold-on-brand">{eyebrow}</span> : null}
             <h2 className="heading-plain mt-6 text-band font-medium">
               <Words variant="rise">{heading}</Words>
             </h2>

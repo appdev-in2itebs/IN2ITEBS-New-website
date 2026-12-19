@@ -48,9 +48,9 @@ export const sectorArt = (slug: string) => `/hero/industry-art/${slug}.webp`;
 
 export const industriesV1 = {
   hero: {
-    h1: "Delivered across industries. Built around how yours runs.",
-    accent: "how yours runs",
-    sub: "We implement and run enterprise systems for mining companies, power utilities, public bodies, manufacturers and consumer brands in several countries. Choose your industry to see our work in it.",
+    h1: "Technology programmes shaped around your industry.",
+    accent: "your industry",
+    sub: "We implement and support enterprise systems for mining companies, utilities, public bodies, manufacturers and consumer businesses. Our work reflects the operating requirements, regulations and delivery environments of each sector.",
     pickerLabel: "I work in",
     pickerPlaceholder: "Choose a sector",
     pickerButton: "See our work",
@@ -140,7 +140,7 @@ export const industriesV1 = {
 
   stories: {
     heading: "Client stories.",
-    link: { label: "See all client stories", href: "/our-work/" },
+    link: { label: "View client stories", href: "/our-work/" },
     items: [
       {
         slug: "kenya-railways",
@@ -224,9 +224,9 @@ export const industriesV1 = {
   },
 
   closing: {
-    heading: "Plan your next change.",
-    accent: "next change",
-    body: "Tell us what you are planning. We will put you in touch with a consultant who works in your industry.",
+    heading: "Discuss a programme in your industry.",
+    accent: "your industry",
+    body: "Tell us about your sector and the change you need to deliver. We will connect you with people who understand the operating context.",
   },
 };
 

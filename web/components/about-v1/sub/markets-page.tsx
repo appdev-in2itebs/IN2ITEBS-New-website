@@ -161,7 +161,12 @@ export function MarketsPage({ hero }: { hero: { h1: string; accent: string; sub:
       </section>
 
       <AboutMore current="markets" />
-      <SvClosing heading={marketsClosing.heading} accent={marketsClosing.accent} body={marketsClosing.body} />
+      <SvClosing
+        heading={marketsClosing.heading}
+        accent={marketsClosing.accent}
+        body={marketsClosing.body}
+        secondary={{ label: "Contact", href: "/contact/" }}
+      />
     </>
   );
 }

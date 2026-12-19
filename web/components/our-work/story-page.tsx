@@ -191,9 +191,9 @@ export function StoryPage({ study }: { study: CaseStudy }) {
       ) : null}
 
       <SvClosing
-        heading="Plan your next change."
-        accent="next change"
-        body="Tell us what you are planning. We will put you in touch with a consultant who has done similar work."
+        heading="Discuss a project like this."
+        accent="a project like this"
+        body="Tell us about the systems, users and business requirements involved in your programme. We will connect you with a consultant experienced in similar work."
         secondary={null}
       />
     </>

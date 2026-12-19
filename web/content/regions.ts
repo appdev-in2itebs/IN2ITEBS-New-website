@@ -54,7 +54,7 @@ export const regionList: Region[] = [
     inName: "in India",
     formRegion: "IN",
     officeSlugs: ["bangalore", "bhubaneswar", "hyderabad", "delhi-ncr"],
-    lead: "SAP and enterprise platforms, delivered from our headquarters in Bengaluru and our delivery centres in Delhi NCR, Bhubaneswar and Hyderabad.",
+    lead: "Our teams deliver enterprise technology programmes across India from our Bengaluru headquarters and delivery centres in Delhi NCR, Bhubaneswar and Hyderabad.",
     intro: [
       "India is where we started and where all four of our delivery centres are. The teams that implement, run and support SAP for our clients everywhere work from Bengaluru, Delhi NCR, Bhubaneswar and Hyderabad.",
       "In India we work with public sector undertakings, state transmission and distribution utilities, Navratna mining and metals enterprises, listed manufacturers and hospital groups.",
@@ -76,7 +76,7 @@ export const regionList: Region[] = [
     inName: "in the UAE",
     formRegion: "ME",
     officeSlugs: ["dubai"],
-    lead: "SAP and enterprise platforms for organisations across the Middle East, from our office in Dubai and our delivery centres in India.",
+    lead: "We support organisations across the Middle East from our Dubai office, working with delivery teams in India on enterprise technology programmes.",
     intro: [
       "IN2IT EB Solutions L.L.C. is our company in the United Arab Emirates, with an office in Dubai. From Dubai we cover clients across the Middle East, and the work is delivered by our teams in India.",
       "As an SAP Gold Partner we implement, run and support SAP, from RISE with SAP and GROW with SAP to SAP SuccessFactors, alongside data, analytics, AI and application development.",
@@ -95,7 +95,7 @@ export const regionList: Region[] = [
     inName: "in Kenya",
     formRegion: "KE",
     officeSlugs: ["kenya"],
-    lead: "SAP and enterprise platforms for organisations in Kenya and East Africa, from our office in Nairobi.",
+    lead: "Our Nairobi office supports clients in Kenya and across East Africa with enterprise systems and technology services.",
     intro: [
       "In2IT Enterprise Business Services Kenya Limited is our company in Kenya, with an office in Nairobi. We work with organisations across Kenya and East Africa, with delivery from our centres in India.",
       "In Kenya we have delivered for a state rail corporation and for the Kenyan food and dairy business of a multinational beverage group.",
@@ -115,7 +115,7 @@ export const regionList: Region[] = [
     inName: "in South Africa",
     formRegion: "ZA",
     officeSlugs: ["south-africa"],
-    lead: "SAP and enterprise platforms for organisations in South Africa, from our office in Gauteng.",
+    lead: "Our Gauteng office supports organisations in South Africa with enterprise platforms and technology services.",
     intro: [
       "IN2IT Enterprise Business Services (Pty) Ltd is our company in South Africa, with an office in Germiston, Gauteng. We work with organisations across South Africa, with delivery from our centres in India.",
       "In South Africa we have delivered for a state-owned freight rail, port and pipeline operator of more than fifty-five thousand people.",
@@ -133,7 +133,7 @@ export const regionList: Region[] = [
     name: "Singapore",
     inName: "in Singapore",
     officeSlugs: ["singapore"],
-    lead: "SAP and enterprise platforms for organisations in Singapore and Southeast Asia, from our office in Singapore.",
+    lead: "Our Singapore office supports organisations in Singapore and across South-East Asia, working with our wider delivery network.",
     intro: [
       "In2IT Enterprise Business Services Pte Ltd is our company in Singapore. From Singapore we cover clients across Southeast Asia, with delivery from our centres in India.",
       "As an SAP Gold Partner we implement, run and support SAP, from RISE with SAP and GROW with SAP to SAP SuccessFactors, alongside data, analytics, AI and application development.",

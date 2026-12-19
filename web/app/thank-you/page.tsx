@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
-import { Eyebrow, Accent } from "@/components/ui/typography";
+import { Eyebrow } from "@/components/ui/typography";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
 import { cookies } from "next/headers";
@@ -24,22 +24,14 @@ export default async function ThankYouPage() {
       </div>
       <Container>
         <Reveal className="flex max-w-3xl flex-col gap-7">
-          <Eyebrow onDark>{accepted ? "Request accepted" : "Enquiry confirmation"}</Eyebrow>
+          <Eyebrow onDark>{accepted ? "Enquiry received" : "Enquiry confirmation"}</Eyebrow>
           <h1 className="text-display font-medium">
-            {accepted ? (
-              <>
-                Thank you. Your request has been <Accent>accepted</Accent>.
-              </>
-            ) : (
-              <>
-                Let’s start a <Accent>conversation</Accent>.
-              </>
-            )}
+            {accepted ? "Thank you for contacting In2IT EBS." : "No recent enquiry found."}
           </h1>
           <p className="max-w-measure text-lg leading-relaxed text-brand-muted md:text-xl">
             {accepted
-              ? "Your request was accepted by our delivery service. Keep the reference below if you need to follow up."
-              : "There is no recent enquiry confirmation in this browser. Visit Contact to send a request or reach us by email."}
+              ? "Your message has been submitted. A member of our team will review the details and get back to you."
+              : "We could not find a recent enquiry in this browser. Visit Contact to submit a request or reach our team by email."}
           </p>
           {accepted && <p className="break-all text-sm text-on-brand">Reference: {receipt}</p>}
           <div className="pt-2">

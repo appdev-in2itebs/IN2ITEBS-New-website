@@ -22,9 +22,9 @@ export const metadata = pageMetadata("/about/markets/", {
  * against content/site.ts, and content/faqs.ts quotes the lead as an answer.
  */
 const hero = {
-  h1: "Five entities, four delivery centres.",
-  accent: "four delivery centres",
-  sub: "A delivery centre is somewhere you can visit. Every city on this page has people in it. An entity without a staffed office is listed as an entity, not as a delivery centre.",
+  h1: "Our offices and delivery locations.",
+  accent: "delivery locations",
+  sub: "In2IT EBS operates through five entities and four delivery centres. The locations listed here distinguish staffed offices and delivery centres from registered entities.",
 };
 
 export default function MarketsRoute() {

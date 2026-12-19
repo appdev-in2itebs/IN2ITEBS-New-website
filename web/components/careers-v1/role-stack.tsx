@@ -53,7 +53,7 @@ export function RoleStack({ roles, total }: { roles: Role[]; total: number }) {
     return (
       <div className="cr-stack cr-stack--empty" aria-hidden>
         <div className="cr-card" data-depth="0" style={{ "--depth": 0 } as CSSProperties}>
-          <p className="cr-card__title">New roles appear here as soon as they open.</p>
+          <p className="cr-card__title">Open roles are listed here as they become available.</p>
         </div>
       </div>
     );

@@ -48,7 +48,7 @@ export default async function EccPrismBriefPage({ params }: { params: Promise<{ 
                 </Link>{" "}
                 › One-page brief
               </nav>
-              <p className="label-caps mt-6 text-gold">One-page brief</p>
+              <p className="label-caps mt-6 text-gold">Service brief</p>
               <h1 className="mt-3 text-h1 font-medium">{brief.title}</h1>
               <p className="mt-4 font-display text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-snug text-foreground">
                 {brief.promise}
@@ -104,7 +104,7 @@ export default async function EccPrismBriefPage({ params }: { params: Promise<{ 
           </Reveal>
 
           <Reveal className="mt-8 rounded-feature bg-brand p-7 text-on-brand print:mt-4 print:p-4">
-            <p className="label-caps text-gold-on-brand">Proven</p>
+            <p className="label-caps text-gold-on-brand">Client result</p>
             <p className="mt-2 font-display text-[clamp(1.2rem,1.8vw,1.45rem)] font-medium leading-snug">
               {brief.proven}
             </p>
@@ -173,7 +173,7 @@ export default async function EccPrismBriefPage({ params }: { params: Promise<{ 
 
           <Reveal className="mt-10 flex flex-wrap items-center gap-4 print:hidden">
             <Button href="/contact/?interest=SAP" variant="primary" withArrow>
-              Talk to us about an assessment
+              Discuss an ECC assessment
             </Button>
             <Link
               href="/services/ecc-prism/"

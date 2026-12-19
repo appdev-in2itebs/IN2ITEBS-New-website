@@ -55,7 +55,7 @@ export const faqs: Faq[] = [
     route: "/about/markets/",
     question: "How many delivery centres does In2IT EBS have, and where are they?",
     answer:
-      "A delivery centre is somewhere you can visit. Every city on this page has people in it. An entity without a staffed office is listed as an entity, not as a delivery centre.",
+      "In2IT EBS operates through five entities and four delivery centres. The locations listed here distinguish staffed offices and delivery centres from registered entities.",
     source: "app/about/markets/page.tsx",
   },
 

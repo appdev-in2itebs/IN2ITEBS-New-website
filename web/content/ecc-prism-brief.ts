@@ -40,10 +40,11 @@ export const eccPrismProof = {
 };
 
 export const eccPrismBrief = {
-  title: "ECC Prism™ — SAP ECC Landscape Audit & Optimisation",
-  promise: "Keep ECC running for 2–3 more years — at lower cost and lower audit risk.",
+  title: "ECC Prism: SAP ECC landscape assessment",
+  promise:
+    "A six-week assessment of your SAP ECC environment, with options to manage cost, support and operational risk.",
   intro:
-    "ECC Prism is a read-only, tool-based audit of your SAP ECC landscape. It is built for organisations that are not moving to S/4HANA in the near term. It gives evidence-based savings, a risk register and a roadmap that stand up to PSU, CAG and statutory audit.",
+    "ECC Prism is a read-only, tool-based assessment for organisations that do not plan to move to S/4HANA in the near term. It provides an evidence-based view of potential savings, a risk register and a practical roadmap for review by management, internal audit and relevant external auditors.",
   analyse: [
     { title: "System and landscape health", detail: "ECC version, DEV–QAS–PRD–DR, sizing, HA/DR" },
     { title: "Custom code and configuration", detail: "Unused RICEFW, slow ABAP, never-used configuration" },
@@ -69,7 +70,8 @@ export const eccPrismBrief = {
     "Cost–benefit stated in money terms",
     "No analytics vendor lock-in",
   ],
-  proven: "A large mining PSU — 2,000+ users, 7 modules, 6 weeks — identified USD 260K+ in two-year savings.",
+  proven:
+    "A large mining PSU with more than 2,000 users and seven SAP modules identified over USD 260,000 in potential two-year savings through a six-week assessment.",
 };
 
 /** The sample report: two pages from the competency deck, showing no client name. */

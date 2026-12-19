@@ -1164,8 +1164,15 @@ main .v1 .v1-closing__type {
   line-height: 0.95;
   letter-spacing: -0.04em;
 }
+.v1-closing__body {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  max-width: 46ch;
+  font-size: clamp(1.0625rem, 1.3vw, 1.3125rem);
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.78);
+}
 .v1-closing__actions {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1175,11 +1182,13 @@ main .v1 .v1-closing__type {
    line and then its actions rise 24px and fade in, once (owner, 16 Dec 2026: the scattered
    letters were too much). */
 .v1-closing[data-armed] .v1-closing__type,
+.v1-closing[data-armed] .v1-closing__body,
 .v1-closing[data-armed] .v1-closing__actions {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
 }
 .v1-closing[data-armed][data-go] .v1-closing__type,
+.v1-closing[data-armed][data-go] .v1-closing__body,
 .v1-closing[data-armed][data-go] .v1-closing__actions {
   opacity: 1;
   transform: none;
@@ -1187,8 +1196,11 @@ main .v1 .v1-closing__type {
     transform 900ms var(--v1-ease),
     opacity 900ms var(--v1-ease);
 }
+.v1-closing[data-armed][data-go] .v1-closing__body {
+  transition-delay: 100ms;
+}
 .v1-closing[data-armed][data-go] .v1-closing__actions {
-  transition-delay: 150ms;
+  transition-delay: 200ms;
 }
 
 /* ================================================================ reduced motion: everything rests */

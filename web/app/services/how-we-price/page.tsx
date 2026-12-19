@@ -112,9 +112,9 @@ export default function HowWePricePage() {
       <SvMotion />
       <SvHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services/" }, { label: "How we price" }]}
-        h1="Pricing with the risk written down."
-        accent="written down"
-        sub="We work on fixed-scope projects or managed services. For both, the contract states which risks sit with us and which sit with you before work starts."
+        h1="Choose a commercial model with responsibilities defined upfront."
+        accent="responsibilities defined upfront"
+        sub="We deliver fixed-scope projects and managed services. Each contract sets out the work, assumptions, responsibilities and risks assigned to both parties before delivery begins."
         actions={
           <a href="#models" className="sv-btn sv-btn--primary">
             Compare the two models
@@ -204,9 +204,9 @@ export default function HowWePricePage() {
       </section>
 
       <SvClosing
-        heading="Talk through the right model for your work."
-        accent="right model"
-        body="Tell us what you plan to change. We will suggest a model, list what we need from you and show where the risk sits."
+        heading="Discuss the right commercial model."
+        accent="commercial model"
+        body="Tell us what needs to change, what is already defined and where you need flexibility. We will explain the commercial model that best fits the work."
       />
     </>
   );

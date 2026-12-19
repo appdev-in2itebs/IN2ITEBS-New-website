@@ -91,9 +91,9 @@ export const erpAreaPages: AreaPage[] = [
     metaTitle: "SAP finance: S/4HANA Finance implementation | In2IT EBS",
     metaDescription:
       "S/4HANA Finance and controlling, receivables, payables and group reporting across legal entities, implemented and converted by an SAP Gold Partner.",
-    h1: "Close the books for every entity on S/4HANA.",
-    accent: "every entity",
-    sub: "We set up and convert SAP finance for single companies and groups, covering the ledger, controlling, receivables, payables, cash and group reporting.",
+    h1: "Manage finance and group reporting in S/4HANA.",
+    accent: "group reporting",
+    sub: "We configure and convert SAP finance for single companies and groups, covering the general ledger, controlling, receivables, payables, cash management and group reporting.",
     platforms: ["SAP S/4HANA", "SAP S/4HANA Cloud", "SAP ECC", "SAP BTP"],
     scope: {
       heading: "What we set up",
@@ -156,9 +156,9 @@ export const erpAreaPages: AreaPage[] = [
       },
     ],
     closing: {
-      heading: "Start with your close calendar.",
-      accent: "close calendar",
-      body: "Tell us how many entities you report on and where month-end takes longest.",
+      heading: "Improve your financial close.",
+      accent: "financial close",
+      body: "Tell us how many entities you report on, your close timetable and where reconciliation or consolidation takes the most effort.",
     },
   },
 
@@ -171,9 +171,9 @@ export const erpAreaPages: AreaPage[] = [
     metaTitle: "SAP procurement and sourcing implementation | In2IT EBS",
     metaDescription:
       "Purchase requisitions, approvals, sourcing, contracts and supplier invoices on SAP S/4HANA, ECC and Ariba, with every approval recorded in the system.",
-    h1: "Record every purchase approval in SAP.",
-    accent: "purchase approval",
-    sub: "We set up requisitions, purchase orders, sourcing and supplier invoices in SAP, with approval workflows built to your delegation of authority.",
+    h1: "Bring purchasing controls and supplier processes into SAP.",
+    accent: "purchasing controls",
+    sub: "We configure requisitions, purchase orders, sourcing and supplier invoices in SAP, with approval workflows aligned to your delegation of authority.",
     platforms: ["SAP S/4HANA", "SAP ECC", "SAP Ariba", "SAP SRM", "SAP BTP"],
     scope: {
       heading: "What we set up",
@@ -234,9 +234,9 @@ export const erpAreaPages: AreaPage[] = [
       },
     ],
     closing: {
-      heading: "Bring us your approval rules.",
-      accent: "approval rules",
-      body: "Your delegation of authority and a list of the purchase types you run are enough to start.",
+      heading: "Review your purchasing process.",
+      accent: "purchasing process",
+      body: "Share your approval rules and the main purchase categories your teams manage.",
     },
   },
 
@@ -249,9 +249,9 @@ export const erpAreaPages: AreaPage[] = [
     metaTitle: "SAP supply chain: planning, inventory, delivery | In2IT EBS",
     metaDescription:
       "Demand and supply planning, inventory, stores and delivery on SAP S/4HANA, with parts traceability for recall management.",
-    h1: "Match supply to demand in S/4HANA.",
-    accent: "demand",
-    sub: "We set up demand and supply planning, inventory, delivery and parts traceability in SAP, for manufacturers that plan across plants and stores.",
+    h1: "Coordinate planning, inventory and delivery in SAP.",
+    accent: "inventory and delivery",
+    sub: "We configure demand and supply planning, inventory, delivery and parts traceability for manufacturers managing operations across plants and warehouses.",
     platforms: ["SAP S/4HANA", "SAP ECC", "RISE with SAP", "GROW with SAP"],
     scope: {
       heading: "What we set up",
@@ -308,9 +308,9 @@ export const erpAreaPages: AreaPage[] = [
       },
     ],
     closing: {
-      heading: "Show us where stock runs short.",
-      accent: "stock",
-      body: "Include how often you plan and how many plants and stores hold stock.",
+      heading: "Review your supply chain processes.",
+      accent: "supply chain",
+      body: "Tell us how planning works today and how many plants, warehouses and stores are involved.",
     },
   },
 
@@ -323,9 +323,9 @@ export const erpAreaPages: AreaPage[] = [
     metaTitle: "SAP manufacturing and quality management | In2IT EBS",
     metaDescription:
       "Production planning, shop-floor integration and quality management on SAP S/4HANA and ECC, for steel, engineering, food and other plants.",
-    h1: "Run production and quality in SAP.",
-    accent: "production and quality",
-    sub: "We set up production planning, quality management and shop-floor links in SAP for steel plants, engineering works and food producers.",
+    h1: "Connect production planning and quality with SAP.",
+    accent: "production planning and quality",
+    sub: "We configure production planning, quality management and shop-floor integrations for steel plants, engineering businesses and food producers.",
     platforms: ["SAP S/4HANA", "SAP ECC", "SAP MII", "GROW with SAP"],
     scope: {
       heading: "What we set up",
@@ -385,9 +385,9 @@ export const erpAreaPages: AreaPage[] = [
       },
     ],
     closing: {
-      heading: "Tell us what your plant makes.",
-      accent: "plant",
-      body: "Include the shop-floor and quality systems SAP will need to work with.",
+      heading: "Discuss your manufacturing systems.",
+      accent: "manufacturing systems",
+      body: "Describe your production environment and the shop-floor and quality systems that need to connect with SAP.",
     },
   },
 
@@ -400,9 +400,9 @@ export const erpAreaPages: AreaPage[] = [
     metaTitle: "SAP sales, billing and e-invoicing | In2IT EBS",
     metaDescription:
       "Pricing, orders, delivery, billing and e-invoicing on SAP S/4HANA, connected to online and offline sales channels, marketplaces and banks.",
-    h1: "Bill orders from every channel in S/4HANA.",
-    accent: "every channel",
-    sub: "We set up pricing, orders, billing and e-invoicing in SAP, and connect it to marketplaces, partner platforms, banks and tax portals.",
+    h1: "Manage orders, pricing and billing across sales channels.",
+    accent: "sales channels",
+    sub: "We configure pricing, orders, billing and e-invoicing in SAP, with integrations to marketplaces, partner platforms, banks and tax portals.",
     platforms: ["SAP S/4HANA", "SAP S/4HANA Cloud", "SAP ECC", "SAP Sales Cloud", "SAP Integration Suite"],
     scope: {
       heading: "What we set up",
@@ -465,9 +465,9 @@ export const erpAreaPages: AreaPage[] = [
       },
     ],
     closing: {
-      heading: "List the channels you sell through.",
-      accent: "channels",
-      body: "Add how many invoices you raise in a month, and we can size the billing set-up from there.",
+      heading: "Review your order-to-cash process.",
+      accent: "order-to-cash process",
+      body: "Tell us which channels you sell through and your approximate monthly invoice volume.",
     },
   },
 
@@ -480,9 +480,9 @@ export const erpAreaPages: AreaPage[] = [
     metaTitle: "SAP Plant Maintenance and asset management | In2IT EBS",
     metaDescription:
       "SAP Plant Maintenance with Work Clearance Management for mines, smelters, steel plants and power networks, implemented and supported.",
-    h1: "Plan maintenance and permits to work in SAP.",
-    accent: "permits to work",
-    sub: "We implement SAP Plant Maintenance with Work Clearance Management for mines, smelters, steel plants and power networks.",
+    h1: "Manage maintenance planning and work permits in SAP.",
+    accent: "work permits",
+    sub: "We implement SAP Plant Maintenance and Work Clearance Management for mines, smelters, steel plants and power networks.",
     platforms: ["SAP S/4HANA", "SAP ECC", "SAP EHS", "SAP Fiori"],
     scope: {
       heading: "What we set up",
@@ -540,9 +540,9 @@ export const erpAreaPages: AreaPage[] = [
       },
     ],
     closing: {
-      heading: "Put your permit rules into SAP.",
-      accent: "permit rules",
-      body: "We begin with the equipment you maintain and how isolations are signed off today.",
+      heading: "Review maintenance and permit workflows.",
+      accent: "permit workflows",
+      body: "Start with the assets you maintain and how work permits, isolations and approvals are handled today.",
     },
   },
 
@@ -555,9 +555,9 @@ export const erpAreaPages: AreaPage[] = [
     metaTitle: "SAP Project System: project cost and billing | In2IT EBS",
     metaDescription:
       "SAP Project System for shipyards, engineering firms and infrastructure: WBS structures, budgets, progress, subcontracts and milestone billing.",
-    h1: "Track project cost and billing in SAP.",
-    accent: "project cost",
-    sub: "We set up project structures, budgets, subcontracts and milestone billing in SAP for shipyards, engineering firms and infrastructure businesses.",
+    h1: "Manage project costs, commitments and billing in SAP.",
+    accent: "commitments and billing",
+    sub: "We configure project structures, budgets, subcontracting and milestone billing for shipyards, engineering firms and infrastructure businesses.",
     platforms: ["SAP S/4HANA", "SAP S/4HANA Cloud", "SAP ECC"],
     scope: {
       heading: "What we set up",
@@ -609,9 +609,9 @@ export const erpAreaPages: AreaPage[] = [
       },
     ],
     closing: {
-      heading: "Show us how a project gets billed.",
-      accent: "billed",
-      body: "Pick one project type and walk us through its budget and its invoices.",
+      heading: "Review project cost and billing controls.",
+      accent: "billing controls",
+      body: "Choose a representative project and share how its budget, subcontract costs and customer invoices are managed.",
     },
   },
 ];

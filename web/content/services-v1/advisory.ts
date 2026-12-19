@@ -33,7 +33,7 @@ export const advisoryPillar: PillarPage = {
   heroVisual: "course",
   h1: "Set the course for what comes next.",
   accent: "next",
-  sub: "We help leadership teams plan a major change and design the architecture behind it, with data protection and AI governance built in from the start.",
+  sub: "We help leadership teams shape transformation programmes, make enterprise architecture decisions and establish how data and AI fit into the business.",
   services: {
     heading: "Advisory services",
     items: [
@@ -122,9 +122,9 @@ export const advisoryPillar: PillarPage = {
     ],
   },
   closing: {
-    heading: "Tell us what you are planning.",
-    accent: "planning",
-    body: "An Advisory lead will join the first conversation.",
+    heading: "Discuss your transformation priorities.",
+    accent: "transformation priorities",
+    body: "Bring the decisions you need to make and the constraints you are working within. An Advisory lead will help define where to begin.",
   },
 };
 
@@ -137,9 +137,9 @@ export const advisoryServices: ServicePageV1[] = [
     metaTitle: "Transformation strategy and governance | In2IT EBS",
     metaDescription:
       "In2IT EBS plans multi-year ERP and digital programmes in phases, and sets up the governance and stage gates that carry them to go-live.",
-    h1: "Plan change in stages your teams can deliver.",
-    accent: "stages",
-    sub: "With your sponsors, we agree the order of work and who approves each stage. We can then run the programme office, or support yours, through to go-live.",
+    h1: "Plan a transformation your teams can deliver.",
+    accent: "transformation",
+    sub: "We work with sponsors to set priorities, sequence delivery and define decision rights. We can establish and run the programme office, or work alongside your existing team through go-live.",
     overview: {
       for: "CFOs, CIOs and programme sponsors planning a multi-year ERP or digital programme, including multi-entity groups and joint ventures.",
       receive: "A sequenced roadmap, a governance charter with stage gates, one operating model and a change plan.",
@@ -252,9 +252,9 @@ export const advisoryServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Plan the programme with us.",
-      accent: "programme",
-      body: "Tell us where things stand today and we will suggest a first step.",
+      heading: "Set up your transformation programme.",
+      accent: "transformation programme",
+      body: "Share the programme's current stage, business priorities and delivery constraints. We will help identify the decisions and governance needed next.",
     },
   },
 
@@ -266,9 +266,9 @@ export const advisoryServices: ServicePageV1[] = [
     metaTitle: "Enterprise architecture | In2IT EBS",
     metaDescription:
       "Target architecture, platform selection, integration and master data design, with a wave plan your build teams can work from.",
-    h1: "Design the architecture before you build.",
-    accent: "before you build",
-    sub: "We map the systems you run today and design where they should go. Platform options are compared on five-year cost and risk, with the reasoning recorded.",
+    h1: "Design the architecture around your business priorities.",
+    accent: "business priorities",
+    sub: "We assess your current applications and infrastructure, then develop a target architecture. Platform choices are evaluated against cost, integration effort, delivery risk and the needs of the business.",
     overview: {
       for: "Enterprises running many plants, entities or legacy systems, and public bodies with audit obligations.",
       receive:
@@ -418,9 +418,9 @@ export const advisoryServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Show us the systems you run today.",
-      accent: "systems",
-      body: "We will point out where integration effort and cost are concentrated.",
+      heading: "Review your enterprise architecture.",
+      accent: "enterprise architecture",
+      body: "Bring your current system landscape and planned changes. We will identify the architectural decisions with the greatest impact on cost and delivery.",
     },
   },
 
@@ -432,9 +432,9 @@ export const advisoryServices: ServicePageV1[] = [
     metaTitle: "Data protection and DPDP readiness | In2IT EBS",
     metaDescription:
       "DPDP Act, GDPR and ISO/IEC 27701 requirements built into the systems that hold personal data, ahead of the May 2027 obligations.",
-    h1: "Build privacy into the systems that hold your data.",
+    h1: "Make privacy part of how your systems operate.",
     accent: "privacy",
-    sub: "We turn DPDP, GDPR and ISO/IEC 27701 requirements into working controls for consent, retention, rights requests and breach response, with evidence your auditors and clients can check.",
+    sub: "We translate DPDP, GDPR and ISO/IEC 27701 requirements into operational controls for consent, retention, rights requests and breach response, with evidence for audit and review.",
     overview: {
       for: "Organisations processing personal data in India or across our markets, and firms responding to client security reviews.",
       receive:
@@ -597,9 +597,9 @@ export const advisoryServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Get ready for May 2027.",
-      accent: "May 2027",
-      body: "Tell us where your personal data is held and we will start with a gap assessment.",
+      heading: "Assess your privacy controls.",
+      accent: "privacy controls",
+      body: "Tell us which regulations apply and where personal data is held. We can begin with a review of your current controls and gaps.",
     },
   },
 
@@ -611,9 +611,9 @@ export const advisoryServices: ServicePageV1[] = [
     metaTitle: "AI governance | In2IT EBS",
     metaDescription:
       "In2IT EBS sets up AI governance aligned with ISO/IEC 42001 and the DPDP Act, with an AI register, risk tiers, model validation and human sign-off.",
-    h1: "Govern each AI use case by its risk.",
-    accent: "risk",
-    sub: "We find the AI already in use across the business and set controls for each use case according to its risk. Teams can then take on new tools with a clear route to approval.",
+    h1: "Put clear controls around enterprise AI.",
+    accent: "enterprise AI",
+    sub: "We identify AI use across the organisation and assess each use case by its risk. We then define ownership, approval routes and controls so teams can adopt AI with appropriate oversight.",
     overview: {
       for: "Enterprises scaling AI beyond pilots, including regulated and industrial operators.",
       receive:
@@ -746,9 +746,9 @@ export const advisoryServices: ServicePageV1[] = [
       },
     ],
     closing: {
-      heading: "Start with the AI you already use.",
-      accent: "already",
-      body: "We will build the register with you and set the first controls.",
+      heading: "Review your AI governance.",
+      accent: "AI governance",
+      body: "Start with the AI tools and use cases already in your business. We will help establish the inventory, risk categories and approval process.",
     },
   },
 ];

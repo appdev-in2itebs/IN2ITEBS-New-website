@@ -121,12 +121,7 @@ export function OurWorkPage() {
         </Container>
       </section>
 
-      <SvClosing
-        heading="Plan your next change."
-        accent="next change"
-        body="Tell us what you are planning. We will put you in touch with a consultant who has done similar work."
-        secondary={null}
-      />
+      <SvClosing heading="Plan your next change." accent="next change" body="Tell us what you need." secondary={null} />
     </>
   );
 }

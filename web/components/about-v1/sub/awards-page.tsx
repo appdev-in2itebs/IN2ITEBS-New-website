@@ -85,6 +85,7 @@ export function AwardsPage() {
         heading={awardsClosing.heading}
         accent={awardsClosing.accent}
         body={awardsClosing.body}
+        primary={{ label: "Request credentials", href: "/contact/" }}
         secondary={{ label: "See our work", href: "/our-work/" }}
       />
     </>

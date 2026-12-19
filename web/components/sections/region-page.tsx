@@ -88,10 +88,11 @@ export async function RegionPage({ code, lang = "en" }: { code: RegionCode; lang
         route={route}
         path={ar ? [] : [{ label: "Where we operate", href: "/about/markets/" }, { label: r.name }]}
         eyebrow={ar ? `⁦In2IT EBS⁩ · ${arabicUae.name}` : `In2IT EBS ${r.inName}`}
-        title={ar ? arabicUae.heading : `SAP and enterprise platforms ${r.inName}`}
+        title={ar ? arabicUae.heading : `Enterprise technology services ${r.inName}.`}
         lead={ar ? arabicUae.lead : r.lead}
-        ctaLabel={ar ? t.talk : "Talk to us"}
-        exploreId={ar ? null : "overview"}
+        ctaLabel={ar ? t.talk : "Contact our regional team"}
+        exploreId={null}
+        secondary={ar ? undefined : { label: "See our work", href: "/our-work/" }}
         media={heroPicture("/hero/about-markets-flat.webp", <HeroFigure figureKey="about/markets" />, HERO_ALT)}
       />
       <V2StickyNav anchors={anchors} />
@@ -207,7 +208,7 @@ export async function RegionPage({ code, lang = "en" }: { code: RegionCode; lang
             <p className="max-w-2xl text-lg text-foreground-muted">
               {ar ? t.casesEmpty : `Ask us for references from our clients ${r.inName}.`}{" "}
               <Link href="/contact/" className="font-semibold text-action hover:underline">
-                {ar ? t.talk : "Talk to us"}
+                {ar ? t.talk : "Contact our regional team"}
               </Link>
             </p>
           )}
@@ -287,13 +288,13 @@ export async function RegionPage({ code, lang = "en" }: { code: RegionCode; lang
       </V2Section>
 
       <V2Closing
-        eyebrow={ar ? t.closingEyebrow : undefined}
-        heading={ar ? t.closingHeading : undefined}
-        ctaLabel={ar ? t.talk : undefined}
+        eyebrow={ar ? t.closingEyebrow : ""}
+        heading={ar ? t.closingHeading : `Discuss your technology plans ${r.inName}.`}
+        ctaLabel={ar ? t.talk : `Contact our ${r.name} team`}
         body={
           ar
             ? t.closingBody
-            : `Tell us where you want to go ${r.inName}. We will bring the platforms, the people and the proof, and map your first move in a single conversation.`
+            : "Speak with our regional team about your business priorities, current systems and delivery requirements."
         }
       />
     </>

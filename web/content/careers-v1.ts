@@ -11,9 +11,9 @@ import { stats } from "./site";
 const stat = (label: string) => stats.find((s) => s.label === label)?.value ?? "";
 
 export const careersHero = {
-  h1: "Build what businesses run on.",
-  accent: "run on",
-  sub: `Join ${stat("People")} people who advise on, implement and run the platforms, data and AI that organisations depend on, for clients in ${stat("Countries delivered in")} countries.`,
+  h1: "Build your career in enterprise technology.",
+  accent: "enterprise technology",
+  sub: `Join more than ${stat("People").replace(/\+$/, "")} colleagues working across consulting, enterprise platforms, software engineering, data and AI for clients in over ${stat("Countries delivered in").replace(/\+$/, "")} countries.`,
 };
 
 export const careersRoles = {
@@ -120,7 +120,7 @@ export const careersApply = {
 };
 
 export const careersClosing = {
-  heading: "Make your next move with us.",
-  accent: "with us",
-  body: "New roles are published here as soon as they open.",
+  heading: "Find your next role at In2IT EBS.",
+  accent: "next role",
+  body: "Explore current openings and learn how to apply. We update this page as roles become available.",
 };

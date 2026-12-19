@@ -140,7 +140,7 @@ export function ArticlePage({ article }: { article: Article }) {
           </div>
           <p className="iv-body__back">
             <Link href="/insights/" className="iv-link iv-link--back">
-              All insights
+              Explore all insights
             </Link>
           </p>
         </Container>
@@ -196,11 +196,7 @@ export function ArticlePage({ article }: { article: Article }) {
         </section>
       ) : null}
 
-      <SvClosing
-        heading="Plan your next change."
-        accent="next change"
-        body="Tell us what you are planning. We will put you in touch with a consultant who has done similar work."
-      />
+      <SvClosing heading="Plan your next change." accent="next change" body="Tell us what you need." />
     </>
   );
 }

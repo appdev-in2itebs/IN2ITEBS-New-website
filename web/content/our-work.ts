@@ -420,7 +420,7 @@ export const ourWorkCopy = {
     "How In2IT EBS has implemented and supported SAP, SuccessFactors and data platforms for clients in India, Africa, the Middle East, Europe and South-East Asia.",
   h1: "Client work across nine industries",
   accent: "nine industries",
-  sub: "We implement and support SAP, SuccessFactors and data platforms for clients in India, Africa, the Middle East, Europe and South-East Asia.",
+  sub: "We implement and support enterprise platforms, business applications and data solutions for clients across India, Africa, the Middle East, Europe and South-East Asia.",
   lead: { more: "Read the story" },
   all: {
     heading: "All client stories",

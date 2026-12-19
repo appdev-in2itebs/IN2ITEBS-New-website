@@ -10,9 +10,9 @@ import { incorporatedYear, stats } from "./site";
 const stat = (label: string) => stats.find((s) => s.label === label)?.value ?? "";
 
 export const aboutHero = {
-  h1: "Started in Bengaluru. Now delivering in 30+ countries.",
-  accent: "30+ countries",
-  sub: `An enterprise technology firm of ${stat("People")} people, with delivery centres in India and offices in the Middle East, Africa and South-East Asia.`,
+  h1: "A technology consulting and engineering firm with global delivery experience.",
+  accent: "global delivery experience",
+  sub: `In2IT EBS brings together more than ${stat("People").replace(/\+$/, "")} specialists, with delivery centres in India and offices across the Middle East, Africa and South-East Asia.`,
 };
 
 export const aboutWho = {
@@ -91,8 +91,8 @@ export const aboutWhere = {
 };
 
 export const aboutClosing = {
-  heading: "Work with us, or join us.",
-  accent: "join us",
-  body: "Tell us about the change you are planning, or see the roles open across our offices.",
-  secondary: { label: "See open roles", href: "/careers/#roles" },
+  heading: "Work with In2IT EBS.",
+  accent: "In2IT EBS",
+  body: "Tell us about the programme you need to deliver, or explore opportunities to join our teams.",
+  secondary: { label: "Explore careers", href: "/careers/" },
 };

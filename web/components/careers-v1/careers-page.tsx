@@ -61,7 +61,9 @@ export function CareersPage({
         actions={
           <>
             <a href="#roles" className="sv-btn sv-btn--primary">
-              {has ? `See ${roles.length === 1 ? "the open role" : `all ${roles.length} open roles`}` : "Open roles"}
+              {has
+                ? `View ${roles.length === 1 ? "the open role" : `all ${roles.length} open roles`}`
+                : "View open roles"}
             </a>
             <a href="#apply" className="sv-btn sv-btn--secondary">
               How to apply
@@ -187,7 +189,7 @@ export function CareersPage({
         heading={careersClosing.heading}
         accent={careersClosing.accent}
         body={careersClosing.body}
-        primary={{ label: has ? "See open roles" : "Open roles", href: "#roles" }}
+        primary={{ label: "View open roles", href: "#roles" }}
         secondary={{ label: "Follow us on LinkedIn", href: social.linkedin }}
       />
     </>

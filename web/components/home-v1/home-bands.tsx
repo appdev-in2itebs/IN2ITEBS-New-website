@@ -110,7 +110,7 @@ export function IndustryGrid() {
           </h2>
           <p className="v1-lede">
             <Link href="/industries/" className="v1-u">
-              All industries
+              View industries
             </Link>
           </p>
         </div>
@@ -273,7 +273,7 @@ export function InsightsBand({ insights }: { insights: Article[] }) {
             {insightsBand.heading}
           </h2>
           <Link href="/insights/" className="v1-u">
-            All insights
+            Explore insights
           </Link>
         </div>
         <InsightRows items={shown} />
