@@ -1,28 +1,40 @@
 /*
- * Leadership (v2, 19 December 2026). Every class starts "ld-". White tiles on a cool grey ground,
- * each portrait on white so the tile and the photograph read as one surface. Motion: the sv
- * reveal on the tiles, a short rise on the dialog; hover gated to fine pointers.
+ * Leadership (v2, 19 December 2026). Every class starts "ld-". White tiles on a pale-blue ground
+ * (the brand's Pale Blue, thinned), each portrait on white so the tile and the photograph read as
+ * one surface. Brand values only: tokens from services-v1.css.
+ *
+ * Motion (taste skill and Emil's rules): nothing fades in on scroll. The whole tile is the target:
+ * on a fine pointer it lifts 2px, its border darkens and the portrait zooms 1.025 inside its
+ * frame; a press settles it. The profile opens with a short rise and closes faster than it opens.
+ * Reduced motion keeps the colour and opacity changes and drops every movement.
  */
 
 .ld-section {
-  background: #eceff3;
+  --ld-out: cubic-bezier(0.23, 1, 0.32, 1);
+  background: color-mix(in srgb, var(--sv-pale) 28%, var(--sv-white));
   padding-block: clamp(3rem, 6vw, 5.5rem);
 }
 
 /* ================================================================ grid */
 .ld-grid {
-  --gap: clamp(0.5rem, 1vw, 0.875rem);
+  --gap: clamp(0.75rem, 1.2vw, 1rem);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--gap);
 }
 .ld-tile {
+  position: relative;
   flex: 0 1 100%;
   display: grid;
   grid-template-rows: auto 1fr auto;
   background: var(--sv-white);
+  border: 1px solid rgb(18 30 59 / 0.07);
   scroll-margin-top: 7rem;
+  transition:
+    transform 120ms var(--ld-out),
+    border-color 120ms ease,
+    box-shadow 120ms ease;
 }
 @media (min-width: 640px) {
   .ld-tile {
@@ -41,19 +53,14 @@
   margin: clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 2vw, 1.75rem) 0;
   overflow: hidden;
   background: var(--sv-white);
-}
-@media (max-width: 639px) {
-  .ld-tile__photo {
-    width: min(78%, 20rem);
-    margin-inline: auto;
-  }
+  border-bottom: 1px solid var(--sv-hair);
 }
 .ld-tile__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 700ms var(--sv-ease);
   transform-origin: 50% 100%;
+  transition: transform 400ms var(--ld-out);
 }
 .ld-tile__mono {
   display: grid;
@@ -70,8 +77,6 @@
   justify-items: center;
   gap: 0.5rem;
   padding: 1.5rem clamp(1.25rem, 2.5vw, 2rem) 0;
-  border-top: 1px solid var(--sv-hair);
-  margin-inline: clamp(1.25rem, 2vw, 1.75rem);
   text-align: center;
 }
 main .sv .ld-tile__name {
@@ -80,6 +85,7 @@ main .sv .ld-tile__name {
   font-size: clamp(1.5rem, 2vw, 1.85rem);
   line-height: 1.1;
   letter-spacing: -0.015em;
+  color: var(--sv-navy);
   text-wrap: balance;
 }
 .ld-tile__role {
@@ -117,37 +123,115 @@ main .sv .ld-tile__name {
   background: transparent;
   cursor: pointer;
   transition:
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease;
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+/* the whole tile opens the profile: the button's hit area covers it */
+.ld-tile__more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 .ld-tile__in {
+  position: relative;
+  z-index: 1;
   display: inline-grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 9999px;
   color: var(--sv-accent);
-  transition: background-color 200ms ease;
+  transition:
+    background-color 120ms ease,
+    transform 120ms var(--ld-out);
 }
+.ld-tile__in:active {
+  transform: scale(0.95);
+  transition-duration: 90ms;
+}
+.ld-tile:has(.ld-tile__more:active) {
+  transform: scale(0.99);
+  transition-duration: 90ms;
+}
+.ld-tile:has(.ld-tile__more:focus-visible) {
+  border-color: rgb(18 30 59 / 0.2);
+}
+
+/* focus: a 2px ring in the action colour, 2px off, drawn at once */
 .ld-tile__more:focus-visible,
 .ld-tile__in:focus-visible,
 .ld-dialog__close:focus-visible,
 .ld-dialog__in:focus-visible {
   outline: 2px solid var(--sv-accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
+
 @media (hover: hover) and (pointer: fine) {
+  .ld-tile:hover {
+    transform: translateY(-2px);
+    border-color: rgb(18 30 59 / 0.16);
+    box-shadow: 0 12px 24px -10px rgb(18 30 59 / 0.1);
+    transition-duration: 180ms;
+  }
   .ld-tile:hover .ld-tile__photo img {
     transform: scale(1.025);
+    transition-duration: 600ms;
   }
-  .ld-tile__more:hover {
-    background: var(--sv-navy);
+  .ld-tile:hover .ld-tile__more {
+    background: rgb(18 30 59 / 0.04);
     border-color: var(--sv-navy);
-    color: var(--sv-white);
+    transition-duration: 150ms;
   }
   .ld-tile__in:hover {
-    background: rgb(63 117 163 / 0.1);
+    background: color-mix(in srgb, var(--sv-pale) 30%, transparent);
+    transition-duration: 150ms;
+  }
+  .ld-tile:has(.ld-tile__more:active) {
+    transform: translateY(-1px) scale(0.99);
+  }
+}
+
+/* phones: one row a leader, the portrait beside the words, so all five sit on about one screen */
+@media (max-width: 639px) {
+  .ld-tile {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 1rem;
+    padding: 1rem;
+  }
+  .ld-tile__photo {
+    grid-row: 1 / span 2;
+    aspect-ratio: 1;
+    margin: 0;
+  }
+  .ld-tile__photo img {
+    object-position: 50% 30%;
+  }
+  .ld-tile__text {
+    justify-items: start;
+    gap: 0.25rem;
+    padding: 0;
+    text-align: left;
+  }
+  main .sv .ld-tile__name {
+    font-size: 1.3rem;
+  }
+  .ld-tile__role {
+    font-size: 0.8125rem;
+  }
+  .ld-tile__line {
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .ld-tile__actions {
+    justify-content: flex-start;
+    gap: 0.25rem;
+    padding: 0.625rem 0 0;
+  }
+  .ld-tile__more {
+    padding-inline: 1rem;
+    font-size: 0.875rem;
   }
 }
 
@@ -161,30 +245,50 @@ main .sv .ld-tile__name {
   border-radius: 6px;
   background: var(--sv-white);
   color: var(--sv-navy);
-  font-family: var(--font-plex), Calibri, Arial, sans-serif;
-  box-shadow: 0 30px 80px rgb(2 8 24 / 0.35);
+  font-family: var(--sv-sans);
+  box-shadow: 0 30px 80px -20px rgb(18 30 59 / 0.45);
   overscroll-behavior: contain;
-}
-.ld-dialog::backdrop {
-  background: rgb(13 33 73 / 0.62);
+  /* closing: quick, and the dialog stays in the top layer until it has faded */
+  opacity: 0;
+  transform: translateY(8px) scale(0.985);
+  transition:
+    opacity 160ms ease,
+    transform 160ms var(--ld-out),
+    overlay 160ms allow-discrete,
+    display 160ms allow-discrete;
 }
 .ld-dialog[open] {
-  animation: ld-rise 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+  transform: none;
+  transition-duration: 260ms;
+}
+@starting-style {
+  .ld-dialog[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+.ld-dialog::backdrop {
+  background: rgb(18 30 59 / 0);
+  transition:
+    background-color 160ms ease,
+    overlay 160ms allow-discrete,
+    display 160ms allow-discrete;
 }
 .ld-dialog[open]::backdrop {
-  animation: ld-fade 300ms ease;
+  background: rgb(18 30 59 / 0.62);
+  transition-duration: 260ms;
 }
-@keyframes ld-rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
+@starting-style {
+  .ld-dialog[open]::backdrop {
+    background: rgb(18 30 59 / 0);
   }
 }
-@keyframes ld-fade {
-  from {
-    opacity: 0;
-  }
+.ld-dialog::selection,
+.ld-dialog *::selection {
+  background: color-mix(in srgb, var(--sv-pale) 55%, transparent);
 }
+
 .ld-dialog__panel {
   position: relative;
   display: grid;
@@ -201,38 +305,39 @@ main .sv .ld-tile__name {
 .ld-dialog__photo {
   width: min(100%, 20rem);
   aspect-ratio: 900 / 756;
-  border-bottom: 1px solid rgb(18 30 59 / 0.14);
+  border-bottom: 1px solid var(--sv-hair);
 }
 .ld-dialog__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.ld-dialog__name {
-  font-family: var(--font-newsreader), Georgia, serif;
+main .sv .ld-dialog__name {
+  font-family: var(--sv-display);
   font-weight: 600;
   font-size: clamp(1.9rem, 3vw, 2.6rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
   padding-right: 3rem;
+  color: var(--sv-navy);
 }
 .ld-dialog__role {
   margin-top: 0.6rem;
   font-weight: 600;
   font-size: 0.9375rem;
-  color: #3f75a3;
+  color: var(--sv-navy);
 }
 .ld-dialog__bio {
   display: grid;
   gap: 1rem;
   margin-top: 1.5rem;
-  max-width: 62ch;
+  max-width: 65ch;
   line-height: 1.7;
-  color: #5a6478;
+  color: var(--sv-grey);
 }
 .ld-dialog__bio p:first-child {
   font-size: 1.0625rem;
-  color: #121e3b;
+  color: var(--sv-navy);
 }
 .ld-dialog__in {
   display: inline-flex;
@@ -241,7 +346,11 @@ main .sv .ld-tile__name {
   min-height: 2.75rem;
   margin-top: 1.25rem;
   font-weight: 600;
-  color: #3f75a3;
+  color: var(--sv-accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 120ms ease;
 }
 .ld-dialog__close {
   position: absolute;
@@ -252,9 +361,16 @@ main .sv .ld-tile__name {
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 9999px;
-  color: #121e3b;
-  background: #f3f5f8;
+  color: var(--sv-navy);
+  background: var(--sv-off);
   cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    transform 120ms var(--ld-out);
+}
+.ld-dialog__close:active {
+  transform: scale(0.95);
+  transition-duration: 90ms;
 }
 .ld-dialog__close svg {
   width: 1.1rem;
@@ -262,15 +378,30 @@ main .sv .ld-tile__name {
 }
 @media (hover: hover) and (pointer: fine) {
   .ld-dialog__close:hover {
-    background: #e4e9f0;
+    background: color-mix(in srgb, var(--sv-pale) 35%, var(--sv-white));
+    transition-duration: 150ms;
+  }
+  .ld-dialog__in:hover {
+    text-decoration-color: currentColor;
+    transition-duration: 150ms;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ld-tile,
+  .ld-tile:hover,
+  .ld-tile:has(.ld-tile__more:active),
   .ld-tile__photo img,
-  .ld-dialog[open],
-  .ld-dialog[open]::backdrop {
-    transition: none;
-    animation: none;
+  .ld-tile:hover .ld-tile__photo img,
+  .ld-tile__in:active,
+  .ld-dialog__close:active,
+  .ld-dialog,
+  .ld-dialog[open] {
+    transform: none;
+  }
+  @starting-style {
+    .ld-dialog[open] {
+      transform: none;
+    }
   }
 }
