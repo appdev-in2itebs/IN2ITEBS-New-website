@@ -34,13 +34,20 @@ const step = (n: number) => ({ "--v1-step": n }) as CSSProperties;
 // 60ms apart, so the three land as one movement
 const CARD_STEPS = [7.6, 9.1, 10.1];
 
-export function HeroInsights({ insights }: { insights: Article[] }) {
+/**
+ * `variant`: "hero" sits in the hero beside the buttons (1024px and up); "below" is the phone and
+ * tablet rail just under the hero (owner, 20 Dec 2026), placed at the top of the services scene.
+ * CSS shows one of the two at any width; the other is display: none, so it is out of the
+ * accessibility tree and its images never load.
+ */
+export function HeroInsights({ insights, variant = "hero" }: { insights: Article[]; variant?: "hero" | "below" }) {
   const items = newestFirst(insights.filter((a) => !a.href).map(toListItem)).slice(0, heroInsights.count);
   if (!items.length) return null;
+  const titleId = `${variant}-insights-title`;
   return (
-    <section aria-labelledby="hero-insights-title" className="v1-hi">
+    <section aria-labelledby={titleId} className="v1-hi">
       <div className="v1-hi__head v1-enter" style={step(7)}>
-        <h2 id="hero-insights-title" className="v1-hi__title">
+        <h2 id={titleId} className="v1-hi__title">
           {heroInsights.heading}
         </h2>
         <Link href="/insights/" className="v1-hi__all">
@@ -62,7 +69,6 @@ export function HeroInsights({ insights }: { insights: Article[] }) {
                     alt=""
                     fill
                     sizes={n === 0 ? "(min-width: 1024px) 440px, 78vw" : "(min-width: 1024px) 200px, 78vw"}
-                    priority={n === 0}
                   />
                 </span>
               </span>
@@ -71,12 +77,7 @@ export function HeroInsights({ insights }: { insights: Article[] }) {
                 {n === 0 && item.standfirst ? <span className="v1-hi__stand">{item.standfirst}</span> : null}
                 <span className="v1-hi__foot">
                   <span className="v1-hi__meta">
-                    {/* a white paper says so; other pieces name their practice */}
-                    {item.format === "White paper" ? (
-                      <span>White paper</span>
-                    ) : item.pillarName ? (
-                      <span>{item.pillarName}</span>
-                    ) : null}
+                    {item.pillarName ? <span>{item.pillarName}</span> : null}
                     <span>{item.minutes} min read</span>
                   </span>
                   <span className="v1-hi__arrow" aria-hidden>

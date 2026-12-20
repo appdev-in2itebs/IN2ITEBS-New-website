@@ -41,7 +41,7 @@ test("every article carries the v1 fields: pillar, format, standfirst and a full
   const pillarIds = new Set(insightPillars.map((p) => p.id));
   for (const a of insights) {
     assert.ok(a.pillar && pillarIds.has(a.pillar), `${a.slug}: pillar`);
-    assert.ok(["Article", "Point of view", "Report", "White paper"].includes(a.format ?? ""), `${a.slug}: format`);
+    assert.ok(["Article", "Point of view", "Report"].includes(a.format ?? ""), `${a.slug}: format`);
     assert.ok(a.standfirst && a.standfirst.length <= 120, `${a.slug}: one-line standfirst`);
     assert.match(a.date, /^\d{4}-\d{2}-\d{2}$/, `${a.slug}: date with year`);
     assert.ok(!a.image, `${a.slug}: no image on the v1 list`);

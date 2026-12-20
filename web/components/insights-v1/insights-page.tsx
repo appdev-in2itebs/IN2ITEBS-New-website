@@ -58,7 +58,6 @@ function Byline({ item }: { item: InsightListItem }) {
 export function InsightsPage({ articles }: { articles: Article[] }) {
   const items = newestFirst(articles.map(toListItem));
   const [lead] = items;
-  const leadNoun = lead?.format === "White paper" ? "white paper" : "article";
   const counts = pillarCounts(items);
   const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
   const words = insightsCopy.h1.split(" ").length;
@@ -96,8 +95,8 @@ export function InsightsPage({ articles }: { articles: Article[] }) {
                 </h2>
                 <p className="iv-lead__stand">{lead.standfirst}</p>
                 <Byline item={lead} />
-                <Link href={lead.href} className="iv-lead__more" aria-label={`Read the ${leadNoun}: ${lead.title}`}>
-                  Read the {leadNoun}
+                <Link href={lead.href} className="iv-lead__more" aria-label={`Read the article: ${lead.title}`}>
+                  Read the article
                   <Arrow />
                 </Link>
               </article>

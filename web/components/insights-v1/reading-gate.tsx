@@ -24,8 +24,6 @@ const hasReaderCookie = () => /(?:^|;\s*)in2it_reader=1/.test(document.cookie);
 
 type Props = {
   slug: string;
-  /** "white paper" or "article", for the heading and the button. */
-  noun: string;
   minutesLeft: number;
   /** The headings still to come, so the reader can see what the email opens. */
   sections: string[];
@@ -33,7 +31,7 @@ type Props = {
   more?: number;
 };
 
-export function ReadingGate({ slug, noun, minutesLeft, sections, more = 0 }: Props) {
+export function ReadingGate({ slug, minutesLeft, sections, more = 0 }: Props) {
   const [state, setState] = useState<"idle" | "sending" | "opening">("idle");
   const [error, setError] = useState("");
   const [announce, setAnnounce] = useState("");
@@ -52,7 +50,7 @@ export function ReadingGate({ slug, noun, minutesLeft, sections, more = 0 }: Pro
       () => {
         html.dataset.readerOpening = "";
         html.dataset.reader = "open";
-        setAnnounce(`The full ${noun} is open.`);
+        setAnnounce("The full article is open.");
         const first = document.querySelector<HTMLElement>(".iv-rest > :first-child");
         if (first) {
           first.tabIndex = -1;
@@ -98,11 +96,9 @@ export function ReadingGate({ slug, noun, minutesLeft, sections, more = 0 }: Pro
     <div className="iv-gate" data-state={state}>
       <div className="iv-gate__card">
         <h2 id={`${id}-title`} className="iv-gate__title">
-          Read the full {noun}
+          Read the full article
         </h2>
-        <p className="iv-gate__lede">
-          Add your email and the rest opens on this page. Every other article on the site opens with it.
-        </p>
+        <p className="iv-gate__lede">Enter your email to unlock full access</p>
         <form className="iv-gate__form" onSubmit={submit} noValidate aria-labelledby={`${id}-title`}>
           <div className="iv-gate__field">
             <label htmlFor={`${id}-email`} className="iv-gate__label">
@@ -131,7 +127,7 @@ export function ReadingGate({ slug, noun, minutesLeft, sections, more = 0 }: Pro
             </label>
           </div>
           <button type="submit" className="iv-gate__button" disabled={state !== "idle"}>
-            <span>{state === "idle" ? `Read the full ${noun}` : "Opening"}</span>
+            <span>{state === "idle" ? "Read the full article" : "Opening"}</span>
             <svg aria-hidden viewBox="0 0 16 16" width="16" height="16" fill="none">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>

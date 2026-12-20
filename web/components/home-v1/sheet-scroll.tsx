@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { GLOBE_RUN } from "@/components/home-v1/hero-globe";
 
 /**
@@ -26,13 +26,7 @@ import { GLOBE_RUN } from "@/components/home-v1/hero-globe";
  *
  * Reduced motion: nothing here runs; the CSS drops the pin and every section simply follows the
  * one before it, with its content shown at once.
- *
- * Phones and tablets (under 1024px): nothing here runs either, since 20 Dec 2026. The hero there
- * carries the latest insights under its buttons (hero-insights.tsx) and grows to fit them, which a
- * hero pinned at one screen's height cannot do. The hero and the services keep one navy, so the
- * two still read as one scene; the globe simply scrolls away with the hero.
  */
-const WIDE = "(min-width: 1024px)";
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 // scrubbed values ease at both ends, so nothing starts or stops abruptly under the finger
 const smooth = (a: number, b: number, v: number) => {
@@ -42,18 +36,7 @@ const smooth = (a: number, b: number, v: number) => {
 const STAGGER = [0, 0, 110, 230, 370];
 
 export function SheetScroll() {
-  // the scene runs on wide screens only, and starts or stops if the window crosses 1024px
-  const [wideScreen, setWideScreen] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia(WIDE);
-    const sync = () => setWideScreen(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  useEffect(() => {
-    if (!wideScreen) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const track = document.querySelector<HTMLElement>("[data-hero-track]");
     const services = document.getElementById("services-at-a-glance");
@@ -66,7 +49,7 @@ export function SheetScroll() {
     const clients = services.nextElementSibling?.classList.contains("v1-clients")
       ? (services.nextElementSibling as HTMLElement)
       : null;
-    const wide = window.matchMedia(WIDE);
+    const wide = window.matchMedia("(min-width: 1024px)");
     document.documentElement.dataset.sheet = "live";
 
     // the track holds the hero pinned for its own screen plus the whole services section
@@ -194,15 +177,7 @@ export function SheetScroll() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       delete document.documentElement.dataset.sheet;
-      // hand the hero back as it was, should the window narrow while scrolled
-      for (const el of [inner, globe, chrome, glow, frameEl]) {
-        if (!el) continue;
-        el.style.transform = "";
-        el.style.opacity = "";
-        el.style.visibility = "";
-      }
-      window.dispatchEvent(new CustomEvent(GLOBE_RUN, { detail: true }));
     };
-  }, [wideScreen]);
+  }, []);
   return null;
 }

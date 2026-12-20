@@ -20,7 +20,8 @@ import type { Article } from "@/lib/cms/content";
  * accent word "Run" keeps its colour but is set upright: no italics in the hero (owner, 16 Dec 2026).
  *
  * The newest insights stand in front of the globe at the hero's foot (hero-insights.tsx, owner,
- * 20 Dec 2026): beside the buttons on a wide screen, under them on a phone.
+ * 20 Dec 2026), beside the buttons, from 1024px. On phones and tablets the hero stays as it was
+ * and the insights rail sits just under it (home-sections.tsx, the services scene's `lead`).
  *
  * Entrance, once, CSS only so it runs before hydration: the h1's lines rise out of their own masks
  * 80ms apart, then the sub-line and the buttons, then the globe settles in. Under

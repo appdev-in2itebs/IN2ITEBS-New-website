@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Container } from "@/components/ui/container";
 import { glance, pillarStills } from "@/content/home-v1";
 
@@ -25,7 +25,7 @@ const PINNED = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced
  * link goes to the existing service pages. The heading block fades up once as it arrives and the
  * frame scales in with the scroll (data-rise and data-frame, read by sheet-scroll.tsx).
  */
-export function ServicesChapters() {
+export function ServicesChapters({ lead }: { lead?: ReactNode }) {
   const section = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
 
@@ -68,6 +68,7 @@ export function ServicesChapters() {
       className="v1 v1--navy v1-chapters"
       data-theme="dark"
     >
+      {lead}
       <div className="v1-chapters__stage">
         <Container className="v1-chapters__grid">
           <div className="v1-chapters__text">

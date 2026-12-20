@@ -15,10 +15,10 @@ import { handleReader, READER_COOKIE, resetReaderLimitsForTest, type Reader } fr
 const read = (file: string) => readFileSync(path.join(process.cwd(), file), "utf8");
 const SLUG = "integrated-enterprise-harness";
 
-test("the white paper is the newest piece, so it leads the homepage and /insights/", () => {
+test("the Harness paper is the newest piece, so it leads the homepage and /insights/", () => {
   const first = newestFirst(insights)[0];
   assert.equal(first.slug, SLUG);
-  assert.equal(first.format, "White paper");
+  assert.equal(first.format, "Article", "shown as an article (owner, 20 Dec)");
   assert.equal(first.authorName, insightBodies[SLUG].author);
   assert.ok(first.excerpt.length <= 160, "excerpt fits the cards");
 });

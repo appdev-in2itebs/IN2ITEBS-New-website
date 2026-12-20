@@ -17,6 +17,7 @@ import { HomeNews } from "@/components/sections/home-news";
 import { OfficeMap } from "@/components/sections/office-map";
 import { BrandHero } from "@/components/sections/brand-hero";
 import { HomeHero } from "@/components/home-v1/home-hero";
+import { HeroInsights } from "@/components/home-v1/hero-insights";
 import { ClientLogoGrid, IndustryGrid, InsightsBand } from "@/components/home-v1/home-bands";
 import { ServicesChapters } from "@/components/home-v1/services-chapters";
 import { PartnershipsBand } from "@/components/home-v1/partnerships-band";
@@ -36,7 +37,18 @@ export function homeSections(cms: Cms): Record<HomeSection, ReactNode> {
     // for the builder but no longer ships on the homepage.
     hero: <HomeHero insights={cms.articles} />,
     heroVideo: <BrandHero slides={cms.homeHero} />,
-    glance: <ServicesChapters />,
+    // phones and tablets: the latest insights sit just under the hero, at the top of this scene
+    glance: (
+      <ServicesChapters
+        lead={
+          <div className="v1-hi-below">
+            <Container>
+              <HeroInsights insights={cms.articles} variant="below" />
+            </Container>
+          </div>
+        }
+      />
+    ),
     clientGrid: <ClientLogoGrid />,
     // round 10 (owner, 15 Dec 2026): partnerships in the trust band's place; WhyClientsTrustUs is kept
     trust: <PartnershipsBand />,

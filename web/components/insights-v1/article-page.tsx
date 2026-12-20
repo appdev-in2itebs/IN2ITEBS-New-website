@@ -121,7 +121,6 @@ export function ArticlePage({ article }: { article: Article }) {
             <>
               <ReadingGate
                 slug={article.slug}
-                noun={article.format === "White paper" ? "white paper" : "article"}
                 minutesLeft={readingMinutes(rest)}
                 sections={sections.length > SHOWN ? sections.slice(0, SHOWN - 1) : sections}
                 more={sections.length > SHOWN ? sections.length - SHOWN + 1 : 0}

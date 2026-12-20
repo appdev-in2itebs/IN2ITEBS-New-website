@@ -758,10 +758,25 @@ main .v1 .v1-h1 {
 }
 /* Phones and tablets: the rail scrolls sideways under the buttons, each card most of the width so
    the next one shows at the edge, and it runs out to the screen's edges. */
+/* Owner, 20 Dec 2026: on phones and tablets the hero stays as it was before the insights came
+   (one pinned screen, the buttons at its foot), and the rail sits just under it as its own band,
+   at the top of the services scene (services-chapters.tsx, the `lead` slot). */
+.v1-hi-below {
+  display: none;
+}
 @media (max-width: 1023px) {
   .v1-hero__foot {
-    margin-top: 2.5rem;
-    gap: 2rem;
+    display: contents;
+  }
+  .v1-hero__foot .v1-hero__actions {
+    margin-top: auto;
+  }
+  .v1-hero .v1-hi {
+    display: none;
+  }
+  .v1-hi-below {
+    display: block;
+    padding-top: clamp(3.5rem, 12vw, 5rem);
   }
   .v1-hi__list {
     grid-template-columns: none;

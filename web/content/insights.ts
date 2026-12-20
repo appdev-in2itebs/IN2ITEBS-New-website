@@ -20,7 +20,7 @@ import { insightBodies } from "./insight-bodies";
  */
 export const insights: Insight[] = [
   {
-    // The owner's white paper (20 Dec 2026), the homepage lead. Pillar: the paper closes on the
+    // The owner's paper (20 Dec 2026), the homepage lead; shown as an article (owner, 20 Dec). Pillar: the paper closes on the
     // Harness Readiness Assessment from our advisory services, so it sits with Advisory.
     // Standfirst and excerpt are the paper's own subtitle, the first cut to fit one line.
     slug: "integrated-enterprise-harness",
@@ -28,7 +28,7 @@ export const insights: Insight[] = [
     date: "2026-12-20",
     category: "Integration",
     pillar: "advisory",
-    format: "White paper",
+    format: "Article",
     standfirst:
       "One live digital replica of the business, across ERP, business applications and operational technology.",
     excerpt:
