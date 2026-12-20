@@ -22,10 +22,55 @@ export const WORDS_PER_MINUTE = 220;
 
 const words = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
-/** Reading time in whole minutes, from the body text only (headings and paragraphs). Never 0. */
+/** The words a block puts in front of a reader: its text, lead-in, table cells, callout and captions. */
+export function blockText(b: InsightBlock): string {
+  switch (b.type) {
+    case "heading":
+    case "paragraph":
+    case "listItem":
+      return [b.lead, b.text].filter(Boolean).join(" ");
+    case "table":
+      return [...b.head, ...b.rows.flat()].join(" ");
+    case "callout":
+      return [b.title, b.lead, b.text, ...(b.items ?? []).flatMap((i) => [i.lead, i.text])].filter(Boolean).join(" ");
+    case "columns":
+      return b.items.flatMap((i) => [i.title, i.text]).join(" ");
+    case "figure":
+      return [b.label, b.caption].filter(Boolean).join(" ");
+    case "note":
+    case "link":
+      return b.text;
+    default:
+      return "";
+  }
+}
+
+/** Reading time in whole minutes, from the words of the body (never the header). Never 0. */
 export function readingMinutes(blocks: InsightBlock[] = []): number {
-  const count = blocks.reduce((n, b) => n + ("text" in b && typeof b.text === "string" ? words(b.text) : 0), 0);
+  const count = blocks.reduce((n, b) => n + words(blockText(b).replace(/\*\*/g, "")), 0);
   return Math.max(1, Math.ceil(count / WORDS_PER_MINUTE));
+}
+
+/** How many paragraphs a visitor reads before the email form (owner, 20 Dec 2026: "the first, or first two"). */
+export const GATE_PARAGRAPHS = 2;
+
+/**
+ * Splits a body at the reading gate: everything up to and including the second paragraph is the
+ * preview, the rest opens once the reader gives an email. A body too short to hold anything back
+ * comes back whole, with an empty `rest`, and the page shows no form.
+ */
+export function splitForGate(blocks: InsightBlock[], paragraphs = GATE_PARAGRAPHS) {
+  let seen = 0;
+  let cut = blocks.length;
+  for (let i = 0; i < blocks.length; i++) {
+    if (blocks[i].type === "paragraph" && ++seen === paragraphs) {
+      cut = i + 1;
+      break;
+    }
+  }
+  const rest = blocks.slice(cut);
+  const holdsText = rest.some((b) => b.type !== "link" && blockText(b).trim().length > 0);
+  return holdsText ? { preview: blocks.slice(0, cut), rest } : { preview: blocks, rest: [] as InsightBlock[] };
 }
 
 const longDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

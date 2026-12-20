@@ -249,7 +249,8 @@ export type LeadInsert = {
   company?: string | null;
   phone?: string | null;
   message: string;
-  source: "website" | "chatbot" | "voice";
+  /** "insights": a reader who gave an email to open an article (lib/reader-service.ts). */
+  source: "website" | "chatbot" | "voice" | "insights";
   region?: string | null;
   interest?: string | null;
   offer?: string | null;
@@ -258,6 +259,7 @@ export type LeadInsert = {
   request_id?: string | null;
   ip_hash?: string | null;
   user_agent?: string | null;
+  details?: Record<string, unknown>;
 };
 
 export async function insertLead(lead: LeadInsert): Promise<string> {

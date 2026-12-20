@@ -31,13 +31,16 @@ function Byline({ item }: { item: InsightListItem }) {
         {item.pillarName ? <span className="iv-meta__pillar">{item.pillarName}</span> : null}
         {item.format ? <span>{item.format}</span> : null}
       </p>
-      <p className="iv-meta iv-meta--second">
-        {item.authorName ? (
+      {/* the byline gets a line of its own: a long role would wrap a separator to a line start */}
+      {item.authorName ? (
+        <p className="iv-meta iv-meta--second">
           <span>
             {item.authorName}
             {item.authorRole ? `, ${item.authorRole}` : ""}
           </span>
-        ) : null}
+        </p>
+      ) : null}
+      <p className="iv-meta iv-meta--second">
         {item.date ? <time dateTime={item.date}>{item.dateText}</time> : <span>{item.dateText}</span>}
         <span>{item.minutes} min read</span>
       </p>

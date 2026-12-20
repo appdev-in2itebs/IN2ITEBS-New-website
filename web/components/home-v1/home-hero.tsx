@@ -4,6 +4,8 @@ import { Container } from "@/components/ui/container";
 import { HeroChrome } from "@/components/sections/hero-chrome";
 import { HeroGlobe } from "@/components/home-v1/hero-globe";
 import { SheetScroll } from "@/components/home-v1/sheet-scroll";
+import { HeroInsights } from "@/components/home-v1/hero-insights";
+import type { Article } from "@/lib/cms/content";
 
 /**
  * v1 homepage hero (December 2026 redesign, owner-approved copy, word for word).
@@ -17,13 +19,17 @@ import { SheetScroll } from "@/components/home-v1/sheet-scroll";
  * globe drifts off and fades, leaving one solid navy behind the services (sheet-scroll.tsx). The
  * accent word "Run" keeps its colour but is set upright: no italics in the hero (owner, 16 Dec 2026).
  *
+ * The newest insights stand in front of the globe at the hero's foot (hero-insights.tsx, owner,
+ * 20 Dec 2026), beside the buttons, from 1024px. On phones and tablets the hero stays as it was
+ * and the insights rail sits just under it (home-sections.tsx, the services scene's `lead`).
+ *
  * Entrance, once, CSS only so it runs before hydration: the h1's lines rise out of their own masks
  * 80ms apart, then the sub-line and the buttons, then the globe settles in. Under
  * prefers-reduced-motion everything simply stands.
  */
 const step = (n: number) => ({ "--v1-step": n }) as CSSProperties;
 
-export function HomeHero() {
+export function HomeHero({ insights = [] }: { insights?: Article[] }) {
   return (
     // The track holds the hero pinned for one screen of scroll (sheet-scroll.tsx).
     <div className="v1-hero-track" data-hero-track data-theme="dark">
@@ -57,13 +63,16 @@ export function HomeHero() {
           <p className="v1-hero__sub v1-enter" style={step(5)}>
             500+ specialists across the globe, transforming and running the technology at the heart of your business.
           </p>
-          <div className="v1-hero__actions v1-enter" style={step(6)}>
-            <Link href="/contact/" className="v1-btn v1-btn--primary">
-              Plan your next change
-            </Link>
-            <Link href="/our-work/" className="v1-btn v1-btn--secondary">
-              See our work
-            </Link>
+          <div className="v1-hero__foot">
+            <div className="v1-hero__actions v1-enter" style={step(6)}>
+              <Link href="/contact/" className="v1-btn v1-btn--primary">
+                Plan your next change
+              </Link>
+              <Link href="/our-work/" className="v1-btn v1-btn--secondary">
+                See our work
+              </Link>
+            </div>
+            <HeroInsights insights={insights} />
           </div>
         </Container>
       </section>

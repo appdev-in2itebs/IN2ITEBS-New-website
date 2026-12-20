@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { insights, insightArticles } from "../content/insights";
 import { insightBodies } from "../content/insight-bodies";
@@ -18,8 +18,10 @@ import {
   WORDS_PER_MINUTE,
 } from "../content/insights-v1";
 import { applyEdits } from "../lib/cms/content";
+import { heroInsights } from "../content/home-v1";
 
 const KEPT = [
+  "integrated-enterprise-harness",
   "revolutionizing-hr-with-sap-successfactors-a-strategic-approach-to-modern-hcm-solutions",
   "igniting-organizational-potential-sap-successfactors-ai-innovations-revealed-at-sap-successconnect-las-vegas",
   "grow-with-sap",
@@ -27,12 +29,12 @@ const KEPT = [
 ];
 const PACKAGES = ["in2it-ebs-simplify-talent-2", "in2it-ebs-simplify-hiring"];
 
-test("Insights lists exactly the four kept articles, on their existing slugs", () => {
+test("Insights lists the white paper and the four kept articles, on their existing slugs", () => {
   assert.deepEqual(
     insights.map((i) => i.slug),
     KEPT,
   );
-  assert.equal(insightArticles.length, 4);
+  assert.equal(insightArticles.length, 5);
 });
 
 test("every article carries the v1 fields: pillar, format, standfirst and a full ISO date", () => {
@@ -101,13 +103,13 @@ test("list items: newest first, ties keep content order, dates print with the ye
 
 test("pillar counts cover every pillar, so an empty one can say so", () => {
   const counts = pillarCounts(insights);
-  assert.equal(counts.all, 4);
-  assert.equal(counts.advisory + counts["enterprise-systems"] + counts["digital-data-ai"], 4);
-  assert.equal(counts.advisory, 0);
+  assert.equal(counts.all, 5);
+  assert.equal(counts.advisory + counts["enterprise-systems"] + counts["digital-data-ai"], 5);
+  assert.equal(counts.advisory, 1, "the white paper is Advisory's first piece");
 });
 
 test("related services come from the article's pillar, the ones it links to first", () => {
-  const sequencing = insightBodies[KEPT[0]].blocks;
+  const sequencing = insightBodies[KEPT[1]].blocks;
   const services = relatedServices("enterprise-systems", sequencing);
   assert.equal(services[0].href, "/services/hr-and-payroll/");
   assert.ok(services.length > 1);
@@ -127,7 +129,7 @@ test("the flagship slot is empty until a series exists", () => {
   assert.equal(flagshipSeries, null);
 });
 
-test("the feed and sitemap read the same four-article list", () => {
+test("the feed and sitemap read the same article list", () => {
   const feed = readFileSync(path.join(process.cwd(), "app/insights/feed.xml/route.ts"), "utf8");
   assert.match(feed, /insightArticles/);
   const sitemap = readFileSync(path.join(process.cwd(), "app/sitemap.ts"), "utf8");
@@ -149,4 +151,25 @@ test("the v1 Insights pages and the homepage band carry no images", () => {
     !/<(Image|img)\b/.test(insightsBand.slice(0, insightsBand.indexOf("\n}\n"))),
     "homepage band renders an image",
   );
+});
+
+test("the hero's insight cards are the newest articles, from the same list as /insights/", () => {
+  const src = readFileSync(path.join(process.cwd(), "components/home-v1/hero-insights.tsx"), "utf8");
+  assert.match(src, /newestFirst\(insights\.filter\(\(a\) => !a\.href\)\.map\(toListItem\)\)/);
+  const hero = readFileSync(path.join(process.cwd(), "components/home-v1/home-hero.tsx"), "utf8");
+  assert.match(hero, /<HeroInsights insights=\{insights\} \/>/, "the hero renders the cards");
+  const shown = newestFirst(insightArticles.map(toListItem)).slice(0, 3);
+  assert.equal(shown.length, 3);
+  for (const item of shown) assert.ok(insightBodies[item.slug], `${item.slug} has no article page`);
+});
+
+test("the hero's insight cards carry the previous site's renders, never a photograph", () => {
+  // owner, 20 Dec 2026: the metallic art from the previous site; the 14 Dec no-photos rule stands
+  const files = [...Object.values(heroInsights.art), heroInsights.fallback];
+  for (const file of files) {
+    assert.match(file, /^\/hero\/(service|advisory)-[a-z0-9-]+\.webp$/, `${file} is not one of the service renders`);
+    assert.ok(existsSync(path.join(process.cwd(), "public", file)), `${file} is missing`);
+  }
+  for (const item of newestFirst(insightArticles.map(toListItem)).slice(0, heroInsights.count))
+    assert.ok(heroInsights.art[item.slug], `${item.slug} has no art of its own`);
 });

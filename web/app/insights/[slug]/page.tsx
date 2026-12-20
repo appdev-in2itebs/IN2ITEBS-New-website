@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArticlePage } from "@/components/insights-v1/article-page";
 import { insightArticles } from "@/content/insights";
 import { getArticle } from "@/lib/cms/content";
+import { splitForGate } from "@/content/insights-v1";
 
 export async function generateStaticParams() {
   return insightArticles.map((i) => ({ slug: i.slug }));
@@ -34,6 +35,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
         date={article.date}
         excerpt={article.excerpt}
         author={article.authorName || article.body?.author}
+        gated={splitForGate(article.body?.blocks ?? []).rest.length > 0}
       />
       <ArticlePage article={article} />
     </>

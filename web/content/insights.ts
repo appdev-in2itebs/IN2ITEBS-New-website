@@ -4,7 +4,7 @@ import { insightBodies } from "./insight-bodies";
 /**
  * Insights (v1, December 2026): a curated point-of-view page, owner's choice of 15 Dec 2026.
  *
- * Four articles, each placed in one of the three service pillars, which are the site's only
+ * Four articles and, from 20 Dec 2026, the owner's white paper, each placed in one of the three service pillars, which are the site's only
  * categorisation. The two SAP qualified partner packages that used to sit here (SimplifyTalent and
  * SimplifyHiring) are services, not articles; their old URLs redirect to the SuccessFactors service
  * page (content/redirects.mjs) and their scope lives in content/qpps.ts.
@@ -19,6 +19,25 @@ import { insightBodies } from "./insight-bodies";
  * kept as-is so the old links and content/redirects.mjs keep lining up.
  */
 export const insights: Insight[] = [
+  {
+    // The owner's paper (20 Dec 2026), the homepage lead; shown as an article (owner, 20 Dec). Pillar: the paper closes on the
+    // Harness Readiness Assessment from our advisory services, so it sits with Advisory.
+    // Standfirst and excerpt are the paper's own subtitle, the first cut to fit one line.
+    slug: "integrated-enterprise-harness",
+    title: "The Integrated Enterprise Harness",
+    date: "2026-12-20",
+    category: "Integration",
+    pillar: "advisory",
+    format: "Article",
+    standfirst:
+      "One live digital replica of the business, across ERP, business applications and operational technology.",
+    excerpt:
+      "Designing the connected enterprise from the start: one live digital replica of the business, across ERP, business applications and operational technology.",
+    authorName: "Rudra Shankar Shatapathy",
+    authorRole: "Managing Director, In2IT EBS",
+    industries: ["manufacturing", "power-utilities", "metals-mining-steel", "pharma-healthcare-life-sciences"],
+    topics: ["Integration", "Data", "AI", "Architecture"],
+  },
   {
     slug: "revolutionizing-hr-with-sap-successfactors-a-strategic-approach-to-modern-hcm-solutions",
     title: "Why a SuccessFactors rollout should start with Employee Central",

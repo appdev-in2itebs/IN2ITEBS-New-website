@@ -140,6 +140,33 @@ export const partnersBand = {
   heading: "Our technology partners",
 };
 
+/**
+ * The newest insights over the hero's globe (owner, 20 Dec 2026). Since then the homepage no longer
+ * ships the Insights band below (lib/builder/blocks.ts); the band and its copy stay for the builder.
+ */
+export const heroInsights = {
+  heading: "Latest insights",
+  link: "All insights",
+  count: 3,
+  /**
+   * Each card's art (owner, 20 Dec 2026: "reuse some of that metallic art work from the previous
+   * site"): the previous design's navy 3D renders, matched to each piece much as that design matched
+   * them (GROW takes the SAP cube: the old pulse render shows its cut-out edge on a light ground). Renders, not photographs, so the 14 Dec no-photos rule stands. A piece without an entry
+   * gets `fallback`.
+   */
+  art: {
+    // The white paper: the hub render reads as one core with every system wired to it once.
+    "integrated-enterprise-harness": "/hero/advisory-enterprise-architecture.webp",
+    "revolutionizing-hr-with-sap-successfactors-a-strategic-approach-to-modern-hcm-solutions":
+      "/hero/service-successfactors.webp",
+    "igniting-organizational-potential-sap-successfactors-ai-innovations-revealed-at-sap-successconnect-las-vegas":
+      "/hero/service-applied-ai.webp",
+    "grow-with-sap": "/hero/service-sap.webp",
+    "how-rise-with-sap-s-4hana-cloud-can-transform-your-business": "/hero/service-rise-s4hana.webp",
+  } as Record<string, string>,
+  fallback: "/hero/service-converged-flow.webp",
+};
+
 /** News and articles, merged under one heading (owner's brief). */
 export const insightsBand = {
   heading: "Insights",

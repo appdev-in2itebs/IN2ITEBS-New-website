@@ -35,8 +35,38 @@
  * there is to show. The button keeps the live site's own destination path, which
  * content/redirects.mjs resolves on this site.
  */
+import { harnessBlocks } from "./insight-harness";
+
 export type InsightBlock =
-  | { type: "heading" | "paragraph" | "listItem"; text: string; strong?: boolean }
+  | {
+      type: "heading" | "paragraph" | "listItem";
+      /** Inline **double asterisks** set a phrase in bold, as the source document does. */
+      text: string;
+      /** The whole first sentence in bold (older bodies). Prefer `lead`. */
+      strong?: boolean;
+      /** A bold lead-in printed before `text`, such as "Duplicated spend." */
+      lead?: string;
+      /** A numbered list item's number. */
+      n?: number;
+      /** 3 for a sub-heading inside a section. */
+      level?: 3;
+    }
+  /** A figure from the piece itself: a diagram, with its own label and caption under it. */
+  | { type: "figure"; src: string; width: number; height: number; alt: string; label?: string; caption: string }
+  /** A table: a header row, then rows whose first cell names the row. */
+  | { type: "table"; head: string[]; rows: string[][] }
+  /** A boxed passage: one statement (`lead` + `text`) or a titled numbered list (`title` + `items`). */
+  | {
+      type: "callout";
+      title?: string;
+      lead?: string;
+      text?: string;
+      items?: { n?: number; lead: string; text: string }[];
+    }
+  /** Short parallel passages set side by side on wide screens. */
+  | { type: "columns"; items: { title: string; text: string }[] }
+  /** Small print: a key to a table, a list of standards, sources. */
+  | { type: "note"; text: string }
   | { type: "image"; src: string; alt?: string }
   | { type: "link"; text: string; href: string }
   /**
@@ -55,6 +85,11 @@ export const insightBodies: Record<
   string,
   { author?: string; authorRole?: string; authorDate?: string; blocks: InsightBlock[] }
 > = {
+  "integrated-enterprise-harness": {
+    author: "Rudra Shankar Shatapathy",
+    authorRole: "Managing Director, In2IT EBS",
+    blocks: harnessBlocks,
+  },
   "revolutionizing-hr-with-sap-successfactors-a-strategic-approach-to-modern-hcm-solutions": {
     blocks: [
       {
