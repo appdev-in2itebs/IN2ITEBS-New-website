@@ -814,7 +814,6 @@ main .v1 .v1-h1 {
 }
 .v1-chapters__grid {
   display: grid;
-  gap: 3rem;
 }
 main .v1-chapters .v1-h2 {
   max-width: 12ch;
@@ -884,20 +883,22 @@ main .v1-chapters .v1-h2 {
   }
 }
 
-/* the pillar photographs: above each pillar's text when not pinned, in the frame when pinned */
-.v1-photo {
+/* The formation (owner, 20 Dec 2026: one element that changes as you scroll). One canvas in the
+   frame when it runs live; otherwise each pillar draws its own still form above its words. */
+.v1-form {
   position: relative;
   display: block;
-  overflow: hidden;
-  border-radius: 16px;
-  background: #1c2b50;
 }
-.v1-photo--inline {
-  aspect-ratio: 16 / 10;
+.v1-form canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.v1-form--still {
+  aspect-ratio: 16 / 11;
   margin-bottom: 1.5rem;
-}
-.v1-photo__img {
-  object-fit: cover;
 }
 .v1-chapters__frame {
   display: none;
@@ -918,21 +919,50 @@ main .v1-chapters .v1-h2 {
 }
 
 /* Not pinned on a wide screen (reduced motion, a short window): each pillar is a 5/7 row with its
-   photograph beside it. */
+   still form beside it. */
 @media (min-width: 1024px) {
   .v1-chapter {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr; /* the title stays tight to its text beside the taller form */
     column-gap: clamp(1.5rem, 3vw, 3rem);
     align-items: start;
   }
-  .v1-chapter > :not(.v1-photo) {
+  .v1-chapter > :not(.v1-form) {
     grid-column: 1;
   }
-  .v1-chapter > .v1-photo--inline {
+  .v1-chapter > .v1-form--still {
     grid-column: 2;
     grid-row: 1 / span 2;
     margin: 0;
+  }
+}
+
+/* Phones and tablets, with motion: the one live formation holds at the top of the screen, under
+   the header, while the three pillars scroll up beneath it. Its ground is the section's navy, so
+   the words pass cleanly under its lower edge. Order: heading, formation, pillars. */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .v1-chapters__frame {
+    display: block;
+    position: sticky;
+    top: 4.25rem; /* clear of the fixed header */
+    z-index: 2;
+    height: clamp(14rem, 38svh, 24rem);
+    margin-top: 1.25rem;
+    background: var(--v1-scene);
+  }
+  .v1-chapters__frame[data-held]::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100% 0;
+    height: 4.25rem;
+    background: var(--v1-scene);
+  }
+  .v1-chapters__steps {
+    margin-top: 1.5rem;
+  }
+  .v1-form--still {
+    display: none;
   }
 }
 
@@ -950,18 +980,26 @@ main .v1-chapters .v1-h2 {
     padding-block: 6.5rem 2rem; /* clear of the header, which slides in once the page scrolls */
     overflow: hidden;
   }
+  /* heading and steps centred as one block in the left five columns; the formation beside them */
   .v1-chapters__grid {
     width: 100%;
     grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 1fr auto auto 1fr;
     column-gap: clamp(1.5rem, 3vw, 3rem);
     align-items: center;
   }
   .v1-chapters__text {
     grid-column: 1 / span 5;
+    grid-row: 2;
+  }
+  .v1-chapters__steps {
+    grid-column: 1 / span 5;
+    grid-row: 3;
   }
   .v1-chapters__frame {
     display: block;
     grid-column: 6 / span 7;
+    grid-row: 1 / -1;
     height: min(calc(100svh - 9rem), 44rem);
   }
   main .v1-chapters .v1-h2 {
@@ -985,7 +1023,7 @@ main .v1-chapters .v1-h2 {
     position: absolute;
     inset: 0;
     background: linear-gradient(to bottom, var(--v1-accent), var(--v1-bright));
-    transform: scaleY(var(--v1-p, 0));
+    transform: scaleY(0); /* set every frame from the eased progress (services-chapters.tsx) */
     transform-origin: top;
   }
   /* names in rows 1-3; every pillar's details share row 4 and crossfade in place */
@@ -1050,38 +1088,13 @@ main .v1-chapters .v1-h2 {
       transform 250ms var(--v1-ease) 80ms,
       visibility 0s;
   }
-  .v1-chapter .v1-photo--inline {
+  .v1-form--still {
     display: none;
   }
+  /* the formation, drawn on the section's own navy: no panel, no edge */
   .v1-chapters__frame {
     position: relative;
-    overflow: hidden;
-    border-radius: 16px;
-    background: var(--v1-navy);
   }
-  /* The next photograph crossfades in and settles from 1.04 to 1. The one it replaces stays
-     underneath, whole, until the fade is done, then hides: no dip to the ground between them. */
-  .v1-chapters__pic {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    opacity: 0;
-    transition: opacity 0s linear 800ms;
-  }
-  .v1-chapters__pic .v1-photo__img {
-    transform: scale(1.04);
-    transition: transform 0s linear 800ms;
-  }
-  .v1-chapters__pic[data-active] {
-    z-index: 2;
-    opacity: 1;
-    transition: opacity 800ms cubic-bezier(0.25, 0.1, 0.25, 1);
-  }
-  .v1-chapters__pic[data-active] .v1-photo__img {
-    transform: none;
-    transition: transform 1400ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  /* a navy gradient at the foot carries the pillar's number */
 }
 
 /* a shorter screen: the same content, set tighter, so the stage still fits under the header */
@@ -1636,12 +1649,6 @@ main .v1 .v1-closing__type {
     color: var(--v1-white);
   }
 }
-/* round 10: the stills are see-through, so the visual floats on the section itself: no panel */
-.v1-chapters.v1--navy .v1-photo,
-.v1-chapters.v1--navy .v1-chapters__frame {
-  background: transparent;
-  border-radius: 0;
-}
 @media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .v1-chapters.v1--navy .v1-chapter__title {
     opacity: 0.4;
@@ -1651,10 +1658,6 @@ main .v1 .v1-closing__type {
   }
   .v1-chapters.v1--navy .v1-chapters__rail-fill {
     background: linear-gradient(to bottom, var(--v1-light-blue), var(--v1-bright));
-  }
-  .v1-chapters.v1--navy .v1-chapters__frame {
-    background: transparent;
-    transform-origin: 50% 60%;
   }
 }
 
@@ -1694,18 +1697,6 @@ main .v1-closing .v1-accent {
 }
 .v1--navy .v1-u {
   background-image: linear-gradient(var(--v1-sand), var(--v1-sand)), linear-gradient(var(--v1-hair), var(--v1-hair));
-}
-
-/* ---------------------------------------------------------------- see-through stills (round 10) */
-/* The pillar visuals float on the section: shown whole, and the outgoing one fades as the next
-   arrives (a see-through picture cannot hide the one beneath it). */
-.v1-chapters.v1--navy .v1-photo__img {
-  object-fit: contain;
-}
-@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
-  .v1-chapters.v1--navy .v1-chapters__pic {
-    transition: opacity 700ms cubic-bezier(0.25, 0.1, 0.25, 1);
-  }
 }
 
 /* ---------------------------------------------------------------- partnerships (round 10) */
