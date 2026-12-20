@@ -506,10 +506,15 @@ main .v1 .v1-h1 {
     linear-gradient(180deg, #e9eef5 0%, #c7d3e1 100%);
   overflow: hidden;
 }
+/* the render sits inside a margin of the frame's own height and width (top and bottom insets are
+   a share of the height, so a short frame never shrinks it to a speck) */
+.v1-hi__art-in {
+  position: absolute;
+  inset: 11% 9% 9%;
+}
 .v1-hi__art img {
   object-fit: contain;
-  padding: 12% 10% 10%;
-  transition: transform 700ms var(--v1-ease);
+  transition: transform 600ms var(--v1-ease);
 }
 /* the small white panel: the heading, then the practice and reading time */
 .v1-hi__panel {
@@ -579,12 +584,66 @@ main .v1 .v1-h1 {
   outline: 2px solid var(--v1-pale);
   outline-offset: 3px;
 }
+/* the lead's standfirst: the piece's own one-line argument */
+.v1-hi__stand {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  margin-top: -0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--v1-grey);
+}
+.v1-hi__item--lead .v1-hi__name {
+  font-size: clamp(1.25rem, 1.65vw, 1.5rem);
+  line-height: 1.2;
+}
+/* Entrance, once (the hero's own timing, --v1-step x 60ms). Each card docks in front of the globe:
+   up 28px from 0.97 scale, on the hero's ease. Inside, its art is uncovered upwards and settles,
+   80ms behind the card, so the picture arrives just after its frame. */
+.v1-hi__item {
+  animation: v1-hi-dock 900ms var(--v1-ease) both;
+  animation-delay: calc(20ms + var(--v1-step, 0) * 60ms);
+}
+.v1-hi__art-in {
+  animation: v1-hi-art 1000ms var(--v1-ease) both;
+  animation-delay: calc(100ms + var(--v1-step, 0) * 60ms);
+}
+@keyframes v1-hi-dock {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.97);
+  }
+}
+@keyframes v1-hi-art {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translate3d(0, 16px, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v1-hi__item {
+    animation: v1-hi-fade 400ms ease both;
+    animation-delay: calc(20ms + var(--v1-step, 0) * 60ms);
+  }
+  .v1-hi__art-in {
+    animation: none;
+  }
+}
+@keyframes v1-hi-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* Hover (house rule: a linked card lifts 2px, its picture zooms 1.03 inside the frame) */
 @media (hover: hover) and (pointer: fine) {
   .v1-hi__card:hover {
-    transform: translate3d(0, -6px, 0);
+    transform: translate3d(0, -2px, 0);
   }
   .v1-hi__card:hover .v1-hi__art img {
-    transform: scale(1.05);
+    transform: scale(1.03);
   }
   .v1-hi__card:hover .v1-hi__arrow {
     background: var(--v1-scene);
@@ -593,7 +652,7 @@ main .v1 .v1-h1 {
     transform: rotate(-45deg);
   }
   .v1-hi__card:active {
-    transform: translate3d(0, -6px, 0) scale(0.985);
+    transform: translate3d(0, -2px, 0) scale(0.985);
   }
   .v1-hi__all:hover {
     color: var(--v1-white);
@@ -640,12 +699,60 @@ main .v1 .v1-h1 {
     padding-bottom: clamp(2rem, 6svh, 3.75rem);
   }
 }
-/* 1024 to 1279px: room for two cards beside the buttons */
+/* From 1024px, after McKinsey's homepage: the newest piece leads, larger and with its standfirst;
+   the next two stack beside it (below it from 1024 to 1279px) as smaller cards, art at their side. */
+@media (min-width: 1024px) {
+  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__card {
+    flex-direction: row;
+  }
+  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__art {
+    flex: none;
+    height: auto;
+  }
+  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__art-in {
+    inset: 12% 8%;
+  }
+  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__art {
+    width: 44%;
+  }
+  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__panel {
+    min-width: 0;
+    padding: 1rem 1rem 0.875rem 1.125rem;
+  }
+}
+@media (min-width: 1280px) {
+  .v1-hi__list {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr; /* the two smaller cards share the lead's height evenly */
+  }
+}
+/* clear of the site's floating scroll cue where the container's margin is narrow: the container
+   is 1280px wide (1024px below 1280) with a 20px gutter; the cue sits 24px in and is 48px wide */
+@media (min-width: 1280px) and (max-width: 1423px) {
+  .v1-hi {
+    margin-right: max(0px, calc(712px - 50vw));
+  }
+}
+@media (min-width: 1280px) {
+  .v1-hi__item--lead {
+    grid-row: span 2;
+  }
+}
 @media (min-width: 1024px) and (max-width: 1279px) {
   .v1-hi__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
   }
-  .v1-hi__item:nth-child(n + 3) {
+  .v1-hi {
+    margin-right: max(0px, calc(584px - 50vw));
+  }
+  .v1-hi__item--lead .v1-hi__card {
+    --v1-hi-art: clamp(6rem, 15svh, 9rem);
+  }
+  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__art {
+    width: 7.5rem;
+  }
+  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__meta span:last-child {
     display: none;
   }
 }
@@ -669,6 +776,10 @@ main .v1 .v1-h1 {
     scrollbar-width: none;
   }
   .v1-hi__list::-webkit-scrollbar {
+    display: none;
+  }
+  /* the swipe row keeps its cards one height: the lead's standfirst waits for the article */
+  .v1-hi__stand {
     display: none;
   }
   .v1-hi__item {

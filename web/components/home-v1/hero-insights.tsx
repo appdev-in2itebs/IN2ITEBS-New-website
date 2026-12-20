@@ -20,12 +20,19 @@ import { heroInsights } from "@/content/home-v1";
  * Same source as /insights/ (content/insights.ts via the CMS), newest first. Title first, then the
  * practice and the reading time under it: no label stacked above the title.
  *
- * Entrance: the rail follows the buttons, its heading, then the cards about 70ms then 55ms apart
- * (CSS, the hero's own --v1-step timing). Scrolling on, it lifts and fades with the rest of the hero copy (sheet-scroll).
+ * Third pass (owner, 20 Dec 2026: "refine the design and the animations from sites that do something
+ * similar"). After McKinsey's homepage, the newest piece leads: a larger card with its standfirst,
+ * the next two stacked beside it as smaller cards with the art at their side. BCG's and Accenture's
+ * featured cards informed the motion, none of their code or assets.
+ *
+ * Entrance, once, CSS only so it runs before hydration (home-v1.css, "1b"): each card docks in
+ * front of the globe, rising 28px from 0.97 scale on the hero's ease, while its art is revealed
+ * upwards inside the frame; lead first with the heading, the other two 90ms then 60ms after. Scrolling on, it lifts and fades with the rest of the hero copy (sheet-scroll).
  */
 const step = (n: number) => ({ "--v1-step": n }) as CSSProperties;
-// the cards' entrance steps: a little closer together each time, so the three land as one movement
-const CARD_STEPS = [8, 9.2, 10.1];
+// the cards' entrance steps (x 60ms): the lead with the heading, then the two beside it 90ms and
+// 60ms apart, so the three land as one movement
+const CARD_STEPS = [7.6, 9.1, 10.1];
 
 export function HeroInsights({ insights }: { insights: Article[] }) {
   const items = newestFirst(insights.filter((a) => !a.href).map(toListItem)).slice(0, heroInsights.count);
@@ -42,19 +49,26 @@ export function HeroInsights({ insights }: { insights: Article[] }) {
       </div>
       <ul className="v1-hi__list">
         {items.map((item, n) => (
-          <li key={item.slug} className="v1-hi__item v1-enter" style={step(CARD_STEPS[n] ?? 10.1 + n)}>
+          <li
+            key={item.slug}
+            className={n === 0 ? "v1-hi__item v1-hi__item--lead" : "v1-hi__item"}
+            style={step(CARD_STEPS[n] ?? 10.1 + n)}
+          >
             <Link href={item.href} className="v1-hi__card" data-hero-insight={item.slug}>
               <span className="v1-hi__art">
-                <Image
-                  src={heroInsights.art[item.slug] ?? heroInsights.fallback}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1280px) 260px, (min-width: 1024px) 280px, 78vw"
-                  priority={n === 0}
-                />
+                <span className="v1-hi__art-in">
+                  <Image
+                    src={heroInsights.art[item.slug] ?? heroInsights.fallback}
+                    alt=""
+                    fill
+                    sizes={n === 0 ? "(min-width: 1024px) 440px, 78vw" : "(min-width: 1024px) 200px, 78vw"}
+                    priority={n === 0}
+                  />
+                </span>
               </span>
               <span className="v1-hi__panel">
                 <h3 className="v1-hi__name">{item.title}</h3>
+                {n === 0 && item.standfirst ? <span className="v1-hi__stand">{item.standfirst}</span> : null}
                 <span className="v1-hi__foot">
                   <span className="v1-hi__meta">
                     {item.pillarName ? <span>{item.pillarName}</span> : null}
