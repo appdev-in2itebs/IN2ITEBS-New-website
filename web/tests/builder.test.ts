@@ -70,6 +70,8 @@ test("the shipped homepage order names real sections, and no section twice", () 
     "clients",
     "heroVideo",
     "industries",
+    // in the hero since 20 Dec 2026 (owner): the newest insights stand over the globe instead
+    "insights",
     "manifesto",
     "map",
     "metrics",

@@ -34,7 +34,7 @@ export function homeSections(cms: Cms): Record<HomeSection, ReactNode> {
   return {
     // v1 redesign (December 2026): a static navy hero. The video carousel is kept as `heroVideo`
     // for the builder but no longer ships on the homepage.
-    hero: <HomeHero />,
+    hero: <HomeHero insights={cms.articles} />,
     heroVideo: <BrandHero slides={cms.homeHero} />,
     glance: <ServicesChapters />,
     clientGrid: <ClientLogoGrid />,

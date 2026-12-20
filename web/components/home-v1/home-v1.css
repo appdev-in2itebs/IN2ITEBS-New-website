@@ -420,6 +420,261 @@ main .v1 .v1-h1 {
   }
 }
 
+/* ---------------------------------------------------------------- 1b. latest insights over the globe */
+/* Owner, 20 Dec 2026 (after McKinsey's homepage): the newest insights stand in front of the globe
+   at the hero's foot. hero-insights.tsx has the reasoning. The foot holds the buttons and the rail:
+   side by side from 1280px, the buttons over the rail below that. */
+.v1-hero__foot {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+.v1-hero__foot .v1-hero__actions {
+  margin-top: 0;
+}
+.v1-hi {
+  position: relative;
+  min-width: 0;
+}
+.v1-hi__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.875rem;
+}
+.v1-hi__title {
+  font-family: var(--v1-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--v1-white);
+}
+.v1-hi__all {
+  position: relative;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--v1-pale);
+  text-decoration: underline;
+  text-decoration-color: rgb(163 203 230 / 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition:
+    color 200ms ease,
+    text-decoration-color 200ms ease;
+}
+/* a 44px tap area round a short link */
+.v1-hi__all::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -0.5rem;
+}
+.v1-hi__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+.v1-hi__item {
+  display: flex;
+  min-width: 0;
+}
+/* The pane: frosted navy over the turning globe. The blur is the point of it, the globe reads as
+   behind the card; the fill keeps the text at full contrast whatever passes beneath. */
+.v1-hi__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  width: 100%;
+  min-height: 10.75rem;
+  padding: 1.25rem 1.125rem 1.125rem 1.375rem;
+  border: 1px solid rgb(148 184 208 / 0.22);
+  border-radius: 14px;
+  background: rgb(13 33 73 / 0.5);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 24px 48px -28px rgb(3 9 26 / 0.7);
+  color: var(--v1-white);
+  transition:
+    transform 240ms var(--v1-ease),
+    background-color 240ms ease,
+    border-color 240ms ease;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .v1-hi__card {
+    background: rgb(13 33 73 / 0.88);
+  }
+}
+.v1-hi__name {
+  font-family: var(--v1-display);
+  font-size: clamp(1.125rem, 1.3vw, 1.3125rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+.v1-hi__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.v1-hi__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--v1-light-blue);
+}
+.v1-hi__arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgb(148 184 208 / 0.4);
+  border-radius: 9999px;
+  color: var(--v1-white);
+  transition:
+    transform 240ms var(--v1-ease),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease;
+}
+.v1-hi__arrow svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+}
+.v1-hi__card:active {
+  transform: scale(0.985);
+  transition-duration: 120ms;
+}
+.v1-hi__card:focus-visible,
+.v1-hi__all:focus-visible {
+  outline: 2px solid var(--v1-pale);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v1-hi__card:hover {
+    transform: translate3d(0, -4px, 0);
+    background: rgb(22 48 98 / 0.62);
+    border-color: rgb(163 203 230 / 0.5);
+  }
+  .v1-hi__card:hover .v1-hi__arrow {
+    background: var(--v1-sand);
+    border-color: var(--v1-sand);
+    color: var(--v1-scene);
+    transform: rotate(-45deg);
+  }
+  .v1-hi__card:active {
+    transform: translate3d(0, -4px, 0) scale(0.985);
+  }
+  .v1-hi__all:hover {
+    color: var(--v1-white);
+    text-decoration-color: var(--v1-sand);
+  }
+}
+/* From 1024px the hero is two columns: the headline, sub-line and buttons on the left, as before,
+   and the rail on the right, standing on the hero's floor over the lower part of the globe. The
+   rail never shares a column with the headline, so a short laptop screen cannot make them collide.
+   The foot box steps aside (display: contents) so the buttons and the rail join the grid. */
+@media (min-width: 1024px) {
+  .v1-hero__inner {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: clamp(2.5rem, 4.5vw, 4.5rem);
+    align-items: start;
+  }
+  .v1-hero__inner > .v1-h1 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .v1-hero__inner > .v1-hero__sub {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .v1-hero__foot {
+    display: contents;
+  }
+  .v1-hero__foot .v1-hero__actions {
+    grid-column: 1;
+    grid-row: 4;
+    flex-wrap: nowrap;
+    align-self: end;
+  }
+  .v1-hi {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: end;
+  }
+  .v1-hero {
+    padding-bottom: clamp(2rem, 6svh, 3.75rem);
+  }
+}
+/* The site's floating scroll cue (components/layout/scroll-down.tsx) sits 24px from the window's
+   right edge, 48px wide. Where the container's own margin is narrower than that, the rail keeps
+   clear of it: the container is 1280px wide (1024px below 1280) with a 20px inner gutter, so the
+   margin is (100vw - 1280px) / 2 + 20px and the rail gives up the difference to 92px. */
+@media (min-width: 1280px) and (max-width: 1423px) {
+  .v1-hi {
+    margin-right: max(0px, calc(712px - 50vw));
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .v1-hi {
+    margin-right: max(0px, calc(584px - 50vw));
+  }
+}
+/* 1024 to 1279px: room for two cards beside the buttons */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .v1-hi__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v1-hi__item:nth-child(n + 3) {
+    display: none;
+  }
+}
+/* Phones and tablets: the rail scrolls sideways under the buttons, each card most of the width so
+   the next one shows at the edge, and it runs out to the screen's edges. */
+@media (max-width: 1023px) {
+  .v1-hero__foot {
+    margin-top: 2.5rem;
+    gap: 2rem;
+  }
+  .v1-hi__list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 20rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--v1-gutter, 1.25rem);
+    margin-inline: calc(-1 * var(--v1-gutter, 1.25rem));
+    padding: 0.25rem var(--v1-gutter, 1.25rem) 0.5rem;
+    scrollbar-width: none;
+  }
+  .v1-hi__list::-webkit-scrollbar {
+    display: none;
+  }
+  .v1-hi__item {
+    scroll-snap-align: start;
+  }
+  .v1-hi__card {
+    min-height: 10.5rem;
+    background: rgb(13 33 73 / 0.4); /* a thinner pane: the globe is smaller here and sits lower */
+  }
+}
+
 /* ================================================================ 2. services: pinned chapters */
 .v1-chapters {
   padding-block: 0;

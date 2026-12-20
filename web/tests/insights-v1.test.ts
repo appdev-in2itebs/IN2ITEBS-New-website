@@ -139,6 +139,7 @@ test("the v1 Insights pages and the homepage band carry no images", () => {
     "components/insights-v1/insights-page.tsx",
     "components/insights-v1/article-page.tsx",
     "components/insights-v1/insight-row.tsx",
+    "components/home-v1/hero-insights.tsx",
   ]) {
     const src = readFileSync(path.join(process.cwd(), file), "utf8");
     assert.ok(!/<(Image|img)\b/.test(src), `${file} renders an image`);
@@ -149,4 +150,14 @@ test("the v1 Insights pages and the homepage band carry no images", () => {
     !/<(Image|img)\b/.test(insightsBand.slice(0, insightsBand.indexOf("\n}\n"))),
     "homepage band renders an image",
   );
+});
+
+test("the hero's insight cards are the newest articles, from the same list as /insights/", () => {
+  const src = readFileSync(path.join(process.cwd(), "components/home-v1/hero-insights.tsx"), "utf8");
+  assert.match(src, /newestFirst\(insights\.filter\(\(a\) => !a\.href\)\.map\(toListItem\)\)/);
+  const hero = readFileSync(path.join(process.cwd(), "components/home-v1/home-hero.tsx"), "utf8");
+  assert.match(hero, /<HeroInsights insights=\{insights\} \/>/, "the hero renders the cards");
+  const shown = newestFirst(insightArticles.map(toListItem)).slice(0, 3);
+  assert.equal(shown.length, 3);
+  for (const item of shown) assert.ok(insightBodies[item.slug], `${item.slug} has no article page`);
 });

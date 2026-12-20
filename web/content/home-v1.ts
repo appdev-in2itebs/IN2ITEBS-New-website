@@ -140,6 +140,16 @@ export const partnersBand = {
   heading: "Our technology partners",
 };
 
+/**
+ * The newest insights over the hero's globe (owner, 20 Dec 2026). Since then the homepage no longer
+ * ships the Insights band below (lib/builder/blocks.ts); the band and its copy stay for the builder.
+ */
+export const heroInsights = {
+  heading: "Latest insights",
+  link: "All insights",
+  count: 3,
+};
+
 /** News and articles, merged under one heading (owner's brief). */
 export const insightsBand = {
   heading: "Insights",
