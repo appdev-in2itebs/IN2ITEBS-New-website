@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { insights, insightArticles } from "../content/insights";
 import { insightBodies } from "../content/insight-bodies";
@@ -18,6 +18,7 @@ import {
   WORDS_PER_MINUTE,
 } from "../content/insights-v1";
 import { applyEdits } from "../lib/cms/content";
+import { heroInsights } from "../content/home-v1";
 
 const KEPT = [
   "revolutionizing-hr-with-sap-successfactors-a-strategic-approach-to-modern-hcm-solutions",
@@ -139,7 +140,6 @@ test("the v1 Insights pages and the homepage band carry no images", () => {
     "components/insights-v1/insights-page.tsx",
     "components/insights-v1/article-page.tsx",
     "components/insights-v1/insight-row.tsx",
-    "components/home-v1/hero-insights.tsx",
   ]) {
     const src = readFileSync(path.join(process.cwd(), file), "utf8");
     assert.ok(!/<(Image|img)\b/.test(src), `${file} renders an image`);
@@ -160,4 +160,15 @@ test("the hero's insight cards are the newest articles, from the same list as /i
   const shown = newestFirst(insightArticles.map(toListItem)).slice(0, 3);
   assert.equal(shown.length, 3);
   for (const item of shown) assert.ok(insightBodies[item.slug], `${item.slug} has no article page`);
+});
+
+test("the hero's insight cards carry the previous site's renders, never a photograph", () => {
+  // owner, 20 Dec 2026: the metallic art from the previous site; the 14 Dec no-photos rule stands
+  const files = [...Object.values(heroInsights.art), heroInsights.fallback];
+  for (const file of files) {
+    assert.match(file, /^\/hero\/service-[a-z0-9-]+\.webp$/, `${file} is not one of the service renders`);
+    assert.ok(existsSync(path.join(process.cwd(), "public", file)), `${file} is missing`);
+  }
+  for (const item of newestFirst(insightArticles.map(toListItem)).slice(0, heroInsights.count))
+    assert.ok(heroInsights.art[item.slug], `${item.slug} has no art of its own`);
 });

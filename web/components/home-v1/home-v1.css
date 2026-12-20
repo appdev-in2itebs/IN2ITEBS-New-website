@@ -480,33 +480,45 @@ main .v1 .v1-h1 {
   display: flex;
   min-width: 0;
 }
-/* The pane: frosted navy over the turning globe. The blur is the point of it, the globe reads as
-   behind the card; the fill keeps the text at full contrast whatever passes beneath. */
+/* The card (owner, 20 Dec 2026, second pass: "bigger cards beside the hero", the metallic art from
+   the previous site on top, a small white panel with the heading at the bottom). The art is the
+   old site's navy 3D renders, cut out, standing on a light steel ground: on that ground they read
+   as metal, as the previous site showed them. Solid, so the cards stand in front of the globe. */
 .v1-hi__card {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.75rem;
   width: 100%;
-  min-height: 10.75rem;
-  padding: 1.25rem 1.125rem 1.125rem 1.375rem;
-  border: 1px solid rgb(148 184 208 / 0.22);
-  border-radius: 14px;
-  background: rgb(13 33 73 / 0.5);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: 0 24px 48px -28px rgb(3 9 26 / 0.7);
-  color: var(--v1-white);
-  transition:
-    transform 240ms var(--v1-ease),
-    background-color 240ms ease,
-    border-color 240ms ease;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--v1-white);
+  color: var(--v1-navy);
+  box-shadow:
+    0 2px 6px -2px rgb(3 9 26 / 0.35),
+    0 32px 64px -32px rgb(3 9 26 / 0.85);
+  transition: transform 260ms var(--v1-ease);
 }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .v1-hi__card {
-    background: rgb(13 33 73 / 0.88);
-  }
+.v1-hi__art {
+  position: relative;
+  height: var(--v1-hi-art, clamp(10rem, 31svh, 19rem));
+  background:
+    radial-gradient(85% 70% at 50% 38%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 70%),
+    linear-gradient(180deg, #e9eef5 0%, #c7d3e1 100%);
+  overflow: hidden;
+}
+.v1-hi__art img {
+  object-fit: contain;
+  padding: 12% 10% 10%;
+  transition: transform 700ms var(--v1-ease);
+}
+/* the small white panel: the heading, then the practice and reading time */
+.v1-hi__panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.125rem 1.125rem 1rem 1.25rem;
 }
 .v1-hi__name {
   font-family: var(--v1-display);
@@ -514,11 +526,12 @@ main .v1 .v1-h1 {
   font-weight: 500;
   line-height: 1.24;
   letter-spacing: -0.012em;
+  color: var(--v1-navy);
   text-wrap: pretty;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   overflow: hidden;
 }
 .v1-hi__foot {
@@ -533,7 +546,7 @@ main .v1 .v1-h1 {
   gap: 0.125rem 0.875rem;
   font-size: 0.8125rem;
   line-height: 1.35;
-  color: var(--v1-light-blue);
+  color: var(--v1-grey);
 }
 .v1-hi__arrow {
   flex: none;
@@ -541,14 +554,14 @@ main .v1 .v1-h1 {
   place-items: center;
   width: 2rem;
   height: 2rem;
-  border: 1px solid rgb(148 184 208 / 0.4);
+  border: 1px solid rgb(18 30 59 / 0.22);
   border-radius: 9999px;
-  color: var(--v1-white);
+  color: var(--v1-navy);
   transition:
-    transform 240ms var(--v1-ease),
-    background-color 240ms ease,
-    border-color 240ms ease,
-    color 240ms ease;
+    transform 260ms var(--v1-ease),
+    background-color 260ms ease,
+    border-color 260ms ease,
+    color 260ms ease;
 }
 .v1-hi__arrow svg {
   width: 0.9375rem;
@@ -558,25 +571,29 @@ main .v1 .v1-h1 {
   transform: scale(0.985);
   transition-duration: 120ms;
 }
-.v1-hi__card:focus-visible,
+.v1-hi__card:focus-visible {
+  outline: 2px solid var(--v1-pale);
+  outline-offset: 3px;
+}
 .v1-hi__all:focus-visible {
   outline: 2px solid var(--v1-pale);
   outline-offset: 3px;
 }
 @media (hover: hover) and (pointer: fine) {
   .v1-hi__card:hover {
-    transform: translate3d(0, -4px, 0);
-    background: rgb(22 48 98 / 0.62);
-    border-color: rgb(163 203 230 / 0.5);
+    transform: translate3d(0, -6px, 0);
+  }
+  .v1-hi__card:hover .v1-hi__art img {
+    transform: scale(1.05);
   }
   .v1-hi__card:hover .v1-hi__arrow {
-    background: var(--v1-sand);
-    border-color: var(--v1-sand);
-    color: var(--v1-scene);
+    background: var(--v1-scene);
+    border-color: var(--v1-scene);
+    color: var(--v1-white);
     transform: rotate(-45deg);
   }
   .v1-hi__card:active {
-    transform: translate3d(0, -4px, 0) scale(0.985);
+    transform: translate3d(0, -6px, 0) scale(0.985);
   }
   .v1-hi__all:hover {
     color: var(--v1-white);
@@ -670,8 +687,7 @@ main .v1 .v1-h1 {
     scroll-snap-align: start;
   }
   .v1-hi__card {
-    min-height: 10.5rem;
-    background: rgb(13 33 73 / 0.4); /* a thinner pane: the globe is smaller here and sits lower */
+    --v1-hi-art: 11.5rem;
   }
 }
 
