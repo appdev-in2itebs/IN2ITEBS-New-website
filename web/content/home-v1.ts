@@ -155,6 +155,8 @@ export const heroInsights = {
    * gets `fallback`.
    */
   art: {
+    // The white paper: the hub render reads as one core with every system wired to it once.
+    "integrated-enterprise-harness": "/hero/advisory-enterprise-architecture.webp",
     "revolutionizing-hr-with-sap-successfactors-a-strategic-approach-to-modern-hcm-solutions":
       "/hero/service-successfactors.webp",
     "igniting-organizational-potential-sap-successfactors-ai-innovations-revealed-at-sap-successconnect-las-vegas":

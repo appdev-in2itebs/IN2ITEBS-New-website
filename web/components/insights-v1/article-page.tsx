@@ -3,11 +3,11 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Arrow, SvClosing } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
-import { PackageScope } from "@/components/sections/package-scope";
-import { relatedServices, relatedStories, toListItem } from "@/content/insights-v1";
+import { ArticleBlock } from "@/components/insights-v1/article-blocks";
+import { READER_OPEN_SCRIPT, ReadingGate } from "@/components/insights-v1/reading-gate";
+import { readingMinutes, relatedServices, relatedStories, splitForGate, toListItem } from "@/content/insights-v1";
 import { pillarName, rowMeta } from "@/content/our-work";
 import { StoryRows } from "@/components/our-work/story-rows";
-import type { InsightBlock } from "@/content/insight-bodies";
 import type { Article } from "@/lib/cms/content";
 import "@/components/services-v1/services-v1.css";
 import "@/components/our-work/our-work.css";
@@ -16,55 +16,25 @@ import "@/components/insights-v1/insights-v1.css";
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 /**
- * A bold lead-in: the body marks some paragraphs `strong` because they open with a short claim
- * ("Position management or job-based.") followed by the reasoning. Setting the whole paragraph in
- * bold makes a wall; setting only the opening sentence reads as intended.
- */
-function LeadIn({ text }: { text: string }) {
-  const m = text.match(/^(.+?[.?!])\s+(.*)$/s);
-  if (!m) return <strong>{text}</strong>;
-  return (
-    <>
-      <strong>{m[1]}</strong> {m[2]}
-    </>
-  );
-}
-
-function Block({ block }: { block: InsightBlock }) {
-  switch (block.type) {
-    case "heading":
-      return <h2 className="iv-prose__h2">{block.text}</h2>;
-    case "listItem":
-      return <p className="iv-prose__item">{block.text}</p>;
-    case "link":
-      return (
-        <p className="iv-prose__link">
-          <Link href={block.href} className="iv-link">
-            {block.text}
-          </Link>
-        </p>
-      );
-    case "scope":
-      // Expanded from content/qpps.ts, so an article and the practice page cannot disagree.
-      return <PackageScope packageName={block.package} />;
-    case "image":
-      // No images in the v1 article template; a body that carries one keeps its text alternative.
-      return block.alt ? <p className="iv-prose__note">{block.alt}</p> : null;
-    default:
-      return <p>{block.strong ? <LeadIn text={block.text} /> : block.text}</p>;
-  }
-}
-
-/**
  * One article (v1, December 2026). Navy text-only header with pillar, format, title, standfirst
  * and byline; the body set for reading at about 68 characters; the pillar's services; client
- * stories from the same pillar where there are any; the closing band. No images.
+ * stories from the same pillar where there are any; the closing band. No images, except the
+ * figures a piece carries itself.
+ *
+ * The reading gate (owner, 20 Dec 2026): the first two paragraphs show, the last of them fading
+ * to white, then an email form. The rest is rendered here, hidden by CSS until the reader opens
+ * it, so search engines index the whole piece (declared as gated in ArticleJsonLd) and nothing
+ * loads late. A body too short to hold anything back shows whole, with no form.
  */
 export function ArticlePage({ article }: { article: Article }) {
   const item = toListItem(article);
   const blocks = article.body?.blocks ?? [];
   const services = relatedServices(article.pillar, blocks);
   const stories = relatedStories(article.pillar, article.topics);
+  const { preview, rest } = splitForGate(blocks);
+  const gated = rest.length > 0;
+  const sections = rest.flatMap((b) => (b.type === "heading" && b.level !== 3 ? [b.text] : []));
+  const SHOWN = 8;
 
   return (
     <>
@@ -133,11 +103,36 @@ export function ArticlePage({ article }: { article: Article }) {
 
       <section aria-label="Article" className="sv iv-body">
         <Container>
-          <div className="iv-prose">
-            {blocks.map((block, n) => (
-              <Block key={n} block={block} />
+          {gated ? (
+            <>
+              {/* Before the text paints: a reader who has already given an email skips the form. */}
+              <script dangerouslySetInnerHTML={{ __html: READER_OPEN_SCRIPT }} />
+              <noscript>
+                <style>{`.iv-rest{display:block!important}.iv-gate{display:none!important}.iv-preview{-webkit-mask-image:none!important;mask-image:none!important}`}</style>
+              </noscript>
+            </>
+          ) : null}
+          <div className={gated ? "iv-prose iv-preview" : "iv-prose"}>
+            {preview.map((block, n) => (
+              <ArticleBlock key={n} block={block} />
             ))}
           </div>
+          {gated ? (
+            <>
+              <ReadingGate
+                slug={article.slug}
+                noun={article.format === "White paper" ? "white paper" : "article"}
+                minutesLeft={readingMinutes(rest)}
+                sections={sections.length > SHOWN ? sections.slice(0, SHOWN - 1) : sections}
+                more={sections.length > SHOWN ? sections.length - SHOWN + 1 : 0}
+              />
+              <div className="iv-prose iv-rest" id="article-rest">
+                {rest.map((block, n) => (
+                  <ArticleBlock key={n} block={block} />
+                ))}
+              </div>
+            </>
+          ) : null}
           <p className="iv-body__back">
             <Link href="/insights/" className="iv-link iv-link--back">
               Explore all insights

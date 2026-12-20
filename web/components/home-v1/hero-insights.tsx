@@ -71,7 +71,12 @@ export function HeroInsights({ insights }: { insights: Article[] }) {
                 {n === 0 && item.standfirst ? <span className="v1-hi__stand">{item.standfirst}</span> : null}
                 <span className="v1-hi__foot">
                   <span className="v1-hi__meta">
-                    {item.pillarName ? <span>{item.pillarName}</span> : null}
+                    {/* a white paper says so; other pieces name their practice */}
+                    {item.format === "White paper" ? (
+                      <span>White paper</span>
+                    ) : item.pillarName ? (
+                      <span>{item.pillarName}</span>
+                    ) : null}
                     <span>{item.minutes} min read</span>
                   </span>
                   <span className="v1-hi__arrow" aria-hidden>

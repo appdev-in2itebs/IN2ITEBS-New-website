@@ -69,7 +69,9 @@ export const metadata: Metadata = {
 /** One theme since 2026-09-15 (dark mode and its cookie script were removed at the owner's request). */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${plex.variable} ${newsreader.variable}`}>
+    // suppressHydrationWarning: the article reading gate sets data-reader on <html> before React
+    // hydrates (components/insights-v1/reading-gate.tsx). It covers this element's own attributes only.
+    <html lang="en" className={`${plex.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <body className="grain">
         <SiteChrome>
           <PageLoader />

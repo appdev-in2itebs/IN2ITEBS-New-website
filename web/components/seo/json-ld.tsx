@@ -156,12 +156,15 @@ export function ArticleJsonLd({
   date,
   excerpt,
   author,
+  gated = false,
 }: {
   slug: string;
   title: string;
   date: string;
   excerpt: string;
   author?: string;
+  /** The rest of the text sits behind the email form: Google's markup for gated content. */
+  gated?: boolean;
 }) {
   const data = {
     "@context": "https://schema.org",
@@ -172,6 +175,12 @@ export function ArticleJsonLd({
     author: author ? { "@type": "Person", name: author } : { "@id": `${SITE_URL}/#organization` },
     publisher: { "@id": `${SITE_URL}/#organization` },
     mainEntityOfPage: `${SITE_URL}/insights/${slug}/`,
+    ...(gated
+      ? {
+          isAccessibleForFree: false,
+          hasPart: { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: ".iv-rest" },
+        }
+      : {}),
   };
   return <Script data={data} />;
 }

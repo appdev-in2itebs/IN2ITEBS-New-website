@@ -106,7 +106,7 @@ export interface Insight {
    * added in /admin without one shows under "All" only.
    */
   pillar?: "advisory" | "enterprise-systems" | "digital-data-ai";
-  format?: "Article" | "Point of view" | "Report";
+  format?: "Article" | "Point of view" | "Report" | "White paper";
   /** One line under the title. Falls back to `excerpt` where an entry has none. */
   standfirst?: string;
   /** Left empty where the article prints no byline: never invented. */

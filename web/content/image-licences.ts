@@ -1326,6 +1326,7 @@ export const OUR_OWN_IMAGE_FOLDERS = [
   "public/video", // our own clip and its poster
   "public/reports", // pages from our own assessment reports, client names removed (MD Office, 2 Dec 2026)
   "public/home/pillars", // stills of the site's own pillar hero canvases (components/services-v1), rendered in-house, 14 Dec 2026
+  "public/insights/harness", // the two figures from our own white paper (The Integrated Enterprise Harness, Dec 2026)
 ];
 
 /** Folders holding third-party marks, governed by trademark rather than by a stock licence. */

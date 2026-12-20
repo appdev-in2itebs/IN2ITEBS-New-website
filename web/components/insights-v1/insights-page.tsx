@@ -31,13 +31,16 @@ function Byline({ item }: { item: InsightListItem }) {
         {item.pillarName ? <span className="iv-meta__pillar">{item.pillarName}</span> : null}
         {item.format ? <span>{item.format}</span> : null}
       </p>
-      <p className="iv-meta iv-meta--second">
-        {item.authorName ? (
+      {/* the byline gets a line of its own: a long role would wrap a separator to a line start */}
+      {item.authorName ? (
+        <p className="iv-meta iv-meta--second">
           <span>
             {item.authorName}
             {item.authorRole ? `, ${item.authorRole}` : ""}
           </span>
-        ) : null}
+        </p>
+      ) : null}
+      <p className="iv-meta iv-meta--second">
         {item.date ? <time dateTime={item.date}>{item.dateText}</time> : <span>{item.dateText}</span>}
         <span>{item.minutes} min read</span>
       </p>
@@ -55,6 +58,7 @@ function Byline({ item }: { item: InsightListItem }) {
 export function InsightsPage({ articles }: { articles: Article[] }) {
   const items = newestFirst(articles.map(toListItem));
   const [lead] = items;
+  const leadNoun = lead?.format === "White paper" ? "white paper" : "article";
   const counts = pillarCounts(items);
   const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
   const words = insightsCopy.h1.split(" ").length;
@@ -92,8 +96,8 @@ export function InsightsPage({ articles }: { articles: Article[] }) {
                 </h2>
                 <p className="iv-lead__stand">{lead.standfirst}</p>
                 <Byline item={lead} />
-                <Link href={lead.href} className="iv-lead__more" aria-label={`Read the article: ${lead.title}`}>
-                  Read the article
+                <Link href={lead.href} className="iv-lead__more" aria-label={`Read the ${leadNoun}: ${lead.title}`}>
+                  Read the {leadNoun}
                   <Arrow />
                 </Link>
               </article>
