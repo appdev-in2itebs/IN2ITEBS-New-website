@@ -1,8 +1,9 @@
 /*
  * Leadership (v2, 19 December 2026). Every class starts "ld-". White tiles on a white ground
  * (owner: "keep it white"), held off the page by a soft navy-tinted shadow; each portrait is on
- * white so the tile and the photograph read as one surface. Brand values only: tokens from
- * services-v1.css.
+ * white so the tile and the photograph read as one surface. Square corners on the tiles and the
+ * profile panel (owner, 20 Dec); the buttons keep the site's pill shape. Brand values only:
+ * tokens from services-v1.css.
  *
  * Motion (taste skill and Emil's rules): nothing fades in on scroll. The whole tile is the target:
  * on a fine pointer it lifts 2px, its border darkens and the portrait zooms 1.025 inside its
@@ -13,18 +14,15 @@
 .ld-section {
   --ld-out: cubic-bezier(0.23, 1, 0.32, 1);
   background: var(--sv-white);
-  padding-block: 0 clamp(3rem, 6vw, 5.5rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 6vw, 5.5rem);
 }
 
 /* ================================================================ header
- * A directory header: the headline and its line share one row on wide screens, and the tile
- * grid rises into the navy by --ld-rise, so the people are on the first screen. */
-.ld-hero,
-.ld-section {
-  --ld-rise: clamp(4.5rem, 10svh, 7rem);
-}
+ * A compact directory header: the headline and its line share one row on wide screens, and the
+ * header ends cleanly above the tiles (owner, 20 Dec: no overlap between sections). It is short
+ * enough that the portraits still sit on the first screen. */
 .as-hero.ld-hero {
-  padding-block: clamp(7.5rem, 15svh, 9.5rem) calc(var(--ld-rise) + clamp(2.5rem, 5svh, 3.5rem));
+  padding-block: clamp(7.5rem, 15svh, 9.5rem) clamp(2.75rem, 6svh, 4rem);
 }
 .as-hero.ld-hero .sv-hero__text {
   max-width: none;
@@ -55,9 +53,6 @@
   container: ld / inline-size;
 }
 .ld-grid {
-  position: relative;
-  z-index: 1;
-  margin-top: calc(-1 * var(--ld-rise));
   --gap: clamp(1rem, 1.8vw, 1.5rem);
   max-width: 61rem;
   margin-inline: auto;
@@ -73,7 +68,7 @@
   grid-template-rows: auto 1fr auto;
   background: var(--sv-white);
   border: 1px solid rgb(18 30 59 / 0.06);
-  border-radius: 1.25rem;
+  border-radius: 0;
   /* resting depth: a contact shadow and a soft drop, both offset downward and navy-tinted */
   box-shadow:
     0 1px 2px rgb(18 30 59 / 0.05),
@@ -283,7 +278,6 @@ main .sv .ld-tile__name {
     grid-template-rows: auto auto;
     column-gap: 1rem;
     padding: 1rem;
-    border-radius: 1rem;
   }
   .ld-tile__photo {
     grid-row: 1 / span 2;
@@ -330,7 +324,7 @@ main .sv .ld-tile__name {
   margin: auto;
   padding: 0;
   border: 0;
-  border-radius: 1.25rem;
+  border-radius: 0;
   background: var(--sv-white);
   color: var(--sv-navy);
   font-family: var(--sv-sans);

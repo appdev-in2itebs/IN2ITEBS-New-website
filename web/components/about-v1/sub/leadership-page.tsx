@@ -9,9 +9,9 @@ import "@/components/about-v1/leadership-v1.css";
 
 /**
  * Leadership (v2, 19 December 2026). A compact navy header, then every leader as a tile on one
- * grid (owner: a tile layout like a people directory, every portrait on white). The tiles rise
- * into the foot of the header so the first screen shows the people, not an empty navy field
- * (owner, 19 Dec: "too blank"). The full bio opens from each tile; see leader-tiles.tsx.
+ * grid (owner: a tile layout like a people directory, every portrait on white). The header is
+ * short so the first screen shows the people (owner, 19 Dec: "too blank"), and it ends above the
+ * tiles with no overlap (owner, 20 Dec). The full bio opens from each tile; see leader-tiles.tsx.
  */
 export function LeadershipPage({ leaders }: { leaders: Leader[] }) {
   return (
