@@ -500,7 +500,7 @@ main .v1 .v1-h1 {
 }
 .v1-hi__art {
   position: relative;
-  height: var(--v1-hi-art, clamp(10rem, 31svh, 19rem));
+  height: var(--v1-hi-art, clamp(9rem, 27svh, 17rem));
   background:
     radial-gradient(85% 70% at 50% 38%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 70%),
     linear-gradient(180deg, #e9eef5 0%, #c7d3e1 100%);
@@ -601,7 +601,7 @@ main .v1 .v1-h1 {
   }
 }
 /* From 1024px the hero is two columns: the headline, sub-line and buttons on the left, as before,
-   and the rail on the right, standing on the hero's floor over the lower part of the globe. The
+   and the rail on the right, its top level with the headline's, in front of the globe's upper half. The
    rail never shares a column with the headline, so a short laptop screen cannot make them collide.
    The foot box steps aside (display: contents) so the buttons and the rail join the grid. */
 @media (min-width: 1024px) {
@@ -629,27 +629,15 @@ main .v1 .v1-h1 {
     flex-wrap: nowrap;
     align-self: end;
   }
+  /* owner, 20 Dec 2026: the cards ride high, level with the headline, so the lower globe stays in
+     view beneath them */
   .v1-hi {
     grid-column: 2;
     grid-row: 1 / -1;
-    align-self: end;
+    align-self: start;
   }
   .v1-hero {
     padding-bottom: clamp(2rem, 6svh, 3.75rem);
-  }
-}
-/* The site's floating scroll cue (components/layout/scroll-down.tsx) sits 24px from the window's
-   right edge, 48px wide. Where the container's own margin is narrower than that, the rail keeps
-   clear of it: the container is 1280px wide (1024px below 1280) with a 20px inner gutter, so the
-   margin is (100vw - 1280px) / 2 + 20px and the rail gives up the difference to 92px. */
-@media (min-width: 1280px) and (max-width: 1423px) {
-  .v1-hi {
-    margin-right: max(0px, calc(712px - 50vw));
-  }
-}
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .v1-hi {
-    margin-right: max(0px, calc(584px - 50vw));
   }
 }
 /* 1024 to 1279px: room for two cards beside the buttons */

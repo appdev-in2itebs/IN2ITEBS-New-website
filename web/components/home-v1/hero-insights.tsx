@@ -10,12 +10,12 @@ import { heroInsights } from "@/content/home-v1";
  * on the home page, in front of the globe", after McKinsey's homepage). They replace the Insights
  * band that used to sit near the foot of the page, so the same pieces are not shown twice.
  *
- * Three cards in the hero's right column, beside the headline and standing on the hero's floor, in
- * front of the globe (two from 1024 to 1279px); on a phone, under the buttons in a rail that scrolls
- * sideways. Second pass (owner, 20 Dec 2026): bigger cards, each with the previous site's metallic
- * 3D render on top and a small white panel with the heading at the bottom. The art is decorative
- * (alt=""): the heading names the piece. Renders, not photographs, so the owner's no-photos rule of
- * 14 Dec 2026 stands.
+ * Three cards in the hero's right column (two from 1024 to 1279px), level with the headline and in
+ * front of the globe, whose lower half stays in view beneath them; on a phone, under the buttons in
+ * a rail that scrolls sideways. Second pass (owner, 20 Dec 2026): bigger cards, each with the
+ * previous site's metallic 3D render on top and a small white panel with the heading at the bottom.
+ * The art is decorative (alt=""): the heading names the piece. Renders, not photographs, so the
+ * owner's no-photos rule of 14 Dec 2026 stands.
  *
  * Same source as /insights/ (content/insights.ts via the CMS), newest first. Title first, then the
  * practice and the reading time under it: no label stacked above the title.
