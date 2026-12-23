@@ -239,3 +239,10 @@ export const footerNav = {
 };
 
 export { servicesMenu };
+
+/**
+ * Whether the site links to the country pages (/in/, /ae/, /ke/, /za/, /sg/): the country lists in
+ * the header and the phone menu, and the links on Where we operate. Off until the redesigned
+ * country pages are released (owner, 23 Dec 2026); set it to true to bring them all back.
+ */
+export const COUNTRY_PAGES_SHOWN: boolean = false;

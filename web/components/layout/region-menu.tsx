@@ -8,12 +8,6 @@ import { useRegion } from "./region-preference";
 import { cn } from "@/lib/utils";
 
 /**
- * Whether the header and the phone menu offer the country pages. Off until the redesigned country
- * pages are released (owner, 23 Dec 2026); set it to true to bring both lists back.
- */
-export const REGION_MENU_SHOWN: boolean = false;
-
-/**
  * The region menu in the header (MD, 2 December 2026, after Wipro's): a globe with the region the
  * visitor is in ("Global" on every page that is not a region page), opening a list of our regions.
  * Choosing one opens its page (content/regions.ts) and sets the enquiry form's region.

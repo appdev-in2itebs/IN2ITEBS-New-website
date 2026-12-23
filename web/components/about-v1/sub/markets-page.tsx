@@ -6,6 +6,7 @@ import { AboutMore, SubHead, SubHero } from "@/components/about-v1/sub/parts";
 import { MarketExplorer, type ExplorerMarket, type ExplorerPin } from "@/components/about-v1/sub/market-explorer";
 import { addresses, marketsClosing, marketsExplorer, residency } from "@/content/about-sub";
 import { aboutMapDots, aboutMapPins } from "@/content/about-map";
+import { COUNTRY_PAGES_SHOWN } from "@/content/nav";
 import { regionList, regionPath, type RegionCode } from "@/content/regions";
 import { legalEntities } from "@/content/site";
 import { offices } from "@/content/offices";
@@ -73,7 +74,7 @@ export function MarketsPage({ hero }: { hero: { h1: string; accent: string; sub:
     delivery: r.delivery,
     residency: r.residency,
     proof: r.caseStudies ? r.proof : undefined,
-    href: regionPath(r.code),
+    href: COUNTRY_PAGES_SHOWN ? regionPath(r.code) : undefined,
     linkLabel: marketsExplorer.regionLink(r.inName),
   }));
   const officeList = OFFICE_ORDER.map((slug) => offices.find((o) => o.slug === slug)).filter(

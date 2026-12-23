@@ -12,7 +12,8 @@ export type ExplorerMarket = {
   delivery: string;
   residency: string;
   proof?: string;
-  href: string;
+  /** The market's country page; left out while those pages are not linked. */
+  href?: string;
   linkLabel: string;
 };
 
@@ -348,14 +349,16 @@ export function MarketExplorer({
                 </div>
               ) : null}
             </dl>
-            <Link href={m.href} className="as-link">
-              {m.linkLabel}
-              <span className="sv-arrow" aria-hidden>
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-                  <path d="M4 10h12M11 5l5 5-5 5" />
-                </svg>
-              </span>
-            </Link>
+            {m.href ? (
+              <Link href={m.href} className="as-link">
+                {m.linkLabel}
+                <span className="sv-arrow" aria-hidden>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                    <path d="M4 10h12M11 5l5 5-5 5" />
+                  </svg>
+                </span>
+              </Link>
+            ) : null}
           </div>
         ))}
       </div>
