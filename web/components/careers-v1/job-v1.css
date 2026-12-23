@@ -1,0 +1,336 @@
+/*
+ * A job post and its application form (v1, December 2026). Builds on services-v1.css,
+ * about-v1.css, about-sub.css (the short hero) and careers-v1.css (role rows).
+ */
+
+/* ================================================================ hero */
+main .sv.jb-hero .sv-h1 {
+  max-width: 20ch;
+  margin-top: clamp(2.25rem, 7svh, 4rem);
+}
+.jb-hero .sv-hero__actions {
+  margin-top: 2.25rem;
+  padding-top: 0;
+}
+.jb-share {
+  gap: 0.6rem;
+}
+.jb-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(3rem, 7svh, 4.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sv-hair);
+}
+@media (min-width: 900px) {
+  .jb-facts {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: auto;
+    justify-content: start;
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+}
+.jb-facts dt {
+  font-size: 0.875rem;
+  color: rgb(247 248 250 / 0.66);
+}
+.jb-facts dd {
+  margin-top: 0.25rem;
+  font-family: var(--sv-display);
+  font-size: clamp(1.2rem, 1.5vw, 1.4rem);
+  line-height: 1.25;
+}
+
+/* ================================================================ the description */
+.jb-layout {
+  display: grid;
+  gap: 3rem;
+}
+@media (min-width: 1024px) {
+  .jb-layout {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+    column-gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+  .jb-aside {
+    position: sticky;
+    top: 7.5rem;
+  }
+}
+.jb-block {
+  display: grid;
+  gap: 1rem;
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--sv-hair);
+}
+.jb-block:first-child {
+  border-top-color: var(--sv-navy);
+}
+@media (min-width: 768px) {
+  .jb-block {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+    column-gap: 2rem;
+  }
+}
+main .sv .jb-block__title {
+  font-weight: 500;
+  font-size: clamp(1.35rem, 1.9vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.jb-block__text {
+  display: grid;
+  gap: 1rem;
+  max-width: 64ch;
+  line-height: 1.7;
+  color: var(--sv-grey);
+}
+.jb-portal {
+  justify-self: start;
+  color: var(--sv-navy);
+}
+.jb-bullets {
+  display: grid;
+  gap: 0.75rem;
+}
+.jb-bullets li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+/* a half-square triangle, the cell of the logo mark */
+.jb-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--sv-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.jb-aside {
+  display: grid;
+  gap: 1rem;
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--sv-navy);
+}
+.jb-aside .av-u {
+  justify-self: start;
+}
+.jb-aside__title {
+  font-family: var(--sv-display);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+/* ================================================================ apply */
+.jb-apply {
+  scroll-margin-top: 4rem;
+}
+.jb-apply__intro {
+  display: grid;
+  gap: 1.25rem;
+}
+.jb-inline {
+  color: var(--sv-navy);
+  text-decoration: underline;
+  text-decoration-color: rgb(63 117 163 / 0.55);
+  text-underline-offset: 3px;
+}
+.jb-steps {
+  counter-reset: jb;
+  margin-bottom: 2.25rem;
+  border-top: 1px solid var(--sv-navy);
+}
+.jb-steps li {
+  counter-increment: jb;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+  line-height: 1.6;
+}
+.jb-steps li::before {
+  content: counter(jb);
+  font-family: var(--sv-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--sv-accent);
+}
+
+/* ---------------------------------------------------------------- the form */
+.jb-form {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.jb-form__grid {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .jb-form__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+  .jb-form__wide {
+    grid-column: 1 / -1;
+  }
+}
+.jb-form__legend {
+  margin-bottom: 1rem;
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: 1.35rem;
+}
+.jb-field {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.jb-optional {
+  font-weight: 400;
+  color: var(--sv-grey);
+}
+.jb-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(18 30 59 / 0.5);
+  border-radius: 10px;
+  background: var(--sv-white);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--sv-navy);
+  caret-color: var(--sv-accent);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.jb-field ::placeholder {
+  color: var(--sv-grey);
+}
+.jb-field textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+.jb-field :is(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--sv-accent);
+  box-shadow: 0 0 0 3px rgb(63 117 163 / 0.25);
+}
+.jb-ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+.jb-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-weight: 400;
+}
+.jb-form input[type="checkbox"] {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--sv-navy);
+}
+.jb-form input[type="checkbox"]:focus-visible,
+.jb-inline:focus-visible {
+  outline: 2px solid var(--sv-accent);
+  outline-offset: 3px;
+}
+.jb-file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 4.5rem;
+  padding: 1rem 1.15rem;
+  border: 1px dashed rgb(18 30 59 / 0.5);
+  border-radius: 12px;
+  background: var(--sv-white);
+  transition: border-color 160ms ease;
+}
+.jb-field .jb-file input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.jb-file:has(input:focus-visible) {
+  outline: 2px solid var(--sv-accent);
+  outline-offset: 2px;
+}
+.jb-file[data-has] {
+  border-style: solid;
+  border-color: var(--sv-navy);
+}
+.jb-file svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--sv-accent);
+}
+.jb-file__text {
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--sv-grey);
+  overflow-wrap: anywhere;
+}
+.jb-file[data-has] .jb-file__text {
+  font-weight: 500;
+  color: var(--sv-navy);
+}
+.jb-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  max-width: 62ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+.jb-consent input {
+  margin-top: 0.15rem;
+}
+.jb-error {
+  font-weight: 500;
+  color: #b42318;
+}
+.jb-form .sv-btn {
+  justify-self: start;
+}
+.jb-done:focus {
+  outline: none;
+}
+.jb-done {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--sv-navy);
+}
+@media (hover: hover) and (pointer: fine) {
+  .jb-file:hover,
+  .jb-field :is(input, select, textarea):hover {
+    border-color: var(--sv-navy);
+  }
+}
+@media (max-width: 479px) {
+  .jb-form .sv-btn {
+    width: 100%;
+  }
+}

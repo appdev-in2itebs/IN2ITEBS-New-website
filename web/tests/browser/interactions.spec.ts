@@ -76,7 +76,7 @@ test("reduced motion never hides the hero and stills the client band", async ({ 
 });
 test("unconfirmed direct visits never claim lead delivery", async ({ page }) => {
   await page.goto("/thank-you/");
-  await expect(page.locator("main")).toContainText("There is no recent enquiry confirmation");
+  await expect(page.locator("main")).toContainText("No recent enquiry found.");
 });
 test("heading scale is intact and the client marks carry their names", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });

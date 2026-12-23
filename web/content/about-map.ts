@@ -8,7 +8,8 @@ import { aboutPlaces } from "./about-v1";
  * scanline fill turns it into a dot grid over one window: Africa to South-East Asia, where every
  * office is. Rows alternate by half a step, so the dots sit in a hex pattern.
  */
-export const MAP_WINDOW = { west: 8, east: 120, north: 38, south: -36 };
+export type MapWindow = { west: number; east: number; north: number; south: number };
+export const MAP_WINDOW: MapWindow = { west: 8, east: 120, north: 38, south: -36 };
 const STEP = 1.2; // degrees between dots
 
 const toX = (lon: number) => ((lon + 180) / 360) * WORLD_VIEWBOX.width;
@@ -51,21 +52,24 @@ function edges(): Edge[] {
   return out;
 }
 
-let cache: { cols: number; rows: number; hex: string; aspect: number } | null = null;
+type Dots = { cols: number; rows: number; hex: string; aspect: number };
+const cache = new Map<string, Dots>();
 
 /**
  * The dot grid, packed: `rows` by `cols` cells in a hex layout (odd rows shifted half a step), one
  * bit per cell, written as hex. About 1 KB in the page instead of a coordinate list.
  */
-export function aboutMapDots() {
-  if (cache) return cache;
-  const x0 = toX(MAP_WINDOW.west);
-  const x1 = toX(MAP_WINDOW.east);
-  const y0 = toY(MAP_WINDOW.north);
-  const y1 = toY(MAP_WINDOW.south);
+export function mapDots(win: MapWindow, step: number): Dots {
+  const key = JSON.stringify([win, step]);
+  const known = cache.get(key);
+  if (known) return known;
+  const x0 = toX(win.west);
+  const x1 = toX(win.east);
+  const y0 = toY(win.north);
+  const y1 = toY(win.south);
   // x is not filtered: an edge left or right of the window still counts towards each row's parity
   const all = edges().filter(([, ay, , by]) => Math.max(ay, by) >= y0 && Math.min(ay, by) <= y1);
-  const stepX = (STEP / 360) * WORLD_VIEWBOX.width;
+  const stepX = (step / 360) * WORLD_VIEWBOX.width;
   const stepY = stepX * 0.866;
   const cols = Math.floor((x1 - x0) / stepX);
   const rows = Math.floor((y1 - y0) / stepY);
@@ -89,19 +93,24 @@ export function aboutMapDots() {
   let hex = "";
   for (let i = 0; i < bits.length; i += 4)
     hex += ((bits[i] << 3) | (bits[i + 1] << 2) | (bits[i + 2] << 1) | bits[i + 3]).toString(16);
-  cache = { cols, rows, hex, aspect: (x1 - x0) / (y1 - y0) };
-  return cache;
+  const dots = { cols, rows, hex, aspect: (x1 - x0) / (y1 - y0) };
+  cache.set(key, dots);
+  return dots;
 }
 
+export const aboutMapDots = () => mapDots(MAP_WINDOW, STEP);
+
 /** Each place as a fraction of the window. */
-export function aboutMapPins() {
-  const x0 = toX(MAP_WINDOW.west);
-  const x1 = toX(MAP_WINDOW.east);
-  const y0 = toY(MAP_WINDOW.north);
-  const y1 = toY(MAP_WINDOW.south);
+export function mapPins(win: MapWindow) {
+  const x0 = toX(win.west);
+  const x1 = toX(win.east);
+  const y0 = toY(win.north);
+  const y1 = toY(win.south);
   return aboutPlaces.map((p) => ({
     ...p,
     x: +((toX(p.lon) - x0) / (x1 - x0)).toFixed(4),
     y: +((toY(p.lat) - y0) / (y1 - y0)).toFixed(4),
   }));
 }
+
+export const aboutMapPins = () => mapPins(MAP_WINDOW);

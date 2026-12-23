@@ -1,21 +1,22 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
-import { Briefcase, Building2, CalendarDays, Clock, MapPin } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
-import { Button } from "@/components/ui/button";
 import { ApplyForm } from "@/components/forms/apply-form";
+import { RoleRow } from "@/components/careers-v1/role-row";
+import { ShareJob } from "@/components/careers-v1/share-job";
+import { toRoles, type Role } from "@/components/careers-v1/types";
+import { Arrow, Words, h1Class } from "@/components/services-v1/parts";
+import { SvMotion } from "@/components/services-v1/sv-motion";
 import { applyOnKeka } from "@/lib/keka/apply";
 import { kekaEnabled } from "@/lib/keka/config";
 import { formQuestions } from "@/lib/keka/questions";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { ShareJob } from "@/components/sections/share-job";
 import { closedRecently, getListedOpenings, getOpeningAnyStatus, kekaFeedLive, type OpeningRow } from "@/lib/cms/store";
 import {
   daysSince,
   jobDescription,
-  jobHref,
   jobPath,
   jobSlug,
   lines,
@@ -25,6 +26,11 @@ import {
   skillList,
 } from "@/lib/careers";
 import { SITE_URL } from "@/lib/utils";
+import "@/components/services-v1/services-v1.css";
+import "@/components/about-v1/about-v1.css";
+import "@/components/about-v1/about-sub.css";
+import "@/components/careers-v1/careers-v1.css";
+import "@/components/careers-v1/job-v1.css";
 
 /** Openings change in /admin at any time, so the post is read on every visit. */
 export const dynamic = "force-dynamic";
@@ -37,7 +43,7 @@ export async function generateMetadata({ params }: Props) {
   if (found && found.status !== "open" && closedRecently(found))
     return pageMetadata(jobPath(found), {
       title: `${found.title} (closed) · Careers`,
-      description: `This role at In2IT EBS has closed. See the current openings.`,
+      description: "This role at In2IT EBS has closed. See the roles that are open now on our Careers page.",
       robots: { index: false, follow: true },
     });
   const o = found?.status === "open" ? found : null;
@@ -48,10 +54,9 @@ export async function generateMetadata({ params }: Props) {
 }
 
 /**
- * One job post, laid out like the in2itebs Keka careers page: the title with location, experience
- * and job type, then Job Overview, Job Description, Key Responsibilities, Required Qualifications
- * and Key Skills, a summary card with "Apply for this job", and the application form underneath.
- * Everything comes from /admin/openings.
+ * One job post (v1, December 2026): the role's facts in the navy hero, the description beside a
+ * short column that stays in view with "Apply for this job", then the application form. Everything
+ * comes from /admin/openings or, with the Keka API keys set, from Keka Hire.
  */
 export default async function JobPage({ params }: Props) {
   const { id } = await params;
@@ -67,92 +72,83 @@ export default async function JobPage({ params }: Props) {
   if (found && found.status !== "open" && closedRecently(found)) return <ClosedJob opening={found} />;
   const o = found?.status === "open" ? found : null;
   if (!o) notFound();
-  const days = daysSince(o.posted_at);
   const responsibilities = lines(o.responsibilities);
   const qualifications = lines(o.requirements);
   const skills = skillList(o.skills);
   // A role from Keka: the candidate applies on Keka's own form, so the CV goes straight to HR in Keka.
   const kekaApply = applyOnKeka(o);
-  const applyHref = kekaApply ?? "#apply";
-  const facts = [
-    { icon: MapPin, label: "Location", value: o.location },
-    { icon: Briefcase, label: "Experience", value: o.experience },
-    { icon: Clock, label: "Job type", value: o.employment_type },
-    { icon: Building2, label: "Department", value: o.department },
-    { icon: CalendarDays, label: "Posted", value: postedLabel(days).replace(/^Posted /, "") },
-  ].filter((f) => f.value);
+  // Keka's feed can leave the description out; its link then sits in "How to apply", with no empty section.
+  const onPortalOnly =
+    Boolean(o.keka_url && kekaApply) &&
+    !o.overview &&
+    !o.description &&
+    !responsibilities.length &&
+    !qualifications.length &&
+    !skills.length;
+  const others = await otherRoles(o.id);
+  const facts: [string, string][] = [
+    ["Location", o.location],
+    ["Experience", o.experience ?? ""],
+    ["Job type", o.employment_type],
+    ["Department", o.department ?? ""],
+    ["Posted", sentence(postedLabel(daysSince(o.posted_at)).replace(/^Posted /, ""))],
+  ];
+  const apply = (className: string) =>
+    kekaApply ? (
+      <a href={kekaApply} target="_blank" rel="noopener noreferrer" className={className}>
+        Apply for this job<span className="sr-only"> (opens our careers portal in a new tab)</span>
+      </a>
+    ) : (
+      <a href="#apply" className={className}>
+        Apply for this job
+      </a>
+    );
 
   return (
     <>
+      <SvMotion />
       <BreadcrumbJsonLd path={jobPath(o)} name={o.title} />
       <JobPostingJsonLd opening={o} />
-      <section className="relative isolate overflow-hidden bg-canvas pb-16 pt-36 md:pt-44">
-        <div aria-hidden className="pointer-events-none absolute inset-0 hero-ambient" />
-        <Container className="relative">
-          <Breadcrumb items={jobTrail(o.title)} />
-          <h1 className="mt-6 max-w-4xl text-h1 font-medium">{o.title}</h1>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[0.98rem] text-foreground-muted">
-            {facts.slice(0, 4).map(({ icon: Icon, label, value }) => (
-              <li key={label} className="inline-flex items-center gap-2">
-                <Icon size={17} aria-hidden className="text-gold" />
-                <span className="sr-only">{label}:</span>
-                {value}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm text-foreground-muted">{postedLabel(days)}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button href={applyHref} external={Boolean(kekaApply)} variant="primary" withArrow>
-              Apply for this job
-            </Button>
-            <ShareJob
-              title={o.title}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-strong/50 px-6 text-sm font-semibold text-foreground transition-colors hover:border-action hover:text-action"
-            />
-          </div>
-        </Container>
-      </section>
+      <JobHero title={o.title} facts={facts}>
+        {apply("sv-btn sv-btn--primary")}
+        <ShareJob title={o.title} className="sv-btn sv-btn--secondary jb-share" />
+      </JobHero>
 
-      <section className="bg-surface-subtle py-16 md:py-20">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12">
-            <article className="space-y-10 lg:col-span-8">
+      {onPortalOnly ? null : (
+        <section aria-label="Job description" className="sv">
+          <Container className="jb-layout">
+            <div className="jb-body">
               {o.overview ? (
-                <Block title="Job Overview">
+                <Block title="Overview">
                   {paragraphs(o.overview).map((p, i) => (
-                    <p key={i} className="leading-relaxed">
-                      {p}
-                    </p>
+                    <p key={i}>{p}</p>
                   ))}
                 </Block>
               ) : null}
               {o.description ? (
-                <Block title="Job Description">
+                <Block title="About the role">
                   {paragraphs(o.description).map((p, i) => (
-                    <p key={i} className="whitespace-pre-line leading-relaxed">
+                    <p key={i} className="whitespace-pre-line">
                       {p}
                     </p>
                   ))}
                 </Block>
               ) : null}
               {responsibilities.length ? (
-                <Block title="Key Responsibilities">
+                <Block title="Responsibilities">
                   <Bullets items={responsibilities} />
                 </Block>
               ) : null}
               {qualifications.length ? (
-                <Block title="Required Qualifications">
+                <Block title="Qualifications">
                   <Bullets items={qualifications} />
                 </Block>
               ) : null}
               {skills.length ? (
-                <Block title="Key Skills">
-                  <ul className="flex flex-wrap gap-2">
+                <Block title="Skills">
+                  <ul className="sv-platforms__list">
                     {skills.map((s) => (
-                      <li
-                        key={s}
-                        className="rounded-full border border-border-subtle bg-surface px-3.5 py-1.5 text-sm font-medium text-foreground"
-                      >
+                      <li key={s} className="sv-platforms__tag">
                         {s}
                       </li>
                     ))}
@@ -161,206 +157,217 @@ export default async function JobPage({ params }: Props) {
               ) : null}
               {o.keka_url && !o.description ? (
                 <Block title="Full job description">
-                  <p className="leading-relaxed">The complete description for this role is on our careers portal.</p>
-                  <p className="mt-3">
-                    <a
-                      href={o.keka_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold text-action underline-offset-4 hover:underline"
-                    >
-                      Read the full job description ↗
-                    </a>
-                  </p>
+                  <p>The full description of this role is on our careers portal.</p>
+                  <a href={o.keka_url} target="_blank" rel="noopener noreferrer" className="av-u jb-portal">
+                    Read the full job description<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
                 </Block>
               ) : null}
               {!o.keka_url && !o.overview && !o.description && !responsibilities.length && !qualifications.length ? (
-                <p className="leading-relaxed text-foreground-muted">
-                  Tell us about yourself and attach your CV. Our HR team reads every application and will contact you if
-                  your profile fits the role.
-                </p>
+                <Block title="About the role">
+                  <p>Send us your details and CV below. Our HR team will contact you if your profile fits the role.</p>
+                </Block>
               ) : null}
-            </article>
-
-            <aside className="lg:col-span-4">
-              <div className="sticky top-28 rounded-feature border border-border-subtle bg-surface p-6 shadow-glass">
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground-muted">Job summary</h2>
-                {/* A dl may only group dt/dd inside a div, so the icon sits in the dt (WCAG: axe definition-list). */}
-                <dl className="mt-4 space-y-3">
-                  {facts.map(({ icon: Icon, label, value }) => (
-                    <div key={label}>
-                      <dt className="flex items-center gap-3 text-xs text-foreground-muted">
-                        <Icon size={18} aria-hidden className="shrink-0 text-gold" />
-                        {label}
-                      </dt>
-                      <dd className="pl-[30px] text-sm font-semibold text-foreground">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <Button
-                  href={applyHref}
-                  external={Boolean(kekaApply)}
-                  variant="primary"
-                  withArrow
-                  className="mt-6 w-full"
-                >
-                  Apply for this job
-                </Button>
-                <Link
-                  href="/careers/#roles"
-                  className="mt-4 block text-center text-sm font-semibold text-action hover:underline"
-                >
-                  View all open roles
-                </Link>
-              </div>
+            </div>
+            <aside className="jb-aside" aria-label="Apply">
+              <p className="jb-aside__title">{o.title}</p>
+              {apply("sv-btn sv-btn--ink")}
+              <Link href="/careers/#roles" className="av-u">
+                View all open roles
+              </Link>
             </aside>
-          </div>
-        </Container>
-      </section>
+          </Container>
+        </section>
+      )}
 
-      <section id="apply" className="scroll-mt-24 bg-canvas py-16 md:py-24">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <span className="label-caps text-gold">Apply</span>
-              <h2 className="mt-4 text-h2 font-medium">Apply for this job</h2>
-              <p className="mt-4 leading-relaxed text-foreground-muted">
-                {kekaApply ? (
-                  <>
-                    Applications for <strong className="text-foreground">{o.title}</strong> go straight to our HR team
-                    through our careers portal.
-                  </>
-                ) : (
-                  <>
-                    Send your details and CV for <strong className="text-foreground">{o.title}</strong>. Our HR team
-                    reads every application and will contact you if your profile fits.
-                  </>
-                )}
+      <section id="apply" aria-labelledby="jb-apply" className="sv sv--off jb-apply">
+        <Container className="av-split">
+          <div className="jb-apply__intro">
+            <h2 id="jb-apply" className="sv-h2">
+              {kekaApply ? "How to apply" : "Apply for this job"}
+            </h2>
+            <p className="sv-lede">
+              {kekaApply
+                ? "Applications for this role go to our HR team through our careers portal."
+                : "Send us your details and CV. Our HR team will contact you if your profile fits the role."}
+            </p>
+          </div>
+          {kekaApply ? (
+            <div>
+              <ol className="jb-steps">
+                {onPortalOnly ? (
+                  <li>
+                    <span>
+                      Read the{" "}
+                      <a href={o.keka_url ?? kekaApply} target="_blank" rel="noopener noreferrer" className="jb-inline">
+                        full job description<span className="sr-only"> (opens in a new tab)</span>
+                      </a>{" "}
+                      on our careers portal.
+                    </span>
+                  </li>
+                ) : null}
+                <li>Open the application form for this role. It opens in a new tab.</li>
+                <li>Fill in your details and upload your CV as a PDF or Word file.</li>
+                <li>Submit the form. Our HR team will contact you if your profile fits the role.</li>
+              </ol>
+              <a href={kekaApply} target="_blank" rel="noopener noreferrer" className="sv-btn sv-btn--ink">
+                Open the application form<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <p className="cr-small">
+                We handle your details as described in our{" "}
+                <Link href="/legal/privacy-policy/" className="jb-inline">
+                  Privacy Notice
+                </Link>
+                .
               </p>
             </div>
-            <div className="lg:col-span-8">
-              {kekaApply ? (
-                <div className="rounded-feature border border-border-subtle bg-surface p-7 shadow-glass">
-                  <h3 className="text-lg font-medium text-foreground">Apply on our careers portal</h3>
-                  <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-foreground-muted">
-                    <li>Select the button below. The application form for this role opens in a new tab.</li>
-                    <li>Fill in your details and upload your CV (PDF or Word).</li>
-                    <li>
-                      Submit. Your application reaches our HR team, and they will contact you if your profile fits.
-                    </li>
-                  </ol>
-                  <div className="mt-6">
-                    <Button href={kekaApply} external variant="primary" withArrow>
-                      Apply now
-                    </Button>
-                  </div>
-                  <p className="mt-4 text-sm text-foreground-muted">
-                    Your details are handled under our{" "}
-                    <Link href="/legal/privacy-policy/" className="font-semibold text-action hover:underline">
-                      Privacy Notice
-                    </Link>
-                    .
-                  </p>
-                </div>
-              ) : (
-                <ApplyForm
-                  openingId={o.id}
-                  title={o.title}
-                  questions={o.source === "keka" && kekaEnabled() ? formQuestions(o.keka_fields) : []}
-                />
-              )}
-            </div>
-          </div>
+          ) : (
+            <ApplyForm
+              openingId={o.id}
+              title={o.title}
+              questions={o.source === "keka" && kekaEnabled() ? formQuestions(o.keka_fields) : []}
+            />
+          )}
         </Container>
       </section>
+
+      <OtherRoles roles={others} heading="Other open roles" />
     </>
   );
 }
 
 /** A role that has closed: no apply form, no job-posting markup, and a way on to open roles. */
 async function ClosedJob({ opening }: { opening: OpeningRow }) {
-  const others = (await getListedOpenings().catch(() => [])).slice(0, 4);
-  const closedOn = new Date(opening.closed_at ?? Date.now()).toLocaleDateString("en-IN", {
+  const others = await otherRoles(opening.id);
+  const closedOn = new Date(opening.closed_at ?? Date.now()).toLocaleDateString("en-GB", {
     day: "numeric",
-    month: "short",
+    month: "long",
     year: "numeric",
     timeZone: "Asia/Kolkata",
   });
   return (
     <>
+      <SvMotion />
       <BreadcrumbJsonLd path={jobPath(opening)} name={opening.title} />
-      <section className="relative isolate overflow-hidden bg-canvas pb-16 pt-36 md:pt-44">
-        <div aria-hidden className="pointer-events-none absolute inset-0 hero-ambient" />
-        <Container className="relative">
-          <Breadcrumb items={jobTrail(opening.title)} />
-          <h1 className="mt-6 max-w-4xl text-h1 font-medium">{opening.title}</h1>
-          <p className="mt-4 inline-flex items-center gap-2 text-[0.98rem] text-foreground-muted">
-            <MapPin size={17} aria-hidden className="text-gold" />
-            {opening.location}
-          </p>
-          <div
-            role="status"
-            className="mt-8 max-w-2xl rounded-feature border border-border-subtle bg-surface p-6 shadow-glass"
-          >
-            <p className="text-lg font-semibold text-foreground">This role closed on {closedOn}.</p>
-            <p className="mt-2 leading-relaxed text-foreground-muted">
-              It is no longer taking applications. Have a look at the roles open now, or ask the assistant to find a
-              role that fits your experience.
-            </p>
-            <div className="mt-5">
-              <Button href="/careers/#roles" variant="primary" withArrow>
-                See open roles
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
-      {others.length ? (
-        <section className="bg-surface-subtle py-16">
-          <Container>
-            <h2 className="text-h3 font-medium">Open now</h2>
-            <ul className="mt-6 grid gap-4 md:grid-cols-2">
-              {others.map((r) => (
-                <li key={r.id}>
-                  <Link
-                    href={jobHref(r)}
-                    className="block rounded-feature border border-border-subtle bg-surface p-5 transition-colors hover:border-action"
-                  >
-                    <span className="block font-semibold text-foreground">{r.title}</span>
-                    <span className="mt-1 block text-sm text-foreground-muted">
-                      {[r.location, r.experience, r.employment_type].filter(Boolean).join(" · ")}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </section>
-      ) : null}
+      <JobHero
+        title={opening.title}
+        note={`This role closed on ${closedOn} and is no longer taking applications.`}
+        facts={[
+          ["Location", opening.location],
+          ["Experience", opening.experience ?? ""],
+          ["Closed", closedOn],
+        ]}
+      >
+        <Link href="/careers/#roles" className="sv-btn sv-btn--primary">
+          View open roles
+        </Link>
+      </JobHero>
+      <OtherRoles roles={others} heading="Open roles" />
     </>
   );
 }
 
-/** Home › Careers › <role>. The roles are listed on the Careers page itself (v1, December 2026). */
-const jobTrail = (title: string) => [{ label: "Careers", href: "/careers/" }, { label: title }];
+const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
+async function otherRoles(id: string): Promise<Role[]> {
+  const listed = await getListedOpenings().catch(() => []);
+  return toRoles(listed.filter((r) => r.id !== id)).slice(0, 4);
+}
+
+/** The role's name with its facts on one line under it. */
+function JobHero({
+  title,
+  note,
+  facts,
+  children,
+}: {
+  title: string;
+  note?: string;
+  facts: [string, string][];
+  children: ReactNode;
+}) {
   return (
-    <section>
-      <h2 className="text-h3 font-medium text-foreground">{title}</h2>
-      <div className="mt-4 space-y-4 text-foreground-muted">{children}</div>
+    <section aria-labelledby="jb-title" className="sv sv--navy sv-hero as-hero--short jb-hero" data-theme="dark">
+      <span aria-hidden className="sv-hero__glow" />
+      <span aria-hidden className="sv-hero__dots" />
+      <Container>
+        <nav aria-label="Breadcrumb">
+          <ol className="sv-crumbs">
+            <li>
+              <Link href="/">Home</Link>
+            </li>
+            <li>
+              <Link href="/careers/">Careers</Link>
+            </li>
+            <li>
+              <span aria-current="page">{title}</span>
+            </li>
+          </ol>
+        </nav>
+        <h1 id="jb-title" className={h1Class(title.padEnd(41))} aria-label={title}>
+          <Words text={title} />
+        </h1>
+        {note ? (
+          <p role="status" className="sv-hero__sub sv-enter">
+            {note}
+          </p>
+        ) : null}
+        <div className="sv-hero__actions sv-enter">{children}</div>
+        <dl className="jb-facts sv-enter">
+          {facts
+            .filter(([, value]) => value)
+            .map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+        </dl>
+      </Container>
+    </section>
+  );
+}
+
+function OtherRoles({ roles, heading }: { roles: Role[]; heading: string }) {
+  if (!roles.length) return null;
+  return (
+    <section aria-labelledby="jb-others" className="sv">
+      <Container>
+        <div className="sv-head">
+          <h2 id="jb-others" className="sv-h2">
+            {heading}
+          </h2>
+        </div>
+        <ul className="cr-list">
+          {roles.map((role) => (
+            <li key={role.id}>
+              <RoleRow role={role} />
+            </li>
+          ))}
+        </ul>
+        <Link href="/careers/#roles" className="sv-more sv-more--after">
+          See all open roles
+          <Arrow />
+        </Link>
+      </Container>
+    </section>
+  );
+}
+
+function Block({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="jb-block">
+      <h2 className="jb-block__title">{title}</h2>
+      <div className="jb-block__text">{children}</div>
     </section>
   );
 }
 
 function Bullets({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-2.5">
+    <ul className="jb-bullets">
       {items.map((item, i) => (
-        <li key={i} className="flex gap-3 leading-relaxed">
-          <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-          <span>{item}</span>
-        </li>
+        <li key={i}>{item}</li>
       ))}
     </ul>
   );

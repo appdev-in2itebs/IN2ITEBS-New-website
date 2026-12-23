@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState, type CSSProperties } from "react";
-import { Arrow } from "@/components/services-v1/parts";
-import { posted, type Role } from "./types";
+import { RoleRow } from "./role-row";
+import type { Role } from "./types";
 
 const ALL = "";
 
@@ -70,25 +70,7 @@ export function RolesList({ roles }: { roles: Role[] }) {
         <ul className="cr-list">
           {shown.map((role, n) => (
             <li key={role.id} style={{ "--i": Math.min(n, 6) } as CSSProperties}>
-              <a
-                href={role.href}
-                className="cr-role"
-                target={role.external ? "_blank" : undefined}
-                rel={role.external ? "noopener noreferrer" : undefined}
-              >
-                <span className="cr-role__main">
-                  <span className="cr-role__title">{role.title}</span>
-                  {role.department ? <span className="cr-role__dept">{role.department}</span> : null}
-                </span>
-                <span className="cr-role__facts">
-                  {[role.location, role.experience, role.type].filter(Boolean).map((fact) => (
-                    <span key={fact}>{fact}</span>
-                  ))}
-                </span>
-                <span className="cr-role__when">{posted(role.days)}</span>
-                <Arrow />
-                {role.external ? <span className="sr-only"> (opens our careers portal in a new tab)</span> : null}
-              </a>
+              <RoleRow role={role} />
             </li>
           ))}
         </ul>
