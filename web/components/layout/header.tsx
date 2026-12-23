@@ -7,7 +7,7 @@ import { primaryNav, primaryCta, servicesMenuPractices } from "@/content/nav";
 import type { NavItem } from "@/content/types";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
-import { MobileRegionLinks, RegionMenu } from "./region-menu";
+import { MobileRegionLinks, REGION_MENU_SHOWN, RegionMenu } from "./region-menu";
 
 /** The logo now carries "home", so the desktop row does not repeat it as a link. The full list,
  *  Home included, still drives the mobile drawer and the breadcrumb labels in lib/json-ld.ts. */
@@ -383,7 +383,7 @@ export function Header() {
           {/* Right: the region menu (desktop), the one call to action, and the menu button below the
               desktop breakpoint, where a thumb expects it */}
           <div className="flex h-full items-center gap-1.5">
-            <RegionMenu />
+            {REGION_MENU_SHOWN ? <RegionMenu /> : null}
             <Link
               href={primaryCta.href}
               className="pill-cta hidden h-10 shrink-0 items-center rounded-full px-5 text-[0.9375rem] font-semibold sm:inline-flex xl:h-11"
@@ -453,7 +453,7 @@ export function Header() {
         <nav aria-label="Mobile">
           <MobileLinks items={primaryNav} onNavigate={close} />
         </nav>
-        <MobileRegionLinks onNavigate={close} />
+        {REGION_MENU_SHOWN ? <MobileRegionLinks onNavigate={close} /> : null}
         <div className="mt-6 flex flex-col gap-4 border-t border-border-subtle pt-5">
           <div className="flex flex-col gap-0.5">
             <span className="text-xs text-foreground-muted">Direct Email</span>
