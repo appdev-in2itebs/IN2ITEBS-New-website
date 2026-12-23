@@ -28,7 +28,7 @@ export const eccPrismProof = {
     { label: "Sector", value: "Public sector (PSU), mining" },
     { label: "System", value: "SAP ECC 6.0, on-premise" },
     { label: "Users", value: "2,000+" },
-    { label: "Modules", value: "7 — FI/CO, MM, SD, PS, PM, PP, HCM" },
+    { label: "Modules", value: "7: FI/CO, MM, SD, PS, PM, PP, HCM" },
     { label: "Duration", value: "6 weeks (completed)" },
     { label: "Result", value: "USD 260K+ two-year savings identified and signed off, more than the cost of the audit" },
   ] satisfies ProofFact[],
@@ -49,7 +49,7 @@ export const eccPrismBrief = {
     { title: "System and landscape health", detail: "ECC version, DEV–QAS–PRD–DR, sizing, HA/DR" },
     { title: "Custom code and configuration", detail: "Unused RICEFW, slow ABAP, never-used configuration" },
     { title: "Licences", detail: "Inactive users, misclassified licences, indirect access exposure" },
-    { title: "Business process readiness", detail: "Can ECC support new requirements without migration" },
+    { title: "Business process readiness", detail: "Whether ECC can support new requirements without a migration" },
     { title: "Data, archiving and quality", detail: "Growth, archivable objects, retention rules" },
     { title: "Security and compliance", detail: "Role hygiene, SoD, firefighter access, ITGC" },
     { title: "Integrations and reporting", detail: "Interface stability, reporting load, low-cost Power BI" },
@@ -67,7 +67,7 @@ export const eccPrismBrief = {
     "Read-only access",
     "No production disruption",
     "Fixed price",
-    "Cost–benefit stated in money terms",
+    "Costs and benefits stated in money terms",
     "No analytics vendor lock-in",
   ],
   proven:
@@ -93,7 +93,7 @@ export const eccPrismSampleReport = {
   findings: [
     {
       area: "Licences",
-      finding: "18% of named users inactive for 12+ months; ~1,100 users can move to lower-cost licence types",
+      finding: "18% of named users inactive for 12+ months; about 1,100 users can move to lower-cost licence types",
     },
     {
       area: "Custom code",
@@ -106,6 +106,6 @@ export const eccPrismSampleReport = {
     },
     { area: "Reporting", finding: "Moving analytics to Power BI cuts ECC reporting load from 80% to 30%" },
     { area: "Roadmap", finding: "USD 260K+ (₹2.5 Cr+) two-year savings potential; 85% risk reduction" },
-    { area: "Health scorecard", finding: "Overall “Needs attention” — 3 of 5 areas critical" },
+    { area: "Health scorecard", finding: "Overall “Needs attention”, 3 of 5 areas critical" },
   ],
 };

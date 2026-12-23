@@ -19,6 +19,9 @@
  *
  * The Arabic UAE page is a DRAFT until a native speaker has checked it: while `arabicValidated` is
  * false it carries noindex, stays out of the sitemap and shows a "draft for review" note.
+ *
+ * 23 December 2026: moved to the v1 design (components/regions-v1), and the introductions rewritten
+ * so that no page leads with SAP alone. The Arabic was rewritten to match and is still a draft.
  */
 
 export type RegionCode = "in" | "ae" | "ke" | "za" | "sg";
@@ -33,6 +36,8 @@ export interface Region {
   formRegion?: "IN" | "KE" | "ZA" | "ME";
   /** Offices (content/offices.ts slugs) shown in "Our office". */
   officeSlugs: string[];
+  /** The part of the world drawn in the hero, wide enough to hold the office and the centres it works with. */
+  map: { west: number; east: number; north: number; south: number };
   lead: string;
   intro: string[];
   entity: string;
@@ -54,10 +59,11 @@ export const regionList: Region[] = [
     inName: "in India",
     formRegion: "IN",
     officeSlugs: ["bangalore", "bhubaneswar", "hyderabad", "delhi-ncr"],
+    map: { west: 66, east: 99, north: 37, south: 6 },
     lead: "Our teams deliver enterprise technology programmes across India from our Bengaluru headquarters and delivery centres in Delhi NCR, Bhubaneswar and Hyderabad.",
     intro: [
-      "India is where we started and where all four of our delivery centres are. The teams that implement, run and support SAP for our clients everywhere work from Bengaluru, Delhi NCR, Bhubaneswar and Hyderabad.",
-      "In India we work with public sector undertakings, state transmission and distribution utilities, Navratna mining and metals enterprises, listed manufacturers and hospital groups.",
+      "In2IT EBS was incorporated in India in 2016 and is headquartered in Bengaluru. All four of our delivery centres are here, and their teams work for our clients in India and abroad.",
+      "In India we work with public sector undertakings, state transmission and distribution utilities, Navratna mining and metals companies, listed manufacturers and hospital groups.",
     ],
     entity: "In2IT Enterprise Business Services Pvt Ltd",
     delivery: "Bengaluru (headquarters and registered office), Delhi NCR, Bhubaneswar, Hyderabad",
@@ -76,10 +82,11 @@ export const regionList: Region[] = [
     inName: "in the UAE",
     formRegion: "ME",
     officeSlugs: ["dubai"],
+    map: { west: 44, east: 91, north: 38, south: 2 },
     lead: "We support organisations across the Middle East from our Dubai office, working with delivery teams in India on enterprise technology programmes.",
     intro: [
-      "IN2IT EB Solutions L.L.C. is our company in the United Arab Emirates, with an office in Dubai. From Dubai we cover clients across the Middle East, and the work is delivered by our teams in India.",
-      "As an SAP Gold Partner we implement, run and support SAP, from RISE with SAP and GROW with SAP to SAP SuccessFactors, alongside data, analytics, AI and application development.",
+      "IN2IT EB Solutions L.L.C. is our company in the United Arab Emirates. From our Dubai office we work with clients across the Middle East, with delivery from our centres in India.",
+      "Our services cover technology strategy and architecture, enterprise systems such as SAP, and applications, data and AI.",
     ],
     entity: "IN2IT EB Solutions L.L.C.",
     delivery: "Dubai office, with delivery from our centres in India",
@@ -95,10 +102,11 @@ export const regionList: Region[] = [
     inName: "in Kenya",
     formRegion: "KE",
     officeSlugs: ["kenya"],
+    map: { west: 27, east: 92, north: 37, south: -15 },
     lead: "Our Nairobi office supports clients in Kenya and across East Africa with enterprise systems and technology services.",
     intro: [
       "In2IT Enterprise Business Services Kenya Limited is our company in Kenya, with an office in Nairobi. We work with organisations across Kenya and East Africa, with delivery from our centres in India.",
-      "In Kenya we have delivered for a state rail corporation and for the Kenyan food and dairy business of a multinational beverage group.",
+      "Our clients in Kenya include a state rail corporation and the food and dairy business of a multinational beverage group.",
     ],
     entity: "In2IT Enterprise Business Services Kenya Limited",
     delivery: "Nairobi office, with delivery from our centres in India",
@@ -115,10 +123,11 @@ export const regionList: Region[] = [
     inName: "in South Africa",
     formRegion: "ZA",
     officeSlugs: ["south-africa"],
+    map: { west: 10, east: 92, north: 38, south: -37 },
     lead: "Our Gauteng office supports organisations in South Africa with enterprise platforms and technology services.",
     intro: [
       "IN2IT Enterprise Business Services (Pty) Ltd is our company in South Africa, with an office in Germiston, Gauteng. We work with organisations across South Africa, with delivery from our centres in India.",
-      "In South Africa we have delivered for a state-owned freight rail, port and pipeline operator of more than fifty-five thousand people.",
+      "In South Africa we have worked for a state-owned freight rail, port and pipeline operator with more than 55,000 people.",
     ],
     entity: "IN2IT Enterprise Business Services (Pty) Ltd",
     delivery: "Germiston (Johannesburg) office, with delivery from our centres in India",
@@ -133,15 +142,16 @@ export const regionList: Region[] = [
     name: "Singapore",
     inName: "in Singapore",
     officeSlugs: ["singapore"],
+    map: { west: 70, east: 121, north: 36, south: -10 },
     lead: "Our Singapore office supports organisations in Singapore and across South-East Asia, working with our wider delivery network.",
     intro: [
-      "In2IT Enterprise Business Services Pte Ltd is our company in Singapore. From Singapore we cover clients across Southeast Asia, with delivery from our centres in India.",
-      "As an SAP Gold Partner we implement, run and support SAP, from RISE with SAP and GROW with SAP to SAP SuccessFactors, alongside data, analytics, AI and application development.",
+      "In2IT Enterprise Business Services Pte Ltd is our company in Singapore. From here we work with clients across South-East Asia, with delivery from our centres in India.",
+      "Our services cover technology strategy and architecture, enterprise systems such as SAP, and applications, data and AI.",
     ],
     entity: "In2IT Enterprise Business Services Pte Ltd",
     delivery: "Singapore office, with delivery from our centres in India",
     residency: "Aligned to the Personal Data Protection Act (PDPA).",
-    proof: "Regional delivery and client coverage across Southeast Asia.",
+    proof: "Regional delivery and client coverage across South-East Asia.",
     caseStudies: false,
     caseMatch: /Singapore|South-?East Asia|Southeast Asia|Malaysia|Indonesia|Thailand|Vietnam|Philippines/i,
     jobMatch: /Singapore/i,
@@ -174,12 +184,18 @@ export const arabicUae = {
   path: "/ae/ar/",
   name: "الإمارات العربية المتحدة",
   title: "In2IT EBS في الإمارات العربية المتحدة",
-  heading: "حلول SAP والمنصات المؤسسية في الإمارات",
-  lead: "حلول SAP والمنصات المؤسسية للمؤسسات في منطقة الشرق الأوسط، من مكتبنا في دبي ومراكز التسليم لدينا في الهند.",
+  heading: "خدمات تقنية المؤسسات في الإمارات.",
+  accent: "الإمارات",
+  lead: "ندعم المؤسسات في منطقة الشرق الأوسط من مكتبنا في دبي، بالتعاون مع فرق التسليم في الهند، في برامج تقنية المؤسسات.",
   intro: [
-    "شركة ⁦IN2IT EB Solutions L.L.C.⁩ هي شركتنا في دولة الإمارات العربية المتحدة، ولدينا مكتب في دبي. من دبي نخدم العملاء في منطقة الشرق الأوسط، وتتولى فرقنا في الهند تنفيذ الأعمال.",
-    "بصفتنا شريكًا ذهبيًا لـ SAP، نتولى تطبيق حلول SAP وتشغيلها ودعمها، من ⁦RISE with SAP⁩ و⁦GROW with SAP⁩ إلى ⁦SAP SuccessFactors⁩، إلى جانب البيانات والتحليلات والذكاء الاصطناعي وتطوير التطبيقات.",
+    "شركة ⁦IN2IT EB Solutions L.L.C.⁩ هي شركتنا في دولة الإمارات العربية المتحدة. من مكتبنا في دبي نعمل مع العملاء في منطقة الشرق الأوسط، ويتم التسليم من مراكزنا في الهند.",
+    "تشمل خدماتنا استراتيجية التقنية وبنيتها، والأنظمة المؤسسية مثل ⁦SAP⁩، والتطبيقات والبيانات والذكاء الاصطناعي.",
   ],
+  pillars: {
+    "/services/advisory/": "الاستشارات",
+    "/services/enterprise-systems/": "الأنظمة المؤسسية",
+    "/services/digital-data-ai/": "الحلول الرقمية والبيانات والذكاء الاصطناعي",
+  } as Record<string, string>,
   facts: {
     entity: ["الكيان القانوني", "⁦IN2IT EB Solutions L.L.C.⁩"],
     delivery: ["التسليم", "مكتب دبي، مع التسليم من مراكزنا في الهند"],
@@ -204,27 +220,20 @@ export const arabicUae = {
     "SAP Gold Partner": "شريك SAP الذهبي",
   } as Record<string, string>,
   ui: {
-    talk: "تواصل معنا",
-    overview: "نظرة عامة",
-    services: "ما نقدمه",
-    servicesHeading: "الخدمات التي نقدمها في الإمارات",
-    industries: "القطاعات",
+    home: "الرئيسية",
+    talk: "تواصل مع فريقنا الإقليمي",
+    work: "اطّلع على أعمالنا",
+    about: "شركة ⁦In2IT EBS⁩ في الإمارات",
+    servicesHeading: "خدماتنا في الإمارات",
     industriesHeading: "القطاعات التي نخدمها",
     credentials: "الاعتمادات",
-    credentialsHeading: "شريك SAP الذهبي ومعتمدون",
-    cases: "دراسات الحالة",
-    casesHeading: "أعمالنا في المنطقة",
-    casesEmpty: "اطلب منا مراجع من عملائنا في المنطقة.",
-    jobs: "الوظائف",
     jobsHeading: "وظائف شاغرة في الإمارات",
     allJobs: "جميع الوظائف الشاغرة",
-    office: "مكتبنا",
-    officeHeading: "تفضل بزيارتنا أو راسلنا",
-    closingEyebrow: "هل تخطط للتحول الرقمي؟",
-    closingHeading: "تواصل معنا.",
-    closingBody: "أخبرنا بما تريد تحقيقه، وسنحدد معك الخطوة الأولى في محادثة واحدة.",
+    officeHeading: "مكتبنا في دبي",
+    closingHeading: "ناقش خططك التقنية في الإمارات.",
+    closingBody: "تحدّث مع فريقنا الإقليمي عن أولويات عملك وأنظمتك الحالية ومتطلبات التسليم.",
     english: "English",
     draft:
-      "Arabic draft for review: this page is not yet checked by a native speaker and is hidden from search engines.",
+      "Arabic draft for review. A native speaker has not checked this page yet, and it is hidden from search engines.",
   },
 };

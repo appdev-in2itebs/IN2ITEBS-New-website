@@ -150,7 +150,27 @@ main .sv--navy em.sv-accent {
   border: 1px solid rgb(148 184 208 / 0.7);
   color: var(--sv-white);
 }
+/* the pair on a light ground */
+.sv-btn--ink {
+  background: var(--sv-navy);
+  color: var(--sv-white);
+}
+.sv-btn--line {
+  gap: 0.6rem;
+  border: 1px solid rgb(18 30 59 / 0.28);
+  color: var(--sv-navy);
+}
+.sv-btn:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
 @media (hover: hover) and (pointer: fine) {
+  .sv-btn--ink:not(:disabled):hover {
+    background: #1d3466;
+  }
+  .sv-btn--line:hover {
+    border-color: var(--sv-navy);
+  }
   .sv-btn:hover {
     transform: translateY(-1px);
   }

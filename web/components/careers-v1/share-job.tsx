@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Check, Share2 } from "lucide-react";
 
-/** "Share with someone": the phone's share sheet where there is one, otherwise copy the link. */
+/** "Share this role": the phone's share sheet where there is one, otherwise copy the link. */
 export function ShareJob({ title, className }: { title: string; className?: string }) {
   const [copied, setCopied] = useState(false);
   return (
@@ -24,7 +24,7 @@ export function ShareJob({ title, className }: { title: string; className?: stri
       }}
     >
       {copied ? <Check size={16} aria-hidden /> : <Share2 size={16} aria-hidden />}
-      {copied ? "Link copied" : "Share with someone"}
+      {copied ? "Link copied" : "Share this role"}
     </button>
   );
 }

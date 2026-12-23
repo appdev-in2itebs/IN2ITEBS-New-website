@@ -1,0 +1,177 @@
+/*
+ * Region pages (v1, December 2026). Builds on services-v1.css, about-v1.css, about-sub.css,
+ * careers-v1.css and the story rows; only what a region page adds lives here, under "rg-".
+ */
+
+/* ================================================================ hero: the office and its centres */
+.rg-hero .sv-hero__object-glow {
+  background: radial-gradient(48% 48% at 50% 50%, rgb(30 74 140 / 0.45), transparent 74%);
+}
+/* the window has straight edges, the map should not */
+.rg-hero .av-map__canvas {
+  mask-image:
+    linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+.rg-hero .av-map__label {
+  text-shadow: 0 0 6px var(--sv-scene);
+}
+/* the easternmost name sits over its point and runs back over the map, clear of the page edge */
+.rg-hero .av-map__label[data-side="above"] {
+  transform: translate(-82%, calc(-100% - 0.6rem));
+}
+/* the starting office is named a step larger than the centres it works with */
+.rg-hero .av-map__label:first-of-type {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sv-white);
+}
+@media (max-width: 1023px) {
+  .rg-hero .av-map {
+    order: 0;
+  }
+}
+@media (max-width: 639px) {
+  /* only the centres are drawn here, so there is room to name all four */
+  .rg-hero .av-map__label--centre:not(:first-of-type) {
+    display: block;
+  }
+}
+.rg-lang {
+  padding-inline: 0.5rem;
+  color: var(--sv-white);
+}
+
+/* ================================================================ the company here */
+.rg-intro {
+  display: grid;
+  gap: 1.5rem;
+}
+.rg-intro .av-statement {
+  max-width: 38ch;
+}
+.rg-facts {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--sv-navy);
+}
+.rg-facts > div {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+}
+@media (min-width: 640px) {
+  .rg-facts > div {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    column-gap: 1.5rem;
+  }
+}
+.rg-facts dt {
+  font-weight: 600;
+}
+.rg-facts dd {
+  line-height: 1.6;
+  color: var(--sv-grey);
+}
+
+/* ================================================================ industries */
+.rg-industries {
+  border-top: 1px solid var(--sv-hair);
+}
+@media (min-width: 640px) {
+  .rg-industries {
+    columns: 2;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    border-top: 0;
+  }
+  .rg-industries li {
+    break-inside: avoid;
+  }
+}
+.rg-industries a {
+  display: block;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  transition:
+    color 200ms ease,
+    border-color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rg-industries a:hover {
+    color: #ecd6aa;
+    border-color: #ecd6aa;
+  }
+}
+
+/* ================================================================ the office */
+.rg-offices__title {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.rg-office {
+  display: grid;
+  gap: 1.5rem;
+  font-style: normal;
+}
+.rg-office__address {
+  max-width: 30ch;
+  font-family: var(--sv-display);
+  font-size: clamp(1.45rem, 2.3vw, 2.15rem);
+  line-height: 1.28;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.rg-office__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+}
+
+/* ================================================================ Arabic */
+.rg-draft {
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  padding: 0.6rem 1rem;
+  background: #f3e6cb;
+  color: #121e3b;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: center;
+}
+/* Arabic letters stand taller and hang lower than Latin capitals: give the masked words the room */
+.arabic .sv-h1,
+.arabic .sv-h2,
+.arabic .sv-closing__line {
+  line-height: 1.3 !important;
+}
+.arabic .sv-word {
+  padding-block: 0.1em 0.2em;
+  margin-block: -0.1em -0.2em;
+}
+.arabic .sv-arrow svg {
+  transform: scaleX(-1);
+}
+.arabic .sv-catalog__item {
+  padding-inline: 0 2.25rem;
+}
+.arabic .sv-catalog__item::after {
+  right: auto;
+  left: 0.25rem;
+  scale: -1 1;
+}
+.arabic .sv-crumbs li + li::before {
+  margin-inline: 0 0.5rem;
+}
+
+/* the smallest phones: only the local office is named, since the centres' names would run off the edge */
+@media (max-width: 359px) {
+  .rg-hero .av-map__label--centre:not(:first-of-type) {
+    display: none;
+  }
+}

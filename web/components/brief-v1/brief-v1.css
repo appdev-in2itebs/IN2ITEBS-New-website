@@ -1,0 +1,132 @@
+/*
+ * The ECC Prism one-page brief (v1, December 2026). Builds on services-v1.css, about-v1.css and
+ * about-sub.css (the short hero, the table). Prints clean: see the end.
+ */
+main .sv.br-hero .sv-h1 {
+  max-width: 18ch;
+}
+.br-hero .sv-hero__actions {
+  margin-top: 2.5rem;
+  padding-top: 0;
+}
+.br-intro {
+  max-width: 46ch;
+}
+.br-pair {
+  display: grid;
+  gap: 3.5rem;
+}
+.br-intro + .br-pair {
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
+}
+@media (min-width: 1024px) {
+  .br-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(3rem, 6vw, 6rem);
+  }
+}
+main .sv .br-h2 {
+  margin-bottom: 1.75rem;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+}
+.br-rows {
+  border-top: 1px solid var(--sv-navy);
+}
+.br-rows > * {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+  line-height: 1.5;
+}
+.br-rows dt {
+  font-weight: 600;
+}
+.br-rows dd {
+  margin-top: 0.2rem;
+  color: var(--sv-grey);
+}
+.br-result {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sv-navy);
+  font-family: var(--sv-display);
+  font-size: clamp(1.4rem, 2.1vw, 1.9rem);
+  line-height: 1.35;
+}
+.br-report {
+  scroll-margin-top: 3rem;
+}
+.br-pages {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .br-pages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.br-page {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--sv-hair);
+  border-radius: 0.75rem;
+}
+.br-page img {
+  width: 100%;
+  height: auto;
+  transition: transform 500ms var(--sv-ease);
+}
+.br-table {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .br-page:hover img {
+    transform: scale(1.02);
+  }
+}
+
+@media print {
+  [data-print-page] .sv {
+    padding-block: 1rem;
+    background: #fff;
+    color: #121e3b;
+  }
+  [data-print-page] .sv :is(.sv-h1, .sv-h2, .sv-hero__sub) {
+    color: #121e3b;
+  }
+  main [data-print-page] .sv .sv-h1 {
+    max-width: none;
+    margin-top: 0;
+    font-size: 2rem;
+  }
+  [data-print-page] :is(.sv-hero__glow, .sv-hero__dots, .sv-hero__actions, .sv-crumbs, .sv-closing) {
+    display: none;
+  }
+  .sv-motion [data-print-page] [data-sv-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-print-page] .sv-hero {
+    min-height: 0;
+  }
+  [data-print-page] :is(.br-intro, .br-result) {
+    max-width: none;
+    font-size: 1rem;
+  }
+  [data-print-page] .br-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  [data-print-page] .br-intro + .br-pair {
+    margin-top: 1rem;
+  }
+  main [data-print-page] .sv .br-h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+  }
+  [data-print-page] .br-rows > * {
+    padding: 0.35rem 0;
+    font-size: 0.8125rem;
+  }
+  [data-print-page] .br-report {
+    break-before: page;
+  }
+}

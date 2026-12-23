@@ -2,7 +2,19 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 
-type Pin = { city: string; kind: "centre" | "office"; note?: string; x: number; y: number };
+type Side = "left" | "right" | "above";
+export type Pin = {
+  city: string;
+  kind: "centre" | "office";
+  note?: string;
+  x: number;
+  y: number;
+  /** Which side of the point the name sits on. */
+  side?: Side;
+};
+
+const sideOf = (city: string): Side =>
+  city === "Delhi NCR" || city === "Dubai" ? "above" : city === "Hyderabad" ? "left" : "right";
 
 /**
  * Where we are (About v1): a dot map from Africa to South-East Asia, drawn once as it comes into
@@ -10,6 +22,7 @@ type Pin = { city: string; kind: "centre" | "office"; note?: string; x: number; 
  * the headquarters to each of the others. After that only two things move: a slow ring around
  * Bengaluru and a point of light that runs along one route at a time.
  *
+ * The first pin is where the routes start: the headquarters here, the local office on a region page.
  * Dots arrive packed from the server (content/about-map.ts). City names are real text, placed over
  * the canvas, so they stay sharp and readable. Under reduced motion the finished map stands.
  */
@@ -210,7 +223,7 @@ export function WhereMap({
         <span
           key={p.city}
           className={`av-map__label av-map__label--${p.kind}`}
-          data-side={p.city === "Delhi NCR" || p.city === "Dubai" ? "above" : p.city === "Hyderabad" ? "left" : "right"}
+          data-side={p.side ?? sideOf(p.city)}
           style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%`, "--i": i } as CSSProperties}
         >
           {p.city}
