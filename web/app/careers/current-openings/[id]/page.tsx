@@ -12,8 +12,16 @@ import { Arrow, Words, h1Class } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { applyOnKeka } from "@/lib/keka/apply";
 import { kekaEnabled } from "@/lib/keka/config";
+import { postLead, postSections, type PostPart, type PostSection } from "@/lib/keka/post";
 import { formQuestions } from "@/lib/keka/questions";
-import { closedRecently, getListedOpenings, getOpeningAnyStatus, kekaFeedLive, type OpeningRow } from "@/lib/cms/store";
+import {
+  closedRecently,
+  getListedOpenings,
+  getOpeningAnyStatus,
+  getFeedOpening,
+  kekaFeedLive,
+  type OpeningRow,
+} from "@/lib/cms/store";
 import {
   daysSince,
   jobDescription,
@@ -39,7 +47,9 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
-  const found = await getOpeningAnyStatus(id);
+  const feed = await getFeedOpening(id);
+  const lead = feed ? postLead(postSections(feed.post, feed.title)) : "";
+  const found = feed ? { ...feed, overview: lead } : await getOpeningAnyStatus(id);
   if (found && found.status !== "open" && closedRecently(found))
     return pageMetadata(jobPath(found), {
       title: `${found.title} (closed) · Careers`,
@@ -60,11 +70,12 @@ export async function generateMetadata({ params }: Props) {
  */
 export default async function JobPage({ params }: Props) {
   const { id } = await params;
-  // While the roles come from Keka's careers feed, a role typed in /admin is not listed anywhere,
-  // so its old address goes to the list rather than offering a role HR has not published in Keka.
-  // Temporary (307): the page returns if Keka is disconnected.
-  if (await kekaFeedLive()) redirect("/careers/#roles");
-  const found = await getOpeningAnyStatus(id);
+  const feed = await getFeedOpening(id);
+  const post = feed ? postSections(feed.post, feed.title) : [];
+  // While the roles come from Keka's careers feed, only roles in it have a page: one HR has taken
+  // down there, or one typed in /admin, goes to the list. Temporary (307).
+  if (!feed && (await kekaFeedLive())) redirect("/careers/#roles");
+  const found: OpeningRow | null = feed ?? (await getOpeningAnyStatus(id));
   // The old address (the full id) and a renamed role's old words move to the readable address.
   if (found && decodeURIComponent(id) !== jobSlug(found)) permanentRedirect(jobPath(found));
   // A role closed recently (it has a closing date, e.g. synced from Keka) keeps its address and says
@@ -80,6 +91,7 @@ export default async function JobPage({ params }: Props) {
   // Keka's feed can leave the description out; its link then sits in "How to apply", with no empty section.
   const onPortalOnly =
     Boolean(o.keka_url && kekaApply) &&
+    !post.length &&
     !o.overview &&
     !o.description &&
     !responsibilities.length &&
@@ -108,7 +120,7 @@ export default async function JobPage({ params }: Props) {
     <>
       <SvMotion />
       <BreadcrumbJsonLd path={jobPath(o)} name={o.title} />
-      <JobPostingJsonLd opening={o} />
+      <JobPostingJsonLd opening={o} post={post} />
       <JobHero title={o.title} facts={facts}>
         {apply("sv-btn sv-btn--primary")}
         <ShareJob title={o.title} className="sv-btn sv-btn--secondary jb-share" />
@@ -118,6 +130,13 @@ export default async function JobPage({ params }: Props) {
         <section aria-label="Job description" className="sv">
           <Container className="jb-layout">
             <div className="jb-body">
+              {post.map((section, i) => (
+                <Block key={i} title={section.title}>
+                  {section.parts.map((part, k) => (
+                    <Part key={k} part={part} />
+                  ))}
+                </Block>
+              ))}
               {o.overview ? (
                 <Block title="Overview">
                   {paragraphs(o.overview).map((p, i) => (
@@ -155,7 +174,7 @@ export default async function JobPage({ params }: Props) {
                   </ul>
                 </Block>
               ) : null}
-              {o.keka_url && !o.description ? (
+              {o.keka_url && !o.description && !post.length ? (
                 <Block title="Full job description">
                   <p>The full description of this role is on our careers portal.</p>
                   <a href={o.keka_url} target="_blank" rel="noopener noreferrer" className="av-u jb-portal">
@@ -363,6 +382,30 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+/** One piece of a post written in Keka. */
+function Part({ part }: { part: PostPart }) {
+  if (part.kind === "text") return <p>{part.text}</p>;
+  if (part.kind === "sub") return <h3 className="jb-sub">{part.text}</h3>;
+  if (part.kind === "list") return <Bullets items={part.items} />;
+  return (
+    <dl className="jb-pairs">
+      {part.facts.map(([label, value], i) => (
+        <div key={i}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function partHtml(part: PostPart): string {
+  if (part.kind === "text") return `<p>${esc(part.text)}</p>`;
+  if (part.kind === "sub") return `<h4>${esc(part.text)}</h4>`;
+  if (part.kind === "list") return `<ul>${part.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+  return part.facts.map(([label, value]) => `<p>${esc(label)}: ${esc(value)}</p>`).join("");
+}
+
 function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="jb-bullets">
@@ -383,8 +426,9 @@ const EMPLOYMENT: Record<string, string> = {
 };
 
 /** Google's job-posting markup, so the role can appear in Google's job search. */
-function JobPostingJsonLd({ opening: o }: { opening: OpeningRow }) {
+function JobPostingJsonLd({ opening: o, post }: { opening: OpeningRow; post: PostSection[] }) {
   const html = [
+    ...post.map((s) => `<h3>${esc(s.title)}</h3>${s.parts.map(partHtml).join("")}`),
     o.overview && `<p>${esc(o.overview)}</p>`,
     o.description &&
       paragraphs(o.description)

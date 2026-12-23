@@ -4,8 +4,9 @@
  * Source: the public feed Keka's own careers widget reads,
  *   https://{KEKA_CAREERS_DOMAIN}/careers/api/embedjobs/default/active/{KEKA_CAREERS_ID}
  * It returns exactly the jobs HR has published to the careers portal in Keka Hire, needs no API key,
- * and never exposes candidate data. Applications go to Keka too: every card links to the job's own
- * Keka page, so candidates land in Keka Hire rather than in a second inbox on this site.
+ * and never exposes candidate data. Each role has its own page on this site (owner, 23 December
+ * 2026), and its Apply button opens Keka's form, so candidates land in Keka Hire rather than in a
+ * second inbox here.
  *
  * Off unless both variables are set, so other environments keep the /admin openings unchanged.
  * Reads are cached for one minute in the server process, so a job HR publishes shows here within a
@@ -28,6 +29,9 @@ export type KekaJob = {
   experience?: string | null;
   jobType?: string | number | null;
   publishedSinceDays?: number | null;
+  /** The post as HR wrote it, in HTML. The feed also carries a salary range, which is not shown. */
+  description?: string | null;
+  skillNames?: string[] | null;
 };
 
 export type KekaJobs = { ok: true; jobs: KekaJob[] } | { ok: false };
@@ -71,8 +75,8 @@ export function kekaExperience(job: KekaJob): string {
   const e = (job.experience ?? "").toString().trim();
   if (!e) return "";
   if (/^\d+(\.\d+)?\s*\+?$/.test(e)) return `${e.replace(/\s+/g, "")} years`;
-  // A bare range ("5-8") is years too.
-  const range = e.match(/^(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)$/);
+  // A bare range ("5-8", "5 to 6") is years too.
+  const range = e.match(/^(\d+(?:\.\d+)?)\s*(?:[-–]|to)\s*(\d+(?:\.\d+)?)$/i);
   return range ? `${range[1]}–${range[2]} years` : e;
 }
 

@@ -78,11 +78,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Pages published from the admin's page builder.
   const built = await livePagePaths();
-  // Every open job post (written in /admin/openings).
+  // Every open job post (from Keka's careers feed, or written in /admin/openings).
   // Never the Keka sample roles (lib/keka/sample.ts, ids 5a3c1f00-0000-4000-8000-…): they are
   // demonstration rows, and the demo's sitemap was sending crawlers to two of them that 404.
   const jobs = (await getListedOpenings().catch(() => []))
-    // A role read live from Keka has its page on Keka, not here.
+    // A role that carries its own link has no page here.
     .filter((o) => !o.href)
     .filter((o) => !o.id.startsWith("5a3c1f00-0000-4000-8000-"))
     .map((o) => jobPath(o));

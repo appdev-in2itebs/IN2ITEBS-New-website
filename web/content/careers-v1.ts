@@ -20,7 +20,7 @@ export const careersRoles = {
   heading: "Open roles.",
   body: "This list is read live from our hiring system, so new roles appear here as soon as they are published.",
   /** Under the list, while the roles open on Keka's own pages. */
-  viaPortal: "Each role opens on our careers portal, where you apply.",
+  viaPortal: "Open a role to read the full post and apply.",
   none: {
     title: "No roles are open right now.",
     body: "New roles appear here as soon as they are published. Follow us on LinkedIn to hear when they do.",
@@ -105,7 +105,7 @@ export const careersApply = {
   steps: [
     {
       title: "Choose a role.",
-      body: "Read the post on our careers portal: what the role involves, where it is based and the experience it needs.",
+      body: "Read the post: what the role involves, where it is based and the experience it needs.",
     },
     {
       title: "Apply on the portal.",

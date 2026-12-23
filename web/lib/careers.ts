@@ -54,6 +54,7 @@ export function places(location: string): string[] {
  * redirects to the new words). The old addresses with the full id redirect here permanently.
  */
 export function jobSlug(o: { id: string; title: string }): string {
+  const feedId = /^keka-(\d+)$/.exec(o.id)?.[1];
   const words = o.title
     .toLowerCase()
     .normalize("NFKD")
@@ -61,6 +62,8 @@ export function jobSlug(o: { id: string; title: string }): string {
     .replace(/^-+/, "")
     .slice(0, 60)
     .replace(/-+$/, "");
+  // a role read live from Keka's feed keeps Keka's own number: sap-fiori-consultant-job-150869
+  if (feedId) return `${words ? `${words}-` : ""}job-${feedId}`;
   const tail = o.id.replace(/-/g, "").slice(-8).toLowerCase();
   return words ? `${words}-${tail}` : tail;
 }
@@ -69,9 +72,14 @@ export function jobPath(o: { id: string; title: string }): string {
   return `/careers/current-openings/${jobSlug(o)}/`;
 }
 
-/** Where a listed role opens: its Keka page for a role read live from Keka, otherwise its page here. */
+/** Where a listed role opens: its page here, or its Keka page when Keka's id cannot be an address here. */
 export function jobHref(o: { id: string; title: string; href?: string }): string {
   return o.href || jobPath(o);
+}
+
+/** The Keka feed's job number in an address such as sap-fiori-consultant-job-150869. */
+export function feedJobId(param: string): string | null {
+  return /(?:^|-)job-(\d+)$/.exec(param)?.[1] ?? null;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { supabaseAdmin, supabaseConfigured } from "@/lib/supabase";
 import { defaultSettings, readSetting, type SettingKey, type Settings } from "./settings";
 import type { Faq, Opening } from "@/lib/chatbot/engine";
-import { idEndsWith, jobKey } from "@/lib/careers";
+import { feedJobId, idEndsWith, jobKey } from "@/lib/careers";
 import { getKekaJobs, kekaExperience, kekaJobType, kekaJobUrl, kekaLocations, type KekaJob } from "@/lib/keka";
 import type { KekaField } from "@/lib/keka/client";
 import { kekaEnabled } from "@/lib/keka/config";
@@ -69,7 +69,7 @@ export type OpeningRow = Opening & {
   keka_url?: string | null;
   /** The job's Keka application questions, saved by the sync (migration 0008). */
   keka_fields?: KekaField[] | null;
-  /** Set on roles read live from Keka's careers feed, which have no page here: their Keka page. */
+  /** Set only on a role that cannot have a page here: its Keka page. */
   href?: string;
 };
 
@@ -120,10 +120,23 @@ export async function kekaListing(): Promise<boolean> {
   return kekaEnabled() || (await getKekaJobs()).ok;
 }
 
-/** True while the site's roles come from Keka's careers feed, which has no job pages here. */
+/**
+ * True while the site's roles come from Keka's careers feed. Their pages here are read from the feed
+ * too (getFeedOpening), never from the database.
+ */
 export async function kekaFeedLive(): Promise<boolean> {
   if (kekaEnabled()) return false;
   return (await getKekaJobs()).ok;
+}
+
+/** A role in Keka's feed by its address here, with the post HR wrote (HTML) and its skills. */
+export async function getFeedOpening(slug: string): Promise<(OpeningRow & { post: string }) | null> {
+  const id = feedJobId(slug);
+  if (!id || kekaEnabled()) return null;
+  const keka = await getKekaJobs();
+  const job = keka.ok ? keka.jobs.find((j) => j.id === id) : undefined;
+  if (!job) return null;
+  return { ...kekaRow(job), skills: (job.skillNames ?? []).join(", "), post: job.description ?? "" };
 }
 
 function kekaRow(j: KekaJob): OpeningRow {
@@ -145,7 +158,8 @@ function kekaRow(j: KekaJob): OpeningRow {
     source: "keka",
     status: "open",
     keka_url: url,
-    href: url,
+    // a page here needs a number for its address; Keka has only ever sent numbers
+    ...(/^\d+$/.test(j.id) ? {} : { href: url }),
   };
 }
 

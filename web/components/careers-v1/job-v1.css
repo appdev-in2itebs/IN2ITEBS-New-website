@@ -87,6 +87,34 @@ main .sv .jb-block__title {
   line-height: 1.7;
   color: var(--sv-grey);
 }
+main .sv .jb-sub {
+  margin-top: 0.75rem;
+  font-family: var(--sv-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sv-navy);
+}
+main .sv .jb-sub:first-child {
+  margin-top: 0;
+}
+.jb-pairs {
+  display: grid;
+  gap: 0.6rem;
+}
+.jb-pairs > div {
+  display: grid;
+  gap: 0.1rem 1.5rem;
+}
+@media (min-width: 640px) {
+  .jb-pairs > div {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}
+.jb-pairs dt {
+  font-weight: 600;
+  color: var(--sv-navy);
+}
 .jb-portal {
   justify-self: start;
   color: var(--sv-navy);
