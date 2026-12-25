@@ -14,14 +14,14 @@ import { GLOBE_RUN } from "@/components/home-v1/hero-globe";
  *
  * From 1024px the insights' stage is laid over the hero and held there too, and the scroll plays:
  *
- * 1. Enter, one screen. At rest the tiles' tops wait along the foot of the hero, bowed like the
- *    globe's own edge. The copy lifts and fades; the tiles come up, at the pace of the scroll at
- *    first and slowing into place, the bow flattening into a straight row. The globe glides from
- *    the right to the middle and dims, so it ends up standing behind the row.
+ * 1. Enter, one screen. At rest the tiles' tops wait along the foot of the hero, upright and level
+ *    (owner, 25 Dec 2026: a tilted, bowed row looked like a hand of playing cards). The copy lifts
+ *    and fades; the row comes up as one, at the pace of the scroll at first and slowing into place.
+ *    The globe glides from the right to the middle and dims, so it ends up standing behind the row.
  * 2. Hold, under half a screen. The row stands still, to be read and hovered.
- * 3. Leave, one screen. The row goes up with the page, bowing again as it goes, and the services come
- *    up right behind it, while the globe moves over to where their formation is gathering, fades and
- *    hands the scene to it.
+ * 3. Leave, one screen. The row goes up with the page, still level, and the services come up right
+ *    behind it, while the globe moves over to where their formation is gathering, fades and hands
+ *    the scene to it.
  *
  * The tiles are held the whole way up and moved by transform alone, never by the page's own scroll
  * plus a correction: two sources of movement would shiver against each other.
@@ -50,11 +50,8 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const STAGGER = [0, 0, 110, 230, 370];
 /** the insights laid over the hero: home-v1.css "1b" has the same query */
 const OVERLAY = "(min-width: 1024px) and (min-height: 600px) and (scripting: enabled)";
-/** where the middle tile's top waits at the foot of the hero, as a share of the screen's height */
+/** where the tiles' tops wait at the foot of the hero, as a share of the screen's height */
 const WAIT = 0.87;
-/** how much lower the outermost tiles wait than the middle one, and how far they lean (degrees) */
-const BOW = 0.055;
-const LEAN = 2.4;
 /** the little extra the row rises on its way out, so it is clear of the screen as the services hold */
 const LIFT = 0.1;
 
@@ -81,9 +78,8 @@ export function SheetScroll() {
     document.documentElement.dataset.sheet = "live";
 
     // Sizes, read once per layout. rest: the row's top in the held stage; leave: the scroll position
-    // at which the stage lets go; exit: how far from there until the services hold; shown: how many
-    // tiles this width shows.
-    const at = { over: false, vh: 1, vw: 1, rest: 0, leave: 0, exit: 1, shown: 0 };
+    // at which the stage lets go; exit: how far from there until the services hold.
+    const at = { over: false, vh: 1, vw: 1, rest: 0, leave: 0, exit: 1 };
     const size = () => {
       at.over = overlay.matches && !!stage && tiles.length > 0;
       const h = scene.offsetHeight;
@@ -99,7 +95,6 @@ export function SheetScroll() {
         at.leave = insights.offsetHeight - stage.offsetHeight;
         const services = insights.nextElementSibling as HTMLElement | null;
         at.exit = Math.max(1, (services?.offsetTop ?? insights.offsetHeight) - at.leave);
-        at.shown = tiles.filter((li) => li.offsetWidth > 0).length;
       }
     };
     size();
@@ -166,22 +161,14 @@ export function SheetScroll() {
         chrome.style.opacity = p ? (1 - c).toFixed(3) : "";
         chrome.style.visibility = c >= 1 ? "hidden" : "";
       }
-      // the tiles: from the foot of the hero into their row, slowing as they arrive; on the way out
-      // the page itself carries them up and they bow again, the middle one leading
+      // the tiles, as one level row: from the foot of the hero into place, slowing as they arrive; on
+      // the way out the page itself carries them up
       if (stage) {
         const left = over ? 1 - Math.sin((clamp(p / 0.96) * Math.PI) / 2) : 0;
         const away = over ? t * t * (3 - 2 * t) : 0;
-        const bow = left + away * 1.1;
-        const mid = (at.shown - 1) / 2;
-        tiles.forEach((li, i) => {
-          if (bow < 0.0005) {
-            li.style.transform = "";
-            return;
-          }
-          const side = mid ? (i - mid) / mid : 0; // -1 at the left end, 1 at the right
-          const dy = (WAIT * vh - at.rest) * left + BOW * vh * side * side * bow - LIFT * vh * away;
-          li.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) rotate(${(LEAN * side * bow).toFixed(3)}deg)`;
-        });
+        const dy = (WAIT * vh - at.rest) * left - LIFT * vh * away;
+        const move = Math.abs(dy) < 0.05 ? "" : `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+        for (const li of tiles) li.style.transform = move;
         if (head) {
           const h = over ? smooth(0.55, 0.95, p) : 1;
           head.style.opacity = h < 1 ? h.toFixed(3) : "";
