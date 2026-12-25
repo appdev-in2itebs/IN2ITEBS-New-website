@@ -491,7 +491,7 @@ export const DEFAULT_HOME_ORDER = [
   "clientGrid",
   "industryGrid",
   "trust",
-  // the newest insights moved into the hero, over the globe (owner, 20 Dec 2026; hero-insights.tsx),
+  // the newest insights stand straight after the hero (owner, 25 Dec 2026; latest-insights.tsx),
   // so the band no longer ships here; it stays in HOME_SECTIONS for the builder
   "closing",
 ] as const satisfies readonly HomeSection[];

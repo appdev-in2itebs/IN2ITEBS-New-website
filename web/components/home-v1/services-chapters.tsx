@@ -204,68 +204,72 @@ export function ServicesChapters({ lead }: { lead?: ReactNode }) {
   }, []);
 
   return (
-    <section
-      ref={section}
-      id="services-at-a-glance"
-      aria-labelledby="glance-title"
-      className="v1 v1--navy v1-chapters"
-      data-theme="dark"
-    >
+    // the scene laid over the pinned hero (sheet-scroll.tsx): the latest insights, then the services
+    <div className="v1 v1--navy v1-scene" data-scene data-theme="dark">
       {lead}
-      <div className="v1-chapters__stage">
-        <Container className="v1-chapters__grid">
-          {/* the heading rises out of its own mask (sheet-scroll.tsx watches this block) */}
-          <div className="v1-chapters__text">
-            <h2 id="glance-title" className="v1-h2">
-              <span className="v1-mask">
-                <span className="v1-line__rise" data-rise="1">
-                  {glance.heading}
+      <section
+        ref={section}
+        id="services-at-a-glance"
+        aria-labelledby="glance-title"
+        className="v1 v1--navy v1-chapters"
+        data-theme="dark"
+        data-scroll-stop
+      >
+        <div className="v1-chapters__stage">
+          <Container className="v1-chapters__grid">
+            {/* the heading rises out of its own mask (sheet-scroll.tsx watches this block) */}
+            <div className="v1-chapters__text">
+              <h2 id="glance-title" className="v1-h2">
+                <span className="v1-mask">
+                  <span className="v1-line__rise" data-rise="1">
+                    {glance.heading}
+                  </span>
                 </span>
-              </span>
-            </h2>
-          </div>
+              </h2>
+            </div>
 
-          {/* one canvas for all three pillars: the formation (services-formation.ts). On a phone it
+            {/* one canvas for all three pillars: the formation (services-formation.ts). On a phone it
               sits between the heading and the pillars and holds at the top as they scroll. */}
-          <div className="v1-chapters__frame v1-form" aria-hidden>
-            <canvas ref={canvasRef} />
-          </div>
+            <div className="v1-chapters__frame v1-form" aria-hidden>
+              <canvas ref={canvasRef} />
+            </div>
 
-          <div className="v1-chapters__steps" data-rise="3">
-            <span aria-hidden className="v1-chapters__rail">
-              <span className="v1-chapters__rail-fill" />
-            </span>
-            <ol>
-              {glance.pillars.map((pillar, i) => (
-                <li key={pillar.slug} className="v1-chapter" data-active={i === active ? "true" : undefined}>
-                  <FormationStill chapter={i} />
-                  <h3 className="v1-chapter__title">
-                    <span className="v1-chapter__num" aria-hidden>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <Link href={pillar.href}>{pillar.name}</Link>
-                  </h3>
-                  <div className="v1-chapter__more">
-                    <p className="v1-chapter__body">{pillar.body}</p>
-                    <ul className="v1-chapter__links">
-                      {pillar.links.map((link) => (
-                        <li key={link.href}>
-                          <Link href={link.href} className="v1-u">
-                            {link.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <Link href={pillar.href} className="v1-more">
-                      Explore {pillar.name}
-                    </Link>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Container>
-      </div>
-    </section>
+            <div className="v1-chapters__steps" data-rise="3">
+              <span aria-hidden className="v1-chapters__rail">
+                <span className="v1-chapters__rail-fill" />
+              </span>
+              <ol>
+                {glance.pillars.map((pillar, i) => (
+                  <li key={pillar.slug} className="v1-chapter" data-active={i === active ? "true" : undefined}>
+                    <FormationStill chapter={i} />
+                    <h3 className="v1-chapter__title">
+                      <span className="v1-chapter__num" aria-hidden>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <Link href={pillar.href}>{pillar.name}</Link>
+                    </h3>
+                    <div className="v1-chapter__more">
+                      <p className="v1-chapter__body">{pillar.body}</p>
+                      <ul className="v1-chapter__links">
+                        {pillar.links.map((link) => (
+                          <li key={link.href}>
+                            <Link href={link.href} className="v1-u">
+                              {link.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                      <Link href={pillar.href} className="v1-more">
+                        Explore {pillar.name}
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Container>
+        </div>
+      </section>
+    </div>
   );
 }

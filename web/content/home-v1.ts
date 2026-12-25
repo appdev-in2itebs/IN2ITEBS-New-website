@@ -141,13 +141,15 @@ export const partnersBand = {
 };
 
 /**
- * The newest insights over the hero's globe (owner, 20 Dec 2026). Since then the homepage no longer
- * ships the Insights band below (lib/builder/blocks.ts); the band and its copy stay for the builder.
+ * The newest insights, in a row straight after the hero (owner, 25 Dec 2026; inside the hero from
+ * 20 Dec). The homepage no longer ships the Insights band below (lib/builder/blocks.ts); the band
+ * and its copy stay for the builder.
  */
-export const heroInsights = {
+export const latestInsights = {
   heading: "Latest insights",
   link: "All insights",
-  count: 3,
+  /** The row shows five from 1280px and four from 1024px (home-v1.css, "1b"). */
+  count: 5,
   /**
    * Each card's art (owner, 20 Dec 2026: "reuse some of that metallic art work from the previous
    * site"): the previous design's navy 3D renders, matched to each piece much as that design matched

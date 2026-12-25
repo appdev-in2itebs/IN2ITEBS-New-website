@@ -17,7 +17,7 @@ import { HomeNews } from "@/components/sections/home-news";
 import { OfficeMap } from "@/components/sections/office-map";
 import { BrandHero } from "@/components/sections/brand-hero";
 import { HomeHero } from "@/components/home-v1/home-hero";
-import { HeroInsights } from "@/components/home-v1/hero-insights";
+import { LatestInsights } from "@/components/home-v1/latest-insights";
 import { ClientLogoGrid, IndustryGrid, InsightsBand } from "@/components/home-v1/home-bands";
 import { ServicesChapters } from "@/components/home-v1/services-chapters";
 import { PartnershipsBand } from "@/components/home-v1/partnerships-band";
@@ -35,20 +35,10 @@ export function homeSections(cms: Cms): Record<HomeSection, ReactNode> {
   return {
     // v1 redesign (December 2026): a static navy hero. The video carousel is kept as `heroVideo`
     // for the builder but no longer ships on the homepage.
-    hero: <HomeHero insights={cms.articles} />,
+    hero: <HomeHero />,
     heroVideo: <BrandHero slides={cms.homeHero} />,
-    // phones and tablets: the latest insights sit just under the hero, at the top of this scene
-    glance: (
-      <ServicesChapters
-        lead={
-          <div className="v1-hi-below">
-            <Container>
-              <HeroInsights insights={cms.articles} variant="below" />
-            </Container>
-          </div>
-        }
-      />
-    ),
+    // one scene behind the hero: the latest insights, then the services
+    glance: <ServicesChapters lead={<LatestInsights insights={cms.articles} />} />,
     clientGrid: <ClientLogoGrid />,
     // round 10 (owner, 15 Dec 2026): partnerships in the trust band's place; WhyClientsTrustUs is kept
     trust: <PartnershipsBand />,

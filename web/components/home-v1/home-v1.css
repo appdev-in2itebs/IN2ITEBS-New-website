@@ -281,23 +281,27 @@ main .v1 .v1-accent {
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-sheet="live"] .v1-hero-track {
-    height: 200svh;
-  }
   html[data-sheet="live"] .v1-hero-track > .v1-hero {
     position: sticky;
     top: 0;
     height: 100svh;
     min-height: 0;
   }
-  /* Round 5: the hero stays pinned behind the whole services section (sheet-scroll.tsx sizes the
-     track to it), so the globe carries on as the section's background art and the section itself
-     is see-through. */
-  html[data-sheet="live"] .v1-hero-track + .v1-chapters {
+  /* The hero stays pinned behind the whole scene, insights and services (sheet-scroll.tsx sizes the
+     track to it and draws the scene up over it), so the globe carries on behind them and the scene
+     itself is see-through. */
+  html[data-sheet="live"] .v1-scene {
     position: relative;
     z-index: 4;
-    margin-top: -100svh;
     background: transparent;
+    pointer-events: none; /* the hero's own buttons lie under it; its content takes the pointer back */
+  }
+  html[data-sheet="live"] .v1-scene .v1-chapters {
+    position: relative;
+    background: transparent;
+  }
+  html[data-sheet="live"] .v1-scene :is(.v1-chapters, .v1-hi__head, .v1-hi__list) {
+    pointer-events: auto;
   }
   /* one soft fade-up, once: the services heading block (sheet-scroll.tsx sets the stagger) */
   html[data-sheet="live"] .v1-chapters [data-rise] {
@@ -340,22 +344,27 @@ main .v1 .v1-accent {
   flex-direction: column;
   align-items: flex-start;
 }
+/* From 1024px the copy is one group, centred in the screen above the waiting insights. */
 @media (min-width: 1024px) {
   .v1-hero {
-    padding-block: clamp(5.5rem, 12svh, 6.75rem) 18svh; /* the headline ~40px under the logo */
+    padding-block: 6rem 13svh;
+  }
+  .v1-hero__inner {
+    justify-content: center;
   }
 }
-/* Round 5 (owner's marked screenshot): a tighter headline in the top-left, the sub-line straight
-   under it, and the buttons set apart lower down, on the hero's lower third. */
+/* Owner, 25 Dec 2026: a smaller headline on two lines only, one sentence to a line, at every width.
+   The longer line, "Run without compromise.", is 11.2 times the type size wide; on a phone the size
+   comes from that, so the pair always fits between the gutters and never breaks a third line. */
 main .v1 .v1-h1 {
-  font-size: clamp(2.75rem, 4.6vw, 4.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  max-width: 11ch;
+  font-size: clamp(2.75rem, 4vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
 @media (max-width: 639px) {
   main .v1 .v1-h1 {
-    font-size: clamp(2.75rem, 12.5vw, 3.5rem);
+    font-size: min(calc((100vw - 2.5rem) / 11.35), 2.75rem);
   }
 }
 /* Each headline line rises out of its own mask, 60ms apart, from 80ms (round 11: no splash on the
@@ -378,15 +387,13 @@ main .v1 .v1-h1 {
 }
 .v1-hero__sub {
   margin-top: clamp(1.5rem, 3.5svh, 2rem);
-  margin-bottom: 2rem; /* the least room above the buttons on a short screen */
-  max-width: 31ch;
-  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  max-width: 44ch;
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
   line-height: 1.55;
   color: rgb(247 248 250 / 0.86);
 }
-/* the buttons sit low, on the hero's lower quarter, not hung off the sub-line */
 .v1-hero__actions {
-  margin-top: auto;
+  margin-top: clamp(2rem, 4.5svh, 2.75rem);
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
@@ -413,48 +420,55 @@ main .v1 .v1-h1 {
     padding-top: 7.5rem;
   }
   .v1-hero__actions {
-    margin-top: 2.5rem;
+    margin-top: auto;
   }
   .v1-globe {
     transform-origin: 50% 100%;
   }
 }
 
-/* ---------------------------------------------------------------- 1b. latest insights over the globe */
-/* Owner, 20 Dec 2026 (after McKinsey's homepage): the newest insights stand in front of the globe
-   at the hero's foot. hero-insights.tsx has the reasoning. The foot holds the buttons and the rail:
-   side by side from 1280px, the buttons over the rail below that. */
-.v1-hero__foot {
-  margin-top: auto;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 2.25rem;
-}
-.v1-hero__foot .v1-hero__actions {
-  margin-top: 0;
-}
+/* ---------------------------------------------------------------- 1b. latest insights */
+/* One row of tiles straight after the hero (owner, 25 Dec 2026). latest-insights.tsx has the
+   reasoning, insights-dock.tsx the hover, sheet-scroll.tsx the way in and out. */
 .v1-hi {
+  --hi-n: 4; /* tiles in the row */
+  --hi-gap: 0.875rem;
   position: relative;
-  min-width: 0;
+}
+@media (min-width: 1280px) {
+  .v1-hi {
+    --hi-n: 5;
+  }
+}
+.v1-hi__stage {
+  padding-block: clamp(3.5rem, 12vw, 6rem) 0;
+}
+.v1-hi__stop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
 }
 .v1-hi__head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.875rem;
+  margin-bottom: 1.25rem;
 }
-.v1-hi__title {
-  font-family: var(--v1-sans);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: 0;
+main .v1 .v1-hi__title {
+  font-family: var(--v1-display);
+  font-size: clamp(1.75rem, 2.9vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: var(--v1-white);
 }
 .v1-hi__all {
   position: relative;
-  font-size: 0.9375rem;
+  flex: none;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--v1-pale);
   text-decoration: underline;
@@ -473,22 +487,34 @@ main .v1 .v1-h1 {
 }
 .v1-hi__list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.875rem;
+  grid-template-columns: repeat(var(--hi-n), minmax(0, 1fr));
+  gap: var(--hi-gap);
 }
 .v1-hi__item {
-  display: flex;
+  position: relative;
   min-width: 0;
+  height: var(--hi-h, clamp(18.5rem, 45svh, 26rem));
 }
-/* The card (owner, 20 Dec 2026, second pass: "bigger cards beside the hero", the metallic art from
-   the previous site on top, a small white panel with the heading at the bottom). The art is the
-   old site's navy 3D renders, cut out, standing on a light steel ground: on that ground they read
-   as metal, as the previous site showed them. Solid, so the cards stand in front of the globe. */
+@media (min-width: 1024px) {
+  .v1-hi__item:nth-child(n + 5) {
+    display: none;
+  }
+}
+@media (min-width: 1280px) {
+  .v1-hi__item:nth-child(n + 5) {
+    display: block;
+  }
+}
+.v1-hi__tile,
+.v1-hi__card {
+  height: 100%;
+}
+/* The tile (owner, 20 Dec 2026): the previous site's navy 3D renders, cut out, on a light steel
+   ground, where they read as metal, over a white panel with the heading. */
 .v1-hi__card {
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 100%;
   overflow: hidden;
   border-radius: 12px;
   background: var(--v1-white);
@@ -498,59 +524,58 @@ main .v1 .v1-h1 {
     0 32px 64px -32px rgb(3 9 26 / 0.85);
   transition: transform 260ms var(--v1-ease);
 }
+.v1-hi__card:active {
+  transform: scale(0.985);
+  transition-duration: 120ms;
+}
 .v1-hi__art {
   position: relative;
-  height: var(--v1-hi-art, clamp(9rem, 27svh, 17rem));
+  flex: 1;
+  min-height: 0;
   background:
     radial-gradient(85% 70% at 50% 38%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 70%),
     linear-gradient(180deg, #e9eef5 0%, #c7d3e1 100%);
   overflow: hidden;
 }
-/* the render sits inside a margin of the frame's own height and width (top and bottom insets are
-   a share of the height, so a short frame never shrinks it to a speck) */
-.v1-hi__art-in {
-  position: absolute;
-  inset: 11% 9% 9%;
-}
 .v1-hi__art img {
+  padding: 9% 8% 7%;
   object-fit: contain;
-  transition: transform 600ms var(--v1-ease);
 }
-/* the small white panel: the heading, then the practice and reading time */
+/* the panel is one height across the row, so the headings and the arrows line up */
 .v1-hi__panel {
   display: flex;
-  flex: 1;
+  flex: none;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1.125rem 1.125rem 1rem 1.25rem;
+  gap: 0.75rem;
+  height: 10.5rem;
+  padding: 1rem 1rem 0.875rem 1.125rem;
 }
 .v1-hi__name {
   font-family: var(--v1-display);
-  font-size: clamp(1.125rem, 1.3vw, 1.3125rem);
+  font-size: 1.1875rem;
   font-weight: 500;
-  line-height: 1.24;
+  line-height: 1.22;
   letter-spacing: -0.012em;
   color: var(--v1-navy);
   text-wrap: pretty;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
   overflow: hidden;
 }
 .v1-hi__foot {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 0.75rem;
 }
 .v1-hi__meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.125rem 0.875rem;
+  flex-direction: column;
   font-size: 0.8125rem;
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--v1-grey);
 }
 .v1-hi__arrow {
@@ -572,212 +597,150 @@ main .v1 .v1-h1 {
   width: 0.9375rem;
   height: 0.9375rem;
 }
-.v1-hi__card:active {
-  transform: scale(0.985);
-  transition-duration: 120ms;
-}
-.v1-hi__card:focus-visible {
-  outline: 2px solid var(--v1-pale);
-  outline-offset: 3px;
-}
+.v1-hi__card:focus-visible,
 .v1-hi__all:focus-visible {
   outline: 2px solid var(--v1-pale);
   outline-offset: 3px;
 }
-/* the lead's standfirst: the piece's own one-line argument */
-.v1-hi__stand {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  overflow: hidden;
-  margin-top: -0.25rem;
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  color: var(--v1-grey);
-}
-.v1-hi__item--lead .v1-hi__name {
-  font-size: clamp(1.25rem, 1.65vw, 1.5rem);
-  line-height: 1.2;
-}
-/* Entrance, once (the hero's own timing, --v1-step x 60ms). Each card docks in front of the globe:
-   up 28px from 0.97 scale, on the hero's ease. Inside, its art is uncovered upwards and settles,
-   80ms behind the card, so the picture arrives just after its frame. */
-.v1-hi__item {
-  animation: v1-hi-dock 900ms var(--v1-ease) both;
-  animation-delay: calc(20ms + var(--v1-step, 0) * 60ms);
-}
-.v1-hi__art-in {
-  animation: v1-hi-art 1000ms var(--v1-ease) both;
-  animation-delay: calc(100ms + var(--v1-step, 0) * 60ms);
-}
-@keyframes v1-hi-dock {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 28px, 0) scale(0.97);
-  }
-}
-@keyframes v1-hi-art {
-  from {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 16px, 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .v1-hi__item {
-    animation: v1-hi-fade 400ms ease both;
-    animation-delay: calc(20ms + var(--v1-step, 0) * 60ms);
-  }
-  .v1-hi__art-in {
-    animation: none;
-  }
-}
-@keyframes v1-hi-fade {
-  from {
-    opacity: 0;
-  }
-}
-/* Hover (house rule: a linked card lifts 2px, its picture zooms 1.03 inside the frame) */
 @media (hover: hover) and (pointer: fine) {
-  .v1-hi__card:hover {
-    transform: translate3d(0, -2px, 0);
-  }
-  .v1-hi__card:hover .v1-hi__art img {
-    transform: scale(1.03);
-  }
-  .v1-hi__card:hover .v1-hi__arrow {
+  .v1-hi__card:hover .v1-hi__arrow,
+  .v1-hi__item[data-dock="on"] .v1-hi__arrow {
     background: var(--v1-scene);
     border-color: var(--v1-scene);
     color: var(--v1-white);
     transform: rotate(-45deg);
-  }
-  .v1-hi__card:active {
-    transform: translate3d(0, -2px, 0) scale(0.985);
   }
   .v1-hi__all:hover {
     color: var(--v1-white);
     text-decoration-color: var(--v1-sand);
   }
 }
-/* From 1024px the hero is two columns: the headline, sub-line and buttons on the left, as before,
-   and the rail on the right, its top level with the headline's, in front of the globe's upper half. The
-   rail never shares a column with the headline, so a short laptop screen cannot make them collide.
-   The foot box steps aside (display: contents) so the buttons and the rail join the grid. */
-@media (min-width: 1024px) {
-  .v1-hero__inner {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr auto;
-    column-gap: clamp(2.5rem, 4.5vw, 4.5rem);
-    align-items: start;
-  }
-  .v1-hero__inner > .v1-h1 {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .v1-hero__inner > .v1-hero__sub {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .v1-hero__foot {
-    display: contents;
-  }
-  .v1-hero__foot .v1-hero__actions {
-    grid-column: 1;
-    grid-row: 4;
-    flex-wrap: nowrap;
-    align-self: end;
-  }
-  /* owner, 20 Dec 2026: the cards ride high, level with the headline, so the lower globe stays in
-     view beneath them */
-  .v1-hi {
-    grid-column: 2;
-    grid-row: 1 / -1;
-    align-self: start;
-  }
-  .v1-hero {
-    padding-bottom: clamp(2rem, 6svh, 3.75rem);
-  }
-}
-/* From 1024px, after McKinsey's homepage: the newest piece leads, larger and with its standfirst;
-   the next two stack beside it (below it from 1024 to 1279px) as smaller cards, art at their side. */
-@media (min-width: 1024px) {
-  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__card {
-    flex-direction: row;
-  }
-  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__art {
-    flex: none;
-    height: auto;
-  }
-  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__art-in {
-    inset: 12% 8%;
-  }
-  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__art {
-    width: 44%;
-  }
-  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__panel {
-    min-width: 0;
-    padding: 1rem 1rem 0.875rem 1.125rem;
-  }
-}
-@media (min-width: 1280px) {
+
+/* The hover (owner, 25 Dec 2026): the tile under the pointer grows by --hi-grow and the others give
+   up that much width between them, --hi-give each, sliding outwards as they shrink so the gaps and
+   the row's two edges stay where they were. All of it is one transform per tile, worked out from its
+   place in the row (--i) in shares of its own width, on one curve, so the row moves as one piece and
+   turns round mid-way without a jump. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .v1-hi__list {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    grid-template-rows: 1fr 1fr; /* the two smaller cards share the lead's height evenly */
+    --hi-grow: 0.36;
+    --hi-give: calc(var(--hi-grow) / (var(--hi-n) - 1));
+  }
+  .v1-hi__item:nth-child(1) {
+    --i: 0;
+  }
+  .v1-hi__item:nth-child(2) {
+    --i: 1;
+  }
+  .v1-hi__item:nth-child(3) {
+    --i: 2;
+  }
+  .v1-hi__item:nth-child(4) {
+    --i: 3;
+  }
+  .v1-hi__item:nth-child(5) {
+    --i: 4;
+  }
+  .v1-hi__tile {
+    transform: translate3d(0, 0, 0) scale(1);
+    transform-origin: 50% 34%; /* a tile grows a little more downwards than up, clear of the heading */
+    transition: transform 560ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .v1-hi__item[data-dock="before"] .v1-hi__tile {
+    transform: translate3d(calc((var(--i) + 0.5) * var(--hi-give) * -100%), 0, 0) scale(calc(1 - var(--hi-give)));
+  }
+  .v1-hi__item[data-dock="after"] .v1-hi__tile {
+    transform: translate3d(calc((var(--hi-n) - var(--i) - 0.5) * var(--hi-give) * 100%), 0, 0)
+      scale(calc(1 - var(--hi-give)));
+  }
+  .v1-hi__item[data-dock="on"] {
+    z-index: 1;
+  }
+  .v1-hi__item[data-dock="on"] .v1-hi__tile {
+    transform: translate3d(calc(((var(--hi-n) - 1) / 2 - var(--i)) * var(--hi-give) * 100%), 0, 0)
+      scale(calc(1 + var(--hi-grow)));
   }
 }
-/* clear of the site's floating scroll cue where the container's margin is narrow: the container
-   is 1280px wide (1024px below 1280) with a 20px gutter; the cue sits 24px in and is 48px wide */
-@media (min-width: 1280px) and (max-width: 1423px) {
-  .v1-hi {
-    margin-right: max(0px, calc(712px - 50vw));
+
+/* on a wide screen where nothing is held (reduced motion, a short window), an ordinary band */
+@media (min-width: 1024px) {
+  .v1-hi__stage {
+    padding-bottom: 2rem;
   }
 }
-@media (min-width: 1280px) {
-  .v1-hi__item--lead {
-    grid-row: span 2;
+
+/* The held stage (sheet-scroll.tsx, the OVERLAY query): laid over the hero from the top of the page,
+   by CSS alone and from the first paint, so nothing jumps when the script takes over; the tiles stay
+   unseen until it has put them in their waiting places. One screen for the tiles to come up, 45% of
+   one to stand, one to leave. The row sits a little above the middle, with room above and below for
+   a tile to grow. */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .v1-hero-track:has(+ .v1-scene [data-insights]) > .v1-hero {
+    height: 100svh;
+    min-height: 0;
+  }
+  .v1-hero-track + .v1-scene:has([data-insights]) {
+    position: relative;
+    z-index: 4;
+    margin-top: -100svh; /* until the script sizes the track and this together */
+    background: transparent;
+    pointer-events: none;
+  }
+  .v1-hero-track + .v1-scene .v1-hi {
+    height: 245svh;
+  }
+  .v1-hero-track + .v1-scene .v1-hi__stop {
+    top: 100svh;
+  }
+  .v1-hero-track + .v1-scene .v1-hi__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: 5.5rem 6.5rem; /* clear of the header, and a grown tile clear of the chat button */
+    overflow: hidden;
+  }
+  .v1-hero-track + .v1-scene .v1-hi__head {
+    /* a tile grows upwards by 12% of the row's height: the heading stands clear of that */
+    margin-bottom: calc(0.12 * clamp(18.5rem, 45svh, 26rem) + 1.25rem);
+  }
+  /* the services come up right behind the row: their stage opens with a fifth of a screen of plain
+     navy, which slides under the tiles as they leave */
+  .v1-hero-track + .v1-scene .v1-hi + .v1-chapters {
+    margin-top: -20svh;
+  }
+  .v1-hero-track + .v1-scene .v1-hi__list {
+    pointer-events: auto;
+  }
+  html:not([data-sheet="live"]) .v1-hero-track + .v1-scene .v1-hi__stage {
+    opacity: 0;
+  }
+  /* the first sight of the tiles: they come up to the foot of the hero once, after the copy */
+  html[data-sheet="live"] .v1-hero-track + .v1-scene .v1-hi__list {
+    animation: v1-hi-in 1000ms var(--v1-ease) backwards 520ms;
   }
 }
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .v1-hi__list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.625rem;
-  }
-  .v1-hi {
-    margin-right: max(0px, calc(584px - 50vw));
-  }
-  .v1-hi__item--lead .v1-hi__card {
-    --v1-hi-art: clamp(6rem, 15svh, 9rem);
-  }
-  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__art {
-    width: 7.5rem;
-  }
-  .v1-hi__item:not(.v1-hi__item--lead) .v1-hi__meta span:last-child {
-    display: none;
+/* Where the row runs to the screen's edge the floating scroll button would sit on its last tile: it
+   steps aside while the row stands (sheet-scroll.tsx sets data-row), unless the keyboard is on it. */
+[data-scroll-down] {
+  transition-property: background-color, border-color, color, transform, box-shadow, opacity, visibility;
+}
+@media (min-width: 1024px) and (max-width: 1423px) {
+  html[data-row="held"] [data-scroll-down]:not(:focus-visible) {
+    opacity: 0;
+    visibility: hidden;
   }
 }
-/* Phones and tablets: the rail scrolls sideways under the buttons, each card most of the width so
-   the next one shows at the edge, and it runs out to the screen's edges. */
-/* Owner, 20 Dec 2026: on phones and tablets the hero stays as it was before the insights came
-   (one pinned screen, the buttons at its foot), and the rail sits just under it as its own band,
-   at the top of the services scene (services-chapters.tsx, the `lead` slot). */
-.v1-hi-below {
-  display: none;
+@keyframes v1-hi-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14svh, 0);
+  }
 }
+/* Phones and tablets: the row swipes sideways, each tile most of the width so the next one shows at
+   the edge, and it runs out to the screen's edges. */
 @media (max-width: 1023px) {
-  .v1-hero__foot {
-    display: contents;
-  }
-  .v1-hero__foot .v1-hero__actions {
-    margin-top: auto;
-  }
-  .v1-hero .v1-hi {
-    display: none;
-  }
-  .v1-hi-below {
-    display: block;
-    padding-top: clamp(3.5rem, 12vw, 5rem);
-  }
   .v1-hi__list {
     grid-template-columns: none;
     grid-auto-flow: column;
@@ -793,19 +756,20 @@ main .v1 .v1-h1 {
   .v1-hi__list::-webkit-scrollbar {
     display: none;
   }
-  /* the swipe row keeps its cards one height: the lead's standfirst waits for the article */
-  .v1-hi__stand {
-    display: none;
-  }
   .v1-hi__item {
+    --hi-h: 21rem;
     scroll-snap-align: start;
   }
-  .v1-hi__card {
-    --v1-hi-art: 11.5rem;
+  .v1-hi__panel {
+    height: 9.5rem;
+  }
+  .v1-hi__name {
+    font-size: 1.25rem;
   }
 }
 
 /* ================================================================ 2. services: pinned chapters */
+.v1-scene,
 .v1-chapters {
   padding-block: 0;
 }
@@ -1831,9 +1795,5 @@ body:has(.v1-hero) .page-splash {
   }
   .v1-hero .hero-chrome {
     display: none;
-  }
-  /* the bar is taller than the hero's own logo row: keep the headline clear of it */
-  .v1-hero {
-    padding-top: clamp(7rem, 15svh, 8.5rem);
   }
 }
