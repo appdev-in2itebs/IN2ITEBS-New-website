@@ -168,7 +168,7 @@ export function ArticlePage({ article }: { article: Article }) {
       {stories.length ? (
         <section aria-labelledby="iv-stories" className="sv">
           <Container>
-            <div className="sv-head sv-head--split">
+            <div className="sv-head ow-cards-head">
               <h2 id="iv-stories" className="sv-h2">
                 Client stories
               </h2>

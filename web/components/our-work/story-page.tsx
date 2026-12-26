@@ -171,7 +171,7 @@ export function StoryPage({ study }: { study: CaseStudy }) {
       {related.length ? (
         <section aria-labelledby="ow-related" className="sv sv--off">
           <Container>
-            <div className="sv-head sv-head--split">
+            <div className="sv-head ow-cards-head">
               <h2 id="ow-related" className="sv-h2">
                 {t.more}
               </h2>

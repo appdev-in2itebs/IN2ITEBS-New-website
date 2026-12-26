@@ -5,6 +5,13 @@
 .ow-cards .sv-card__detail {
   text-wrap: pretty;
 }
+/* the heading row above the cards: its link ends level with the right-hand card */
+@media (min-width: 640px) {
+  .sv-head.ow-cards-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
 @media (min-width: 768px) {
   .ow-cards > li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
