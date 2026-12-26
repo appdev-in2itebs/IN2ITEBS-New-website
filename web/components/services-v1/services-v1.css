@@ -818,7 +818,23 @@ main .sv--navy em.sv-accent {
   line-height: 1.6;
 }
 
-/* ================================================================ service: overview */
+/* ================================================================ service: overview
+ * Two or three facts across the full width, with the platforms row on the same columns. Two facts
+ * take the columns of the section that follows (.sv-split), so one vertical line runs down the page.
+ * A white section straight after this one drops most of its own top padding: both paddings together
+ * left an empty band between them (owner, 26 Dec 2026). */
+.sv.sv-over {
+  --facts: repeat(3, minmax(0, 1fr));
+  --facts-gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+.sv.sv-over[data-facts="2"] {
+  --facts: minmax(0, 5fr) minmax(0, 7fr);
+  --facts-gap: clamp(2rem, 5vw, 5rem);
+}
+.sv-over + .sv:not(.sv--off, .sv--navy) {
+  padding-top: clamp(0.5rem, 1.5vw, 1.5rem);
+}
 .sv-overview {
   display: grid;
   gap: 2rem;
@@ -827,8 +843,8 @@ main .sv--navy em.sv-accent {
 }
 @media (min-width: 768px) {
   .sv-overview {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: clamp(1.5rem, 4vw, 4rem);
+    grid-template-columns: var(--facts);
+    column-gap: var(--facts-gap);
   }
 }
 .sv-overview__label {
@@ -842,6 +858,7 @@ main .sv--navy em.sv-accent {
   font-size: clamp(1.25rem, 1.6vw, 1.5rem);
   line-height: 1.35;
   letter-spacing: -0.01em;
+  text-wrap: pretty;
 }
 .sv-overview a.sv-overview__text {
   display: inline-flex;
@@ -857,18 +874,132 @@ main .sv--navy em.sv-accent {
   text-decoration-color: currentColor;
 }
 
-/* ================================================================ platform tags (17 Dec 2026) */
-.sv-platforms {
+/* ================================================================ platforms (greyed logos, 26 Dec 2026)
+ * Vendor marks in one grey, in place of the text tags. The files are drawn unaltered: black through
+ * a filter, then lightened by transparency, so every mark and every name set as text lands on the
+ * same grey. Sizes come from content/platforms.ts and are set by eye. */
+.sv-marks {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.75rem 1.5rem;
-  margin-top: clamp(2rem, 4vw, 3rem);
+  align-items: center;
+  gap: 1.25rem clamp(1.75rem, 3vw, 2.75rem);
+}
+.sv-marks > li {
+  display: flex;
+}
+.sv-mark {
+  display: inline-flex;
+  align-items: center;
+  color: #000;
+  opacity: 0.62;
+}
+.sv-mark img {
+  width: auto;
+  max-width: none;
+  height: var(--h);
+  filter: brightness(0);
+}
+.sv-mark--name {
+  display: block;
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.sv-mark--name b {
+  font-weight: 700;
+}
+/* Azure, as Microsoft sets it: its own logo, a rule, then the product */
+.sv-mark__suffix {
+  margin-left: 0.625rem;
+  padding-left: 0.625rem;
+  border-left: 1.5px solid currentColor;
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+/* one row, under a service's overview */
+.sv-platforms {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--sv-hair);
 }
 .sv-platforms__label {
   font-weight: 600;
   color: var(--sv-accent);
 }
+@media (min-width: 768px) {
+  .sv-platforms {
+    grid-template-columns: var(--facts);
+    align-items: center;
+    column-gap: var(--facts-gap);
+  }
+  .sv-platforms .sv-marks {
+    grid-column: 2 / -1;
+  }
+}
+
+/* every platform of a pillar, grouped by the job it does: two columns of groups on a wide screen,
+   then one group a line with its name beside the marks, then the name above them on a phone */
+.sv-stack {
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
+}
+.sv-stack__groups {
+  display: grid;
+  margin-top: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+.sv-stack__group {
+  display: grid;
+  gap: 0.875rem;
+  padding-block: 1.25rem 1.5rem;
+  border-top: 1px solid var(--sv-hair);
+}
+.sv-stack__group dt {
+  font-weight: 600;
+  color: var(--sv-accent);
+}
+@media (min-width: 640px) {
+  .sv-stack__group {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    align-items: center;
+    padding-block: 1.125rem;
+  }
+  /* one centre line across the row, whatever the tallest mark in it */
+  .sv-stack .sv-marks {
+    row-gap: 0;
+  }
+  .sv-stack .sv-marks > li {
+    align-items: center;
+    min-height: 2.8125rem;
+  }
+  .sv-stack .sv-mark--name {
+    font-size: clamp(0.9375rem, 1.9vw, 1.125rem);
+  }
+}
+@media (min-width: 1200px) {
+  .sv-stack__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2.5rem, 4.5vw, 4rem);
+  }
+  .sv-stack__group {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.75rem;
+    padding-block: 1.375rem 1.5rem;
+  }
+  .sv-stack .sv-marks {
+    column-gap: clamp(1.5rem, 2.5vw, 2.25rem);
+  }
+  .sv-stack .sv-mark--name {
+    font-size: clamp(0.9375rem, 1.18vw, 1.0625rem);
+  }
+}
+
+/* plain text tags: now only the skills on a job page (app/careers/current-openings/[id]) */
 .sv-platforms__list {
   display: flex;
   flex-wrap: wrap;
@@ -1010,9 +1141,13 @@ main .sv--navy em.sv-accent {
   max-width: 40ch;
 }
 .sv-sticky .sv-platforms {
-  flex-direction: column;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 2rem;
+  padding-top: 0;
+  border-top: 0;
+}
+.sv-sticky .sv-platforms .sv-marks {
+  grid-column: 1;
 }
 
 /* ================================================================ service: how it runs */

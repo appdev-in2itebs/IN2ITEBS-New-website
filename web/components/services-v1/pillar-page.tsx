@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import type { PillarPage as Pillar } from "@/content/services-v1/types";
-import { Arrow, SvAreas, SvClosing, SvHero, SvPlatforms, two } from "@/components/services-v1/parts";
+import { Arrow, SvAreas, SvClosing, SvHero, SvPlatformGroups, two } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { NeuralHero } from "@/components/services-v1/neural-hero";
 import { PlatformsHero } from "@/components/services-v1/platforms-hero";
@@ -65,7 +65,7 @@ export function PillarPageV1({ page }: { page: Pillar }) {
             ))}
           </ol>
           {page.services.platforms ? (
-            <SvPlatforms label={page.services.platforms.heading} items={page.services.platforms.items} />
+            <SvPlatformGroups heading={page.services.platforms.heading} groups={page.services.platforms.groups} />
           ) : null}
         </Container>
       </section>

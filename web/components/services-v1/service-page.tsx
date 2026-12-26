@@ -62,8 +62,8 @@ export function ServicePageV1({ page }: { page: Service }) {
         }
       />
 
-      {/* overview: three facts */}
-      <section aria-label="Overview" className="sv" style={{ paddingBlock: "clamp(3.5rem, 6vw, 5.5rem)" }}>
+      {/* overview: two facts, or three where there is a client story to point to */}
+      <section aria-label="Overview" className="sv sv-over" data-facts={page.story || page.moves ? 3 : 2}>
         <Container>
           <dl className="sv-overview" data-sv-reveal>
             <div>

@@ -78,17 +78,13 @@ export const enterpriseSystemsPillar: PillarPage = {
     ],
     platforms: {
       heading: "Platforms we work on",
-      items: [
-        "SAP S/4HANA",
-        "SAP ECC",
-        "RISE with SAP",
-        "GROW with SAP",
-        "SAP SuccessFactors",
-        "SAP BTP",
-        "SAP Ariba",
-        "Salesforce",
-        "Workday",
-        "Microsoft Azure",
+      groups: [
+        { name: "ERP and finance", items: ["s4hana", "rise", "grow", "ecc"] },
+        { name: "HR and payroll", items: ["successfactors", "workday"] },
+        { name: "Procurement and supply chain", items: ["ariba", "concur", "scm"] },
+        { name: "CRM", items: ["salesCloud", "serviceCloud", "salesforce"] },
+        { name: "Data, AI and process", items: ["businessAi", "businessData", "signavio"] },
+        { name: "Cloud", items: ["azure", "aws", "googleCloud"] },
       ],
     },
   },
@@ -168,7 +164,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     h1: "Run finance and operations on SAP S/4HANA.",
     accent: "SAP S/4HANA",
     sub: "Our 380+ SAP consultants implement S/4HANA for individual businesses and multi-entity groups, and support organisations moving from SAP ECC.",
-    platforms: ["SAP S/4HANA", "SAP ECC", "RISE with SAP", "GROW with SAP", "SAP Ariba", "SAP BTP"],
+    platforms: ["s4hana", "rise", "grow", "ecc", "ariba", "businessAi"],
     overview: {
       for: "Businesses putting in their first ERP, groups adding companies and countries, and SAP ECC customers moving to S/4HANA.",
       receive: "A process design for each business area, a rehearsed cutover and hypercare after go-live.",
@@ -311,7 +307,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     h1: "Manage HR and payroll across your workforce.",
     accent: "HR and payroll",
     sub: "We implement and support SAP SuccessFactors and Workday across single- and multi-country organisations. Payroll is validated through parallel runs before go-live.",
-    platforms: ["SAP SuccessFactors", "SAP HCM", "Workday HCM", "Workday Financials"],
+    platforms: ["successfactors", "hcm", "workday"],
     overview: {
       for: "HR, payroll and IT leaders implementing SuccessFactors or Workday, or running an existing system that needs a review or support.",
       receive:
@@ -466,7 +462,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     h1: "Move enterprise applications to cloud with a clear migration plan.",
     accent: "clear migration plan",
     sub: "We migrate ERP and other business applications to private and public cloud, modernising the code, data and integrations where the business case supports it.",
-    platforms: ["RISE with SAP", "Microsoft Azure", "AWS", "Google Cloud", "SAP BTP"],
+    platforms: ["rise", "azure", "aws", "googleCloud", "businessAi"],
     overview: {
       for: "Organisations running business applications on their own servers or in a hosted data centre, for example when a hardware refresh or a hosting contract is due.",
       receive: "A target landscape sized for your volumes, a rehearsed move and support from the team that ran it.",
@@ -633,7 +629,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     h1: "Connect enterprise systems and business applications.",
     accent: "business applications",
     sub: "We build and monitor integrations between ERP platforms and systems such as Salesforce, commerce platforms, plant applications, banks and tax portals.",
-    platforms: ["SAP Integration Suite", "SAP PI/PO", "SAP MII", "SAP BTP", "Salesforce"],
+    platforms: ["integrationSuite", "pipo", "mii", "businessAi", "salesforce"],
     overview: {
       for: "IT and finance leaders whose ERP has to exchange data with CRM, marketplaces, plant systems, banks or tax portals.",
       receive:
@@ -758,7 +754,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     h1: "Keep business-critical systems supported and available.",
     accent: "supported and available",
     sub: "We support SAP, SuccessFactors, Salesforce and Workday against agreed service levels, with severity-based response, monthly reporting and a named service manager.",
-    platforms: ["SAP S/4HANA", "SAP ECC", "SAP SuccessFactors", "Salesforce", "Workday"],
+    platforms: ["s4hana", "ecc", "successfactors", "workday", "salesforce"],
     overview: {
       for: "IT and business leaders who need support for their enterprise systems, including systems another partner implemented.",
       receive:
@@ -889,7 +885,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     h1: "Start with an ERP package designed for your industry.",
     accent: "your industry",
     sub: "Our SAP-qualified packages support mills and project-based businesses. Smart Meter to Cash supports utilities with meter integration, billing and collections.",
-    platforms: ["GROW with SAP", "SAP S/4HANA Cloud", "SAP S/4HANA"],
+    platforms: ["grow", "s4hana"],
     overview: {
       for: "Mill products manufacturers, professional services firms, and electricity and water utilities.",
       receive:

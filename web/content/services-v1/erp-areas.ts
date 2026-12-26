@@ -94,7 +94,7 @@ export const erpAreaPages: AreaPage[] = [
     h1: "Manage finance and group reporting in S/4HANA.",
     accent: "group reporting",
     sub: "We configure and convert SAP finance for single companies and groups, covering the general ledger, controlling, receivables, payables, cash management and group reporting.",
-    platforms: ["SAP S/4HANA", "SAP S/4HANA Cloud", "SAP ECC", "SAP BTP"],
+    platforms: ["s4hana", "ecc", "businessAi"],
     scope: {
       heading: "What we set up",
       intro: "Finance teams bring us in for a new ledger or for reporting across several legal entities.",
@@ -174,7 +174,7 @@ export const erpAreaPages: AreaPage[] = [
     h1: "Bring purchasing controls and supplier processes into SAP.",
     accent: "purchasing controls",
     sub: "We configure requisitions, purchase orders, sourcing and supplier invoices in SAP, with approval workflows aligned to your delegation of authority.",
-    platforms: ["SAP S/4HANA", "SAP ECC", "SAP Ariba", "SAP SRM", "SAP BTP"],
+    platforms: ["s4hana", "ecc", "ariba", "srm", "businessAi"],
     scope: {
       heading: "What we set up",
       intro:
@@ -252,7 +252,7 @@ export const erpAreaPages: AreaPage[] = [
     h1: "Coordinate planning, inventory and delivery in SAP.",
     accent: "inventory and delivery",
     sub: "We configure demand and supply planning, inventory, delivery and parts traceability for manufacturers managing operations across plants and warehouses.",
-    platforms: ["SAP S/4HANA", "SAP ECC", "RISE with SAP", "GROW with SAP"],
+    platforms: ["s4hana", "rise", "grow", "ecc"],
     scope: {
       heading: "What we set up",
       intro: "We work with planners and logistics leads who manage stock across more than one plant or store.",
@@ -326,7 +326,7 @@ export const erpAreaPages: AreaPage[] = [
     h1: "Connect production planning and quality with SAP.",
     accent: "production planning and quality",
     sub: "We configure production planning, quality management and shop-floor integrations for steel plants, engineering businesses and food producers.",
-    platforms: ["SAP S/4HANA", "SAP ECC", "SAP MII", "GROW with SAP"],
+    platforms: ["s4hana", "grow", "ecc", "mii"],
     scope: {
       heading: "What we set up",
       intro: "We work with plant heads and IT leads who want production, quality and maintenance planned in SAP.",
@@ -403,7 +403,7 @@ export const erpAreaPages: AreaPage[] = [
     h1: "Manage orders, pricing and billing across sales channels.",
     accent: "sales channels",
     sub: "We configure pricing, orders, billing and e-invoicing in SAP, with integrations to marketplaces, partner platforms, banks and tax portals.",
-    platforms: ["SAP S/4HANA", "SAP S/4HANA Cloud", "SAP ECC", "SAP Sales Cloud", "SAP Integration Suite"],
+    platforms: ["s4hana", "ecc", "salesCloud", "integrationSuite"],
     scope: {
       heading: "What we set up",
       intro: "We set this up for businesses that take orders through several channels and bill them from SAP.",
@@ -483,7 +483,7 @@ export const erpAreaPages: AreaPage[] = [
     h1: "Manage maintenance planning and work permits in SAP.",
     accent: "work permits",
     sub: "We implement SAP Plant Maintenance and Work Clearance Management for mines, smelters, steel plants and power networks.",
-    platforms: ["SAP S/4HANA", "SAP ECC", "SAP EHS", "SAP Fiori"],
+    platforms: ["s4hana", "ecc", "ehs", "fiori"],
     scope: {
       heading: "What we set up",
       intro:
@@ -558,7 +558,7 @@ export const erpAreaPages: AreaPage[] = [
     h1: "Manage project costs, commitments and billing in SAP.",
     accent: "commitments and billing",
     sub: "We configure project structures, budgets, subcontracting and milestone billing for shipyards, engineering firms and infrastructure businesses.",
-    platforms: ["SAP S/4HANA", "SAP S/4HANA Cloud", "SAP ECC"],
+    platforms: ["s4hana", "ecc"],
     scope: {
       heading: "What we set up",
       intro:

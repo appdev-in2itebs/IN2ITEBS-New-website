@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
+import { PLATFORMS, type PlatformGroup, type PlatformId } from "@/content/platforms";
 
 /**
  * A headline split into words, each rising out of its own mask (CSS only, before hydration).
@@ -210,20 +211,80 @@ export function SvClosing({
 export const two = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Vendor products as quiet tags (owner, 17 Dec 2026): products are what we work on, the services
- * are what clients buy, so platforms never appear as services or menu items.
+ * One platform: the vendor's logo in grey, or its name set as a plain wordmark where the vendor
+ * gives partners no file (content/platforms.ts says which and why).
  */
-export function SvPlatforms({ label, items }: { label: string; items: string[] }) {
+function PlatformMark({ id }: { id: PlatformId }) {
+  const { name, logo } = PLATFORMS[id];
+  if (!logo) {
+    const [vendor, ...product] = name.split(" ");
+    return (
+      <span className="sv-mark sv-mark--name">
+        <b>{vendor}</b> {product.join(" ")}
+      </span>
+    );
+  }
+  return (
+    <span className="sv-mark" style={{ "--h": `${logo.height}px` } as CSSProperties}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={logo.src}
+        alt={name}
+        width={Math.round(logo.height * logo.ratio)}
+        height={logo.height}
+        loading="lazy"
+        decoding="async"
+      />
+      {logo.suffix ? (
+        <span className="sv-mark__suffix" aria-hidden>
+          {logo.suffix}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
+function PlatformMarks({ items }: { items: PlatformId[] }) {
+  return (
+    <ul className="sv-marks">
+      {items.map((id) => (
+        <li key={id}>
+          <PlatformMark id={id} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * The vendor platforms a service works on, as one row of greyed marks (owner, 26 Dec 2026, in place
+ * of the text tags). Products are what we work on and services are what clients buy (owner, 17 Dec
+ * 2026), so platforms never appear as services or menu items.
+ */
+export function SvPlatforms({ label, items }: { label: string; items: PlatformId[] }) {
   return (
     <div className="sv-platforms" data-sv-reveal>
       <p className="sv-platforms__label">{label}</p>
-      <ul className="sv-platforms__list">
-        {items.map((item) => (
-          <li key={item} className="sv-platforms__tag">
-            {item}
-          </li>
+      <PlatformMarks items={items} />
+    </div>
+  );
+}
+
+/** Every platform of a pillar, grouped by the job it does. */
+export function SvPlatformGroups({ heading, groups }: { heading: string; groups: PlatformGroup[] }) {
+  return (
+    <div className="sv-stack" data-sv-reveal>
+      <h3 className="sv-h3">{heading}</h3>
+      <dl className="sv-stack__groups">
+        {groups.map((group) => (
+          <div key={group.name} className="sv-stack__group">
+            <dt>{group.name}</dt>
+            <dd>
+              <PlatformMarks items={group.items} />
+            </dd>
+          </div>
         ))}
-      </ul>
+      </dl>
     </div>
   );
 }

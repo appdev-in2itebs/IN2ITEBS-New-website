@@ -1,3 +1,5 @@
+import type { PlatformGroup, PlatformId } from "@/content/platforms";
+
 /**
  * The two v1 services templates (December 2026): one for the three pillar pages and one for every
  * individual service page. Every pillar and service fills the same shape so the pages read as one
@@ -38,8 +40,11 @@ export type PillarPage = {
   services: {
     heading: string;
     items: Link[];
-    /** Vendor products shown as tags under the services, never as services (owner, 17 Dec 2026). */
-    platforms?: { heading: string; items: string[] };
+    /**
+     * Vendor platforms under the services as greyed logos, grouped by the job they do (owner, 26
+     * Dec 2026). Never listed as services (owner, 17 Dec 2026).
+     */
+    platforms?: { heading: string; groups: PlatformGroup[] };
   };
   /**
    * The business areas the pillar's ERP work covers, each with its client story (Enterprise Systems,
@@ -78,8 +83,8 @@ export type ServicePageV1 = {
   /** Words of the h1 set in the accent colour (upright: no italics on the site). */
   accent?: string;
   sub: string;
-  /** Vendor products this service works on, shown as tags in the overview (owner, 17 Dec 2026). */
-  platforms?: string[];
+  /** Vendor platforms this service works on, shown as greyed logos in the overview. */
+  platforms?: PlatformId[];
   overview: { for: string; receive: string };
   /** Optional context block, e.g. a regulatory timetable. */
   keyDates?: {
@@ -137,7 +142,7 @@ export type AreaPage = {
   /** Words of the h1 set in the accent colour. */
   accent?: string;
   sub: string;
-  platforms: string[];
+  platforms: PlatformId[];
   scope: { heading: string; intro: string; items: { title: string; body: string }[] };
   story: NonNullable<ServicePageV1["story"]> & { href: string };
   faqs: { q: string; a: string }[];
