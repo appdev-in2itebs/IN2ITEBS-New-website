@@ -88,7 +88,7 @@ export function ServicePageV1({ page }: { page: Service }) {
                 <dt className="sv-overview__label">Client stories</dt>
                 <dd>
                   <a href="#moves" className="sv-overview__text">
-                    {page.moves.rows.length} recent moves
+                    {page.moves.rows.length} recent migrations
                   </a>
                 </dd>
               </div>
@@ -194,7 +194,7 @@ export function ServicePageV1({ page }: { page: Service }) {
                       <th scope="row">{r.item}</th>
                       {r.cells.map((c, n) => (
                         <td key={n} data-who={c}>
-                          <span>{c === "you" ? "You" : "Provider"}</span>
+                          <span>{c === "you" ? "Your team" : "Provider"}</span>
                         </td>
                       ))}
                     </tr>
@@ -313,8 +313,8 @@ export function ServicePageV1({ page }: { page: Service }) {
             </div>
             <div className="sv-moves__head" aria-hidden>
               <span>Client</span>
-              <span>What moved</span>
-              <span>Now runs on</span>
+              <span>Scope</span>
+              <span>Platform</span>
               <span>Result</span>
             </div>
             <ul className="sv-moves">
@@ -323,11 +323,11 @@ export function ServicePageV1({ page }: { page: Service }) {
                   <Link href={m.href} className="sv-move">
                     <span className="sv-move__client">{m.client}</span>
                     <span className="sv-move__cell">
-                      <span className="sv-move__label">What moved</span>
+                      <span className="sv-move__label">Scope</span>
                       {m.moved}
                     </span>
                     <span className="sv-move__cell">
-                      <span className="sv-move__label">Now runs on</span>
+                      <span className="sv-move__label">Platform</span>
                       {m.to}
                     </span>
                     <span className="sv-move__result">

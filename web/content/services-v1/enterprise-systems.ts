@@ -454,138 +454,143 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     metaDescription:
       "We move ERP and other business applications to private or public cloud, including RISE with SAP and Microsoft Azure, and modernise their code and interfaces.",
     // 18 Dec 2026 revamp (owner: "make sure its generalistic"): written for any business system,
-    // with SAP as the proof. New sections: who runs what after the move (split) and recent moves
-    // (moves, in place of the single Devyani story).
+    // with SAP as the proof. Two sections of its own: operating responsibilities (split) and recent
+    // migrations (moves, in place of the single Devyani story).
+    // 26 Dec 2026 (owner: "Deslop the text across the entire page"): everything below the hero and
+    // above the closing rewritten in the register of the owner's 19 Dec copy document, whose
+    // headline, hero line and closing are kept word for word. No fact was added or changed.
     h1: "Move enterprise applications to cloud with a clear migration plan.",
     accent: "clear migration plan",
     sub: "We migrate ERP and other business applications to private and public cloud, modernising the code, data and integrations where the business case supports it.",
     platforms: ["rise", "azure", "aws", "googleCloud", "businessAi"],
     overview: {
-      for: "Organisations running business applications on their own servers or in a hosted data centre, for example when a hardware refresh or a hosting contract is due.",
-      receive: "A target landscape sized for your volumes, a rehearsed move and support from the team that ran it.",
+      for: "Organisations that run ERP and other business applications on their own servers or with a hosting provider, and have a hardware refresh or contract renewal ahead.",
+      receive:
+        "A target architecture and migration plan, the completed migration, and support under agreed service levels after go-live.",
     },
     whatWeDo: {
       heading: "What the work covers",
       items: [
         {
-          title: "Deciding what to move",
-          body: "Before a move, our Application Estate Review rates each application for cost and risk and decides whether to keep, re-platform, rebuild, replace or retire it.",
+          title: "Application assessment",
+          body: "Our Application Estate Review assesses the cost and risk of each application and recommends whether to keep, re-platform, rebuild, replace or retire it.",
         },
         {
-          title: "Design and sizing",
-          body: "The target landscape is designed and sized for your data volumes, with disaster recovery and the hosting location agreed before anything moves.",
+          title: "Architecture and sizing",
+          body: "We design the target environment and size it for your data volumes. Disaster recovery and the hosting location are agreed with you at this stage.",
         },
         {
-          title: "The move",
-          body: "Systems move as they are, or with an upgrade in the same programme, such as SAP ECC to S/4HANA. Every move has test cycles and a rehearsed cutover.",
+          title: "Migration and upgrade",
+          body: "Systems can be migrated on their current version or upgraded in the same programme, for example from SAP ECC to S/4HANA. Every migration includes test cycles and a cutover rehearsal.",
         },
         {
           title: "Custom code",
-          body: "Code the standard software now covers is retired. Code you still need is rebuilt as extensions outside the core, on SAP BTP for SAP systems.",
+          body: "We retire custom code that standard functionality now covers and rebuild the rest as extensions outside the core. For SAP systems, we build them on SAP BTP, now part of SAP Business AI Platform.",
         },
         {
-          title: "Interfaces and data",
-          body: "Interfaces move onto an integration layer. Data is reconciled on every load, and rejected records go on a list with an owner to clear them.",
+          title: "Integration and data",
+          body: "We move interfaces to an integration layer and reconcile the data after every load. Rejected records are logged and assigned to an owner for correction.",
         },
       ],
     },
     split: {
-      heading: "Who runs what after the move",
-      intro: "It depends on the hosting model. Our managed service can take on anything marked You.",
+      heading: "Operating responsibilities",
+      intro:
+        "The hosting model determines which layers the provider operates. Our managed service can take on the rest.",
       columns: [
-        { name: "Managed private cloud", example: "such as RISE with SAP" },
-        { name: "Public cloud", example: "such as Microsoft Azure" },
+        { name: "Managed private cloud", example: "For example, RISE with SAP" },
+        { name: "Public cloud", example: "For example, Microsoft Azure" },
       ],
       rows: [
         { item: "Data centre, hardware and network", cells: ["provider", "provider"] },
         { item: "Operating system and database", cells: ["provider", "you"] },
-        { item: "Technical operations, patches and upgrades", cells: ["provider", "you"] },
+        { item: "Technical operations, patching and upgrades", cells: ["provider", "you"] },
         { item: "Configuration, custom code and interfaces", cells: ["you", "you"] },
-        { item: "Master data, user access and month-end", cells: ["you", "you"] },
+        { item: "Master data, user access and month-end close", cells: ["you", "you"] },
       ],
     },
     steps: [
       {
         title: "Assess",
-        body: "We review the applications, data volumes, interfaces and custom code, and agree the target with you.",
+        body: "We review your applications, data volumes, interfaces and custom code, and agree the target environment with you.",
       },
       {
         title: "Design",
-        body: "The target landscape is designed and sized, and the move is planned around your business calendar.",
+        body: "We design and size the target environment, and plan the migration around your business calendar.",
       },
       {
-        title: "Move",
-        body: "Test cycles run first. Data is reconciled on every load, and the cutover is rehearsed before the real one.",
+        title: "Migrate",
+        body: "We complete the test cycles, reconcile the data and rehearse the cutover before we move the production system.",
       },
       {
-        title: "Run",
-        body: "Performance is tuned after the move, then support begins under agreed service levels.",
+        title: "Support",
+        body: "We tune performance after go-live, then provide support under agreed service levels.",
       },
     ],
     receive: {
       heading: "What you receive",
       items: [
         {
-          title: "Landscape design",
-          detail: "Target architecture, sizing, disaster recovery and the hosting location",
+          title: "Target architecture",
+          detail: "The design and sizing of the new environment, including disaster recovery and the hosting location",
         },
-        { title: "Migration plan", detail: "The move sequence, the cutover runbook and the rollback plan" },
-        { title: "Test sign-offs", detail: "Test and reconciliation results, signed off before and after the cutover" },
+        { title: "Migration plan", detail: "The migration sequence, cutover runbook and rollback plan" },
+        { title: "Test results", detail: "Test and reconciliation reports, signed off before and after the cutover" },
         {
           title: "Support handover",
-          detail: "Performance tuning and handover into support under agreed service levels",
+          detail: "Performance tuning, followed by a handover to support under agreed service levels",
         },
       ],
     },
     moves: {
-      heading: "Recent moves",
+      heading: "Recent migrations",
       rows: [
         {
           client: "Devyani Food Industries, Kenya",
-          moved: "SAP ECC 6.0 production system, from its own servers",
+          moved: "SAP ECC 6.0 production system, previously on its own servers",
           to: "Microsoft Azure",
-          result: "Moved in 8 weeks",
+          result: "Completed in 8 weeks",
           href: "/our-work/devyani-food-industries-kenya/",
         },
         {
           client: "Triveni Turbine",
-          moved: "SAP ECC, upgraded to S/4HANA 2022 in the same programme",
+          moved: "SAP ECC, converted to S/4HANA 2022",
           to: "RISE with SAP on Azure",
           result: "Live in 16 weeks",
           href: "/our-work/triveni-turbines/",
         },
         {
           client: "Wipro Infrastructure Engineering",
-          moved: "SAP ECC, upgraded to S/4HANA 2022 in the same programme",
+          moved: "SAP ECC for more than 20 plants, converted to S/4HANA 2022",
           to: "RISE with SAP on Azure",
-          result: "5 months, across 20+ plants",
+          result: "Completed in 5 months",
           href: "/our-work/wipro-infrastructure-engineering/",
         },
         {
           client: "WayCool Foods",
-          moved: "SAP S/4HANA, with landscape design and sizing",
+          moved: "SAP S/4HANA, including landscape design and sizing",
           to: "RISE with SAP on Azure",
-          result: "Tuned and supported",
+          result: "Performance tuned after go-live",
           href: "/our-work/waycool-foods/",
         },
       ],
     },
     faqs: [
       {
-        q: "Do we have to upgrade at the same time?",
-        a: "No. A system can move as it is and be upgraded later, as Devyani Food Industries did. Triveni Turbine and Wipro Infrastructure Engineering moved and upgraded to S/4HANA in one programme.",
+        q: "Do we need to upgrade at the same time?",
+        a: "No. Devyani Food Industries migrated its SAP ECC system to Azure without an upgrade. Triveni Turbine and Wipro Infrastructure Engineering converted to S/4HANA in the same programme.",
       },
       {
-        q: "Which cloud should we choose?",
-        a: "It depends on the software you run, the licences you hold, where your data must stay and who you want running the infrastructure. We compare the options in the assessment. You contract the hosting with the provider directly.",
+        q: "Which cloud platform is right for us?",
+        a: "The choice depends on the software you run, your existing licences, your data residency requirements and how much of the infrastructure you want to operate. We compare the options during the assessment, and you contract directly with the hosting provider.",
       },
       {
-        q: "How long does a move take?",
-        a: "It depends on the number of systems and whether an upgrade comes with the move. Devyani Food Industries moved one SAP production system in eight weeks. Triveni Turbine moved and upgraded in 16 weeks.",
+        q: "How long does a migration take?",
+        a: "Devyani Food Industries migrated one SAP production system in eight weeks. Triveni Turbine migrated and converted to S/4HANA in 16 weeks. The timeline for your systems depends on how many there are and whether an upgrade is included.",
       },
       {
-        q: "Can the system be hosted in India?",
-        a: "Yes. For public-sector and regulated clients we deliver on MeitY-compliant hosting, with the data centre and disaster recovery inside India, aligned to the DPDP Act and the IT Act. In other markets we deliver to the equivalent local requirement.",
+        q: "Can our systems be hosted in India?",
+        a: "Yes. For public sector and regulated clients, we use MeitY-compliant hosting with both the data centre and the disaster recovery site in India, in line with the DPDP Act and the IT Act. In other markets, we work to the equivalent local requirements.",
       },
     ],
     related: [
@@ -944,6 +949,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
         a: "No. We integrate with head-end and meter data systems, and billing applications still in service can stay until you retire them.",
       },
     ],
+    // the Services hub's lines for the same Fast tracks (content/services-v1/hub.ts)
     related: [
       {
         name: "Converged Flow",

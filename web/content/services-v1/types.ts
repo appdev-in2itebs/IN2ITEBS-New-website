@@ -97,8 +97,9 @@ export type ServicePageV1 = {
   };
   whatWeDo: { heading: string; items: { title: string; body: string }[] };
   /**
-   * Who looks after each layer of a system after a move, by hosting model (Cloud migration, 18 Dec
-   * 2026). Each cell is "provider" or "you"; the intro says who can take on the "you" cells.
+   * Who operates each layer of a system once it is in the cloud, by hosting model (Cloud migration,
+   * 18 Dec 2026). Each cell is "provider" or "you"; the intro, set below the heading (owner, 26 Dec
+   * 2026), says who can take on the "you" cells.
    */
   split?: {
     heading: string;

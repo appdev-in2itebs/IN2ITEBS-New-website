@@ -89,6 +89,7 @@ main .sv--navy em.sv-accent {
 }
 .sv-lede {
   max-width: 56ch;
+  text-wrap: pretty;
   font-size: clamp(1.0625rem, 1.25vw, 1.2rem);
   line-height: 1.6;
   color: var(--sv-grey);
@@ -97,6 +98,7 @@ main .sv--navy em.sv-accent {
   color: rgb(247 248 250 / 0.8);
 }
 .sv-body {
+  text-wrap: pretty;
   line-height: 1.65;
   color: var(--sv-grey);
 }
@@ -1419,6 +1421,7 @@ main .sv--navy em.sv-accent {
   font-weight: 500;
   font-size: clamp(1.2rem, 1.6vw, 1.45rem);
   line-height: 1.3;
+  text-wrap: pretty;
 }
 .sv-faq summary::-webkit-details-marker {
   display: none;
@@ -2051,18 +2054,19 @@ main .sv .sv-catalog__head {
   }
 }
 
-/* ================================================================ who runs what (Cloud migration, 18 Dec 2026)
+/* ================================================================ operating responsibilities (Cloud migration, 18 Dec 2026)
  * One row per layer of a running system, one column per hosting model. Provider cells sit in a
  * grey tint, the buyer's cells in the accent tint, so reading down a column shows where the line
- * between the provider and the buyer falls. */
+ * between the provider and the buyer falls. The table reaches one cell gap past the page margins
+ * on each side, so its first and last columns line up with them. */
 .sv-who {
+  margin-inline: -0.375rem;
   overflow-x: auto;
 }
 .sv-who__table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0.375rem;
-  margin-inline: -0.375rem;
   table-layout: fixed;
 }
 .sv-who__table thead th,
@@ -2180,6 +2184,7 @@ main .sv .sv-catalog__head {
   font-weight: 500;
   font-size: clamp(1.25rem, 1.6vw, 1.5rem);
   line-height: 1.2;
+  text-wrap: balance;
   color: #ecd6aa;
 }
 .sv-move__label {
@@ -2201,7 +2206,7 @@ main .sv .sv-catalog__head {
   .sv-moves__head,
   .sv-move {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 3.2fr) minmax(0, 2.4fr) minmax(0, 2.4fr);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 3.1fr) minmax(0, 2.2fr) minmax(0, 2.7fr);
     column-gap: clamp(1.5rem, 3vw, 2.5rem);
     align-items: baseline;
   }
