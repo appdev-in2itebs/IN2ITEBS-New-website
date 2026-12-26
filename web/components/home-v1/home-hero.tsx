@@ -15,8 +15,8 @@ import { SheetScroll } from "@/components/home-v1/sheet-scroll";
  * under the copy. The accent word "Run" keeps its colour but is set upright: no italics in the hero
  * (owner, 16 Dec 2026).
  *
- * From 1024px the tops of the latest insights wait along the foot of this first screen. Scrolling
- * on, hero, insights and services are one navy scene (sheet-scroll.tsx).
+ * The tops of the latest insights close this first screen at every width. Scrolling on, hero,
+ * insights and services are one navy scene (sheet-scroll.tsx).
  *
  * Entrance, once, CSS only so it runs before hydration: the h1's lines rise out of their own masks
  * 80ms apart, then the sub-line and the buttons, then the globe settles in. Under

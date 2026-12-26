@@ -26,8 +26,13 @@ import { GLOBE_RUN } from "@/components/home-v1/hero-globe";
  * The tiles are held the whole way up and moved by transform alone, never by the page's own scroll
  * plus a correction: two sources of movement would shiver against each other.
  *
- * Phones and tablets (and wide windows under 600px tall): the copy lifts and fades, the globe goes
- * with it, and the insights follow as an ordinary band.
+ * Phones and tablets: nothing is held. The hero is a little shorter than the screen, so the insights'
+ * heading and the tops of the tiles close the first screen (owner, 26 Dec 2026), and the page scrolls
+ * as usual: holding the hero there would slide that heading straight over the buttons above it. The
+ * copy and the globe only fade as they go.
+ *
+ * Wide windows under 600px tall: the hero is held, the copy lifts and fades, the globe goes with it,
+ * and the insights follow as an ordinary band.
  *
  * Content below arrives with one soft fade-up, once: the services heading and steps, 40px and 1s on
  * a long ease, about 120ms apart (CSS, triggered here); the logos band's heading and grid the same
@@ -83,9 +88,9 @@ export function SheetScroll() {
     const size = () => {
       at.over = overlay.matches && !!stage && tiles.length > 0;
       const h = scene.offsetHeight;
-      // the scene starts at the top of the hero when its insights are laid over it, else just below
-      track.style.height = at.over ? `${h}px` : `calc(100svh + ${h}px)`;
-      scene.style.marginTop = `${-h}px`;
+      // phones and tablets scroll as usual; else the scene starts at the top of the hero when its insights are laid over it, else just below
+      track.style.height = !wide.matches ? "" : at.over ? `${h}px` : `calc(100svh + ${h}px)`;
+      scene.style.marginTop = wide.matches ? `${-h}px` : "";
       at.vh = window.innerHeight;
       at.vw = document.documentElement.clientWidth;
       if (at.over && insights && stage) {
@@ -149,10 +154,11 @@ export function SheetScroll() {
       // 0 to 1 across the hero's own screen, then 0 to 1 as the insights leave
       const p = clamp(y / vh);
       const t = over ? clamp((y - at.leave) / at.exit) : 0;
-      // the hero's copy lifts and fades, out of the way before the tiles reach it
-      const out = smooth(0, over ? 0.36 : 0.45, p);
+      // the hero's copy lifts and fades, out of the way before the tiles reach it; on a phone the page
+      // carries it up, and it stays readable until it is well on its way
+      const out = wide.matches ? smooth(0, over ? 0.36 : 0.45, p) : smooth(0.12, 0.62, p);
       if (inner) {
-        inner.style.transform = p ? `translate3d(0, ${(-80 * out).toFixed(1)}px, 0)` : "";
+        inner.style.transform = p && wide.matches ? `translate3d(0, ${(-80 * out).toFixed(1)}px, 0)` : "";
         inner.style.opacity = p ? (1 - out).toFixed(3) : "";
         inner.style.pointerEvents = out > 0.6 ? "none" : "";
       }
@@ -203,9 +209,8 @@ export function SheetScroll() {
             : "";
           opacity = 1 - smooth(0, 0.85, p);
         } else {
-          const g = smooth(0, 0.6, p);
-          globe.style.transform = p ? `translate3d(0, ${(-0.12 * vh * g).toFixed(1)}px, 0)` : "";
-          opacity = 1 - g;
+          globe.style.transform = "";
+          opacity = 1 - smooth(0.05, 0.6, p);
         }
         globe.style.opacity = p ? opacity.toFixed(3) : "";
         const run = opacity > 0.01;

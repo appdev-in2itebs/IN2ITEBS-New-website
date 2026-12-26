@@ -19,7 +19,8 @@ import { InsightsDock } from "@/components/home-v1/insights-dock";
  *   grows and the others give up exactly the width it takes, so the row's two edges never move.
  * - Scroll: from 1024px the row's stage is laid over the hero and held, so the tiles wait at the
  *   foot of the first screen and are carried up into their row (sheet-scroll.tsx).
- * - Phones and tablets: a row that swipes sideways, just under the hero.
+ * - Phones and tablets: a row that swipes sideways, just under the hero, its heading and the tops of
+ *   the tiles already in view on the first screen (owner, 26 Dec 2026).
  *
  * Same source as /insights/ (content/insights.ts via the CMS), newest first.
  */
@@ -41,7 +42,7 @@ export function LatestInsights({ insights }: { insights: Article[] }) {
             </Link>
           </div>
           <InsightsDock>
-            {items.map((item) => (
+            {items.map((item, n) => (
               <li key={item.slug} className="v1-hi__item">
                 <div className="v1-hi__tile">
                   <Link href={item.href} className="v1-hi__card" data-insight={item.slug}>
@@ -51,6 +52,8 @@ export function LatestInsights({ insights }: { insights: Article[] }) {
                         alt=""
                         fill
                         sizes="(min-width: 1024px) 330px, 78vw"
+                        // the first screen of a phone shows the tops of these two
+                        loading={n < 2 ? "eager" : "lazy"}
                       />
                     </span>
                     <span className="v1-hi__panel">

@@ -267,8 +267,8 @@ main .v1 .v1-accent {
 /* Round 4, the hero and services as one navy scene (sheet-scroll.tsx, after Apple's product
    pages): the hero holds for one screen and the services section is laid over that screen's
    second half, see-through at its top, so the hero's own navy is its ground and there is never a
-   seam. All of it waits for the script (html[data-sheet="live"]): without it, or with reduced
-   motion, the sections simply follow each other. */
+   seam. All of it waits for the script (html[data-sheet="live"]) and for a wide screen: without it,
+   with reduced motion or on a phone, the sections simply follow each other. */
 .v1-hero-track {
   position: relative;
   background: var(--v1-scene);
@@ -280,7 +280,7 @@ main .v1 .v1-accent {
 .v1-globe [style*="feTurbulence"] {
   display: none;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   html[data-sheet="live"] .v1-hero-track > .v1-hero {
     position: sticky;
     top: 0;
@@ -303,6 +303,8 @@ main .v1 .v1-accent {
   html[data-sheet="live"] .v1-scene :is(.v1-chapters, .v1-hi__head, .v1-hi__list) {
     pointer-events: auto;
   }
+}
+@media (prefers-reduced-motion: no-preference) {
   /* one soft fade-up, once: the services heading block (sheet-scroll.tsx sets the stagger) */
   html[data-sheet="live"] .v1-chapters [data-rise] {
     transition:
@@ -416,14 +418,35 @@ main .v1 .v1-h1 {
 }
 /* On a phone or tablet the globe rises from the foot of the screen under the copy. */
 @media (max-width: 1023px) {
+  /* The first screen closes on the insights (owner, 26 Dec 2026): the hero gives up --hi-peek at its
+     foot, room for their heading and the tops of the tiles, more of them on a taller screen. A
+     minimum, not a height: on a small phone, or with larger text, the copy takes what it needs. */
   .v1-hero {
-    padding-top: 7.5rem;
+    --hi-peek: clamp(7rem, 18svh, 10.5rem);
+    min-height: calc(100svh - var(--hi-peek));
+    padding-block: 7.5rem clamp(1.75rem, 4.5svh, 2.5rem);
+  }
+  .v1-hero__sub {
+    margin-bottom: 1.5rem; /* the least room above the buttons on a short screen */
   }
   .v1-hero__actions {
     margin-top: auto;
   }
   .v1-globe {
     transform-origin: 50% 100%;
+  }
+}
+
+/* a phone on its side: the copy closes up so the insights' heading still shows */
+@media (max-width: 1023px) and (max-height: 30rem) {
+  .v1-hero {
+    padding-block: 6rem 1.25rem; /* still clear of the logo */
+  }
+  main .v1 .v1-h1 {
+    font-size: 2.125rem;
+  }
+  .v1-hero__sub {
+    margin-block: 1rem 1.25rem;
   }
 }
 
@@ -732,6 +755,23 @@ main .v1 .v1-hi__title {
     visibility: hidden;
   }
 }
+/* On a phone they are the last thing to arrive in the hero's entrance, after the buttons: a short rise
+   in step with the copy, the heading and then the row. */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .v1-hi__head,
+  .v1-hi__list {
+    animation: v1-hi-in-phone 700ms var(--v1-ease) backwards 440ms;
+  }
+  .v1-hi__list {
+    animation-delay: 520ms;
+  }
+}
+@keyframes v1-hi-in-phone {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
 @keyframes v1-hi-in {
   from {
     opacity: 0;
@@ -741,6 +781,12 @@ main .v1 .v1-hi__title {
 /* Phones and tablets: the row swipes sideways, each tile most of the width so the next one shows at
    the edge, and it runs out to the screen's edges. */
 @media (max-width: 1023px) {
+  .v1-hi__stage {
+    padding-top: 0; /* the hero's own foot is the space above the heading */
+  }
+  .v1-hi__head {
+    margin-bottom: 1rem;
+  }
   .v1-hi__list {
     grid-template-columns: none;
     grid-auto-flow: column;
