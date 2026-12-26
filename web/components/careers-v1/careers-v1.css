@@ -11,13 +11,6 @@
 }
 
 /* ================================================================ open roles */
-.av-split.cr-head {
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  align-items: end;
-}
-.cr-head .sv-lede {
-  max-width: 44ch;
-}
 .cr-filters {
   display: flex;
   flex-wrap: wrap;

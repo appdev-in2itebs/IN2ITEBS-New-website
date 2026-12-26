@@ -18,7 +18,6 @@ export const careersHero = {
 
 export const careersRoles = {
   heading: "Open roles.",
-  body: "This list is read live from our hiring system, so new roles appear here as soon as they are published.",
   /** Under the list, while the roles open on Keka's own pages. */
   viaPortal: "Open a role to read the full post and apply.",
   none: {

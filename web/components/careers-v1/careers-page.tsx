@@ -76,11 +76,10 @@ export function CareersPage({
       {/* OPEN ROLES */}
       <section aria-labelledby="cr-roles" className="sv cr-roles-section" id="roles">
         <Container>
-          <div className="av-split cr-head" data-sv-reveal>
+          <div className="sv-head" data-sv-reveal>
             <h2 id="cr-roles" className="sv-h2">
               {careersRoles.heading}
             </h2>
-            <p className="sv-lede">{careersRoles.body}</p>
           </div>
           {has ? (
             <div data-sv-reveal>
@@ -135,7 +134,7 @@ export function CareersPage({
       {/* WHERE YOU COULD WORK: the practices */}
       <section aria-labelledby="cr-practices" className="sv">
         <Container>
-          <div className="av-split" data-sv-reveal>
+          <div className="av-lead" data-sv-reveal>
             <h2 id="cr-practices" className="sv-h2">
               {careersPractices.heading}
             </h2>

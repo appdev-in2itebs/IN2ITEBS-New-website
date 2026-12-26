@@ -40,14 +40,10 @@ export function InsightsPage({ articles }: { articles: Article[] }) {
 
       <section aria-labelledby="iv-all" className="sv iv-list">
         <Container>
-          <div className="sv-head sv-head--split">
+          <div className="sv-head">
             <h2 id="iv-all" className="sv-h2">
               All insights
             </h2>
-            <p className="sv-lede">
-              Filed under the three practices that do the work: Advisory, Enterprise Systems, and Digital, Data &amp;
-              AI.
-            </p>
           </div>
           <div>
             <InsightsFinder items={items} pillars={insightPillars} counts={counts} />
