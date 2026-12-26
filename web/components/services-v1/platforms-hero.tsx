@@ -11,10 +11,15 @@ import { camera, glowSprite, useLiveCanvas, type LiveScene, type V3 } from "@/co
  * layer carries the logo mark (four half-square triangles, right angle top-right), which lights up
  * as data reaches it. Same drawing engine and palette as the Digital, Data & AI hero.
  *
+ * Kept calm (owner, 26 Dec 2026: "reduce the number of photons ... a bit jarring"): about nine
+ * points of light travel at once, a third of what there was, a little slower, and a tile warms up
+ * and fades where it used to flash.
+ *
  * Decorative only (the figure around it is aria-hidden).
  */
 
-type Tile = { c: V3; act: number; logo: boolean };
+/** `act` is the light a tile shows; it follows `lit`, which data sets on arrival and which fades. */
+type Tile = { c: V3; lit: number; act: number; logo: boolean };
 type Pulse = { pts: V3[]; at: number[]; d: number; speed: number; marks: { d: number; tile: Tile }[]; next: number };
 
 const LEVELS = [-1.1, 0, 1.1];
@@ -44,6 +49,10 @@ const RISERS: [number, number][][] = [
 const BASE_YAW = 0.42;
 const BASE_PITCH = -0.64;
 
+/** A new route sets off this often (ms), and never more than MAX_ROUTES at once. */
+const ROUTE_EVERY = 1150;
+const MAX_ROUTES = 10;
+
 const dist = (a: V3, b: V3) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
 function createCoreScene(): LiveScene {
@@ -55,6 +64,7 @@ function createCoreScene(): LiveScene {
     Array.from({ length: N }, (_, i) =>
       Array.from({ length: N }, (_, j) => ({
         c: { x: pos(i), y, z: pos(j) },
+        lit: 0,
         act: 0,
         logo: level === 2 && isLogo(i, j),
       })),
@@ -77,7 +87,7 @@ function createCoreScene(): LiveScene {
       y: t0.y,
       z: t0.z + (side === 2 ? -out : side === 3 ? out : 0),
     };
-    const p: Pulse = { pts: [from], at: [0], d: 0, speed: 0.0015 + Math.random() * 0.0006, marks: [], next: 0 };
+    const p: Pulse = { pts: [from], at: [0], d: 0, speed: 0.0011 + Math.random() * 0.0005, marks: [], next: 0 };
     const visit = (tile: Tile) => {
       const last = p.pts[p.pts.length - 1];
       const total = p.at[p.at.length - 1] + dist(last, tile.c);
@@ -116,7 +126,14 @@ function createCoreScene(): LiveScene {
     }
     if (!isLogo(i, j)) walk(1 + Math.floor(Math.random() * 2), 1 + Math.floor(Math.random() * 2));
     pulses.push(p);
+    return p;
   };
+  // Routes already on their way, so the first frame is as busy as any other.
+  for (let n = 0; n < 9; n++) {
+    const p = spawn();
+    p.d = Math.random() * p.at[p.at.length - 1];
+    while (p.next < p.marks.length && p.marks[p.next].d <= p.d) p.next++;
+  }
 
   const pointAt = (p: Pulse, d: number): V3 => {
     let s = 1;
@@ -166,22 +183,28 @@ function createCoreScene(): LiveScene {
       cam.pitch = BASE_PITCH + Math.sin(time / 7200) * 0.035 + pointer.y * 0.05;
 
       since += dt;
-      while (since > 280) {
-        since -= 280;
-        if (pulses.length < 34) spawn();
+      while (since > ROUTE_EVERY) {
+        since -= ROUTE_EVERY;
+        if (pulses.length < MAX_ROUTES) spawn();
       }
       for (let n = pulses.length - 1; n >= 0; n--) {
         const p = pulses[n];
         p.d += dt * p.speed;
         while (p.next < p.marks.length && p.marks[p.next].d <= p.d) {
-          p.marks[p.next].tile.act = 1;
+          p.marks[p.next].tile.lit = 1;
           p.next++;
         }
         if (p.d >= p.at[p.at.length - 1]) pulses.splice(n, 1);
       }
-      const decay = Math.exp(-dt / 520);
-      const slow = Math.exp(-dt / 1100);
-      for (const layer of tiles) for (const row of layer) for (const t of row) t.act *= t.logo ? slow : decay;
+      const rise = 1 - Math.exp(-dt / 240);
+      const fade = Math.exp(-dt / 700);
+      const linger = Math.exp(-dt / 2200);
+      for (const layer of tiles)
+        for (const row of layer)
+          for (const t of row) {
+            t.act += (t.lit - t.act) * rise;
+            t.lit *= t.logo ? linger : fade;
+          }
     },
 
     draw(ctx) {
@@ -334,8 +357,8 @@ function createCoreScene(): LiveScene {
             ctx.stroke();
             prev = q;
           }
-          const r = 10 * prev.s;
-          ctx.globalAlpha = fade;
+          const r = 8.5 * prev.s;
+          ctx.globalAlpha = fade * 0.85;
           ctx.drawImage(p.next === 0 ? pale : blue, prev.x - r, prev.y - r, r * 2, r * 2);
         }
         ctx.globalAlpha = 1;

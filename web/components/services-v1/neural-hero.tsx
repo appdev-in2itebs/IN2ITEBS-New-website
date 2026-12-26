@@ -10,18 +10,25 @@ import { useEffect, useRef } from "react";
  * right angle top-right), which lights up as signals arrive. Drawn on a 2D canvas with a small
  * perspective projection, so it needs no library and costs little.
  *
+ * Kept calm (owner, 26 Dec 2026: "reduce the number of photons ... a bit jarring"): about nine
+ * points of light move at once, a third of what there was, a little slower, and a node warms up
+ * and fades where it used to flash.
+ *
  * Decorative only (the figure around it is aria-hidden). Pauses when off screen or in a background
  * tab. With reduced motion it draws one settled frame and stops.
  */
 
 type V3 = { x: number; y: number; z: number };
-type Node = { p: V3; layer: number; act: number; out: number[]; tri?: V3[] };
+/** `act` is the light a node shows; it follows `lit`, which a signal sets on arrival and which fades. */
+type Node = { p: V3; layer: number; lit: number; act: number; out: number[]; tri?: V3[] };
 type Pulse = { a: number; b: number; t: number; speed: number };
 type Mote = { from: V3; to: number; t: number; speed: number };
 
 const LAYER_X = [-1.9, -0.65, 0.6, 1.85];
 const GRID = [4, 5, 4];
 const PANEL = 1;
+/** A data point sets off for the first layer this often (ms). */
+const MOTE_EVERY = 620;
 
 function buildScene() {
   const nodes: Node[] = [];
@@ -35,7 +42,7 @@ function buildScene() {
         const z = -span + (2 * span * j) / (n - 1);
         const y = span - (2 * span * i) / (n - 1);
         byLayer[layer].push(nodes.length);
-        nodes.push({ p: { x: LAYER_X[layer], y, z }, layer, act: 0, out: [] });
+        nodes.push({ p: { x: LAYER_X[layer], y, z }, layer, lit: 0, act: 0, out: [] });
       }
     }
   });
@@ -58,7 +65,7 @@ function buildScene() {
       ];
       const centroid = { x, y: (y1 + y1 + y0) / 3, z: (z0 + z1 + z1) / 3 };
       byLayer[3].push(nodes.length);
-      nodes.push({ p: centroid, layer: 3, act: 0, out: [], tri });
+      nodes.push({ p: centroid, layer: 3, lit: 0, act: 0, out: [], tri });
     }
   }
 
@@ -202,14 +209,14 @@ export function NeuralHero() {
         from: { x: -3.6, y: (Math.random() - 0.5) * 2.2, z: (Math.random() - 0.5) * 2.2 },
         to,
         t: 0,
-        speed: 1 / (1500 + Math.random() * 900),
+        speed: 1 / (2100 + Math.random() * 1100),
       });
     };
     const fire = (a: number) => {
       const out = nodes[a].out;
-      if (!out.length || pulses.length > 70) return;
+      if (!out.length) return;
       const b = out[Math.floor(Math.random() * out.length)];
-      pulses.push({ a, b, t: 0, speed: 1 / (520 + Math.random() * 380) });
+      pulses.push({ a, b, t: 0, speed: 1 / (800 + Math.random() * 500) });
     };
 
     let sinceMote = 0;
@@ -220,15 +227,15 @@ export function NeuralHero() {
       pitch = BASE_PITCH + Math.sin(time / 6800) * 0.04 + py * 0.05;
 
       sinceMote += dt;
-      while (sinceMote > 150) {
-        sinceMote -= 150;
+      while (sinceMote > MOTE_EVERY) {
+        sinceMote -= MOTE_EVERY;
         spawnMote();
       }
       for (let i = motes.length - 1; i >= 0; i--) {
         const m = motes[i];
         m.t += dt * m.speed;
         if (m.t >= 1) {
-          nodes[m.to].act = 1;
+          nodes[m.to].lit = 1;
           fire(m.to);
           motes.splice(i, 1);
         }
@@ -238,13 +245,18 @@ export function NeuralHero() {
         p.t += dt * p.speed;
         if (p.t >= 1) {
           const n = nodes[p.b];
-          n.act = 1;
+          n.lit = 1;
           if (n.layer < 3 && Math.random() < 0.82) fire(p.b);
           pulses.splice(i, 1);
         }
       }
-      const decay = Math.exp(-dt / 420);
-      for (const n of nodes) n.act *= n.layer === 3 ? Math.exp(-dt / 900) : decay;
+      const rise = 1 - Math.exp(-dt / 220);
+      const fade = Math.exp(-dt / 650);
+      const linger = Math.exp(-dt / 1900);
+      for (const n of nodes) {
+        n.act += (n.lit - n.act) * rise;
+        n.lit *= n.layer === 3 ? linger : fade;
+      }
     };
 
     const lerp3 = (a: V3, b: V3, t: number): V3 => ({
@@ -336,7 +348,7 @@ export function NeuralHero() {
         ctx.moveTo(tail.x, tail.y);
         ctx.lineTo(head.x, head.y);
         ctx.stroke();
-        const r = 11 * head.s;
+        const r = 9.5 * head.s;
         ctx.drawImage(blue, head.x - r, head.y - r, r * 2, r * 2);
       }
 
@@ -385,8 +397,8 @@ export function NeuralHero() {
       ctx.globalCompositeOperation = "source-over";
     };
 
-    // Warm up so the first frame is already alive.
-    for (let i = 0, time = 0; i < 180; i++, time += 16) step(16, time);
+    // Warm up until signals run through every layer, so the first frame is already alive.
+    for (let i = 0, time = 0; i < 500; i++, time += 16) step(16, time);
     fit();
     ready = true;
 
