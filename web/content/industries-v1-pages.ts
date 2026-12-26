@@ -177,7 +177,7 @@ export const sectorPagesV1: SectorPageV1[] = [
       {
         name: "Smart Meter to Cash",
         pillar: "Fast track",
-        body: "Meter reads turned into billed and collected revenue, with one partner accountable for the whole flow.",
+        body: "Meter integration, billing and collections for utilities.",
         href: `${S}smart-meter-to-cash/`,
       },
       svc.managed,
