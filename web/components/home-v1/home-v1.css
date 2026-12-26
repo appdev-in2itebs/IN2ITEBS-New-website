@@ -119,7 +119,7 @@ main .v1 .v1-h2 {
   text-wrap: balance;
 }
 
-/* The one accent word, kept in the hero h1 and the closing line only. Upright: no italics in
+/* The one accent word, kept in the closing line only (the hero is all white, owner 26 Dec). Upright: no italics in
    the hero or the closing (owner, 16 Dec 2026). */
 main .v1 .v1-accent {
   font-family: var(--v1-display);

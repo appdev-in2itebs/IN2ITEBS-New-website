@@ -12,8 +12,8 @@ import { SheetScroll } from "@/components/home-v1/sheet-scroll";
  * (owner, 25 Dec 2026), with the sub-line and the buttons under it. The dotted globe (the page's
  * one effect, see hero-globe.tsx) fills the right, large and cut by the right and bottom edges,
  * with arcs only between the five office cities. On a phone it rises from the foot of the screen
- * under the copy. The accent word "Run" keeps its colour but is set upright: no italics in the hero
- * (owner, 16 Dec 2026).
+ * under the copy. The headline is all white (owner, 26 Dec 2026) and upright: no italics in
+ * the hero (owner, 16 Dec 2026).
  *
  * The tops of the latest insights close this first screen at every width. Scrolling on, hero,
  * insights and services are one navy scene (sheet-scroll.tsx).
@@ -41,7 +41,7 @@ export function HomeHero() {
             </span>{" "}
             <span className="v1-line">
               <span className="v1-line__in" style={step(1.4)}>
-                <span className="v1-accent">Run</span> without compromise.
+                Run without compromise.
               </span>
             </span>
           </h1>
