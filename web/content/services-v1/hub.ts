@@ -35,7 +35,7 @@ export const servicesHub = {
   // V2 COPY (16 Dec 2026): every line below was rewritten to remove AI-sounding phrasing, for the
   // owner's review. The practice lines match the homepage's (content/home-v1.ts glance).
   metaDescription:
-    "See every In2IT EBS service, grouped under Advisory, Enterprise Systems, and Digital, Data & AI, and the packaged Fast track offers.",
+    "See every In2IT EBS service, grouped under Advisory, Enterprise Systems, and Digital, Data & AI, and our pre-built Fast track offerings.",
   h1: "Our services",
   // set upright, in colour (owner, 16 Dec 2026: no italics in the hero)
   accent: "services",
@@ -63,8 +63,9 @@ export const servicesHub = {
   },
   tracks: {
     heading: "Fast tracks",
-    // owner, 16 Dec 2026: rewritten, and set under the heading
-    lede: "Fast tracks are packaged offers with a set scope. Most also have a fixed timeline or price, which we agree with you before work starts.",
+    // owner, 26 Dec 2026: say what they are, along the lines of "Supercharge your transformation with
+    // our pre-built offerings. Fixed scope with fixed pricing". The menu card says the same (content/nav.ts).
+    lede: "Accelerate your transformation with our pre-built offerings, each with a fixed scope and fixed pricing.",
     more: { label: "How we price", href: "/services/how-we-price/" },
     items: [
       {
