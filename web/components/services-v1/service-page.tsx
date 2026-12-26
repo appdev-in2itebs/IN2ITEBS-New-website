@@ -101,11 +101,10 @@ export function ServicePageV1({ page }: { page: Service }) {
       {page.areas ? (
         <section aria-labelledby="sv-areas" className="sv">
           <Container>
-            <div className={page.areas.intro ? "sv-head sv-head--split" : "sv-head"} data-sv-reveal>
+            <div className="sv-head" data-sv-reveal>
               <h2 id="sv-areas" className="sv-h2">
                 {page.areas.heading}
               </h2>
-              {page.areas.intro ? <p className="sv-lede">{page.areas.intro}</p> : null}
             </div>
             <SvAreas items={page.areas.items} />
           </Container>
@@ -115,11 +114,11 @@ export function ServicePageV1({ page }: { page: Service }) {
       {page.keyDates ? (
         <section aria-labelledby="sv-dates" className="sv sv--off">
           <Container>
-            <div className="sv-head sv-head--split" data-sv-reveal>
+            <div className="sv-head" data-sv-reveal>
               <h2 id="sv-dates" className="sv-h2">
                 {page.keyDates.heading}
               </h2>
-              <p className="sv-lede">{page.keyDates.intro}</p>
+              {page.keyDates.intro ? <p className="sv-lede">{page.keyDates.intro}</p> : null}
             </div>
             <ol className="sv-dates" data-sv-watch style={{ "--cols": page.keyDates.dates.length } as CSSProperties}>
               <span aria-hidden className="sv-dates__fill" />
@@ -170,7 +169,7 @@ export function ServicePageV1({ page }: { page: Service }) {
       {page.split ? (
         <section aria-labelledby="sv-split" className="sv sv--off">
           <Container>
-            <div className="sv-head sv-head--split" data-sv-reveal>
+            <div className="sv-head" data-sv-reveal>
               <h2 id="sv-split" className="sv-h2">
                 {page.split.heading}
               </h2>

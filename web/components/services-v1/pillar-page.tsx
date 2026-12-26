@@ -73,11 +73,10 @@ export function PillarPageV1({ page }: { page: Pillar }) {
       {page.areas ? (
         <section aria-labelledby="sv-areas" className="sv sv--navy" data-theme="dark">
           <Container>
-            <div className={page.areas.intro ? "sv-head sv-head--split" : "sv-head"} data-sv-reveal>
+            <div className="sv-head" data-sv-reveal>
               <h2 id="sv-areas" className="sv-h2">
                 {page.areas.heading}
               </h2>
-              {page.areas.intro ? <p className="sv-lede">{page.areas.intro}</p> : null}
             </div>
             <SvAreas items={page.areas.items} />
           </Container>
@@ -87,11 +86,10 @@ export function PillarPageV1({ page }: { page: Pillar }) {
       {page.fit ? (
         <section aria-labelledby="sv-fit" className="sv sv--navy" data-theme="dark">
           <Container>
-            <div className="sv-head sv-head--split" data-sv-reveal>
+            <div className="sv-head" data-sv-reveal>
               <h2 id="sv-fit" className="sv-h2">
                 {page.fit.heading}
               </h2>
-              <p className="sv-lede">{page.fit.intro}</p>
             </div>
             <div className="sv-fit" data-sv-watch>
               <div className="sv-fit__grid" style={{ "--cols": page.fit.phases.length } as CSSProperties}>

@@ -61,8 +61,6 @@ export const advisoryPillar: PillarPage = {
   },
   fit: {
     heading: "Across the programme",
-    intro:
-      "Architecture work is mostly done before the build begins. Programme governance runs through to go-live, and data protection and AI governance carry on after it.",
     phases: ["Planning", "Design", "Build", "Run"],
     rows: [
       {
@@ -442,8 +440,6 @@ export const advisoryServices: ServicePageV1[] = [
     },
     keyDates: {
       heading: "The DPDP timetable",
-      intro:
-        "The DPDP Rules were notified on 13 November 2025 with an 18-month runway. Most obligations apply from May 2027.",
       dates: [
         { when: "Nov 2025", what: "DPDP Rules notified" },
         { when: "Nov 2026", what: "Consent manager provisions apply" },

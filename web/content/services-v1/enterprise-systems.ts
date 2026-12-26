@@ -90,8 +90,6 @@ export const enterpriseSystemsPillar: PillarPage = {
   },
   areas: {
     heading: "ERP work by business area",
-    intro:
-      "Programmes often span several areas. At Arjas Steel we designed eight SAP modules for the plant and rolled them out in two waves.",
     items: erpAreaLinks,
   },
   work: {
@@ -315,7 +313,6 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     },
     keyDates: {
       heading: "Key dates for HR systems in India",
-      intro: "Two Indian rules change how pay is calculated and how employee data is kept.",
       dates: [
         {
           when: "21 Nov 2025",

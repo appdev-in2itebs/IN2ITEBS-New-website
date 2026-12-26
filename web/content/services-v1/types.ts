@@ -49,12 +49,13 @@ export type PillarPage = {
   /**
    * The business areas the pillar's ERP work covers, each with its client story (Enterprise Systems,
    * 18 Dec 2026). Shown as a navy band of tiles in place of `fit`.
+   *
+   * Section headings stand alone on these pages: no text beside them (owner, 26 Dec 2026).
    */
-  areas?: { heading: string; intro?: string; items: AreaLink[] };
+  areas?: { heading: string; items: AreaLink[] };
   /** Where each service sits across the life of a programme; bars span phase indices [from, to). */
   fit?: {
     heading: string;
-    intro: string;
     phases: string[];
     rows: { label: string; from: number; to: number; strong?: boolean; href: string }[];
   };
@@ -75,7 +76,7 @@ export type ServicePageV1 = {
   /** Which family of tiles the hero field shows, when not the pillar's (defaults to pillar.href). */
   familyHref?: string;
   /** Sub-pages of this service, shown as tiles under the overview (17 Dec 2026). */
-  areas?: { heading: string; intro?: string; items: AreaLink[] };
+  areas?: { heading: string; items: AreaLink[] };
   name: string;
   metaTitle: string;
   metaDescription: string;
@@ -89,7 +90,8 @@ export type ServicePageV1 = {
   /** Optional context block, e.g. a regulatory timetable. */
   keyDates?: {
     heading: string;
-    intro: string;
+    /** Set below the heading, never beside it (owner, 26 Dec 2026). */
+    intro?: string;
     dates: { when: string; what: string }[];
     markets?: { lead: string; items: { market: string; law: string }[] };
   };
