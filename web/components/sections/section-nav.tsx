@@ -89,7 +89,7 @@ export function SectionNav({ anchors }: { anchors: Anchor[] }) {
                   href={`#${anchor.id}`}
                   aria-current={current ? "location" : undefined}
                   className={cn(
-                    "inline-flex min-h-10 items-center rounded-full px-4 transition-colors hover:bg-on-brand/10 hover:text-on-brand",
+                    "inline-flex min-h-10 items-center rounded-full px-4 btn-tint hover:bg-on-brand/10 hover:text-on-brand",
                     current ? "text-on-brand" : "text-on-brand/70",
                   )}
                 >

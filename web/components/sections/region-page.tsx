@@ -108,7 +108,7 @@ export async function RegionPage({ code, lang = "en" }: { code: RegionCode; lang
             <Link
               href={ar ? regionPath("ae") : arabicUae.path}
               lang={ar ? "en" : "ar"}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong/50 px-5 text-sm font-semibold text-foreground hover:border-action hover:text-action"
+              className="btn-tint inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong/50 px-5 text-sm font-semibold text-foreground hover:border-action hover:text-action"
             >
               {ar ? t.english : "العربية"}
             </Link>
@@ -163,7 +163,7 @@ export async function RegionPage({ code, lang = "en" }: { code: RegionCode; lang
               <li key={i.slug}>
                 <Link
                   href={`/industries/${i.slug}/`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-border-subtle bg-surface px-5 text-sm font-semibold text-foreground hover:border-action hover:text-action"
+                  className="btn-tint inline-flex min-h-11 items-center rounded-full border border-border-subtle bg-surface px-5 text-sm font-semibold text-foreground hover:border-action hover:text-action"
                 >
                   {ar ? (arabicUae.industries[i.slug] ?? i.name) : i.name}
                 </Link>

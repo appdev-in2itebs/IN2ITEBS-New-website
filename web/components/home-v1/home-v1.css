@@ -196,39 +196,19 @@ main .v1 .v1-accent {
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.005em;
-  transition:
-    transform 160ms var(--v1-ease),
-    background-color 200ms ease,
-    color 200ms ease,
-    border-color 200ms ease;
 }
-.v1-btn:active {
-  transform: scale(0.97);
-  transition-duration: 120ms; /* the press answers faster than the hover step */
-}
+/* the hover itself is shared by every button: app/buttons.css */
 .v1-btn--primary {
+  --btn-fill: var(--v1-pale);
   background: var(--v1-white);
   color: var(--v1-navy);
 }
 .v1-btn--secondary {
+  --btn-border: 1px;
+  --btn-fill: rgb(148 184 208 / 0.14);
+  --btn-line: var(--v1-light-blue);
   border: 1px solid rgb(148 184 208 / 0.7);
   color: var(--v1-white);
-}
-@media (hover: hover) and (pointer: fine) {
-  /* the step: a lighter fill, lifted a pixel */
-  .v1-btn:hover {
-    transform: translateY(-1px);
-  }
-  .v1-btn:hover:active {
-    transform: scale(0.97);
-  }
-  .v1-btn--primary:hover {
-    background: var(--v1-pale);
-  }
-  .v1-btn--secondary:hover {
-    background: rgb(148 184 208 / 0.14);
-    border-color: var(--v1-light-blue);
-  }
 }
 
 /* ================================================================ 1. hero */
@@ -611,10 +591,10 @@ main .v1 .v1-hi__title {
   border-radius: 9999px;
   color: var(--v1-navy);
   transition:
-    transform 260ms var(--v1-ease),
-    background-color 260ms ease,
-    border-color 260ms ease,
-    color 260ms ease;
+    transform var(--btn-out) var(--btn-ease),
+    background-color var(--btn-out) var(--btn-ease),
+    border-color var(--btn-out) var(--btn-ease),
+    color var(--btn-out) var(--btn-ease);
 }
 .v1-hi__arrow svg {
   width: 0.9375rem;
@@ -733,8 +713,20 @@ main .v1 .v1-hi__title {
   .v1-hero-track + .v1-scene .v1-hi + .v1-chapters {
     margin-top: -20svh;
   }
-  .v1-hero-track + .v1-scene .v1-hi__list {
+  /* The tiles take the pointer wherever they are; the list only once the row stands. Its own box stays
+     mid-screen while the tiles wait at the foot, right over the hero's two buttons, and would swallow
+     their hover and their clicks. */
+  html:not([data-row="held"]) .v1-hero-track + .v1-scene .v1-hi__list {
+    pointer-events: none;
+  }
+  html[data-sheet="live"] .v1-hero-track + .v1-scene .v1-hi__item {
     pointer-events: auto;
+  }
+  /* until then each tile covers half the gap beside it, so crossing a gap does not drop the hover */
+  html:not([data-row="held"]) .v1-hero-track + .v1-scene .v1-hi__item::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--hi-gap) / -2);
   }
   html:not([data-sheet="live"]) .v1-hero-track + .v1-scene .v1-hi__stage {
     opacity: 0;
@@ -747,7 +739,7 @@ main .v1 .v1-hi__title {
 /* Where the row runs to the screen's edge the floating scroll button would sit on its last tile: it
    steps aside while the row stands (sheet-scroll.tsx sets data-row), unless the keyboard is on it. */
 [data-scroll-down] {
-  transition-property: background-color, border-color, color, transform, box-shadow, opacity, visibility;
+  transition-property: background-color, border-color, color, translate, box-shadow, opacity, visibility;
 }
 @media (min-width: 1024px) and (max-width: 1423px) {
   html[data-row="held"] [data-scroll-down]:not(:focus-visible) {
@@ -1627,7 +1619,6 @@ main .v1 .v1-closing__type {
     transition-timing-function: ease !important;
     transition-delay: 0ms !important;
   }
-  .v1-btn:active,
   .v1-tile:hover,
   .v1-tile:hover .v1-tile__img,
   .v1-story:hover .v1-story__img {

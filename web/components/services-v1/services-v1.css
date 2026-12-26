@@ -134,28 +134,29 @@ main .sv--navy em.sv-accent {
   padding: 0.875rem 1.75rem;
   border-radius: 9999px;
   font-weight: 600;
-  transition:
-    transform 160ms var(--sv-ease),
-    background-color 200ms ease,
-    border-color 200ms ease;
 }
-.sv-btn:active {
-  transform: scale(0.97);
-}
+/* the hover itself is shared by every button: app/buttons.css */
 .sv-btn--primary {
+  --btn-fill: var(--sv-pale);
   background: var(--sv-white);
   color: var(--sv-navy);
 }
 .sv-btn--secondary {
+  --btn-border: 1px;
+  --btn-fill: rgb(148 184 208 / 0.14);
+  --btn-line: var(--sv-light-blue);
   border: 1px solid rgb(148 184 208 / 0.7);
   color: var(--sv-white);
 }
 /* the pair on a light ground */
 .sv-btn--ink {
+  --btn-fill: #1d3466;
   background: var(--sv-navy);
   color: var(--sv-white);
 }
 .sv-btn--line {
+  --btn-border: 1px;
+  --btn-line: var(--sv-navy);
   gap: 0.6rem;
   border: 1px solid rgb(18 30 59 / 0.28);
   color: var(--sv-navy);
@@ -163,24 +164,6 @@ main .sv--navy em.sv-accent {
 .sv-btn:disabled {
   opacity: 0.5;
   cursor: progress;
-}
-@media (hover: hover) and (pointer: fine) {
-  .sv-btn--ink:not(:disabled):hover {
-    background: #1d3466;
-  }
-  .sv-btn--line:hover {
-    border-color: var(--sv-navy);
-  }
-  .sv-btn:hover {
-    transform: translateY(-1px);
-  }
-  .sv-btn--primary:hover {
-    background: var(--sv-pale);
-  }
-  .sv-btn--secondary:hover {
-    background: rgb(148 184 208 / 0.14);
-    border-color: var(--sv-light-blue);
-  }
 }
 .sv-arrow {
   display: inline-grid;
@@ -191,10 +174,11 @@ main .sv--navy em.sv-accent {
   border-radius: 9999px;
   border: 1px solid var(--sv-hair);
   transition:
-    transform 300ms var(--sv-ease),
-    background-color 300ms ease,
-    border-color 300ms ease,
-    color 300ms ease;
+    transform var(--btn-out) var(--btn-ease),
+    background-color var(--btn-out) var(--btn-ease),
+    border-color var(--btn-out) var(--btn-ease),
+    color var(--btn-out) var(--btn-ease),
+    opacity var(--btn-out) var(--btn-ease);
 }
 .sv-arrow svg {
   width: 1.1rem;
@@ -616,9 +600,9 @@ main .sv--navy em.sv-accent {
   transform-origin: left;
   transition:
     transform 1100ms var(--sv-ease),
-    background-color 250ms ease,
-    border-color 250ms ease;
-  transition-delay: calc(var(--i, 0) * 120ms);
+    background-color var(--btn-tint) var(--btn-ease),
+    border-color var(--btn-tint) var(--btn-ease);
+  transition-delay: calc(var(--i, 0) * 120ms), 0ms, 0ms; /* the bars arrive in turn; the hover never waits */
 }
 .sv-fit__bar--strong {
   background: var(--sv-light-blue);

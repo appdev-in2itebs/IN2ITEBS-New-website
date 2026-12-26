@@ -26,7 +26,7 @@ export function PhoneMore({ children, count, noun }: { children: ReactNode; coun
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-strong/50 px-6 text-sm font-semibold text-foreground transition-colors hover:border-action hover:text-action"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-strong/50 px-6 text-sm font-semibold text-foreground btn-tint hover:border-action hover:text-action"
           >
             Show all {count} {noun} <ChevronDown aria-hidden size={16} />
           </button>

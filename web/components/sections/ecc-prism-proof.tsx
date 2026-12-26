@@ -69,7 +69,7 @@ export function EccPrismProof() {
 
         <Link
           href="/services/ecc-prism/brief/"
-          className="group mt-10 inline-flex min-h-12 items-center gap-3 rounded-full border border-border-strong/50 bg-surface px-6 text-sm font-semibold text-foreground transition-colors hover:border-action hover:text-action"
+          className="group mt-10 inline-flex min-h-12 items-center gap-3 rounded-full border border-border-strong/50 bg-surface px-6 text-sm font-semibold text-foreground btn-tint hover:border-action hover:text-action"
         >
           <FileText aria-hidden size={17} />
           Read the one-page brief and a sample report

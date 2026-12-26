@@ -136,10 +136,10 @@ main .sv .iv-lead__title {
 .iv-lead__more .sv-arrow {
   border-color: rgb(148 184 208 / 0.5);
   transition:
-    transform 220ms var(--iv-ease),
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease;
+    transform var(--btn-out) var(--btn-ease),
+    background-color var(--btn-out) var(--btn-ease),
+    border-color var(--btn-out) var(--btn-ease),
+    color var(--btn-out) var(--btn-ease);
 }
 .iv-lead__more:active .sv-arrow {
   transform: scale(0.94);
@@ -175,16 +175,16 @@ main .sv .iv-lead__title {
   font-weight: 500;
   color: var(--iv-navy);
   transition:
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease,
-    transform 160ms var(--iv-ease);
+    background-color var(--btn-tint) var(--btn-ease),
+    border-color var(--btn-tint) var(--btn-ease),
+    color var(--btn-tint) var(--btn-ease),
+    transform var(--btn-press) var(--btn-ease);
 }
 .iv-chip__n {
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   color: var(--iv-grey);
-  transition: color 200ms ease;
+  transition: color var(--btn-tint) var(--btn-ease);
 }
 .iv-chip:active {
   transform: scale(0.97);
@@ -346,10 +346,10 @@ main .iv-row__title,
   border-radius: 9999px;
   border: 1px solid;
   transition:
-    transform 220ms var(--iv-ease),
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease;
+    transform var(--btn-out) var(--btn-ease),
+    background-color var(--btn-out) var(--btn-ease),
+    border-color var(--btn-out) var(--btn-ease),
+    color var(--btn-out) var(--btn-ease);
 }
 .iv-row:active .iv-row__arrow {
   transform: scale(0.94);
@@ -474,7 +474,7 @@ main .iv-row__title,
     center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E")
     center / contain no-repeat;
-  transition: transform 200ms var(--iv-ease, ease);
+  transition: transform var(--btn-in) var(--btn-ease);
 }
 .iv-link--back::after {
   content: none;
@@ -984,7 +984,9 @@ main .sv .iv-gate__title {
 .iv-gate__input[aria-invalid="true"] {
   border-color: #b42318;
 }
+/* the hover fill, lift and press are in app/buttons.css */
 .iv-gate__button {
+  --btn-fill: #1d2c52;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -997,15 +999,9 @@ main .sv .iv-gate__title {
   font-weight: 600;
   color: #fff;
   white-space: nowrap;
-  transition:
-    transform 160ms var(--iv-ease),
-    background-color 200ms ease;
 }
 .iv-gate__button svg {
-  transition: transform 200ms var(--iv-ease);
-}
-.iv-gate__button:active {
-  transform: scale(0.97);
+  transition: transform var(--btn-in) var(--btn-ease);
 }
 .iv-gate__button:focus-visible {
   outline: 2px solid var(--iv-accent);
@@ -1016,10 +1012,6 @@ main .sv .iv-gate__title {
   background: #2c3a5e;
 }
 @media (hover: hover) and (pointer: fine) {
-  .iv-gate__button:not(:disabled):hover {
-    transform: translateY(-1px);
-    background: #1d2c52;
-  }
   .iv-gate__button:not(:disabled):hover svg {
     transform: translateX(3px);
   }

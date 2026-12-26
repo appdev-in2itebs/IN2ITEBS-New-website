@@ -116,7 +116,7 @@ export async function V2Hero({
                 {secondary ? (
                   <Link
                     href={secondary.href}
-                    className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-strong/50 px-6 text-sm font-semibold text-foreground transition-colors hover:border-action hover:text-action"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-strong/50 px-6 text-sm font-semibold text-foreground btn-tint hover:border-action hover:text-action"
                   >
                     {secondary.label}
                   </Link>
@@ -124,7 +124,7 @@ export async function V2Hero({
                 {exploreId ? (
                   <a
                     href={`#${exploreId}`}
-                    className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-strong/50 px-6 text-sm font-semibold text-foreground transition-colors hover:border-action hover:text-action"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-strong/50 px-6 text-sm font-semibold text-foreground btn-tint hover:border-action hover:text-action"
                   >
                     Explore the page <ChevronDown size={16} aria-hidden />
                   </a>

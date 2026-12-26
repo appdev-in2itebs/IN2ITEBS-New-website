@@ -49,7 +49,7 @@ export function Announcement() {
           } catch {}
           setItem(null);
         }}
-        className="shrink-0 rounded-full p-1 text-foreground-muted hover:text-foreground"
+        className="btn-tint shrink-0 rounded-full p-1 text-foreground-muted hover:text-foreground"
       >
         <X size={16} aria-hidden />
       </button>

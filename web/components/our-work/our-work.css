@@ -316,7 +316,10 @@ main .ow-row--note .iv-row__title,
   display: flex;
   justify-content: center;
 }
+/* the hover fill, lift and press are in app/buttons.css */
 .ow-more__btn {
+  --btn-border: 1px;
+  --btn-fill: var(--iv-navy);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -330,17 +333,9 @@ main .ow-row--note .iv-row__title,
   font-weight: 600;
   color: var(--iv-navy);
   cursor: pointer;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease,
-    transform 160ms var(--iv-ease);
-}
-.ow-more__btn:active {
-  transform: scale(0.97);
 }
 @media (hover: hover) and (pointer: fine) {
   .ow-more__btn:hover {
-    background: var(--iv-navy);
     color: #fff;
   }
 }

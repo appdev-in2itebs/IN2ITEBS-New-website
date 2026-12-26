@@ -198,7 +198,7 @@ export function DemoForm() {
       <button
         disabled={busy || deliveryEnabled !== true}
         aria-busy={busy}
-        className="btn-shimmer min-h-12 rounded-full bg-action px-6 py-3 font-semibold text-on-action shadow-glass hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-70"
+        className="ui-btn ui-btn--primary min-h-12 rounded-full bg-action px-6 py-3 font-semibold text-on-action shadow-glass disabled:cursor-not-allowed disabled:opacity-70"
       >
         {busy ? "Sending request…" : "Send enquiry"}
       </button>
