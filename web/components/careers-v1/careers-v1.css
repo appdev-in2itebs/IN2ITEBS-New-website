@@ -4,182 +4,14 @@
  * lives here, under "cr-".
  */
 
-/* ================================================================ hero: the stack of live roles */
+/* ================================================================ hero */
 /* shorter than the other heroes: the roles list should start within reach of the first screen */
-.cr-hero {
+.sv-hero.cr-hero {
   min-height: min(92svh, 50rem);
-}
-.cr-hero .sv-hero__object-glow {
-  background:
-    radial-gradient(46% 46% at 52% 56%, rgb(30 74 140 / 0.62), transparent 72%),
-    radial-gradient(24% 24% at 70% 30%, rgb(236 214 170 / 0.08), transparent 70%);
-}
-@media (min-width: 1024px) {
-  .cr-hero .sv-hero__grid {
-    grid-template-columns: fit-content(min(46rem, 52vw)) min(34vw, 500px);
-    column-gap: clamp(2.5rem, 5vw, 5rem);
-  }
-  .cr-hero .sv-hero__object--live {
-    width: 100%;
-    margin: calc(1.3125rem + clamp(2.25rem, 7svh, 4rem)) 0 0;
-  }
-}
-.cr-stack {
-  --card-h: clamp(12.5rem, 17vw, 14.5rem);
-  position: relative;
-  width: 100%;
-  max-width: 30rem;
-  margin-inline: auto;
-  padding-top: 3rem;
-}
-.cr-stack__status {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: rgb(247 248 250 / 0.82);
-  font-variant-numeric: tabular-nums;
-}
-.cr-pulse {
-  position: relative;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 9999px;
-  background: #ecd6aa;
-}
-.cr-pulse::after {
-  content: "";
-  position: absolute;
-  inset: -0.3rem;
-  border-radius: inherit;
-  border: 1px solid rgb(236 214 170 / 0.7);
-  animation: cr-ping 2400ms var(--sv-ease) infinite;
-}
-@keyframes cr-ping {
-  from {
-    transform: scale(0.5);
-    opacity: 1;
-  }
-  to {
-    transform: scale(1.9);
-    opacity: 0;
-  }
-}
-/* room for the cards that sit up and behind the front one */
-.cr-stack__deck {
-  position: relative;
-  height: calc(var(--card-h) + 3 * 1.4rem);
-}
-.cr-card {
-  --depth: 0;
-  position: absolute;
-  inset: auto 0 0 0;
-  height: var(--card-h);
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: clamp(1.35rem, 2.2vw, 1.85rem);
-  border-radius: 1.25rem;
-  border: 1px solid rgb(148 184 208 / 0.24);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0) 60%), #13285a;
-  color: var(--sv-white);
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.06) inset,
-    0 24px 48px -20px rgb(4 10 28 / 0.7);
-  transform-origin: 50% 0;
-  transform: translateY(calc(var(--depth) * -1.4rem)) scale(calc(1 - var(--depth) * 0.055));
-  /* moving within the deck: ease-in-out, since the card is on screen the whole way. A card
-     further back sits dimmer: its contents fade, the card's edge stays. */
-  transition:
-    transform 700ms cubic-bezier(0.77, 0, 0.175, 1),
-    opacity 500ms ease,
-    filter 500ms ease;
-  filter: brightness(calc(1 - var(--depth) * 0.14));
-}
-.cr-card > * {
-  transition: opacity 500ms ease;
-}
-.cr-card:not([data-depth="0"]) > * {
-  opacity: 0;
-}
-.cr-card[data-depth="hidden"] {
-  opacity: 0;
-}
-/* the front card lifts away, then settles at the back */
-.cr-card[data-leaving] {
-  opacity: 0;
-  filter: blur(3px);
-  transform: translateY(16%) rotate(-2.5deg) scale(0.97);
-  transition:
-    transform 520ms var(--sv-ease),
-    opacity 360ms ease 80ms,
-    filter 360ms ease;
-}
-.cr-card__dept {
-  font-size: 0.8125rem;
-  color: rgb(247 248 250 / 0.62);
-}
-.cr-card__title {
-  font-family: var(--sv-display);
-  font-size: clamp(1.45rem, 2.1vw, 1.95rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.cr-stack--empty .cr-card {
-  position: relative;
-  justify-content: center;
-}
-.cr-card__meta {
-  font-size: 0.9375rem;
-  color: rgb(247 248 250 / 0.78);
-}
-.cr-card__foot {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid rgb(148 184 208 / 0.2);
-  font-size: 0.875rem;
-  color: rgb(247 248 250 / 0.62);
-}
-.cr-card__go {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-weight: 600;
-  color: #ecd6aa;
-}
-.cr-card__go svg {
-  width: 1rem;
-  height: 1rem;
-  transition: transform var(--btn-in) var(--btn-ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  .cr-card[data-depth="0"]:hover .cr-card__go svg {
-    transform: translateX(3px);
-  }
-}
-@media (max-width: 1023px) {
-  .cr-stack {
-    --card-h: 12rem;
-  }
 }
 
 /* ================================================================ open roles */
-.cr-head {
+.av-split.cr-head {
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
   align-items: end;
 }
@@ -432,12 +264,12 @@
 }
 
 /* ================================================================ values: lit as they scroll */
-.cr-values-section {
+.sv.cr-values-section {
   padding-block: clamp(6rem, 12vw, 10rem);
 }
 main .sv .cr-values {
   max-width: 21ch;
-  font-size: clamp(2.2rem, 5.6vw, 5.25rem);
+  font-size: clamp(min(2.2rem, 9.5vw), 5.6vw, 5.25rem); /* the longest value still fits a 320px screen */
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.028em;
@@ -457,12 +289,12 @@ main .sv .cr-values {
 
 /* ================================================================ where you could work */
 @media (min-width: 1024px) {
-  .cr-facts {
+  .av-facts.cr-facts {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
-  .cr-facts {
+  .av-facts.cr-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -508,10 +340,6 @@ main .sv .cr-values {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cr-pulse::after {
-    animation: none;
-  }
-  .cr-card,
   .cr-role,
   .cr-role::before {
     transition: none;

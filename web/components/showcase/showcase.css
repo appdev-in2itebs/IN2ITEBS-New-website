@@ -1,0 +1,244 @@
+/*
+ * The moving showcase beside a page headline (owner, 26 Dec 2026): what Our work, Insights and
+ * Careers share. engine.ts moves it; each page arranges its own cards from `--d`, a card's distance
+ * from the front (0 in front, 1 next in line, -1 just gone).
+ *
+ * `--near`, `--far` and `--gone` split that distance up once, so an arrangement reads as plain sums:
+ * 0 to 1 on the way to the front, everything further back, and 0 to 1 on the way out.
+ */
+.sc {
+  --sc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  min-width: 0;
+}
+.sc-stage {
+  position: relative;
+  /* sideways is the row's, up and down and pinch stay the page's */
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sc-card {
+  --near: clamp(0, var(--d), 1);
+  --far: max(0, var(--d) - 1);
+  --gone: clamp(0, -1 * var(--d), 1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* the row comes in card by card, once; `translate` leaves the arrangement's own transform alone */
+  animation: sc-in 1100ms var(--sc-ease) backwards;
+  animation-delay: calc(var(--sc-enter, 500ms) + var(--i) * 70ms);
+}
+@keyframes sc-in {
+  from {
+    opacity: 0;
+    translate: 5rem 0;
+  }
+}
+.sc-card__link {
+  position: relative;
+  display: block;
+  height: 100%;
+  -webkit-touch-callout: none;
+}
+/* drawn over the card, whose own layers would cover an outline */
+.sc .sc-card__link:focus-visible {
+  outline: none;
+}
+.sc .sc-card__link:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0.4rem;
+  z-index: 2;
+  border: 2px solid var(--sc-focus, #3f75a3);
+  border-radius: 0.9rem;
+  pointer-events: none;
+}
+.sc[data-moving] .sc-card {
+  will-change: transform;
+}
+.sc[data-grab],
+.sc[data-grab] * {
+  cursor: grabbing !important;
+}
+/* measured by engine.ts: as wide as a front card's travel and as tall as a waiting card's */
+.sc-ruler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- the line under the row */
+/* the buttons keep to the left, clear of the site's own round buttons in the bottom right corner */
+.sc-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  animation: sc-bar-in 800ms var(--sc-ease) backwards;
+  animation-delay: calc(var(--sc-enter, 500ms) + 350ms);
+}
+@keyframes sc-bar-in {
+  from {
+    opacity: 0;
+  }
+}
+.sc-bar__label {
+  font-size: 0.9375rem;
+  color: rgb(247 248 250 / 0.82);
+}
+.sc-bar__buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+.sc-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(148 184 208 / 0.4);
+  color: #fff;
+  transition:
+    background-color var(--btn-tint) var(--btn-ease),
+    border-color var(--btn-tint) var(--btn-ease),
+    color var(--btn-tint) var(--btn-ease),
+    transform var(--btn-press) var(--btn-ease);
+}
+.sc-btn > svg {
+  grid-area: 1 / 1;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.sc-btn:active {
+  transform: scale(0.94);
+}
+.sc-btn:focus-visible {
+  outline: 2px solid #94b8d0;
+  outline-offset: 3px;
+}
+/* pause and play share a place: one shrinks away as the other arrives */
+.sc-btn__icon {
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 160ms ease,
+    transform 220ms var(--sc-ease);
+}
+.sc-btn__icon[data-on] {
+  opacity: 1;
+  transform: none;
+}
+/* the button's own outline fills in sand while a card is held, and clears as the row moves on */
+.sc-btn > .sc-ring {
+  position: absolute;
+  inset: -1px;
+  width: auto;
+  height: auto;
+  transform: rotate(-90deg);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+.sc-ring[data-on] {
+  opacity: 1;
+}
+.sc-ring__bar {
+  stroke: #ecd6aa;
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sc-ring var(--hold) linear forwards paused;
+}
+.sc-ring__bar[data-run] {
+  animation-play-state: running;
+}
+@keyframes sc-ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .sc-btn:hover {
+    background: #fff;
+    border-color: #fff;
+    color: #121e3b;
+  }
+}
+
+@media (scripting: none) {
+  .sc-bar__buttons {
+    display: none;
+  }
+}
+
+/* Nothing moves by itself, so there is nothing to pause; a card brought forward fades in. */
+@media (prefers-reduced-motion: reduce) {
+  .sc-card,
+  .sc-bar {
+    animation: none;
+  }
+  .sc-card[data-front] .sc-card__link {
+    animation: sc-bar-in 240ms ease;
+  }
+  .sc-btn--play {
+    display: none;
+  }
+}
+
+/* ================================================================ the hero it stands in */
+/* showcase-hero.tsx: the breadcrumb on top, the headline in the middle of what is left, the
+   showcase beside them. On a phone or tablet the showcase follows the text. */
+.sc-hero__grid {
+  display: grid;
+  gap: 3rem;
+}
+.sc-hero__text {
+  display: flex;
+  flex-direction: column;
+}
+.sc-hero__lead {
+  margin-top: clamp(2.25rem, 7svh, 4rem);
+}
+.sc-hero__actions {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+main .sc-hero .sv-h1:not(.sv-h1--long, .sv-h1--xlong) {
+  font-size: clamp(2.75rem, 5.6vw, 5.5rem);
+}
+@media (min-width: 1024px) {
+  .sc-hero__grid {
+    grid-template-columns: minmax(0, 1fr) var(--sc-col, 43%);
+    column-gap: clamp(2.5rem, 4vw, 4rem);
+  }
+  .sc-hero__lead {
+    margin-block: auto;
+  }
+  /* sized from the column it stands in, so each of the three headlines keeps to two lines */
+  .sc-hero__text {
+    container-type: inline-size;
+  }
+  main .sc-hero .sv-h1:not(.sv-h1--long, .sv-h1--xlong) {
+    font-size: min(12.4cqi, 5.5rem);
+  }
+  main .sc-hero .sv-h1.sv-h1--long {
+    font-size: min(9.9cqi, 4.6rem);
+  }
+  /* level with the headline, not with the breadcrumb above it */
+  .sc-hero__grid > .sc-hero__text + * {
+    align-self: center;
+    margin-top: 1.3125rem;
+  }
+}
+@media (max-width: 479px) {
+  .sc-hero__actions .sv-btn {
+    width: 100%;
+  }
+}

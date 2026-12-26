@@ -395,7 +395,7 @@ export const shortEntries: ShortEntry[] = [
 
 /**
  * The first rows of the list, before "Show all": one story from each industry where there is one,
- * all three services, and four regions. The story beside the headline is left out of them.
+ * all three services, and four regions.
  */
 export const storyOrder = [
   "nmdc-steel",
@@ -404,14 +404,28 @@ export const storyOrder = [
   "manipal-hospitals",
   "wipro-infrastructure-engineering",
   "avaya",
-  "airports-authority-of-india",
+  "kenya-railways",
   "jubilee",
   "welspun-group",
   "ecc-prism-mining-psu",
 ];
 
-/** The story set beside the headline on the index. */
-export const leadSlug = "kenya-railways";
+/**
+ * The stories that move past beside the headline (owner, 26 Dec 2026: "showcasing the latest client
+ * stories"): one from each of the nine industries, most recent work first where the record gives a
+ * date. Their figures and lines are the site's one set, in content/story-cards.ts.
+ */
+export const latestStories = [
+  "airports-authority-of-india", // awarded April 2026
+  "vahdam-india", // support renewed every January
+  "aptransco", // since 2022, extended beyond its first 36 months
+  "swiggy", // agreement March 2024
+  "triveni-turbines", // live September 2023
+  "manipal-hospitals", // support from 2023
+  "global-engineering-consultancy", // live 2023
+  "nmdc-steel",
+  "jubilee",
+];
 
 /** Words on the index (v2 copy rules, 16 Dec 2026: plain, no kickers, no full stop on noun headings). */
 export const ourWorkCopy = {
@@ -421,7 +435,7 @@ export const ourWorkCopy = {
   h1: "Client work across nine industries",
   accent: "nine industries",
   sub: "We implement and support enterprise platforms, business applications and data solutions for clients across India, Africa, the Middle East, Europe and South-East Asia.",
-  lead: { more: "Read the story" },
+  showcase: "Latest client stories",
   all: {
     heading: "All client stories",
     search: "Search by client",

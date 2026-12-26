@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import { Arrow, SvClosing, SvHero } from "@/components/services-v1/parts";
+import { Arrow, SvClosing } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
-import { RoleStack } from "@/components/careers-v1/role-stack";
+import { ShowcaseHero } from "@/components/showcase/showcase-hero";
+import { RoleDeck } from "@/components/careers-v1/role-deck";
 import { RolesList } from "@/components/careers-v1/roles-list";
 import { ValuesLit } from "@/components/careers-v1/values-lit";
 import type { Role } from "@/components/careers-v1/types";
@@ -27,8 +28,8 @@ import "@/components/careers-v1/careers-v1.css";
  * they would join, and how to apply.
  *
  * Grounds: navy hero -> white roles -> off-white working here -> navy values -> white practices
- * -> off-white apply -> navy close. No photographs. Two authored moments: the stack of live roles
- * turning in the hero, and the values lighting as they scroll through; everything else is the
+ * -> off-white apply -> navy close. No photographs. Two authored moments: the deck of live roles
+ * moving in the hero, and the values lighting as they scroll through; everything else is the
  * site's single soft rise.
  *
  * The roles are Keka's (lib/cms/store.ts getListedOpenings), so `state` says whether the list is
@@ -47,30 +48,30 @@ export function CareersPage({
   const i = (n: number) => ({ "--i": n }) as CSSProperties;
   const has = roles.length > 0;
   const viaPortal = roles.some((r) => r.external);
+  const all = ["", "the open role", "both open roles"][roles.length] || `all ${roles.length} open roles`;
 
   return (
     <>
       <SvMotion />
-      <SvHero
-        crumbs={[{ label: "Home", href: "/" }, { label: "Careers" }]}
+      <ShowcaseHero
+        page="Careers"
         h1={careersHero.h1}
         accent={careersHero.accent}
         sub={careersHero.sub}
-        live={<RoleStack roles={roles.slice(0, 8)} total={roles.length} />}
         className="cr-hero"
         actions={
           <>
             <a href="#roles" className="sv-btn sv-btn--primary">
-              {has
-                ? `View ${roles.length === 1 ? "the open role" : `all ${roles.length} open roles`}`
-                : "View open roles"}
+              {has ? `View ${all}` : "View open roles"}
             </a>
             <a href="#apply" className="sv-btn sv-btn--secondary">
               How to apply
             </a>
           </>
         }
-      />
+      >
+        <RoleDeck roles={roles} />
+      </ShowcaseHero>
 
       {/* OPEN ROLES */}
       <section aria-labelledby="cr-roles" className="sv cr-roles-section" id="roles">

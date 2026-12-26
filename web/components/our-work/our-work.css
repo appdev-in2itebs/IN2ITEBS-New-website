@@ -2,14 +2,15 @@
  * Our work (v1, refined 16 Dec 2026): the /our-work/ index and the client story template.
  *
  * Built on services-v1.css (palette, type, hero, closing) and insights-v1.css (the editorial rows,
- * the filter chips, the lead story, the article header and the reading column), so Our work and
- * Insights read as one system. This file adds only what a client list needs: the side column of a
- * story row, short notes without a link, the industry, region and search fields, "Show all", and the
- * pieces of a story's body (plain lists, engagements, sourced figures).
+ * the filter chips, the article header and the reading column), so Our work and Insights read as one
+ * system. The index hero is components/showcase/showcase-hero.tsx with the shelf in story-shelf.css.
+ * This file adds only what a client list needs: the side column of a story row, short notes without
+ * a link, the industry, region and search fields, "Show all", and the pieces of a story's body
+ * (plain lists, engagements, sourced figures).
  *
- * Motion: the hero headline rising in is the one authored moment. Nothing fades in on scroll; rows
- * rise only after the visitor changes a filter or asks for the full list. Hover answers stay under
- * 300ms and are gated to fine pointers; under reduced motion only opacity changes remain.
+ * Motion: the shelf in the hero is the one authored moment. Nothing fades in on scroll; rows rise
+ * only after the visitor changes a filter or asks for the full list. Hover answers stay under 300ms
+ * and are gated to fine pointers; under reduced motion only opacity changes remain.
  */
 
 .ow-finder,
@@ -47,16 +48,6 @@
 .ow-row .iv-row__by > * + *::before {
   content: none;
 }
-/* the lead story's industry and place: one per line on a phone */
-@media (max-width: 767px) {
-  .ow-lead-where {
-    flex-direction: column;
-  }
-  .ow-lead-where > * + *::before {
-    content: none;
-  }
-}
-
 /* a short note: same row, no page behind it, so no hover fill and a quieter title */
 .ow-row--note::before {
   content: none;

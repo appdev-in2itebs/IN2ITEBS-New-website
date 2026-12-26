@@ -3,11 +3,12 @@
  * the homepage band shares with the index.
  *
  * Builds on components/services-v1/services-v1.css (palette, type, hero, reveal, closing) and adds
- * only what an editorial page needs: a text-only hero with a lead story, the pillar filter, list
- * rows and a reading measure. Typographic throughout: no photographs, no renders.
- * Motion: one authored moment per page (the hero headline rising in, from services-v1); nothing
- * fades in on scroll. Rows rise only when the visitor changes the filter. Hover answers are short
- * (under 300ms) and gated to fine pointers; under reduced motion only opacity changes remain.
+ * only what an editorial page needs: the pillar filter, list rows, the article's text-only hero and
+ * a reading measure. The index hero is components/showcase/showcase-hero.tsx, with the newest pieces
+ * moving past in insight-window.css; everything below it is typographic, with no pictures.
+ * Motion: one authored moment per page (the index's window, an article's headline); nothing fades in
+ * on scroll. Rows rise only when the visitor changes the filter. Hover answers are short (under
+ * 300ms) and gated to fine pointers; under reduced motion only opacity changes remain.
  */
 
 /* The rows are used outside a .sv section (the homepage band), so they carry their own tokens. */
@@ -26,27 +27,10 @@
   --iv-sans: var(--font-plex), Calibri, Arial, sans-serif;
 }
 
-/* ================================================================ hero (index and article) */
+/* ================================================================ hero (an article, a client story) */
 .sv-hero.iv-hero {
   min-height: auto;
   padding-bottom: clamp(3.5rem, 7vw, 6rem);
-}
-.iv-hero__grid {
-  display: grid;
-  gap: 3rem 4rem;
-  margin-top: clamp(2.25rem, 7svh, 4rem);
-  align-items: end;
-}
-@media (min-width: 1024px) {
-  .iv-hero__grid {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  }
-}
-main .sv .iv-hero__h1 {
-  font-size: clamp(2.75rem, 5.6vw, 5.5rem);
-}
-main .sv .iv-hero__h1.sv-h1--long {
-  font-size: clamp(2.5rem, 4.7vw, 4.6rem);
 }
 
 /* themed selection and numerals across the three surfaces */
@@ -60,100 +44,9 @@ main .sv .iv-hero__h1.sv-h1--long {
   background: rgb(148 184 208 / 0.35);
   color: #fff;
 }
-.iv-meta,
 .iv-article-head__meta,
 .iv-count {
   font-variant-numeric: tabular-nums;
-}
-
-/* the lead story: a hairline-framed panel on the navy, no image */
-.iv-lead {
-  position: relative;
-  padding: clamp(1.5rem, 2.6vw, 2.25rem) 0 0;
-  border-top: 1px solid rgb(148 184 208 / 0.35);
-}
-.iv-lead::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 3rem;
-  height: 2px;
-  background: var(--iv-sand);
-}
-main .sv .iv-lead__title {
-  margin-top: 0;
-  font-family: var(--iv-display);
-  font-weight: 500;
-  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-.iv-lead__title a {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  transition: background-size 280ms var(--iv-ease);
-}
-.iv-lead__stand {
-  margin-top: 1rem;
-  max-width: 46ch;
-  line-height: 1.6;
-  color: rgb(247 248 250 / 0.8);
-}
-.iv-meta {
-  margin-top: 1.25rem;
-  line-height: 1.6;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0;
-  font-size: 0.9375rem;
-  color: var(--sv-light-blue, #94b8d0);
-}
-.iv-meta--second {
-  margin-top: 0.25rem;
-}
-.iv-meta__pillar {
-  font-weight: 600;
-  color: #fff;
-}
-.iv-meta > * + *::before {
-  content: "·";
-  margin: 0 0.6em;
-  opacity: 0.7;
-}
-.iv-lead__more {
-  margin-top: 1.75rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 1rem;
-  min-height: 44px;
-  font-weight: 600;
-  color: #fff;
-}
-.iv-lead__more .sv-arrow {
-  border-color: rgb(148 184 208 / 0.5);
-  transition:
-    transform var(--btn-out) var(--btn-ease),
-    background-color var(--btn-out) var(--btn-ease),
-    border-color var(--btn-out) var(--btn-ease),
-    color var(--btn-out) var(--btn-ease);
-}
-.iv-lead__more:active .sv-arrow {
-  transform: scale(0.94);
-}
-@media (hover: hover) and (pointer: fine) {
-  .iv-lead__title a:hover {
-    background-size: 100% 1px;
-  }
-  .iv-lead__more:hover .sv-arrow {
-    background: #fff;
-    border-color: #fff;
-    color: var(--iv-navy);
-    transform: rotate(-45deg);
-  }
 }
 
 /* ================================================================ filter */
@@ -362,6 +255,8 @@ main .iv-row__title,
   grid-column: 2;
   grid-row: 1 / span 3;
   align-self: center;
+}
+.iv-row .iv-row__arrow {
   color: var(--iv-accent);
   border-color: rgb(63 117 163 / 0.35);
 }
@@ -1152,9 +1047,7 @@ html[data-reader-opening] .iv-rest > :nth-child(6) {
   .iv-row__arrow,
   .iv-chip,
   .iv-link,
-  .iv-link::after,
-  .iv-lead__title a,
-  .iv-lead__more .sv-arrow {
+  .iv-link::after {
     transition: none !important;
   }
 }
