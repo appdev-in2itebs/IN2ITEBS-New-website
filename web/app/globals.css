@@ -1879,6 +1879,11 @@ html:not([data-motion-ready]) .client-ribbon {
     background-color 250ms ease,
     box-shadow 250ms ease;
 }
+/* The homepage keeps the white pill over its navy hero and bands (owner, 26 Dec 2026). At the usual
+   72% the navy shows through as a dull grey-blue, so here the frost is nearly opaque. */
+.site-header[data-over-hero="true"]:not([data-theme="dark"]) .site-pill::before {
+  background-color: rgb(255 255 255 / 0.92);
+}
 .site-header[data-theme="dark"] .site-pill::before {
   /* Steel blue glass (owner's pick, 20 Dec 2026): a lighter, cooler tint than the hero navy so the
      pill reads as its own object over the globe, with a brighter hairline on the top edge. */

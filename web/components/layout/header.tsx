@@ -44,6 +44,13 @@ export function Header() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
+  /** The homepage keeps the frosted white pill over its navy sections too (owner, 26 Dec 2026);
+   *  every other page still turns the pill navy over a dark section. */
+  const lightPill = useRef(isHome);
+  useEffect(() => {
+    lightPill.current = isHome;
+    if (isHome) delete header.current?.dataset.theme;
+  }, [isHome]);
   const drawer = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   /** Where focus goes back to when the drawer was opened from the hero, and whether it was. */
@@ -208,7 +215,7 @@ export function Header() {
           top = t;
         }
       }
-      if (top?.dataset.theme === "dark") el.dataset.theme = "dark";
+      if (top?.dataset.theme === "dark" && !lightPill.current) el.dataset.theme = "dark";
       else delete el.dataset.theme;
     };
     update();
@@ -244,7 +251,7 @@ export function Header() {
           top = t;
         }
       }
-      if (top?.dataset.theme === "dark") el.dataset.theme = "dark";
+      if (top?.dataset.theme === "dark" && !lightPill.current) el.dataset.theme = "dark";
       else delete el.dataset.theme;
     };
     const themed = document.querySelectorAll<HTMLElement>("main [data-theme], footer[data-theme]");
@@ -274,8 +281,6 @@ export function Header() {
     <header
       ref={header}
       data-over-hero={pathname === "/" ? "true" : undefined}
-      // the homepage opens on the navy hero: dark from the first paint, before any script runs
-      data-theme={pathname === "/" ? "dark" : undefined}
       data-hero-menu={heroMenu && mobileOpen ? "true" : undefined}
       data-pinned={pinned ? "true" : undefined}
       data-swap={swap ? "true" : undefined}
