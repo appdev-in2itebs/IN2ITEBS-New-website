@@ -185,7 +185,7 @@ export const digitalDataAiServices: ServicePageV1[] = [
     },
     story: {
       client: "Varun Beverages",
-      facts: ["Beverages", "South Asia and Africa", "20,000+ employees"],
+      facts: ["Beverages", "South Asia and Africa", "10,000+ employees"],
       results: [
         {
           figure: "3 revenue authorities",

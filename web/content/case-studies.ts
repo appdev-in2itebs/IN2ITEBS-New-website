@@ -717,7 +717,7 @@ export const caseStudies: CaseStudy[] = [
       scenario:
         "A large beverage bottling group runs operations across the Indian subcontinent and Africa. One people system had to run across all of it — and then the pieces each country's revenue authority demanded had to be built on top.",
       summary:
-        "One SuccessFactors and SAP HCM platform across six legal entities in seven countries, with e-invoicing integrations for three revenue authorities.",
+        "One SuccessFactors and SAP HCM platform across six legal entities in six countries, with e-invoicing integrations for three revenue authorities.",
       region: "South Asia and Africa",
     },
     client: "Varun Beverages",
@@ -725,12 +725,13 @@ export const caseStudies: CaseStudy[] = [
     industry: "Food, Beverages & Consumer Goods",
     sapPath: "SuccessFactors",
     featuredSolution: "SuccessFactors Employee Central · SAP HCM · statutory e-invoicing",
-    employees: "20,000+",
-    region: "India, Zambia, Zimbabwe, Morocco, Sri Lanka, Kenya and DR Congo",
+    employees: "10,000+",
+    // countries on the HR platform, as Case Study Library v10 lists them (owner, 26 Dec 2026)
+    region: "India, Sri Lanka, Kenya, Morocco, Zambia and Zimbabwe",
     scenario:
       "Varun Beverages, one of PepsiCo's largest franchisees outside the United States, operates across the Indian subcontinent and Africa. It needed one people system for all of those countries, and each country's revenue authority had its own e-invoicing rules to build on top.",
     summary:
-      "One SuccessFactors and SAP HCM platform across six legal entities in seven countries, with e-invoicing integrations for three revenue authorities.",
+      "One SuccessFactors and SAP HCM platform across six legal entities in six countries, with e-invoicing integrations for three revenue authorities.",
     benefits: [
       "SuccessFactors Employee Central with SAP HCM payroll, organisation management, personnel administration and time management across six legal entities, on a fixed price and a five-month plan",
       "Zimbabwe and Zambia live January 2021, Sri Lanka March 2021",
@@ -743,7 +744,7 @@ export const caseStudies: CaseStudy[] = [
       "India: IT declaration portlet integrated with payroll, purchase-requisition and contract approval workflows, and two Fiori workflow applications",
     ],
     differentiator:
-      "One HR platform now runs across seven countries. Alongside it, e-invoicing links to the revenue authorities in Zambia, Kenya and the Democratic Republic of Congo meet each country's legal deadlines.",
+      "One HR platform now runs across six countries. Alongside it, e-invoicing links to the revenue authorities in Zambia, Kenya and the Democratic Republic of Congo meet each country's legal deadlines.",
     chapters: [
       {
         title: "SuccessFactors and SAP HCM",

@@ -982,7 +982,7 @@ export const EXPLAINERS = {
           },
           {
             name: "Varun Beverages",
-            text: "Beverages · SuccessFactors across seven countries",
+            text: "Beverages · SuccessFactors across six countries",
             href: "/our-work/varun-beverages/",
           },
           { name: "WayCool Foods", text: "Agri-commerce · S/4HANA to RISE on Azure", href: "/our-work/waycool-foods/" },

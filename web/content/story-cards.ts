@@ -134,7 +134,7 @@ const cards: Record<string, Card> = {
 
   // ---------------------------------------------------------------- consumer goods and distribution
   "varun-beverages": {
-    figure: "7 countries",
+    figure: "6 countries",
     detail: "on one HR platform, with e-invoicing linked to three revenue authorities in Africa",
     service: HR,
   },
