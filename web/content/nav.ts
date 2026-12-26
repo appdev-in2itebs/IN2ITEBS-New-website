@@ -199,6 +199,32 @@ export const primaryNav: NavItem[] = [
   },
 ];
 
+/**
+ * The phone menu (owner, 26 Dec 2026): the same structure as the desktop Services dropdown, so the
+ * Fast tracks are their own group straight after Services instead of sitting inside Enterprise
+ * Systems. Services lists each pillar with the links from its dropdown column. The Fast tracks
+ * group has no page of its own (empty href), so its heading is a label, not a link.
+ */
+export const mobileNav: NavItem[] = primaryNav.flatMap((item) =>
+  item.label === "Services"
+    ? [
+        {
+          ...item,
+          children: servicesMenuPractices.practices.map((practice) => ({
+            label: practice.name,
+            href: practice.href,
+            children: practice.links,
+          })),
+        },
+        {
+          label: servicesMenuPractices.offers.heading,
+          href: "",
+          children: [...servicesMenuPractices.offers.links, servicesMenuPractices.offers.more],
+        },
+      ]
+    : [item],
+);
+
 /** Back-compat: some components import `platformPractices` / `practices`. */
 export const platformPractices: PracticeSummary[] = pillars;
 export const practices = platformPractices;

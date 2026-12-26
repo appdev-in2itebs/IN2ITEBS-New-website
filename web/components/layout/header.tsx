@@ -2,16 +2,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { COUNTRY_PAGES_SHOWN, primaryNav, primaryCta, servicesMenuPractices } from "@/content/nav";
+import { ArrowRight, ChevronDown, House, Menu, X } from "lucide-react";
+import { COUNTRY_PAGES_SHOWN, mobileNav, primaryNav, primaryCta, servicesMenuPractices } from "@/content/nav";
 import type { NavItem } from "@/content/types";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 import { MobileRegionLinks, RegionMenu } from "./region-menu";
 
-/** The logo now carries "home", so the desktop row does not repeat it as a link. The full list,
- *  Home included, still drives the mobile drawer and the breadcrumb labels in lib/json-ld.ts. */
+/** The desktop row: the primary items. Off the homepage a Home link leads the row (owner, 26 Dec
+ *  2026); below the desktop breakpoint it is a house button beside the menu button. */
 const desktopNav = primaryNav.filter((item) => item.href !== "/");
+const homeItem = { label: "Home", href: "/" };
 
 /**
  * Window event that opens the site menu from outside the header: the homepage hero's hamburger
@@ -39,6 +40,7 @@ const menuKind: Record<string, MenuKind> = {
 
 export function Header() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [expanded, setExpanded] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -312,6 +314,18 @@ export function Header() {
 
           {/* Centre: the flat navigation (desktop only) */}
           <nav aria-label="Primary" className="hidden h-full items-center gap-0.5 xl:flex">
+            {isHome ? null : (
+              <div className="flex h-full items-center" onMouseEnter={() => scheduleClose()}>
+                <Link
+                  href="/"
+                  onFocus={() => show(null)}
+                  className="pill-link pill-home inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[0.9375rem] font-medium"
+                >
+                  <House aria-hidden size={15} strokeWidth={2} />
+                  Home
+                </Link>
+              </div>
+            )}
             {desktopNav.map((item, index) => {
               const id = `desktop-nav-${index}`;
               const kind: MenuKind = menuKind[item.label] ?? "list";
@@ -349,7 +363,7 @@ export function Header() {
                         aria-hidden
                         size={14}
                         strokeWidth={2.25}
-                        className={cn("pill-chevron opacity-60", expanded === item.href && "rotate-180")}
+                        className={cn("pill-chevron opacity-80", expanded === item.href && "rotate-180")}
                       />
                     ) : null}
                   </Link>
@@ -390,6 +404,15 @@ export function Header() {
             >
               {primaryCta.label}
             </Link>
+            {isHome ? null : (
+              <Link
+                href="/"
+                aria-label="Home"
+                className="pill-icon inline-flex h-10 w-10 items-center justify-center rounded-full xl:hidden"
+              >
+                <House size={19} aria-hidden />
+              </Link>
+            )}
             <button
               ref={opener}
               type="button"
@@ -451,7 +474,7 @@ export function Header() {
           </button>
         </div>
         <nav aria-label="Mobile">
-          <MobileLinks items={primaryNav} onNavigate={close} />
+          <MobileLinks items={isHome ? mobileNav : [homeItem, ...mobileNav]} onNavigate={close} />
         </nav>
         {COUNTRY_PAGES_SHOWN ? <MobileRegionLinks onNavigate={close} /> : null}
         <div className="mt-6 flex flex-col gap-4 border-t border-border-subtle pt-5">
@@ -591,13 +614,17 @@ function MobileLinks({ items, onNavigate, level = 0 }: { items: NavItem[]; onNav
           {item.children ? (
             <details className="group py-1" open={level === 0}>
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between py-2 text-base font-semibold text-foreground">
-                <Link
-                  href={item.href}
-                  onClick={onNavigate}
-                  className="font-semibold text-foreground underline-offset-4 hover:underline"
-                >
-                  {item.label}
-                </Link>
+                {item.href ? (
+                  <Link
+                    href={item.href}
+                    onClick={onNavigate}
+                    className="font-semibold text-foreground underline-offset-4 hover:underline"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <span>{item.label}</span>
+                )}
                 <ChevronDown
                   size={16}
                   className="ml-2 shrink-0 text-foreground-muted transition-transform [details[open]>summary>&]:rotate-180"

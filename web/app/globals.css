@@ -1956,13 +1956,16 @@ html:not([data-motion-ready]) .client-ribbon {
 .nav-panel {
   --panel-ink: #121e3b;
   color: var(--panel-ink);
-  background-color: rgb(255 255 255 / 0.9);
+  /* Near-solid white with a firmer edge and a layered shadow (owner, 26 Dec 2026): at 90% the panel
+     melted into white pages and the text behind it showed through. */
+  background-color: rgb(255 255 255 / 0.97);
   -webkit-backdrop-filter: blur(28px) saturate(160%);
   backdrop-filter: blur(28px) saturate(160%);
-  border: 1px solid rgb(18 30 59 / 0.08);
+  border: 1px solid rgb(18 30 59 / 0.13);
   box-shadow:
-    0 1px 2px rgb(18 30 59 / 0.05),
-    0 28px 64px -28px rgb(18 30 59 / 0.38);
+    0 1px 2px rgb(18 30 59 / 0.06),
+    0 12px 24px -12px rgb(18 30 59 / 0.18),
+    0 36px 72px -28px rgb(18 30 59 / 0.45);
   transform-origin: top center;
   transition:
     opacity 180ms var(--ease-out-ui),
