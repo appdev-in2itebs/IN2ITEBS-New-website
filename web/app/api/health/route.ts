@@ -21,6 +21,7 @@ export function GET(request: Request) {
       leadDeliveryConfigured:
         supabaseConfigured() || Boolean(process.env.LEAD_WEBHOOK_URL && process.env.LEAD_WEBHOOK_TOKEN),
       leadWebhookConfigured: Boolean(process.env.LEAD_WEBHOOK_URL && process.env.LEAD_WEBHOOK_TOKEN),
+      leadWebhookDocuments: process.env.LEAD_WEBHOOK_DOCUMENTS === "1",
       supabaseConfigured: supabaseConfigured(),
       adminSignInConfigured: supabaseConfigured() && Boolean(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY),
     },

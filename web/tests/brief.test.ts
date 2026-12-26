@@ -116,3 +116,42 @@ test("client stories: matches need a specific reason, and withheld clients stay 
   assert.deepEqual(matchStories({ change: ["unsure"], region: "ZA" }, stories), []);
   assert.deepEqual(matchStories({ change: ["other"], other: "We are opening a new office in Lisbon" }, stories), []);
 });
+
+test("webhook documents: only with LEAD_WEBHOOK_DOCUMENTS=1, as a top-level document object", async () => {
+  const { configuredTransport } = await import("../lib/lead-service");
+  const lead = {
+    name: "Test Person",
+    email: "test@example.com",
+    company: "Test Company",
+    region: "IN",
+    interest: "SAP",
+    message: "Test only",
+    offer: "conversation",
+    assessment: "",
+    company_url: "",
+  } as const;
+  const document = { name: "rfp.pdf", mimeType: "application/pdf", contentBase64: "JVBERi0=" };
+  const bodies: Record<string, unknown>[] = [];
+  const realFetch = globalThis.fetch;
+  const env = { ...process.env };
+  globalThis.fetch = (async (_url: string, init: RequestInit) => {
+    bodies.push(JSON.parse(String(init.body)));
+    return new Response("{}", { status: 200 });
+  }) as typeof fetch;
+  try {
+    process.env.LEAD_WEBHOOK_URL = "https://hooks.example/lead";
+    process.env.LEAD_WEBHOOK_TOKEN = "t";
+    delete process.env.LEAD_WEBHOOK_DOCUMENTS;
+    await configuredTransport(lead, "r1", document);
+    process.env.LEAD_WEBHOOK_DOCUMENTS = "1";
+    await configuredTransport(lead, "r2", document);
+    await configuredTransport(lead, "r3");
+  } finally {
+    globalThis.fetch = realFetch;
+    process.env = env;
+  }
+  assert.equal("document" in bodies[0], false);
+  assert.deepEqual(bodies[1].document, document);
+  assert.equal((bodies[1].lead as { name: string }).name, "Test Person");
+  assert.equal("document" in bodies[2], false);
+});
