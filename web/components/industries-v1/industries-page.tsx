@@ -5,7 +5,9 @@ import { Arrow, SvClosing, SvHero } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { SectorField } from "@/components/industries-v1/sector-field";
 import { SectorPicker, SectorScroll } from "@/components/industries-v1/industries-client";
+import { StoryCards } from "@/components/our-work/story-cards";
 import { fieldSectors, industriesV1 as page } from "@/content/industries-v1";
+import { storyCards } from "@/content/story-cards";
 import { WORLD_LAND_PATH, WORLD_LAT, WORLD_VIEWBOX } from "@/content/world-map";
 import "@/components/services-v1/services-v1.css";
 import "@/components/industries-v1/industries-v1.css";
@@ -77,20 +79,7 @@ export function IndustriesPageV1() {
               <Arrow />
             </Link>
           </div>
-          <ul className="iv-stories">
-            {page.stories.items.map((story, n) => (
-              <li key={story.slug} data-sv-reveal style={i(n)}>
-                <Link href={`/our-work/${story.slug}/`} className="iv-story">
-                  <span className="iv-story__tag">
-                    {story.sector} · {story.place}
-                  </span>
-                  <span className="iv-story__client">{story.client}</span>
-                  <span className="iv-story__body">{story.body}</span>
-                  <Arrow />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <StoryCards items={storyCards(page.stories.items)} note="sector" />
         </Container>
       </section>
 

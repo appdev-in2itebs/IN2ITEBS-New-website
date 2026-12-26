@@ -6,8 +6,9 @@ import { SvMotion } from "@/components/services-v1/sv-motion";
 import { ArticleBlock } from "@/components/insights-v1/article-blocks";
 import { READER_OPEN_SCRIPT, ReadingGate } from "@/components/insights-v1/reading-gate";
 import { readingMinutes, relatedServices, relatedStories, splitForGate, toListItem } from "@/content/insights-v1";
-import { pillarName, rowMeta } from "@/content/our-work";
-import { StoryRows } from "@/components/our-work/story-rows";
+import { pillarName } from "@/content/our-work";
+import { storyCards } from "@/content/story-cards";
+import { StoryCards } from "@/components/our-work/story-cards";
 import type { Article } from "@/lib/cms/content";
 import "@/components/services-v1/services-v1.css";
 import "@/components/our-work/our-work.css";
@@ -30,7 +31,7 @@ export function ArticlePage({ article }: { article: Article }) {
   const item = toListItem(article);
   const blocks = article.body?.blocks ?? [];
   const services = relatedServices(article.pillar, blocks);
-  const stories = relatedStories(article.pillar, article.topics);
+  const stories = storyCards(relatedStories(article.pillar, article.topics, 4).map((s) => s.key));
   const { preview, rest } = splitForGate(blocks);
   const gated = rest.length > 0;
   const sections = rest.flatMap((b) => (b.type === "heading" && b.level !== 3 ? [b.text] : []));
@@ -177,15 +178,7 @@ export function ArticlePage({ article }: { article: Article }) {
                 </Link>
               </p>
             </div>
-            <StoryRows
-              items={stories.map((s) => ({
-                key: s.key,
-                client: s.client,
-                line: s.line,
-                meta: rowMeta(s.sector, s.pillar, s.place),
-                href: s.href,
-              }))}
-            />
+            <StoryCards items={stories} still />
           </Container>
         </section>
       ) : null}

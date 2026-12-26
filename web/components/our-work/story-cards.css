@@ -1,0 +1,25 @@
+/*
+ * What client story cards add to the services pages' own .sv-work and .sv-card: with an odd number
+ * of stories the last card takes the whole row, its line starting where the second column's does.
+ */
+.ow-cards .sv-card__detail {
+  text-wrap: pretty;
+}
+@media (min-width: 768px) {
+  .ow-cards > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .ow-cards > li:last-child:nth-child(odd) .sv-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* the gap between two cards, plus the padding on either side of it */
+    column-gap: calc(1.25rem + 2 * clamp(1.75rem, 3vw, 2.75rem));
+    align-items: end;
+  }
+  .ow-cards > li:last-child:nth-child(odd) .sv-card__detail {
+    margin-top: 0;
+  }
+  .ow-cards > li:last-child:nth-child(odd) .sv-card__foot {
+    grid-column: 1 / -1;
+  }
+}

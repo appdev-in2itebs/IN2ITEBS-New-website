@@ -7,6 +7,8 @@ import { SvMotion } from "@/components/services-v1/sv-motion";
 import { SectorStatement } from "@/components/industries-v1/sector-statement";
 import { fieldSectors, industriesV1, sectorArt, sectorLinks } from "@/content/industries-v1";
 import { SectorField } from "@/components/industries-v1/sector-field";
+import { StoryCards } from "@/components/our-work/story-cards";
+import { storyCards } from "@/content/story-cards";
 import type { SectorPageV1 as Sector } from "@/content/industries-v1-pages";
 import "@/components/services-v1/services-v1.css";
 import "@/components/industries-v1/industries-v1.css";
@@ -17,12 +19,15 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
  * The v1 sector page (December 2026), the same sections on all nine: hero with the live sector
  * field, this sector's tile raised and lit (no photographs, owner 14 Dec 2026), what we do there, one statement that lights up as it crosses the screen (the page's
  * one moment), client stories (or "coming soon"), related services, the other industries, closing.
- * Copy: content/industries-v1-pages.ts. Grounds alternate navy, white, off-white, white,
- * off-white, white, navy.
+ * Client stories and related services use the services pages' own cards on the same grounds as
+ * there (owner, 26 Dec 2026): stories white on off-white, services off-white on white.
+ * Copy: content/industries-v1-pages.ts. Grounds run navy, white, off-white (the statement and the
+ * stories together), white, off-white, navy.
  */
 export function SectorPage({ page }: { page: Sector }) {
   const others = industriesV1.sectors.items.filter((s) => s.slug !== page.slug);
-  const hasStories = page.stories.length > 0;
+  const stories = storyCards(page.stories);
+  const hasStories = stories.length > 0;
 
   return (
     <>
@@ -86,11 +91,11 @@ export function SectorPage({ page }: { page: Sector }) {
         </Container>
       </section>
 
-      <section id="stories" aria-labelledby="iv-sp-stories" className="sv iv-sp-stories">
+      <section id="stories" aria-labelledby="iv-sp-stories" className="sv sv--off iv-sp-stories">
         <Container>
           <div className="sv-head iv-head-row" data-sv-reveal>
             <h2 id="iv-sp-stories" className="sv-h2">
-              Client stories.
+              Client stories
             </h2>
             <Link href="/our-work/" className="iv-textlink">
               {hasStories ? "See all client stories" : "Read stories from other industries"}
@@ -98,20 +103,7 @@ export function SectorPage({ page }: { page: Sector }) {
             </Link>
           </div>
           {hasStories ? (
-            <ul className="sv-index iv-index">
-              {page.stories.map((story, n) => (
-                <li key={story.slug} data-sv-reveal style={i(n)}>
-                  <Link href={`/our-work/${story.slug}/`} className="sv-index__row iv-index__row">
-                    <span className="sv-index__name">{story.client}</span>
-                    <span className="sv-index__body">
-                      {story.body}
-                      <span className="iv-index__place">{story.place}</span>
-                    </span>
-                    <Arrow />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <StoryCards items={stories} />
           ) : (
             <p className="iv-soon" data-sv-reveal>
               Client stories in this sector are coming soon.
@@ -120,23 +112,24 @@ export function SectorPage({ page }: { page: Sector }) {
         </Container>
       </section>
 
-      <section aria-labelledby="iv-sp-related" className="sv sv--off">
+      <section aria-labelledby="iv-sp-related" className="sv">
         <Container>
           <div className="sv-head" data-sv-reveal>
             <h2 id="iv-sp-related" className="sv-h2">
-              Related services.
+              Related services
             </h2>
           </div>
-          <ul className="iv-svc">
+          <ul className="sv-related">
             {page.related.map((r, n) => (
               <li key={r.href} data-sv-reveal style={i(n)}>
-                <Link href={r.href} className="iv-svc__card">
-                  <span className="iv-svc__text">
-                    <span className="iv-svc__pillar">{r.pillar}</span>
-                    <span className="iv-svc__name">{r.name}</span>
-                    <span className="sv-body">{r.body}</span>
+                <Link href={r.href} className="sv-card">
+                  <span className="sv-related__pillar">{r.pillar}</span>
+                  <span className="sv-h3 iv-related__name">{r.name}</span>
+                  <span className="sv-body">{r.body}</span>
+                  <span className="sv-card__foot">
+                    <span />
+                    <Arrow />
                   </span>
-                  <Arrow />
                 </Link>
               </li>
             ))}
@@ -144,11 +137,11 @@ export function SectorPage({ page }: { page: Sector }) {
         </Container>
       </section>
 
-      <section aria-labelledby="iv-sp-others" className="sv iv-others">
+      <section aria-labelledby="iv-sp-others" className="sv sv--off iv-others">
         <Container>
           <div className="sv-head iv-head-row" data-sv-reveal>
             <h2 id="iv-sp-others" className="sv-h2">
-              Other industries.
+              Other industries
             </h2>
             <Link href="/industries/" className="iv-textlink">
               See all industries

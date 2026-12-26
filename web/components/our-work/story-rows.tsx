@@ -59,13 +59,3 @@ export function StoryRow({ item, index = 0, fresh = false }: { item: StoryRowIte
     </li>
   );
 }
-
-export function StoryRows({ items }: { items: StoryRowItem[] }) {
-  return (
-    <ul className="iv-rows ow-rows">
-      {items.map((item, n) => (
-        <StoryRow key={item.key} item={item} index={n} />
-      ))}
-    </ul>
-  );
-}

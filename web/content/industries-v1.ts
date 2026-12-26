@@ -26,14 +26,6 @@ export type SectorRow = {
   art: string;
 };
 
-export type StoryCard = {
-  slug: string;
-  client: string;
-  sector: string;
-  place: string;
-  body: string;
-};
-
 export type OfficePin = {
   country: string;
   cities: string[];
@@ -57,7 +49,7 @@ export const industriesV1 = {
   },
 
   sectors: {
-    heading: "Industries we work in.",
+    heading: "Industries we work in",
     items: [
       {
         slug: "metals-mining-steel",
@@ -139,38 +131,10 @@ export const industriesV1 = {
   },
 
   stories: {
-    heading: "Client stories.",
+    heading: "Client stories",
     link: { label: "View client stories", href: "/our-work/" },
-    items: [
-      {
-        slug: "kenya-railways",
-        client: "Kenya Railways",
-        sector: "Government",
-        place: "Kenya",
-        body: "A new SAP ECC system for the national railway operator, replacing its legacy systems.",
-      },
-      {
-        slug: "nmdc-steel",
-        client: "NMDC Steel",
-        sector: "Metals and steel",
-        place: "India",
-        body: "24x7 S/4HANA support for an integrated steel plant.",
-      },
-      {
-        slug: "varun-beverages",
-        client: "Varun Beverages",
-        sector: "Consumer goods",
-        place: "Seven countries",
-        body: "SuccessFactors for HR across seven countries, with statutory e-invoicing in each.",
-      },
-      {
-        slug: "tgnpdcl",
-        client: "TGNPDCL",
-        sector: "Power",
-        place: "India",
-        body: "A state distribution utility moved from ECC to S/4HANA on RISE.",
-      },
-    ] satisfies StoryCard[],
+    /** Published slugs, in order; drawn as cards from content/story-cards.ts. */
+    items: ["kenya-railways", "nmdc-steel", "varun-beverages", "state-power-distribution-south-india"],
   },
 
   offices: {
@@ -252,10 +216,6 @@ for (const row of industriesV1.sectors.items) {
   const stories = storiesInSector(row.slug as SectorSlug);
   row.stories = stories.length;
   row.clients = stories.slice(0, 4).map((c) => c.client);
-}
-for (const card of industriesV1.stories.items) {
-  const story = publicStory(card.slug);
-  if (story) Object.assign(card, story);
 }
 for (const pin of industriesV1.offices.pins) {
   for (const entry of pin.stories as { client: string; href?: string }[]) {
