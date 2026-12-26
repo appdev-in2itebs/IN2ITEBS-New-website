@@ -41,7 +41,7 @@ export const aboutWho = {
     {
       name: "Digital, Data & AI",
       href: "/services/digital-data-ai/",
-      line: "Applications, data platforms and applied AI, engineered around your core systems and built to run in production.",
+      line: "Applied AI, data platforms and applications, engineered around your core systems and built to run in production.",
     },
   ],
 };
