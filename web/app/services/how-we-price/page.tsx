@@ -10,7 +10,7 @@ import "@/components/services-v1/fast-tracks.css";
 export const metadata = pageMetadata("/services/how-we-price/", {
   title: "How we price",
   description:
-    "Our two commercial models, fixed-scope projects and managed services, with what we carry, what you carry and what you supply in each.",
+    "How In2IT EBS prices fixed-scope projects and managed services, and how responsibilities are divided between both parties under each model.",
 });
 
 /**
@@ -23,6 +23,9 @@ export const metadata = pageMetadata("/services/how-we-price/", {
  *
  * The two FAQ answers in content/faqs.ts quote the change-request and assessment lines below word
  * for word; a test checks they still match.
+ *
+ * COPY: rewritten 26 Dec 2026 with the six Fast track pages, in the register described in
+ * content/services-v1/fast-tracks.ts. The hero and closing lines are the owner's (19 Dec 2026).
  */
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
@@ -30,77 +33,77 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
 const models = [
   {
     name: "Fixed-scope projects",
-    when: "For work that can be specified before it starts, such as an implementation with a defined module set, a migration of a known estate, an assessment or a defined build.",
+    when: "We use this model for work that can be specified before it starts, such as an implementation with a defined set of modules, a migration of a known estate, an assessment or a defined build.",
     weCarry: [
-      "The estimate. If we misjudge the effort, we absorb the cost.",
-      "Rework caused by our own defects, within the agreed quality gates.",
-      "The delivery plan and the team, including replacing anyone who is not working out.",
+      "The estimate, including any extra cost if we have misjudged the effort",
+      "Rework caused by our own defects, within the agreed quality gates",
+      "The delivery plan and the project team, including replacing team members when necessary",
     ],
     youCarry: [
-      "Decisions within the timescales in the plan. A late decision moves the date.",
-      "Changes to what was agreed, handled through change control.",
+      "Decisions within the timescales in the plan, as a late decision moves the delivery date",
+      "Changes to what was agreed, managed through change control",
     ],
     youSupply: [
-      "A business owner who can take decisions",
+      "A business owner with the authority to make decisions",
       "Environments and access on the planned dates",
       "Subject matter experts for the hours agreed in the plan",
     ],
   },
   {
     name: "Managed services",
-    when: "For continuous work measured by availability and response times, such as application management, support and operations.",
+    when: "This model applies to continuous work that is measured by availability and response times, such as application management, support and operations.",
     weCarry: [
-      "The service levels, with service credits written into the contract if we miss them.",
-      "The right skills when you need them, including those needed only a few times a year.",
-      "Continuity of the team and its knowledge of your systems.",
+      "Contracted service levels, with service credits if we miss them",
+      "Access to the skills you need, including those required only a few times a year",
+      "Continuity of the team and its knowledge of your systems",
     ],
     youCarry: [
-      "Volumes above the agreed range, priced and reported each month.",
-      "Changes to the estate that change the work, such as new modules, entities or integrations.",
+      "The cost of volumes above the agreed range, reported monthly",
+      "Changes to your systems that affect the work, such as new modules, entities or integrations",
     ],
     youSupply: [
       "A named service owner",
-      "Access, environments and the standing approvals the runbook needs",
-      "Notice of estate changes before they happen",
+      "Access, environments and standing approvals for the runbook",
+      "Advance notice of changes to your systems",
     ],
   },
 ];
 
 const terms = [
   {
-    title: "Change requests are defined in the contract",
-    body: "A change request covers work outside what was written down at signature. If we underestimated the effort, that cost is ours. If the requirement changes, we confirm in writing that it is a change, with the clause that applies, before any work on it starts.",
+    title: "Change requests",
+    body: "A change request covers work outside the scope agreed at signature. If we have underestimated the effort, we absorb the cost. If your requirements change, we confirm this in writing, with the contract clause that applies, before the additional work starts.",
   },
   {
-    title: "Service clocks pause only on agreed grounds",
-    body: "On a managed service, response and resolution timers pause while we wait on your approval, access or input. Every pause is recorded in the ticket. If targets are missed two months running, service credits apply.",
+    title: "Response and resolution times",
+    body: "In a managed service, response and resolution times are paused only while we wait for your approval, access or input. Every pause is recorded in the ticket. Service credits apply if targets are missed for two consecutive months.",
   },
   {
-    title: "A shared specialist pool, with service levels per client",
-    body: "Application management runs from a shared pool of specialists, which gives a mid-sized estate access to skills it would not employ full time. Service levels are contracted separately for each client.",
+    title: "Shared specialist team",
+    body: "Application management is delivered by a shared team of specialists, which gives mid-sized organisations access to skills they would not employ full time. Service levels are contracted separately for each client.",
   },
   {
-    title: "Assessments are priced on their own",
-    body: "Where we propose an assessment first, it has a fixed price and no onward commitment. You own the output, including a finding that nothing should change yet.",
+    title: "Assessments",
+    body: "When we propose an assessment first, it has a fixed price and carries no commitment to further work. You own the output, including any finding that nothing should change yet.",
   },
   {
-    title: "Unclear scope is assessed before it is priced",
-    body: "Where we cannot see enough of the estate to estimate the work, we suggest a short assessment first and price the main work from its findings.",
+    title: "Projects with an unclear scope",
+    body: "If there is not enough information to estimate the work, we suggest a short assessment first and price the main project from its findings.",
   },
 ];
 
 const caseByCase = [
   {
     title: "Day rates",
-    body: "Rates depend on scope, so we quote them against a defined piece of work.",
+    body: "Day rates depend on the scope, so we quote them for a defined piece of work.",
   },
   {
     title: "Outcome-linked and gain-share pricing",
-    body: "Available in the right engagement, with the measurement agreed before work starts.",
+    body: "These models are available for suitable engagements, with the measurement agreed before work starts.",
   },
   {
     title: "Hardware and hosting",
-    body: "Infrastructure is priced as a managed operation, with no margin on hardware or hosting.",
+    body: "Infrastructure is priced as a managed operation, and we add no margin to hardware or hosting.",
   },
 ];
 
@@ -126,7 +129,7 @@ export default function HowWePricePage() {
         <Container>
           <div className="sv-head" data-sv-reveal>
             <h2 id="ft-models" className="sv-h2">
-              Two commercial models
+              Our commercial models
             </h2>
           </div>
           <div className="ft-models">
@@ -135,7 +138,7 @@ export default function HowWePricePage() {
                 <h3 className="ft-model__name">{m.name}</h3>
                 <p className="sv-body ft-model__when">{m.when}</p>
                 <div className="ft-model__group ft-model__group--ours">
-                  <span className="ft-model__label">What we carry</span>
+                  <span className="ft-model__label">Our responsibilities</span>
                   <ul>
                     {m.weCarry.map((x) => (
                       <li key={x}>{x}</li>
@@ -143,7 +146,7 @@ export default function HowWePricePage() {
                   </ul>
                 </div>
                 <div className="ft-model__group">
-                  <span className="ft-model__label">What you carry</span>
+                  <span className="ft-model__label">Your responsibilities</span>
                   <ul>
                     {m.youCarry.map((x) => (
                       <li key={x}>{x}</li>
@@ -151,7 +154,7 @@ export default function HowWePricePage() {
                   </ul>
                 </div>
                 <div className="ft-model__group">
-                  <span className="ft-model__label">What you supply</span>
+                  <span className="ft-model__label">What we need from you</span>
                   <ul>
                     {m.youSupply.map((x) => (
                       <li key={x}>{x}</li>
@@ -168,7 +171,7 @@ export default function HowWePricePage() {
         <Container className="sv-split">
           <div className="sv-sticky" data-sv-reveal>
             <h2 id="ft-terms-h" className="sv-h2">
-              Terms we hold to
+              Commercial terms
             </h2>
           </div>
           <ol className="sv-list">
@@ -189,7 +192,7 @@ export default function HowWePricePage() {
         <Container className="sv-split">
           <div className="sv-sticky" data-sv-reveal>
             <h2 id="ft-case" className="sv-h2">
-              Agreed case by case
+              Other pricing arrangements
             </h2>
           </div>
           <ul className="sv-list ft-plain">

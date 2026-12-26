@@ -15,8 +15,12 @@ import { servicesHub } from "./hub";
  * of SAP's own published summary (see content/qpps.ts). SAP's names are kept: "In2IT Converged
  * Pulse for SAP GROW Fast" in full, "Converged Pulse" as shorthand, never "GROW Fast" alone.
  *
- * COPY: v2 house rules (project memory copy-rules-v2): no em-dashes, contrast frames, rhetorical
- * questions, candour lines, digs at other firms, or full stops on noun headings.
+ * COPY: rewritten 26 Dec 2026 (owner: "All the fast tracks page need desloped text"). The register
+ * is the owner's own copy document of 19 Dec 2026, whose hero and closing lines are kept word for
+ * word: complete sentences with a real subject and verb, "we" for our work and "you" for the
+ * client, and ordinary business words. Clipped fragments, asides and personified nouns stay out, on
+ * top of the v2 house rules (project memory copy-rules-v2). ECC Prism's first stage is called an
+ * assessment; "audit" is kept for the statutory and CAG audits a client has to pass.
  */
 
 export type FastTrackPage = ServicePageV1 & {
@@ -35,57 +39,60 @@ const DDAI = { name: "Digital, Data & AI", href: "/services/digital-data-ai/" };
 
 /** The three Converged packages share their delivery plan and their scope boundary. */
 const convergedSteps = (weeks: number) => [
-  { title: "Prepare", body: "Access, the project team and data templates set up in the first weeks." },
+  { title: "Prepare", body: "System access, the project team and the data templates are set up in the first weeks." },
   {
     title: "Explore",
-    body: "Fit-to-standard workshops against SAP Best Practices. Each gap is settled as a decision with your process owner.",
+    body: "Fit-to-standard workshops compare your processes with SAP Best Practices. We agree how to handle each gap with your process owners.",
   },
-  { title: "Realize", body: "Configuration, data load, two test cycles and user training." },
-  { title: "Deploy", body: `A cutover rehearsal, then go-live inside the ${weeks}-week plan.` },
-  { title: "Run", body: "Hypercare, then handover to our managed service or to your own team." },
+  { title: "Realize", body: "We configure the system, load your data, run two test cycles and train your users." },
+  { title: "Deploy", body: `The cutover is rehearsed before the system goes live within the ${weeks}-week plan.` },
+  {
+    title: "Run",
+    body: "We provide hypercare after go-live, then hand over to our managed service or to your own team.",
+  },
 ];
 
 const convergedReceive = {
   heading: "What you receive",
   items: [
-    { title: "SAP Cloud ERP, configured", detail: "Set up to the package scope on SAP Best Practices" },
+    { title: "Configured SAP Cloud ERP", detail: "Set up to the package scope using SAP Best Practices" },
     {
-      title: "Your data, loaded",
-      detail: "Opening balances and master data moved from the templates issued at the start",
+      title: "Migrated data",
+      detail: "Opening balances and master data, loaded from the templates we issue",
     },
-    { title: "Two test cycles", detail: "Run with your users before cutover is planned" },
-    { title: "Trained users", detail: "Role-based training for the people who will run the system" },
-    { title: "Hypercare and handover", detail: "Support after go-live, then a documented handover" },
+    { title: "Two test cycles", detail: "Completed with your users before cutover planning" },
+    { title: "User training", detail: "Role-based training for the people who will use the system" },
+    { title: "Hypercare and handover", detail: "Support after go-live, followed by a documented handover" },
   ],
 };
 
 const convergedBoundary = {
   heading: "Outside the fixed scope",
-  intro: "The price and date hold because the scope is published before you sign. Three things sit outside it.",
+  intro: "The fixed price and timeline apply to the published package scope. The following are not included.",
   items: [
     "Processes outside the published package scope",
     "Custom development beyond the stated extension allowance",
     "Integration with systems that are not on the package list",
   ],
-  note: "Any of these can be added as a change request with its own price and date, agreed in writing before the work starts.",
+  note: "Any of these can be added through a change request, with its price and date agreed in writing before the work starts.",
 };
 
 const convergedFaq = (weeks: number) => [
   {
     q: "What does the fixed price cover?",
-    a: `The published package scope, the ${weeks}-week plan and the stated extension allowance. Anything outside that is priced as a change request and agreed in writing before work starts.`,
+    a: `It covers the published package scope, the ${weeks}-week plan and the stated extension allowance. Additional work is priced as a change request and agreed in writing before it starts.`,
   },
   {
     q: "Why does the package use standard SAP processes?",
-    a: "Standard processes are what allow the scope, date and price to be fixed. Gaps found in the fit-to-standard workshops are settled as decisions with your process owners.",
+    a: "Using standard processes allows us to fix the scope, timeline and price. We resolve any gaps found in the fit-to-standard workshops with your process owners.",
   },
   {
     q: "Who supports the system after go-live?",
-    a: "We provide hypercare after go-live. After that, our managed service can take over, or we hand over to your own team with documentation.",
+    a: "We provide hypercare after go-live. Support then moves to our managed service or to your own team, with a documented handover.",
   },
   {
     q: "Where can we check the SAP qualification?",
-    a: "SAP lists the package and its description on our partner profile at sap.com.",
+    a: "SAP lists the package, with a description, on our partner profile at sap.com.",
   },
 ];
 
@@ -98,127 +105,137 @@ const fastTrackPages: FastTrackPage[] = [
     name: "ECC Prism",
     metaTitle: "SAP ECC end of support: 2027, 2030 or 2035 | ECC Prism",
     metaDescription:
-      "ECC Prism finds which SAP ECC support date you can reach, where running costs can come down, and what to fix to run safely to that date.",
+      "A six-week, read-only assessment of your SAP ECC landscape, covering support options, licences, custom code, running costs and compliance.",
     h1: "Understand the cost and risk of keeping SAP ECC.",
     accent: "keeping SAP ECC",
     sub: "ECC Prism begins with a six-week, read-only review of your SAP ECC landscape. The assessment identifies support options, operating costs and opportunities to reduce risk.",
     terms: [
-      { label: "Starts with", value: "A six-week audit" },
-      { label: "Price", value: "Fixed, agreed before work starts" },
-      { label: "Access", value: "Read-only, production untouched" },
-      { label: "After the audit", value: "Remediation and run support, each bought separately" },
+      { label: "First stage", value: "Six-week assessment" },
+      { label: "Price", value: "Fixed and agreed before work starts" },
+      { label: "Access", value: "Read-only, with no changes to production" },
+      { label: "Further stages", value: "Remediation and run support, each contracted separately" },
     ],
     termsLink: { label: "Read the one-page brief", href: "/services/ecc-prism/brief/" },
     overview: {
-      for: "Organisations on SAP ECC 6.0 with no near-term move to S/4HANA, including public sector bodies with audit obligations.",
+      for: "Organisations on SAP ECC 6.0 that do not plan to move to S/4HANA in the near term, including public sector bodies with audit obligations.",
       receive:
-        "The support date you can reach, savings backed by evidence, a risk register and a roadmap for the next two to three years.",
+        "Your SAP support options, evidence-based savings, a risk register and a roadmap for the next two to three years.",
     },
     keyDates: {
       heading: "SAP ECC support dates",
-      intro: "Your database, system size and contract decide which of these dates you can reach.",
+      intro: "The support date available to you depends on your database, system size and SAP contract.",
       dates: [
         { when: "31 Dec 2027", what: "Mainstream maintenance ends for SAP ECC 6.0 and Business Suite 7." },
         {
           when: "31 Dec 2030",
-          what: "Extended maintenance ends, at an extra fee. SAP support for third-party databases ends on the same date.",
+          what: "Extended maintenance and SAP support for third-party databases both end. Extended maintenance requires an additional fee.",
         },
         {
           when: "31 Dec 2035",
-          what: "The SAP ERP, private edition, transition option ends. It needs SAP HANA, at least 2 TB and a move before the end of 2030.",
+          what: "The SAP ERP, private edition, transition option ends. It requires SAP HANA, a system of at least 2 TB and a move before the end of 2030.",
         },
       ],
     },
     whatWeDo: {
-      heading: "What the audit covers",
+      heading: "What the assessment covers",
       items: [
         {
           title: "Landscape and system health",
-          body: "ECC version and enhancement pack, the DEV, QAS, PRD and DR setup, sizing, and high availability.",
+          body: "We assess the ECC version and enhancement package, sizing, high availability, and the development, quality, production and disaster recovery systems.",
         },
         {
           title: "Custom code and configuration",
-          body: "Every Z and Y object inventoried. Code nobody has run in a year is separated from code the business depends on, and slow programs are listed with their batch load.",
+          body: "We inventory all Z and Y objects and identify those that have not run in the past year. Slow-running programs are listed with their batch load.",
         },
         {
           title: "Licences",
-          body: "Named users checked against actual use, licence types matched to what each person does, and indirect access exposure.",
+          body: "Named users are compared with recorded usage, and licence types with the work each person does. We also assess indirect access exposure.",
         },
         {
           title: "Business process fit",
-          body: "Module by module across FI, CO, MM, SD, PS, PP, PM and HCM, including whether ECC can meet new requirements without a migration.",
+          body: "The modules reviewed are FI, CO, MM, SD, PS, PP, PM and HCM. We assess whether ECC can support new requirements without a migration.",
         },
         {
           title: "Data and archiving",
-          body: "Database growth and the tables behind it, archivable objects, retention rules, and how auditors will still reach archived records.",
+          body: "We analyse database growth by table and identify what can be archived, taking account of retention rules and auditor access to archived records.",
         },
         {
           title: "Security and compliance",
-          body: "Role hygiene, firefighter access, segregation of duties and IT general controls. For public sector clients, the points a CAG audit tends to raise.",
+          body: "We review user roles, firefighter access, segregation of duties and IT general controls. Public sector reviews also cover the points that CAG audits often raise.",
         },
         {
           title: "Integrations and reporting",
-          body: "Interface stability and ownership, the load reporting puts on ECC, and whether a Power BI layer can take it without new SAP licences.",
+          body: "Interfaces are checked for stability and ownership. We also measure the reporting load on ECC and assess whether it can move to Power BI without new SAP licences.",
         },
       ],
     },
     steps: [
       {
         title: "Assess",
-        body: "Six weeks, read-only, at a fixed price. The findings are yours to act on with us or with any partner.",
+        body: "We complete the read-only assessment in six weeks, at a fixed price. You can act on the findings with us or with another partner.",
       },
       {
         title: "Remediate",
-        body: "We close the gaps the audit found so the estate can run safely to your chosen date. Priced from the audit.",
+        body: "We resolve the identified gaps so that your systems can run safely to the chosen support date. The price is based on the assessment.",
       },
       {
         title: "Run",
-        body: "Application and Basis support to the agreed date, with the migration decision reviewed each year. Renewed annually.",
+        body: "We provide application and Basis support to the agreed date, under an annual contract. The migration decision is reviewed each year.",
       },
     ],
     receive: {
       heading: "What you receive",
       items: [
-        { title: "ECC health scorecard", detail: "The state of the landscape, module by module" },
-        { title: "Risk register", detail: "Each risk with its severity, owner and year of exposure" },
+        { title: "ECC health scorecard", detail: "An overall health rating, with a score for each area reviewed" },
+        { title: "Risk register", detail: "The risks identified, each with its severity, owner and year of exposure" },
         {
           title: "Licence optimisation report",
-          detail: "Inactive and misclassified users, with the saving for each change",
+          detail: "Inactive and misclassified users, with the saving from each recommended change",
         },
-        { title: "Custom code report", detail: "Unused and slow objects, and what to retire or tune" },
-        { title: "Data archiving strategy", detail: "What to archive, in what order, and how records stay reachable" },
-        { title: "Two-to-three-year roadmap", detail: "The work needed to keep ECC running safely to your date" },
+        {
+          title: "Custom code report",
+          detail: "Unused and slow-running objects, with recommendations to retire or tune them",
+        },
+        {
+          title: "Data archiving strategy",
+          detail: "The recommended order for archiving, and how archived records will be accessed",
+        },
+        {
+          title: "Two-to-three-year roadmap",
+          detail: "The work required to run ECC safely to your chosen support date",
+        },
       ],
     },
     story: {
-      client: "A large public sector mining company, India",
+      client: "A large public sector mining company in India",
       facts: ["SAP ECC 6.0, on premise", "2,000+ users", "Seven modules"],
       results: [
         {
           figure: "US$260K+",
-          detail: "in two-year savings identified and signed off by the client, more than the cost of the audit",
+          detail:
+            "in two-year savings identified and signed off by the client, which is more than the cost of the assessment",
         },
-        { figure: "6 weeks", detail: "from start to final report, with no change to the production system" },
-        { figure: "1,420", detail: "custom objects reviewed, of which 18% had not run in 24 months" },
+        { figure: "6 weeks", detail: "from start to final report, with no changes to the production system" },
+        { figure: "1,420", detail: "custom objects reviewed, with 18% of custom developments unused in 24 months" },
       ],
       situation:
-        "The company runs finance, supply chain, projects, maintenance, production and HR on SAP ECC 6.0. Budget ruled out an immediate move to S/4HANA, and there were gaps in performance, running cost, audit readiness and reporting. Every finding had to stand up to PSU, CAG and statutory audit.",
+        "The company runs finance, supply chain, projects, maintenance, production and HR on SAP ECC 6.0. Budget constraints prevented an immediate move to S/4HANA, and the company faced issues with performance, running costs, audit readiness and reporting. All findings had to meet the requirements of PSU, CAG and statutory audits.",
       whatWeDid: [
         {
           title: "Licence review",
-          body: "18% of named users had been inactive for a year or more, and about 1,100 users could move to lower-cost licence types.",
+          body: "Among named users, 18% had been inactive for a year or more. About 1,100 users could move to lower-cost licence types.",
         },
         {
           title: "Custom code review",
-          body: "Of 1,420 custom objects, 18% had not run in 24 months, and 14 reports were taking 30% or more of the batch window.",
+          body: "Of the custom developments, 18% had not been used in 24 months, and 14 reports used 30% or more of the batch window.",
         },
         {
-          title: "Requirement fit",
-          body: "65% of new business needs could be met by standard ECC, and a further 25% with minor enhancements.",
+          title: "New business requirements",
+          body: "Standard ECC could meet 65% of new requirements, and a further 25% could be met with minor enhancements.",
         },
         {
-          title: "Reporting offload",
-          body: "A plan to move reporting to Power BI, taking ECC's reporting load from 80% to 30%.",
+          title: "Reporting",
+          body: "We prepared a plan to move reporting to Power BI, which would reduce the reporting load on ECC from 80% to 30%.",
         },
       ],
       href: "/our-work/ecc-prism-mining-psu/",
@@ -226,27 +243,27 @@ const fastTrackPages: FastTrackPage[] = [
     faqs: [
       {
         q: "When does mainstream maintenance for SAP ECC end?",
-        a: "On 31 December 2027, for SAP ECC 6.0 and the rest of SAP Business Suite 7.",
+        a: "Mainstream maintenance for SAP ECC 6.0 and the rest of SAP Business Suite 7 ends on 31 December 2027.",
       },
       {
         q: "Can we stay on SAP ECC after 2027?",
-        a: "Yes. Extended maintenance runs from 2028 to 31 December 2030 for an additional fee, with no other change needed.",
+        a: "Yes. Extended maintenance is available from 2028 to 31 December 2030 for an additional fee, and no other change is required.",
       },
       {
         q: "What is the SAP ERP, private edition, transition option?",
-        a: "A subscription that runs to 31 December 2035. It requires SAP HANA, a move to SAP ERP, private edition, before 31 December 2030, a system of at least 2 TB and a Max Success Plan. Java-dependent capabilities are excluded.",
+        a: "It is an SAP subscription that runs to 31 December 2035. It requires SAP HANA, a system of at least 2 TB, a Max Success Plan and a move to SAP ERP, private edition, before 31 December 2030. Java-dependent capabilities are excluded.",
       },
       {
-        q: "Our ECC system runs on Oracle, SQL Server or DB2. What changes?",
-        a: "SAP support for third-party databases ends on 31 December 2030, and conversion tooling is only available before then. The transition option requires SAP HANA, so after 2030 the choice is customer-specific maintenance or a move.",
+        q: "What changes if our ECC system runs on Oracle, SQL Server or DB2?",
+        a: "SAP support for third-party databases ends on 31 December 2030, and the conversion tools are available only until then. The transition option requires SAP HANA. A system that stays on another database after 2030 will need customer-specific maintenance or a migration.",
       },
       {
-        q: "What happens after 2030 if we do nothing?",
-        a: "The system moves to customer-specific maintenance. The contract continues, with no new support packages, no legal-change updates and no SAP commitment to fix newly found high-severity vulnerabilities.",
+        q: "What happens after 2030 if we take no action?",
+        a: "The system moves to customer-specific maintenance. Your contract continues, but SAP will not provide new support packages or legal-change updates, or commit to fixing newly discovered high-severity vulnerabilities.",
       },
       {
-        q: "Can we buy the audit on its own?",
-        a: "Yes. The audit is priced and delivered as a complete piece of work. Remediation and run support are separate decisions.",
+        q: "Can we buy the assessment on its own?",
+        a: "Yes. The assessment is priced and delivered on its own. You can decide on remediation and run support separately.",
       },
     ],
     related: [],
@@ -265,7 +282,7 @@ const fastTrackPages: FastTrackPage[] = [
     name: "The Application Estate Review",
     metaTitle: "The Application Estate Review | In2IT EBS",
     metaDescription:
-      "A fixed-scope review of your application estate: what each application costs, who owns it, where the risk sits and what to change first.",
+      "A fixed-scope, fixed-price review of your application estate. Each application is assessed for ownership, cost and risk, with a recommended next action.",
     h1: "Understand the cost, ownership and risk of your applications.",
     accent: "your applications",
     sub: "The review covers the applications in your estate at a fixed scope and price. Each application is assessed for ownership, cost and risk, with a recommended next action.",
@@ -273,74 +290,77 @@ const fastTrackPages: FastTrackPage[] = [
       { label: "Scope", value: "Agreed with you before work starts" },
       { label: "Price", value: "Fixed" },
       { label: "Timeline", value: "Fixed at the start" },
-      { label: "Result", value: "A sequenced plan your finance team can fund" },
+      { label: "Result", value: "A costed action plan in order of priority" },
     ],
     overview: {
-      for: "Organisations that can name their ERP and main applications but lack a full picture of the rest of the estate.",
+      for: "Organisations that know their ERP and main applications well and need a complete view of the others they run.",
       receive:
-        "A complete application inventory, a decision for each application and a costed plan in the order to act on it.",
+        "A complete application inventory, a recommended action for each application and a costed plan in order of priority.",
     },
     whatWeDo: {
       heading: "What the review covers",
       items: [
         {
-          title: "A complete inventory",
-          body: "Every application in service, with its owner, users, support position and the systems it connects to.",
+          title: "Application inventory",
+          body: "We record every application in service, along with its owner, users, support status and the systems it connects to.",
         },
         {
           title: "Cost of each application",
-          body: "Licence, hosting, support and the internal effort to keep it running, so the total cost is visible per application.",
+          body: "The total for each application includes licences, hosting, support and the internal effort required to keep it running.",
         },
         {
-          title: "Risk and dependency",
-          body: "Applications on unsupported versions, those only one person understands, and the interfaces that would break if they changed.",
+          title: "Risks and dependencies",
+          body: "We identify applications on unsupported versions, applications that rely on one person's knowledge, and interfaces that would be affected by a change.",
         },
         {
-          title: "A decision for each one",
-          body: "Retain, re-platform, rebuild, replace or retire, judged against criteria agreed with you at the start.",
+          title: "Recommended action",
+          body: "For each application, we recommend whether to retain, re-platform, rebuild, replace or retire it, using criteria agreed with you at the start.",
         },
         {
-          title: "Reconciliation gaps",
-          body: "Where applications and the system of record disagree, and by how much.",
+          title: "Data reconciliation",
+          body: "We quantify the differences between application data and the system of record.",
         },
       ],
     },
     steps: [
-      { title: "Agree", body: "The scope, criteria and the people we need time with, set out before work starts." },
+      { title: "Agree", body: "We agree the scope, the criteria and the people to involve before work starts." },
       {
         title: "Inventory",
-        body: "Applications, owners, costs and interfaces gathered with your IT and business teams.",
+        body: "We work with your IT and business teams to record applications, owners, costs and interfaces.",
       },
-      { title: "Assess", body: "Cost, risk and fit reviewed for each application against the agreed criteria." },
-      { title: "Plan", body: "Decisions grouped into a sequence, with the cost and release of each step." },
+      { title: "Assess", body: "Each application is reviewed for cost, risk and fit against the agreed criteria." },
+      {
+        title: "Plan",
+        body: "The recommended changes are set out in sequence, with the cost and savings of each step.",
+      },
     ],
     receive: {
       heading: "What you receive",
       items: [
         {
           title: "Application inventory",
-          detail: "Every application with owner, users, cost, support position and interfaces",
+          detail: "Every application, with its owner, users, cost, support status and interfaces",
         },
         {
           title: "Decision register",
-          detail: "Retain, re-platform, rebuild, replace or retire, with the reason for each",
+          detail: "The recommended action for each application, and the reason for it",
         },
-        { title: "Reconciliation findings", detail: "Where applications and the system of record disagree" },
-        { title: "Sequenced plan", detail: "What to do first, what each step costs and what it frees up" },
+        { title: "Reconciliation findings", detail: "Differences between application data and the system of record" },
+        { title: "Action plan", detail: "The order of work, with the cost and savings of each step" },
       ],
     },
     faqs: [
       {
         q: "Which applications are in scope?",
-        a: "Every application in service, ERP included. We agree boundaries such as subsidiaries or regions before the review starts.",
+        a: "The review covers every application in service, including your ERP. Boundaries such as subsidiaries or regions are agreed before it starts.",
       },
       {
-        q: "What if the review finds nothing needs to change yet?",
-        a: "Then the plan says so, with the reasons, and the price stays the same.",
+        q: "What if the review finds that nothing needs to change yet?",
+        a: "The plan will recommend no change and explain the reasons. The price stays the same.",
       },
       {
         q: "Can you carry out the plan afterwards?",
-        a: "Yes, through Application Engineering or Enterprise Systems. The review is priced and completed on its own, so the plan can also go to another partner.",
+        a: "Yes. Our Application Engineering and Enterprise Systems teams can deliver the work. The review is priced and completed on its own, so you can also take the plan to another partner.",
       },
     ],
     related: [],
@@ -359,33 +379,36 @@ const fastTrackPages: FastTrackPage[] = [
     name: "Converged Pulse",
     metaTitle: "Converged Pulse: SAP Cloud ERP in 12 weeks | In2IT EBS",
     metaDescription:
-      "In2IT Converged Pulse for SAP GROW Fast: finance, sales, procurement and core HR on SAP Cloud ERP, live in 12 weeks at a price fixed before you sign.",
+      "In2IT Converged Pulse for SAP GROW Fast brings finance, sales, procurement and core HR onto SAP Cloud ERP in 12 weeks, at a price fixed before you sign.",
     h1: "SAP Cloud ERP for growing businesses, live in 12 weeks.",
     accent: "live in 12 weeks",
     sub: "Converged Pulse is our SAP-qualified package for growing businesses. It brings finance, sales and procurement onto SAP Cloud ERP, with SuccessFactors Employee Central for HR.",
     terms: [
-      { label: "Live in", value: "12 weeks" },
+      { label: "Timeline", value: "Live in 12 weeks" },
       { label: "Scope", value: "Finance, sales, procurement and core HR" },
       { label: "Price", value: "Fixed before you sign" },
       { label: "Listed by SAP as", value: "In2IT Converged Pulse for SAP GROW Fast" },
     ],
     overview: {
-      for: "Growing companies putting in a full ERP for the first time, or moving off a local accounting package.",
+      for: "Growing companies that are implementing their first full ERP or replacing a local accounting package.",
       receive:
-        "SAP Cloud ERP running on standard processes, trained users, and a handover to our managed service or your own team.",
+        "SAP Cloud ERP configured on standard processes, user training, and a handover to our managed service or your own team.",
     },
     whatWeDo: {
       heading: "What the package covers",
       items: [
         {
           title: "Finance",
-          body: "Accounting and month-end close on SAP Cloud ERP, working from the same records as sales and procurement.",
+          body: "Accounting and month-end close run on SAP Cloud ERP, using the same records as sales and procurement.",
         },
-        { title: "Sales", body: "Orders, deliveries and invoicing on the same system as finance." },
-        { title: "Procurement", body: "Purchasing and supplier invoices, posted straight to the ledger." },
+        { title: "Sales", body: "Orders, deliveries and invoices are managed in the same system as finance." },
+        {
+          title: "Procurement",
+          body: "Purchasing is managed in the ERP, and supplier invoices post to the ledger.",
+        },
         {
           title: "Core HR with SuccessFactors",
-          body: "Employee Central set up alongside the ERP, so HR records are part of the system from the first day.",
+          body: "SuccessFactors Employee Central is set up alongside the ERP, so HR records are part of the system from go-live.",
         },
       ],
     },
@@ -409,39 +432,39 @@ const fastTrackPages: FastTrackPage[] = [
     name: "Converged Flow",
     metaTitle: "Converged Flow: SAP Cloud ERP for mills | In2IT EBS",
     metaDescription:
-      "In2IT Converged Flow for SAP GROW Fast: production planning, batch traceability and quality for sugar, rice, wheat, textile and metal mills, in 16 weeks.",
+      "In2IT Converged Flow for SAP GROW Fast supports planning, batch traceability and quality in sugar, rice, wheat, textile and metal mills. Live in 16 weeks.",
     h1: "Cloud ERP for mills, with a 16-week implementation.",
     accent: "16-week implementation",
     sub: "Converged Flow is our SAP-qualified package for sugar, rice, wheat, textile and metal mills. It supports planning, batch traceability and quality processes on one cloud ERP.",
     terms: [
-      { label: "Live in", value: "16 weeks" },
-      { label: "Built for", value: "Sugar, rice, wheat, textile and metal mills" },
+      { label: "Timeline", value: "Live in 16 weeks" },
+      { label: "Designed for", value: "Sugar, rice, wheat, textile and metal mills" },
       { label: "Price", value: "Fixed before you sign" },
       { label: "Listed by SAP as", value: "In2IT Converged Flow for SAP GROW Fast" },
     ],
     overview: {
-      for: "Mills and batch processors moving off spreadsheets and a local accounting package.",
+      for: "Mills and batch processors that are replacing spreadsheets and a local accounting package.",
       receive:
-        "SAP Cloud ERP with batch traceability designed in, trained users, and a handover to our managed service or your own team.",
+        "SAP Cloud ERP configured with batch traceability, user training, and a handover to our managed service or your own team.",
     },
     whatWeDo: {
       heading: "What the package covers",
       items: [
         {
           title: "Planning for variable yield",
-          body: "Production plans that allow for season, moisture, grade and recovery, so the output of a run can differ from its input.",
+          body: "Production plans take account of season, moisture, grade and recovery, which all affect how much output a run produces from its input.",
         },
         {
           title: "Batch traceability in both directions",
-          body: "Forward from an input lot to everything made from it, and back from a despatched bag, bale or coil to its inputs, run and quality results. It is set up during implementation, when it is far simpler to build.",
+          body: "Input lots can be traced forward to the products made from them, and a dispatched bag, bale or coil can be traced back to its inputs, production run and quality results. Traceability is set up during the implementation.",
         },
         {
-          title: "Quality checks during the run",
-          body: "Inspection points inside the process, so a lot that fails can be diverted before it ships.",
+          title: "In-process quality checks",
+          body: "Inspection points are set within the production process, so a lot that fails can be diverted before dispatch.",
         },
         {
-          title: "Finance linked to the weighbridge",
-          body: "Procurement, inventory and costing on the same cloud core, so the weight received, the quantity produced and the amount invoiced reconcile.",
+          title: "Weighbridge and finance",
+          body: "Procurement, inventory and costing run on the same cloud ERP, so the weight received can be reconciled with the quantity produced and the amount invoiced.",
         },
       ],
     },
@@ -450,12 +473,12 @@ const fastTrackPages: FastTrackPage[] = [
     boundary: convergedBoundary,
     faqs: [
       {
-        q: "Which mills is the package built for?",
-        a: "Sugar, rice, wheat, textile and metal mills, and other batch-based producers with variable yield.",
+        q: "Which mills is the package designed for?",
+        a: "The package is designed for sugar, rice, wheat, textile and metal mills. It also suits other batch-based producers with variable yield.",
       },
       {
         q: "Can batch traceability be added after go-live?",
-        a: "It is much harder. Batch structures are set during implementation, so the package designs traceability in from the start.",
+        a: "It is much more difficult at that stage, because batch structures are set during implementation. The package includes traceability from the start.",
       },
       ...convergedFaq(16),
     ],
@@ -475,39 +498,39 @@ const fastTrackPages: FastTrackPage[] = [
     name: "Converged Momentum",
     metaTitle: "Converged Momentum: SAP ERP for services firms | In2IT EBS",
     metaDescription:
-      "In2IT Converged Momentum for SAP GROW Fast: project profitability, resourcing and billing for professional services firms on SAP Cloud ERP, in 16 weeks.",
+      "In2IT Converged Momentum for SAP GROW Fast brings project profitability, resourcing and billing onto SAP Cloud ERP for services firms in 16 weeks.",
     h1: "Manage project delivery, cost and billing in one system.",
     accent: "one system",
     sub: "Converged Momentum is our SAP-qualified package for project-based businesses. It connects time, cost, resourcing and billing on SAP Cloud ERP, with a 16-week implementation timeline.",
     terms: [
-      { label: "Live in", value: "16 weeks" },
-      { label: "Built for", value: "Firms that bill against projects" },
+      { label: "Timeline", value: "Live in 16 weeks" },
+      { label: "Designed for", value: "Project-based businesses" },
       { label: "Price", value: "Fixed before you sign" },
       { label: "Listed by SAP as", value: "In2IT Converged Momentum for SAP GROW Fast" },
     ],
     overview: {
-      for: "Consultancies, engineering and IT services firms, agencies and other businesses that bill against projects.",
+      for: "Consultancies, engineering and IT services firms, agencies and other businesses that bill by project.",
       receive:
-        "Project finance, resourcing and billing on SAP Cloud ERP, trained users, and a handover to our managed service or your own team.",
+        "Project accounting, resourcing and billing on SAP Cloud ERP, user training, and a handover to our managed service or your own team.",
     },
     whatWeDo: {
       heading: "What the package covers",
       items: [
         {
-          title: "Project profitability each week",
-          body: "Cost and revenue recorded against the project as time and expenses are entered. Project managers and finance see the same margin.",
+          title: "Weekly project profitability",
+          body: "Costs and revenue are recorded against each project as time and expenses are entered. Project managers and finance teams see the same margin.",
         },
         {
-          title: "Resourcing against demand",
-          body: "AI-assisted assignment against the pipeline and committed work, with bench time and over-commitment visible to the people who can act on them.",
+          title: "Resource planning",
+          body: "AI-assisted resourcing matches people to the sales pipeline and committed work. Managers can see who is available and who is over-committed.",
         },
         {
           title: "Billing by contract type",
-          body: "Time and materials, fixed price with milestones, retainers and capped contracts, each billed as agreed.",
+          body: "The package supports time and materials, fixed price with milestones, retainers and capped contracts. Each project is billed on its agreed terms.",
         },
         {
-          title: "Finance, projects, procurement and sales together",
-          body: "One cloud ERP, so timesheet to invoice and invoice to revenue are system transactions.",
+          title: "Finance, projects, procurement and sales",
+          body: "All four run on one cloud ERP, so timesheets, invoices and revenue are processed as transactions in the same system.",
         },
       ],
     },
@@ -516,8 +539,8 @@ const fastTrackPages: FastTrackPage[] = [
     boundary: convergedBoundary,
     faqs: [
       {
-        q: "Which contract types can it bill?",
-        a: "Time and materials, fixed price with milestones, retainers and capped arrangements.",
+        q: "Which contract types does the package support?",
+        a: "It supports time and materials, fixed price with milestones, retainers and capped arrangements.",
       },
       ...convergedFaq(16),
     ],
@@ -537,80 +560,83 @@ const fastTrackPages: FastTrackPage[] = [
     name: "Smart Meter to Cash",
     metaTitle: "Smart Meter to Cash: metering to collected revenue | In2IT EBS",
     metaDescription:
-      "For electricity and water utilities: meter integration, billing and collections run by one accountable partner, starting with a pilot on one division.",
+      "Smart Meter to Cash combines meter integration, billing and collections for electricity and water utilities, starting with a pilot in one division.",
     h1: "Connect meter data, billing and collections for utilities.",
     accent: "billing and collections",
     sub: "For electricity and water utilities, Smart Meter to Cash brings meter integration, billing and collections into a managed service with a single accountable team.",
     terms: [
-      { label: "Scope", value: "End to end" },
-      { label: "Starts with", value: "A pilot on one circle, zone or division" },
+      { label: "Scope", value: "Meter integration, billing and collections" },
+      { label: "First stage", value: "A pilot in one circle, zone or division" },
       { label: "Billing", value: "Utility Billing QPPS, our pre-configured package" },
       { label: "Tariffs", value: "Prepaid and postpaid on one platform" },
     ],
     overview: {
       for: "Electricity and water utilities rolling out smart or automated meters.",
       receive:
-        "Meter reads flowing into billing, bills checked before release, and collections tracked against what was billed.",
+        "Meter readings integrated with billing, bills checked before release, and collections tracked against billed amounts.",
     },
     whatWeDo: {
-      heading: "What the work covers",
+      heading: "What the service covers",
       items: [
         {
-          title: "Connect the meters",
-          body: "Head-end, automated meter reading and smart meter integration, with read validation, estimation rules and exception workflows. Meter-health dashboards show which meters are not reporting before the billing cycle.",
+          title: "Meter integration",
+          body: "We integrate head-end systems, automated meter reading and smart meters, with reading validation, estimation rules and exception workflows. Meter-health dashboards show which meters are not reporting before the billing cycle.",
         },
         {
-          title: "Bill",
-          body: "Utility Billing QPPS for energy, water, sewerage and lifeline tariffs, prepaid and postpaid. Bill-quality checks run before bills are released.",
+          title: "Billing",
+          body: "Utility Billing QPPS covers prepaid and postpaid energy, water, sewerage and lifeline tariffs. Bills are checked for quality before release.",
         },
         {
-          title: "Collect",
-          body: "Contract accounting, bank and mobile money channels, dunning and disconnection rules, prepaid token and top-up integration, and collection scoring to direct follow-up.",
+          title: "Collections",
+          body: "We set up contract accounting, bank and mobile money channels, dunning and disconnection rules, and prepaid token and top-up integration. Collection scoring is used to prioritise follow-up.",
         },
         {
-          title: "Integrate with what you run",
-          body: "Head-end and meter data systems, bulk-meter telemetry, GIS and network asset data, billing systems still in service, banks, payment gateways and field apps. The integration design is part of the offer.",
+          title: "Integration with existing systems",
+          body: "The service integrates with head-end and meter data systems, bulk-meter telemetry, GIS and network asset data, existing billing systems, banks, payment gateways and field apps. Integration design is included.",
         },
       ],
     },
     steps: [
       {
         title: "Baseline",
-        body: "Read rates, estimated bills and collections measured on one circle, zone or division.",
+        body: "We measure read rates, estimated bills and collections in one circle, zone or division.",
       },
-      { title: "Pilot", body: "The full flow from meter read to collected payment run on that division." },
-      { title: "Review", body: "Pilot results compared with the baseline, to decide on the rollout." },
-      { title: "Roll out", body: "The flow extended across the utility in planned waves." },
+      { title: "Pilot", body: "Meter reading, billing and collections run as one process in that division." },
+      { title: "Review", body: "Pilot results are compared with the baseline before the rollout decision." },
+      { title: "Roll out", body: "The process is extended across the utility in planned phases." },
     ],
     receive: {
       heading: "What you receive",
       items: [
         {
           title: "Meter-health dashboards",
-          detail: "Which meters are reporting, and which are not, before each billing cycle",
+          detail: "The reporting status of your meters before each billing cycle",
         },
         {
           title: "Validation and estimation rules",
-          detail: "Agreed rules for checking reads and estimating missing ones",
+          detail: "Agreed rules for checking readings and estimating missing ones",
         },
-        { title: "Exception workflows", detail: "Each failed read routed to a person to resolve" },
-        { title: "Bill-quality checks", detail: "Checks that run on every bill before it is released" },
-        { title: "Collections rules", detail: "Dunning, disconnection and prepaid top-up set up for your tariffs" },
-        { title: "Pilot results", detail: "Baseline and pilot figures, side by side, for the rollout decision" },
+        { title: "Exception workflows", detail: "Routing of each failed reading to a person who can resolve it" },
+        { title: "Bill-quality checks", detail: "Checks on every bill before it is released" },
+        {
+          title: "Collections rules",
+          detail: "Dunning, disconnection and prepaid top-up rules set up for your tariffs",
+        },
+        { title: "Pilot results", detail: "A comparison of the baseline and pilot figures for the rollout decision" },
       ],
     },
     faqs: [
       {
         q: "Do we need to replace our meter data or billing systems?",
-        a: "No. We integrate with head-end and meter data systems, and billing applications still in service can stay until you retire them.",
+        a: "No. We integrate with your head-end and meter data systems. Existing billing applications can stay in service until you retire them.",
       },
       {
         q: "Does it support prepaid meters?",
-        a: "Yes. Prepaid and postpaid run on one platform, with prepaid token and top-up integration.",
+        a: "Yes. Prepaid and postpaid customers are managed on one platform, with prepaid token and top-up integration.",
       },
       {
         q: "Where does the work start?",
-        a: "With a pilot on one circle, zone or division. The pilot sets the baseline and produces the figures for the rollout decision.",
+        a: "It starts with a pilot in one circle, zone or division. The pilot sets the baseline and provides the figures you need to decide on the rollout.",
       },
     ],
     related: [],

@@ -149,7 +149,7 @@ export const fastTracks = {
   pulse: { label: "Converged Pulse", term: "Live in 12 weeks", href: `${S}converged-pulse/` },
   flow: { label: "Converged Flow", term: "Live in 16 weeks", href: `${S}converged-flow/` },
   momentum: { label: "Converged Momentum", term: "Live in 16 weeks", href: `${S}converged-momentum/` },
-  "smart-meter": { label: "Smart Meter to Cash", term: "End to end", href: `${S}smart-meter-to-cash/` },
+  "smart-meter": { label: "Smart Meter to Cash", term: "Starts with a pilot", href: `${S}smart-meter-to-cash/` },
 } as const;
 export type FastTrackId = keyof typeof fastTracks;
 

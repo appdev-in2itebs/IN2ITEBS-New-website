@@ -64,14 +64,14 @@ export const faqs: Faq[] = [
     route: "/services/how-we-price/",
     question: "What counts as a change request on an In2IT EBS project?",
     answer:
-      "A change request covers work outside what was written down at signature. If we underestimated the effort, that cost is ours. If the requirement changes, we confirm in writing that it is a change, with the clause that applies, before any work on it starts.",
+      "A change request covers work outside the scope agreed at signature. If we have underestimated the effort, we absorb the cost. If your requirements change, we confirm this in writing, with the contract clause that applies, before the additional work starts.",
     source: "app/services/how-we-price/page.tsx",
   },
   {
     route: "/services/how-we-price/",
     question: "Does an In2IT EBS assessment commit you to the project that follows?",
     answer:
-      "Where we propose an assessment first, it has a fixed price and no onward commitment. You own the output, including a finding that nothing should change yet.",
+      "When we propose an assessment first, it has a fixed price and carries no commitment to further work. You own the output, including any finding that nothing should change yet.",
     source: "app/services/how-we-price/page.tsx",
   },
 

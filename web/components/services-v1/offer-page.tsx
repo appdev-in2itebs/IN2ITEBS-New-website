@@ -95,7 +95,8 @@ export function OfferPageV1({ page }: { page: FastTrackPage }) {
       {page.keyDates ? (
         <section aria-labelledby="sv-dates" className="sv sv--off">
           <Container>
-            <div className="sv-head sv-head--split" data-sv-reveal>
+            {/* the line sits under the heading (owner, 26 Dec 2026), like Fast tracks on /services/ */}
+            <div className="sv-head" data-sv-reveal>
               <h2 id="sv-dates" className="sv-h2">
                 {page.keyDates.heading}
               </h2>
