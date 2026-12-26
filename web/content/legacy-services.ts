@@ -242,11 +242,11 @@ export const serviceGroups: ServiceGroup[] = [
     icon: "cpu",
     blurb: "Engineering around and beyond the packaged core — applications, data, AI and the integration spine.",
     items: [
+      { label: "Applied AI", href: svc("applied-ai") },
       { label: "Application Engineering", href: svc("application-engineering") },
       { label: "The Application Estate Review", href: svc("application-estate-review") },
       { label: "Data Engineering and Analytics", href: svc("data-engineering-analytics") },
       { label: "Enterprise Data Management", href: svc("enterprise-data-management") },
-      { label: "Applied AI", href: svc("applied-ai") },
     ],
   },
 ];
@@ -369,6 +369,12 @@ export const servicePages: ServicePage[] = [
     sectionsHeading: "What we deliver here",
     sections: [
       {
+        title: "Applied AI",
+        icon: "brain",
+        body: "AI where it moves a number you already report. Delivered inside your data protection policy, with an accountable consultant reviewing every output.",
+        href: svc("applied-ai"),
+      },
+      {
         title: "Application Engineering",
         icon: "code",
         body: "We design, build, integrate, modernise and support business-critical web, mobile and enterprise applications — and stay accountable for them after go-live.",
@@ -391,12 +397,6 @@ export const servicePages: ServicePage[] = [
         icon: "database",
         body: "Strategy, governance, quality, migration, archiving and managed data operations. Bought as an assessment, a delivery wave, or a managed service.",
         href: svc("enterprise-data-management"),
-      },
-      {
-        title: "Applied AI",
-        icon: "brain",
-        body: "AI where it moves a number you already report. Delivered inside your data protection policy, with an accountable consultant reviewing every output.",
-        href: svc("applied-ai"),
       },
     ],
   },

@@ -28,7 +28,7 @@ export const digitalDataAiPillar: PillarPage = {
   name: "Digital, Data & AI",
   metaTitle: "Digital, Data & AI | In2IT EBS",
   metaDescription:
-    "Application engineering, data engineering and analytics, enterprise data management and applied AI, built around the systems your business runs on.",
+    "Applied AI, application engineering, data engineering and analytics, and enterprise data management, built around the systems your business runs on.",
   heroVisual: "neural",
   h1: "Bring intelligence to every process.",
   accent: "intelligence",
@@ -36,6 +36,11 @@ export const digitalDataAiPillar: PillarPage = {
   services: {
     heading: "Digital, Data & AI services",
     items: [
+      {
+        name: "Applied AI",
+        body: "Forecasting, anomaly detection, document understanding and computer vision, tied to a measure you already report.",
+        href: `${S}applied-ai/`,
+      },
       {
         name: "Application Engineering",
         body: "Web, mobile and enterprise applications, integrated with your core systems and supported after go-live.",
@@ -51,11 +56,6 @@ export const digitalDataAiPillar: PillarPage = {
         body: "Data strategy, governance, quality, migration and archiving, as an assessment, a wave or a managed service.",
         href: `${S}enterprise-data-management/`,
       },
-      {
-        name: "Applied AI",
-        body: "Forecasting, anomaly detection, document understanding and computer vision, tied to a measure you already report.",
-        href: `${S}applied-ai/`,
-      },
     ],
   },
   fit: {
@@ -64,15 +64,22 @@ export const digitalDataAiPillar: PillarPage = {
       "Data moves from the systems that create it to the decisions it informs. Each service covers part of that path.",
     phases: ["Systems", "Data", "Insight", "Decisions"],
     rows: [
-      { label: "Application Engineering", from: 0, to: 1, href: `${S}application-engineering/` },
-      { label: "Enterprise Data Management", from: 0, to: 2, strong: true, href: `${S}enterprise-data-management/` },
-      { label: "Data Engineering and Analytics", from: 1, to: 3, href: `${S}data-engineering-analytics/` },
       { label: "Applied AI", from: 2, to: 4, strong: true, href: `${S}applied-ai/` },
+      { label: "Data Engineering and Analytics", from: 1, to: 3, href: `${S}data-engineering-analytics/` },
+      { label: "Enterprise Data Management", from: 0, to: 2, strong: true, href: `${S}enterprise-data-management/` },
+      { label: "Application Engineering", from: 0, to: 1, href: `${S}application-engineering/` },
     ],
   },
   work: {
     heading: "Selected work",
     items: [
+      {
+        figure: "3 contracts",
+        detail: "won on open tender in four years, starting with computer vision attendance at the head office",
+        client: "Odisha Mining Corporation",
+        service: "Applied AI",
+        href: "/our-work/odisha-mining-corporation/",
+      },
       {
         figure: "3 revenue authorities",
         detail: "connected to SAP through e-invoicing integrations in Zambia, Kenya and DR Congo",
@@ -93,13 +100,6 @@ export const digitalDataAiPillar: PillarPage = {
         client: "A development finance agency, Southern Africa",
         service: "Enterprise Data Management",
         href: "/our-work/development-finance-agency-southern-africa/",
-      },
-      {
-        figure: "3 contracts",
-        detail: "won on open tender in four years, starting with computer vision attendance at the head office",
-        client: "Odisha Mining Corporation",
-        service: "Applied AI",
-        href: "/our-work/odisha-mining-corporation/",
       },
     ],
   },
@@ -356,16 +356,16 @@ export const digitalDataAiServices: ServicePageV1[] = [
     ],
     related: [
       {
-        name: "Enterprise Data Management",
-        pillar: "Digital, Data & AI",
-        body: "Governance, quality and migration for the data underneath your reports.",
-        href: `${S}enterprise-data-management/`,
-      },
-      {
         name: "Applied AI",
         pillar: "Digital, Data & AI",
         body: "Forecasting, detection and document understanding on your own data.",
         href: `${S}applied-ai/`,
+      },
+      {
+        name: "Enterprise Data Management",
+        pillar: "Digital, Data & AI",
+        body: "Governance, quality and migration for the data underneath your reports.",
+        href: `${S}enterprise-data-management/`,
       },
       {
         name: "ERP transformation",

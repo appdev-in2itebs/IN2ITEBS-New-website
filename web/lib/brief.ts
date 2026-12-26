@@ -68,16 +68,16 @@ export const changeOptions = [
     start: { label: "Managed services and support", href: `${S}managed-services/` },
   },
   {
-    id: "data",
-    label: "Our data, reporting or analytics",
-    pillar: "ddai",
-    start: { label: "Data engineering and analytics", href: `${S}data-engineering-analytics/` },
-  },
-  {
     id: "ai",
     label: "Using AI in a business process",
     pillar: "ddai",
     start: { label: "Applied AI", href: `${S}applied-ai/` },
+  },
+  {
+    id: "data",
+    label: "Our data, reporting or analytics",
+    pillar: "ddai",
+    start: { label: "Data engineering and analytics", href: `${S}data-engineering-analytics/` },
   },
   {
     id: "software",

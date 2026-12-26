@@ -73,11 +73,11 @@ export const advisoryChildren: NavItem[] = [
 
 /** Digital, Data & AI — five pages plus the hub. */
 export const digitalDataAiChildren: NavItem[] = [
+  { label: "Applied AI", href: "/services/applied-ai/" },
   { label: "Application Engineering", href: "/services/application-engineering/" },
   { label: "The Application Estate Review", href: "/services/application-estate-review/" },
   { label: "Data Engineering and Analytics", href: "/services/data-engineering-analytics/" },
   { label: "Enterprise Data Management", href: "/services/enterprise-data-management/" },
-  { label: "Applied AI", href: "/services/applied-ai/" },
 ];
 
 /**
@@ -118,10 +118,10 @@ export const servicesMenuPractices = {
       name: "Digital, Data & AI",
       href: "/services/digital-data-ai/",
       links: [
+        { label: "Applied AI", href: "/services/applied-ai/" },
         { label: "Application Engineering", href: "/services/application-engineering/" },
         { label: "Data Engineering and Analytics", href: "/services/data-engineering-analytics/" },
         { label: "Enterprise Data Management", href: "/services/enterprise-data-management/" },
-        { label: "Applied AI", href: "/services/applied-ai/" },
       ],
     },
   ],

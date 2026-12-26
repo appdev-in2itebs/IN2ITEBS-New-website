@@ -58,10 +58,10 @@ export const glance = {
       body: "Our engineers build the applications, data platforms and AI tools that sit alongside your core business systems.",
       href: "/services/digital-data-ai/",
       links: [
+        { label: "Applied AI", href: "/services/applied-ai/" },
         { label: "Application Engineering", href: "/services/application-engineering/" },
         { label: "Data Engineering and Analytics", href: "/services/data-engineering-analytics/" },
         { label: "Enterprise Data Management", href: "/services/enterprise-data-management/" },
-        { label: "Applied AI", href: "/services/applied-ai/" },
       ],
     },
   ] satisfies GlancePillar[],
