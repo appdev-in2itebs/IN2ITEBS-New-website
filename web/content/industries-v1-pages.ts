@@ -2,7 +2,8 @@
  * The nine v1 sector pages (December 2026), one shared template: components/industries-v1/sector-page.tsx.
  *
  * Plain copy, per the owner's review of the Industries hub (14 Dec 2026): headings name things, no
- * aphorisms, no module lists, one hard fact on the first screen. Every fact comes from the pages
+ * aphorisms, no module lists, one hard fact on the first screen. Search titles, descriptions and the
+ * line under the headline describe the work in general words, not product names (owner, 26 Dec 2026). Every fact comes from the pages
  * this replaces (content/legacy-industries.ts) or from a published case study
  * (content/our-work.ts). A sector with no published story shows "Client stories coming soon".
  * Stories are listed by slug only: their names, figures and links come from content/story-cards.ts,
@@ -89,14 +90,14 @@ export const sectorPagesV1: SectorPageV1[] = [
   {
     slug: "metals-mining-steel",
     name: "Metals, mining and steel",
-    metaTitle: "SAP for Mining & Metals in India",
+    metaTitle: "Technology for mining, metals and steel",
     metaDescription:
-      "SAP for mines, steel plants and metals producers: grade-based pricing, weighbridge control, fleet maintenance and statutory levies.",
+      "Enterprise and AI systems for mines, steel plants and more, with grade-based pricing, weighbridge control, fleet maintenance and statutory levies.",
     h1: "Technology for mining, metals and steel operations.",
     accent: "steel operations",
     sub: "We implement and support enterprise systems for mining and metals businesses, including NMDC, India's largest iron-ore miner.",
     work: {
-      heading: "What we build for mines and plants.",
+      heading: "What we build for mines and plants",
       items: [
         {
           title: "Grade-based pricing",
@@ -135,14 +136,14 @@ export const sectorPagesV1: SectorPageV1[] = [
   {
     slug: "power-utilities",
     name: "Power and utilities",
-    metaTitle: "SAP for Power & Water Utilities",
+    metaTitle: "Technology for power and water utilities",
     metaDescription:
-      "SAP for power distribution, transmission and generation companies and water utilities, from meter to cash and asset maintenance.",
+      "Enterprise, data and AI systems for electricity and water utilities, covering distribution, transmission, generation and metering.",
     h1: "Enterprise technology for power and water utilities.",
     accent: "water utilities",
     sub: "We support distribution, transmission and generation organisations, including POWERGRID, APTRANSCO and Delhi Transco.",
     work: {
-      heading: "What we cover in power and water.",
+      heading: "What we cover in power and water",
       items: [
         {
           title: "Distribution",
@@ -167,8 +168,8 @@ export const sectorPagesV1: SectorPageV1[] = [
       ],
     },
     statement: {
-      text: "Our distribution work covers 18 districts and a network serving more than 15 million people.",
-      accent: "15 million people",
+      text: "We support the applications at Andhra Pradesh's load despatch centre around the clock.",
+      accent: "around the clock",
     },
     stories: ["state-power-distribution-south-india", "powergrid", "aptransco", "delhi-transco"],
     related: [
@@ -186,14 +187,14 @@ export const sectorPagesV1: SectorPageV1[] = [
   {
     slug: "government-public-sector",
     name: "Government and public sector",
-    metaTitle: "SAP for PSUs & State Government",
+    metaTitle: "Technology for government and the public sector",
     metaDescription:
-      "SAP for public sector undertakings and state-owned enterprises in India, Kenya and South Africa, won on open tender and built for audit.",
+      "Digital and enterprise systems for public institutions and state-owned enterprises in India, Kenya and South Africa, won on open tender.",
     h1: "Technology delivery for public institutions and state-owned enterprises.",
     accent: "state-owned enterprises",
     sub: "We have secured public-sector engagements through open tender in India, Kenya and South Africa, including work with Kenya Railways and Odisha Mining Corporation.",
     work: {
-      heading: "How we work with public bodies.",
+      heading: "How we work with public bodies",
       items: [
         {
           title: "Open tender",
@@ -234,14 +235,14 @@ export const sectorPagesV1: SectorPageV1[] = [
   {
     slug: "manufacturing",
     name: "Manufacturing",
-    metaTitle: "SAP for Manufacturing & Engineering",
+    metaTitle: "Technology for manufacturing",
     metaDescription:
-      "S/4HANA and RISE with SAP for industrial manufacturers: ECC conversions, engineering projects, SuccessFactors and managed support.",
+      "Enterprise and AI systems for factories, engineering companies and industrial groups, including ERP, engineering projects, HR and support.",
     h1: "Enterprise systems for complex manufacturing operations.",
     accent: "manufacturing operations",
-    sub: "We have delivered SAP ECC to S/4HANA programmes for Wipro Infrastructure Engineering and Triveni Turbine, with go-live completed in five months and 16 weeks respectively.",
+    sub: "We implement and support enterprise systems for manufacturers and engineering companies. Wipro Infrastructure Engineering moved to a new ERP in five months, and Triveni Turbine in 16 weeks.",
     work: {
-      heading: "What we deliver for manufacturers.",
+      heading: "What we deliver for manufacturers",
       items: [
         {
           title: "S/4HANA conversion",
@@ -276,14 +277,14 @@ export const sectorPagesV1: SectorPageV1[] = [
   {
     slug: "consumer-goods-distribution",
     name: "Consumer goods and distribution",
-    metaTitle: "SAP for Consumer Goods & Retail",
+    metaTitle: "Technology for consumer goods and retail",
     metaDescription:
-      "SAP and SuccessFactors for food, beverage and retail businesses: HR across countries, e-invoicing with tax authorities and cloud ERP.",
+      "Enterprise and digital systems for food, beverage and retail brands and their distributors, including HR, e-invoicing and cloud ERP.",
     h1: "Systems for consumer brands and distribution networks.",
     accent: "distribution networks",
     sub: "We implement and support HR, ERP and tax systems for consumer businesses in seven countries, including Varun Beverages, VAHDAM India and WayCool Foods.",
     work: {
-      heading: "What we deliver for consumer businesses.",
+      heading: "What we deliver for consumer businesses",
       items: [
         {
           title: "One HR platform across countries",
@@ -321,14 +322,14 @@ export const sectorPagesV1: SectorPageV1[] = [
   {
     slug: "pharma-healthcare-life-sciences",
     name: "Pharma, healthcare and life sciences",
-    metaTitle: "SAP for Pharma & Life Sciences",
+    metaTitle: "Technology for pharma and healthcare",
     metaDescription:
-      "SuccessFactors and SAP for drug makers, hospital groups, biotech and diagnostics companies, with training records kept ready for inspection.",
+      "Enterprise and data systems for drug makers, hospitals and diagnostics companies, with training records kept ready for inspection.",
     h1: "Enterprise platforms for healthcare and life sciences.",
     accent: "life sciences",
-    sub: "We implement and support SuccessFactors and SAP for clients across pharmaceutical manufacturing, hospitals, biotechnology and diagnostics.",
+    sub: "We implement and support enterprise and HR systems for drug makers, hospital groups, biotechnology and diagnostics companies, including Manipal Hospitals and ACG Worldwide.",
     work: {
-      heading: "What we deliver in life sciences.",
+      heading: "What we deliver in life sciences",
       items: [
         {
           title: "Training and qualification records",
@@ -363,14 +364,14 @@ export const sectorPagesV1: SectorPageV1[] = [
   {
     slug: "technology-digital-natives",
     name: "Technology and digital natives",
-    metaTitle: "SAP for Technology & Scale-ups",
+    metaTitle: "Enterprise platforms for technology companies",
     metaDescription:
-      "S/4HANA Cloud and SuccessFactors for technology companies and scale-ups moving off spreadsheets, live in months rather than years.",
+      "Cloud, data and AI platforms for software, internet and IT services companies, covering finance, billing, HR and integration.",
     h1: "Cloud ERP and HR platforms for technology companies.",
     accent: "technology companies",
-    sub: "We implement S/4HANA Cloud and SuccessFactors for technology businesses. One IT services client went live across 46 legal entities in nine months.",
+    sub: "We implement cloud ERP and HR platforms for software, internet and IT services companies. One IT services client went live across 46 legal entities in nine months.",
     work: {
-      heading: "What we deliver for technology companies.",
+      heading: "What we deliver for technology companies",
       items: [
         {
           title: "Cloud ERP on standard processes",
@@ -412,18 +413,18 @@ export const sectorPagesV1: SectorPageV1[] = [
   {
     slug: "banking-financial-services",
     name: "Banking and financial services",
-    metaTitle: "SAP for Banking & Development Finance",
+    metaTitle: "Technology for banking and financial services",
     metaDescription:
-      "S/4HANA for development finance institutions and lenders: a brownfield conversion on RISE with SAP, built for public sector audit.",
+      "Enterprise and data systems for lenders, insurers and development finance institutions, covering finance, HR, payroll and audit.",
     h1: "Enterprise systems for lenders and financial institutions.",
     accent: "financial institutions",
-    sub: "We converted a state-established development finance institution with more than 500 employees from ECC 6.0 to S/4HANA on RISE.",
+    sub: "We implement and support enterprise systems for lenders, insurers and development finance institutions, including Jubilee, an insurance group in Kenya, Uganda and Tanzania.",
     work: {
-      heading: "What we delivered.",
+      heading: "What we delivered",
       items: [
         {
           title: "Readiness and conversion",
-          body: "A readiness assessment, then a brownfield conversion of the full ECC 6.0 estate to S/4HANA on RISE with SAP.",
+          body: "For a development finance agency in Southern Africa, a readiness assessment and then a brownfield conversion of its full SAP ECC 6.0 estate to S/4HANA.",
         },
         {
           title: "Custom code and data",
@@ -442,14 +443,14 @@ export const sectorPagesV1: SectorPageV1[] = [
   {
     slug: "real-estate-infrastructure",
     name: "Real estate and infrastructure",
-    metaTitle: "SAP for Real Estate & Infrastructure",
+    metaTitle: "Technology for real estate and infrastructure",
     metaDescription:
-      "SAP S/4HANA Cloud for property and workspace operators: implementation, managed support and SAP licences from one partner.",
+      "Enterprise and digital systems for property developers, workspace operators and infrastructure firms, with implementation and support.",
     h1: "Enterprise platforms for property and infrastructure operators.",
     accent: "infrastructure operators",
-    sub: "We implement, support and license S/4HANA Cloud for a flexible workspace operator in India, alongside work with one of the country's largest commercial developers.",
+    sub: "We implement and support enterprise systems for property developers, workspace operators and infrastructure firms in India, including Kolte Patil Developers.",
     work: {
-      heading: "What we delivered.",
+      heading: "What we delivered",
       items: [
         {
           title: "Implementation, support and licences",

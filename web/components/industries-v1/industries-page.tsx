@@ -14,8 +14,6 @@ import "@/components/industries-v1/industries-v1.css";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
-/** Short names for the tiles of the live field, in the order of the sector list. */
-
 /** The same equirectangular projection content/world-map.ts was drawn in. */
 const project = ([lat, lon]: [number, number]) => ({
   x: ((lon + 180) / 360) * WORLD_VIEWBOX.width,
@@ -85,11 +83,10 @@ export function IndustriesPageV1() {
 
       <section aria-labelledby="iv-offices" className="sv sv--navy iv-offices" data-theme="dark">
         <Container>
-          <div className="sv-head sv-head--split" data-sv-reveal>
+          <div className="sv-head" data-sv-reveal>
             <h2 id="iv-offices" className="sv-h2">
               {page.offices.heading}
             </h2>
-            <p className="sv-lede">{page.offices.lede}</p>
           </div>
           <div className="iv-map-wrap">
             <figure className="iv-map" data-sv-watch aria-hidden>

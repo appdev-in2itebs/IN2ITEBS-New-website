@@ -1,6 +1,7 @@
 import { servicePages, type ServicePage } from "@/content/legacy-services";
 import { enterpriseSystemsServices, retiredServiceSlugs } from "@/content/services-v1/enterprise-systems";
 import { erpAreaPages } from "@/content/services-v1/erp-areas";
+import { getSectorPageV1 } from "@/content/industries-v1-pages";
 import { legacyIndustries, type LegacyIndustry } from "@/content/legacy-industries";
 import { partnerPages, type PartnerPage } from "@/content/partner-pages";
 import { offices as shippedOffices } from "@/content/offices";
@@ -103,14 +104,19 @@ export function siteIndex(sources: Sources = shipped): SiteEntry[] {
         ...page.scope.items.flatMap((i) => tokens(i.title)),
       ],
     });
-  for (const industry of industries)
+  // The nine sector pages render content/industries-v1-pages.ts, so the assistant reads that too.
+  for (const industry of industries) {
+    const page = getSectorPageV1(industry.slug);
     entries.push({
       title: industry.name,
-      summary: clip(industry.metaDescription || industry.intro[0] || ""),
+      summary: clip(page?.metaDescription || industry.metaDescription || industry.intro[0] || ""),
       url: `/industries/${industry.slug}/`,
-      detail: detailOf(industry.intro, industry.sections),
+      detail: page
+        ? clip([page.sub, ...page.work.items.map((i) => `${i.title}. ${i.body}`)].join(" "), 900)
+        : detailOf(industry.intro, industry.sections),
       keywords: [...tokens(industry.slug.replace(/-/g, " ")), "industry", "sector"],
     });
+  }
   /**
    * Each partner is still indexed by name so a question about a specific vendor finds us. The
    * Partnerships page was removed (owner, 15 December 2026), so every one resolves to /about/,

@@ -18,6 +18,7 @@ import { publicStory, storiesInSector, type SectorSlug } from "./our-work";
 export type SectorRow = {
   slug: string;
   name: string;
+  /** What we build and for whom, in general words: no product names (owner, 26 Dec 2026). */
   line: string;
   /** Published client stories in this sector; 0 shows "Client stories coming soon". */
   stories: number;
@@ -54,7 +55,7 @@ export const industriesV1 = {
       {
         slug: "metals-mining-steel",
         name: "Metals, mining and steel",
-        line: "SAP for mines, steel plants and metals producers.",
+        line: "Enterprise and AI systems for mines, steel plants and more.",
         stories: 4,
         clients: ["NMDC", "NMDC Steel", "NALCO", "Odisha Mining Corporation"],
         art: sectorArt("metals-mining-steel"),
@@ -62,7 +63,7 @@ export const industriesV1 = {
       {
         slug: "power-utilities",
         name: "Power and utilities",
-        line: "SAP for power distribution, transmission and generation companies.",
+        line: "Enterprise, data and AI systems for electricity and water utilities.",
         stories: 4,
         clients: ["POWERGRID", "APTRANSCO", "Delhi Transco"],
         art: sectorArt("power-utilities"),
@@ -70,7 +71,7 @@ export const industriesV1 = {
       {
         slug: "government-public-sector",
         name: "Government and public sector",
-        line: "Systems for public sector undertakings and state-owned enterprises.",
+        line: "Digital and enterprise systems for public institutions and state-owned enterprises.",
         stories: 3,
         clients: [
           "Kenya Railways",
@@ -82,7 +83,7 @@ export const industriesV1 = {
       {
         slug: "manufacturing",
         name: "Manufacturing",
-        line: "S/4HANA and RISE programmes for industrial manufacturers.",
+        line: "Enterprise and AI systems for factories, engineering companies and industrial groups.",
         stories: 4,
         clients: ["Hero MotoCorp", "Wipro Infrastructure Engineering", "Triveni Turbines", "Welspun Group"],
         art: sectorArt("manufacturing"),
@@ -90,7 +91,7 @@ export const industriesV1 = {
       {
         slug: "consumer-goods-distribution",
         name: "Consumer goods and distribution",
-        line: "HR, ERP and tax systems for food, beverage and retail businesses.",
+        line: "Enterprise and digital systems for food, beverage and retail brands and their distributors.",
         stories: 5,
         clients: ["Varun Beverages", "Devyani Food Industries (Kenya)", "WayCool Foods", "VAHDAM India"],
         art: sectorArt("consumer-goods-distribution"),
@@ -98,7 +99,7 @@ export const industriesV1 = {
       {
         slug: "pharma-healthcare-life-sciences",
         name: "Pharma, healthcare and life sciences",
-        line: "HR and ERP systems for drug makers, hospitals and diagnostics companies.",
+        line: "Enterprise and data systems for drug makers, hospitals and diagnostics companies.",
         stories: 0,
         clients: [],
         art: sectorArt("pharma-healthcare-life-sciences"),
@@ -106,7 +107,7 @@ export const industriesV1 = {
       {
         slug: "technology-digital-natives",
         name: "Technology and digital natives",
-        line: "Cloud ERP and HR systems for fast-growing technology companies.",
+        line: "Cloud, data and AI platforms for software, internet and IT services companies.",
         stories: 6,
         clients: ["A global IT infrastructure and services provider", "Tredence", "Livspace", "Proximus NXT"],
         art: sectorArt("technology-digital-natives"),
@@ -114,7 +115,7 @@ export const industriesV1 = {
       {
         slug: "banking-financial-services",
         name: "Banking and financial services",
-        line: "S/4HANA for a state-established development finance institution.",
+        line: "Enterprise and data systems for lenders, insurers and development finance institutions.",
         stories: 0,
         clients: [],
         art: sectorArt("banking-financial-services"),
@@ -122,7 +123,7 @@ export const industriesV1 = {
       {
         slug: "real-estate-infrastructure",
         name: "Real estate and infrastructure",
-        line: "S/4HANA Cloud for a flexible workspace operator.",
+        line: "Enterprise and digital systems for property developers, workspace operators and infrastructure firms.",
         stories: 0,
         clients: [],
         art: sectorArt("real-estate-infrastructure"),
@@ -138,8 +139,8 @@ export const industriesV1 = {
   },
 
   offices: {
-    heading: "Our offices.",
-    lede: "We have offices in India, the UAE, Kenya, South Africa and Singapore. Under each are some of the clients we work with there.",
+    /* No line beside the heading (owner, 26 Dec 2026). */
+    heading: "Our offices",
     pins: [
       {
         country: "India",

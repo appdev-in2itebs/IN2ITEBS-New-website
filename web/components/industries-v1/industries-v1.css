@@ -490,6 +490,8 @@ main .sv.iv-sp-hero .sv-h1 {
 /* what we do: a two-column list beside the sticky heading */
 .iv-work {
   display: grid;
+  /* a short list ends where its text ends, not level with the illustration beside it */
+  align-content: start;
   border-top: 1px solid var(--sv-hair);
 }
 .iv-work li {
