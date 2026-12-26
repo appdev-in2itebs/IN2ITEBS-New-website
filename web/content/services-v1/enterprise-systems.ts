@@ -948,19 +948,19 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       {
         name: "Converged Flow",
         pillar: "Fast tracks",
-        body: "SAP Cloud ERP for mills, with batch traceability from field to invoice.",
+        body: "SAP Cloud ERP for mills, including batch traceability and quality.",
         href: `${S}converged-flow/`,
       },
       {
         name: "Converged Momentum",
         pillar: "Fast tracks",
-        body: "SAP Cloud ERP for firms that bill against projects.",
+        body: "SAP Cloud ERP for businesses that plan, staff and bill by project.",
         href: `${S}converged-momentum/`,
       },
       {
         name: "Smart Meter to Cash",
         pillar: "Fast tracks",
-        body: "Meter reads through to billed and collected revenue, for electricity and water utilities.",
+        body: "Meter integration, billing and collections for utilities.",
         href: `${S}smart-meter-to-cash/`,
       },
     ],
