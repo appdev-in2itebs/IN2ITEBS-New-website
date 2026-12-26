@@ -743,9 +743,15 @@ function DocIcon() {
 /* ------------------------------------------------------------------ the brief kept on this device */
 
 const SAVE_KEY = "in2it:brief";
+const CONTACT_KEY = "in2it:brief:contact";
 const RETURN_KEY = "in2it:brief:return";
 const SAVE_DAYS = 30;
 
+/**
+ * The answers are kept for 30 days in localStorage. The contact details, the note and the name of an
+ * attached document are kept in sessionStorage only, so they survive a visit to a linked page and Back
+ * but go when the tab closes, and a shared computer does not show them to the next person.
+ */
 type Saved = {
   change?: string[];
   other?: string;
@@ -761,44 +767,45 @@ type Saved = {
   document?: string;
 };
 
+const parse = (raw: string | null) => {
+  try {
+    return raw ? (JSON.parse(raw) as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+};
+
 function readSaved(): Saved | null {
   try {
-    const raw = window.localStorage.getItem(SAVE_KEY);
-    if (!raw) return null;
-    const { at, brief } = JSON.parse(raw) as { at?: number; brief?: Saved };
-    if (!brief || typeof at !== "number" || Date.now() - at > SAVE_DAYS * 864e5) {
-      window.localStorage.removeItem(SAVE_KEY);
-      return null;
-    }
+    const kept = parse(window.localStorage.getItem(SAVE_KEY));
+    const fresh = kept && typeof kept.at === "number" && Date.now() - kept.at <= SAVE_DAYS * 864e5;
+    if (kept && !fresh) window.localStorage.removeItem(SAVE_KEY);
+    const answers = (fresh ? kept.brief : null) as Saved | null;
+    const contact = parse(window.sessionStorage.getItem(CONTACT_KEY)) as Saved | null;
+    if (!answers && !contact) return null;
     const text = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
     return {
-      ...brief,
-      other: text(brief.other, OTHER_MAX),
-      name: text(brief.name, 120),
-      email: text(brief.email, 254),
-      company: text(brief.company, 160),
-      note: text(brief.note, 3000),
-      document: text(brief.document, 200) || undefined,
+      ...(answers ?? {}),
+      other: text(answers?.other, OTHER_MAX),
+      name: text(contact?.name, 120),
+      email: text(contact?.email, 254),
+      company: text(contact?.company, 160),
+      note: text(contact?.note, 3000),
+      document: text(contact?.document, 200) || undefined,
     };
   } catch {
     return null;
   }
 }
 
-function writeSaved(brief: Saved) {
+function writeSaved({ name, email, company, note, document, ...answers }: Saved) {
   try {
-    const empty =
-      !brief.change?.length &&
-      !brief.driver &&
-      !brief.start &&
-      !brief.region &&
-      !brief.industry &&
-      !brief.name &&
-      !brief.email &&
-      !brief.company &&
-      !brief.note;
-    if (empty) window.localStorage.removeItem(SAVE_KEY);
-    else window.localStorage.setItem(SAVE_KEY, JSON.stringify({ at: Date.now(), brief }));
+    const anyAnswer = answers.change?.length || answers.driver || answers.start || answers.region || answers.industry;
+    if (anyAnswer) window.localStorage.setItem(SAVE_KEY, JSON.stringify({ at: Date.now(), brief: answers }));
+    else window.localStorage.removeItem(SAVE_KEY);
+    if (name || email || company || note || document)
+      window.sessionStorage.setItem(CONTACT_KEY, JSON.stringify({ name, email, company, note, document }));
+    else window.sessionStorage.removeItem(CONTACT_KEY);
   } catch {
     // storage full or blocked: the brief still works, it is just not kept
   }
@@ -807,6 +814,7 @@ function writeSaved(brief: Saved) {
 function clearSaved() {
   try {
     window.localStorage.removeItem(SAVE_KEY);
+    window.sessionStorage.removeItem(CONTACT_KEY);
     window.sessionStorage.removeItem(RETURN_KEY);
   } catch {}
 }
