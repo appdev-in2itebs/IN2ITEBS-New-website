@@ -44,13 +44,6 @@ export function Header() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
-  /** The homepage keeps the frosted white pill over its navy sections too (owner, 26 Dec 2026);
-   *  every other page still turns the pill navy over a dark section. */
-  const lightPill = useRef(isHome);
-  useEffect(() => {
-    lightPill.current = isHome;
-    if (isHome) delete header.current?.dataset.theme;
-  }, [isHome]);
   const drawer = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   /** Where focus goes back to when the drawer was opened from the hero, and whether it was. */
@@ -215,8 +208,10 @@ export function Header() {
           top = t;
         }
       }
-      if (top?.dataset.theme === "dark" && !lightPill.current) el.dataset.theme = "dark";
-      else delete el.dataset.theme;
+      // The pill contrasts with what is under it (owner, 26 Dec 2026): navy over light sections,
+      // frosted white over dark ones. data-theme="dark" on the header means "the pill is dark".
+      if (top?.dataset.theme === "dark") delete el.dataset.theme;
+      else el.dataset.theme = "dark";
     };
     update();
     // The first application must not animate, or the bar paints and then slides away in front of
@@ -251,8 +246,10 @@ export function Header() {
           top = t;
         }
       }
-      if (top?.dataset.theme === "dark" && !lightPill.current) el.dataset.theme = "dark";
-      else delete el.dataset.theme;
+      // The pill contrasts with what is under it (owner, 26 Dec 2026): navy over light sections,
+      // frosted white over dark ones. data-theme="dark" on the header means "the pill is dark".
+      if (top?.dataset.theme === "dark") delete el.dataset.theme;
+      else el.dataset.theme = "dark";
     };
     const themed = document.querySelectorAll<HTMLElement>("main [data-theme], footer[data-theme]");
     const io = themed.length
@@ -276,11 +273,15 @@ export function Header() {
       cancelAnimationFrame(ready);
       window.removeEventListener("scroll", update);
     };
-  }, []);
+    // Re-run per page: the themed sections are looked up once, so a new page needs a new lookup.
+  }, [pathname]);
   return (
     <header
       ref={header}
       data-over-hero={pathname === "/" ? "true" : undefined}
+      // first paint, before the script measures: the homepage opens on its navy hero (white pill);
+      // other pages assume a light top (navy pill) until the check below runs
+      data-theme={pathname === "/" ? undefined : "dark"}
       data-hero-menu={heroMenu && mobileOpen ? "true" : undefined}
       data-pinned={pinned ? "true" : undefined}
       data-swap={swap ? "true" : undefined}
