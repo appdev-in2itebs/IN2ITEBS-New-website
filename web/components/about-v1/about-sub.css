@@ -237,7 +237,11 @@ main .sv .as-award__name {
 .as-award__year:empty {
   display: none;
 }
+/* the hover fill, lift and press are in app/buttons.css */
 .as-award__view {
+  --btn-border: 1px;
+  --btn-fill: rgb(148 184 208 / 0.14);
+  --btn-line: var(--sv-light-blue);
   grid-column: 2;
   justify-self: start;
   display: inline-flex;
@@ -249,23 +253,10 @@ main .sv .as-award__name {
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--sv-white);
-  transition:
-    background-color 200ms ease,
-    border-color 200ms ease,
-    transform 160ms var(--sv-ease);
-}
-.as-award__view:active {
-  transform: scale(0.97);
 }
 .as-award__view:focus-visible {
   outline: 2px solid var(--sv-light-blue);
   outline-offset: 3px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .as-award__view:hover {
-    background: rgb(148 184 208 / 0.14);
-    border-color: var(--sv-light-blue);
-  }
 }
 @media (min-width: 900px) {
   .as-award {
@@ -545,10 +536,10 @@ main .sv .as-award__name {
   font-weight: 600;
   color: rgb(247 248 250 / 0.86);
   transition:
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease,
-    transform 160ms var(--sv-ease);
+    background-color var(--btn-tint) var(--btn-ease),
+    border-color var(--btn-tint) var(--btn-ease),
+    color var(--btn-tint) var(--btn-ease),
+    transform var(--btn-press) var(--btn-ease);
 }
 .as-tab:active {
   transform: scale(0.97);

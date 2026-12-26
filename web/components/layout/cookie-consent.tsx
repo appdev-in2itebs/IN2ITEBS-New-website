@@ -56,9 +56,9 @@ export function CookieSettingsButton({ className, label = "Cookie settings" }: {
 }
 
 const solid =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-6 text-sm font-semibold text-on-brand transition-colors hover:bg-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2";
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-6 text-sm font-semibold text-on-brand btn-tint hover:bg-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2";
 const outline =
-  "inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface px-6 text-sm font-semibold text-foreground transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2";
+  "inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface px-6 text-sm font-semibold text-foreground btn-tint hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2";
 
 export function CookieConsent() {
   const [view, setView] = useState<"closed" | "bar" | "settings">("closed");

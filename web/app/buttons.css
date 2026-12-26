@@ -1,0 +1,149 @@
+/* One hover for every button (owner, 26 Dec 2026: "smooth out the button hovering animations
+   everywhere"). Each family keeps its own look in its own file and only names its hover colours:
+     --btn-fill   the colour that fades in over the resting fill
+     --btn-line   the hover outline (optional)
+   The fill is a layer of its own that fades by opacity, and the lift is `translate`, so both run on
+   the compositor and stay even while the globe or a scroll scene is drawing. `translate` and `scale`
+   are used rather than `transform` so the lift and the press each keep their own timing and neither
+   disturbs an entrance animation on the same button. */
+:root {
+  --btn-ease: cubic-bezier(0.33, 0.1, 0.2, 1); /* a soft start and a long settle */
+  --btn-in: 320ms;
+  --btn-out: 420ms;
+  --btn-tint: 280ms; /* chips, tabs and icon buttons, which change colour and stay put */
+  --btn-press: 140ms;
+}
+
+:is(.v1-btn, .sv-btn, .pn-btn, .ui-btn, .iv-gate__button, .ow-more__btn, .as-award__view, .site-header .pill-cta) {
+  --btn-t: var(--btn-out);
+  position: relative;
+  isolation: isolate;
+  transition:
+    translate var(--btn-t) var(--btn-ease),
+    scale var(--btn-t) var(--btn-ease),
+    color var(--btn-t) var(--btn-ease),
+    background-color var(--btn-t) var(--btn-ease),
+    opacity var(--btn-t) var(--btn-ease);
+}
+:is(
+  .v1-btn,
+  .sv-btn,
+  .pn-btn,
+  .ui-btn,
+  .iv-gate__button,
+  .ow-more__btn,
+  .as-award__view,
+  .site-header .pill-cta
+)::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--btn-border, 0px)); /* over the resting outline, where there is one */
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--btn-fill, transparent);
+  box-shadow: inset 0 0 0 1px var(--btn-line, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--btn-t) var(--btn-ease);
+}
+:is(.v1-btn, .sv-btn, .pn-btn, .ui-btn, .iv-gate__button, .ow-more__btn, .as-award__view, .site-header .pill-cta):not(
+    :disabled
+  ):active {
+  scale: 0.97;
+  transition-duration: var(--btn-press);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.v1-btn, .sv-btn, .pn-btn, .ui-btn, .iv-gate__button, .ow-more__btn, .as-award__view, .site-header .pill-cta):not(
+      :disabled
+    ):hover {
+    --btn-t: var(--btn-in);
+    translate: 0 -2px;
+  }
+  :is(.v1-btn, .sv-btn, .pn-btn, .ui-btn, .iv-gate__button, .ow-more__btn, .as-award__view, .site-header .pill-cta):not(
+      :disabled
+    ):hover::before {
+    opacity: 1;
+  }
+  /* a lifted button leaves its bottom edge behind; this keeps a pointer resting there on the button,
+     so it cannot rise and drop over and over */
+  :is(
+      .v1-btn,
+      .sv-btn,
+      .pn-btn,
+      .ui-btn,
+      .iv-gate__button,
+      .ow-more__btn,
+      .as-award__view,
+      .site-header .pill-cta,
+      .btn-hold
+    ):not(:disabled):hover::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 -4px;
+  }
+}
+
+/* buttons that only change colour: chat, cookie bar, icon buttons */
+.btn-tint {
+  transition:
+    background-color var(--btn-tint) var(--btn-ease),
+    border-color var(--btn-tint) var(--btn-ease),
+    color var(--btn-tint) var(--btn-ease);
+}
+
+/* the older shared button (components/ui/button.tsx) */
+.ui-btn--primary {
+  --btn-fill: oklch(var(--color-action-hover));
+}
+.ui-btn--secondary {
+  --btn-border: 1px;
+  --btn-line: oklch(var(--color-action) / 0.4);
+}
+.ui-btn--ghost {
+  --btn-fill: oklch(var(--color-surface-subtle));
+}
+.ui-btn--on-dark {
+  --btn-fill: oklch(var(--color-brand-muted));
+}
+.ui-btn__arrow {
+  transition: translate var(--btn-out) var(--btn-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.ui-btn--secondary, .ui-btn--ghost):hover {
+    color: oklch(var(--color-action));
+  }
+  .ui-btn:hover .ui-btn__arrow {
+    translate: 2px -2px;
+  }
+}
+
+/* the menu bar */
+.site-header .pill-cta {
+  --btn-fill: #26324f;
+}
+.site-header[data-theme="dark"] .pill-cta {
+  --btn-fill: #ffffff;
+}
+.site-header dialog .pill-cta {
+  --btn-fill: #26324f;
+}
+.site-header .pill-cta:active {
+  transform: none; /* the shared press above does this */
+}
+.site-header :is(.pill-link, .pill-icon) {
+  transition:
+    background-color var(--btn-tint) var(--btn-ease),
+    color var(--btn-tint) var(--btn-ease),
+    transform var(--btn-press) var(--btn-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.v1-btn, .sv-btn, .pn-btn, .ui-btn, .iv-gate__button, .ow-more__btn, .as-award__view, .site-header .pill-cta):not(
+      :disabled
+    ):is(:hover, :active),
+  .ui-btn:hover .ui-btn__arrow {
+    translate: none;
+    scale: none;
+  }
+}

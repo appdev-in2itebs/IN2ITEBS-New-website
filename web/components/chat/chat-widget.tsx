@@ -635,7 +635,7 @@ export function ChatWidget() {
         aria-controls="in2it-chat"
         aria-label={open ? "Close the assistant" : `Chat with ${config.name}`}
         data-chat-launcher
-        className="fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-action text-on-action shadow-glass transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+        className="btn-hold fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-action text-on-action shadow-glass transition-[translate] duration-300 [transition-timing-function:var(--btn-ease)] hover:[translate:0_-2px] motion-reduce:hover:[translate:none] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
       >
         {open ? <X size={24} aria-hidden /> : <MessageCircle size={26} aria-hidden />}
       </button>
@@ -676,7 +676,7 @@ export function ChatWidget() {
             </div>
             {ai && languages.length > 1 ? (
               <label
-                className="relative flex items-center rounded-full bg-on-brand/10 pl-2 hover:bg-on-brand/15"
+                className="btn-tint relative flex items-center rounded-full bg-on-brand/10 pl-2 hover:bg-on-brand/15"
                 title="Language"
               >
                 <Languages size={14} aria-hidden />
@@ -705,7 +705,7 @@ export function ChatWidget() {
                 }}
                 aria-label="Start a voice conversation"
                 title="Voice conversation: talk back and forth, hands-free"
-                className="rounded-full p-1.5 hover:bg-on-brand/10"
+                className="btn-tint rounded-full p-1.5 hover:bg-on-brand/10"
               >
                 <AudioLines size={18} aria-hidden />
               </button>
@@ -724,7 +724,7 @@ export function ChatWidget() {
                 aria-pressed={muted}
                 aria-label={muted ? "Unmute: read replies aloud" : "Mute the voice"}
                 title={muted ? "Voice is off: replies are not read aloud" : "Voice is on: replies are read aloud"}
-                className="rounded-full p-1.5 hover:bg-on-brand/10"
+                className="btn-tint rounded-full p-1.5 hover:bg-on-brand/10"
               >
                 {muted ? <VolumeX size={18} aria-hidden /> : <Volume2 size={18} aria-hidden />}
               </button>
@@ -733,7 +733,7 @@ export function ChatWidget() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close"
-              className="rounded-full p-1.5 hover:bg-on-brand/10"
+              className="btn-tint rounded-full p-1.5 hover:bg-on-brand/10"
             >
               <X size={18} aria-hidden />
             </button>
@@ -785,7 +785,7 @@ export function ChatWidget() {
                           uploadFor.current = i;
                           fileRef.current?.click();
                         }}
-                        className="inline-flex items-center gap-2 rounded-full border border-action px-4 py-2 text-sm font-semibold text-action hover:bg-action/10 disabled:opacity-50"
+                        className="btn-tint inline-flex items-center gap-2 rounded-full border border-action px-4 py-2 text-sm font-semibold text-action hover:bg-action/10 disabled:opacity-50"
                       >
                         {uploading === i ? (
                           <Loader2 size={15} className="animate-spin" aria-hidden />
@@ -828,7 +828,7 @@ export function ChatWidget() {
                       <Link
                         key={l.url}
                         href={l.url}
-                        className="inline-flex items-center gap-1 rounded-full border border-action/40 px-3 py-1 text-xs font-semibold text-action hover:bg-action/10"
+                        className="btn-tint inline-flex items-center gap-1 rounded-full border border-action/40 px-3 py-1 text-xs font-semibold text-action hover:bg-action/10"
                       >
                         {l.label} <ArrowUpRight size={12} aria-hidden />
                       </Link>
@@ -860,7 +860,7 @@ export function ChatWidget() {
                   key={s}
                   type="button"
                   onClick={() => send(s)}
-                  className="rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-medium text-foreground hover:bg-action/10 hover:text-action"
+                  className="btn-tint rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-medium text-foreground hover:bg-action/10 hover:text-action"
                 >
                   {s}
                 </button>

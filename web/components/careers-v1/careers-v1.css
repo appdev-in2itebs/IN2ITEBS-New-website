@@ -165,7 +165,7 @@
 .cr-card__go svg {
   width: 1rem;
   height: 1rem;
-  transition: transform 300ms var(--sv-ease);
+  transition: transform var(--btn-in) var(--btn-ease);
 }
 @media (hover: hover) and (pointer: fine) {
   .cr-card[data-depth="0"]:hover .cr-card__go svg {
@@ -212,10 +212,10 @@
   color: var(--sv-navy);
   background: var(--sv-white);
   transition:
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease,
-    transform 160ms var(--sv-ease);
+    background-color var(--btn-tint) var(--btn-ease),
+    border-color var(--btn-tint) var(--btn-ease),
+    color var(--btn-tint) var(--btn-ease),
+    transform var(--btn-press) var(--btn-ease);
 }
 .cr-chip:active {
   transform: scale(0.97);
@@ -375,9 +375,6 @@
   }
   .cr-role:hover::before {
     transform: scaleX(1);
-  }
-  .cr-role .sv-arrow {
-    transition-duration: 220ms;
   }
   .cr-role:hover :is(.cr-role__dept, .cr-role__when) {
     color: rgb(255 255 255 / 0.72);

@@ -353,7 +353,7 @@ export function VoiceMode({
           type="button"
           onClick={() => onClose()}
           aria-label="End voice conversation"
-          className="rounded-full p-1.5 hover:bg-on-brand/10"
+          className="btn-tint rounded-full p-1.5 hover:bg-on-brand/10"
         >
           <X size={18} aria-hidden />
         </button>
@@ -415,7 +415,7 @@ export function VoiceMode({
         <button
           type="button"
           onClick={phase === "paused" ? () => void loop() : pause}
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-on-brand/10 px-5 text-sm font-semibold hover:bg-on-brand/15"
+          className="btn-tint inline-flex h-12 items-center gap-2 rounded-full bg-on-brand/10 px-5 text-sm font-semibold hover:bg-on-brand/15"
         >
           {phase === "paused" ? <Mic size={16} aria-hidden /> : <MicOff size={16} aria-hidden />}
           {phase === "paused" ? "Talk" : "Pause"}
@@ -423,7 +423,7 @@ export function VoiceMode({
         <button
           type="button"
           onClick={() => onClose()}
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-red-600 px-5 text-sm font-semibold text-on-action hover:bg-red-700"
+          className="btn-tint inline-flex h-12 items-center gap-2 rounded-full bg-red-600 px-5 text-sm font-semibold text-on-action hover:bg-red-700"
         >
           <X size={16} aria-hidden /> End
         </button>

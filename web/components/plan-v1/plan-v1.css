@@ -322,10 +322,10 @@ html.sv-motion .pn-builder .pn-sheet__value {
   cursor: pointer;
   user-select: none;
   transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease,
-    transform 120ms var(--pn-ease);
+    background-color var(--btn-tint) var(--btn-ease),
+    border-color var(--btn-tint) var(--btn-ease),
+    color var(--btn-tint) var(--btn-ease),
+    transform var(--btn-press) var(--btn-ease);
 }
 .pn-chip input {
   position: absolute;
@@ -530,7 +530,7 @@ html.sv-motion .pn-builder .pn-sheet__value {
   margin-top: 1.5rem;
 }
 
-/* buttons on a light ground (the .sv-btn pair is made for navy) */
+/* buttons on a light ground (the .sv-btn pair is made for navy); the hover is in app/buttons.css */
 .pn-btn {
   display: inline-flex;
   align-items: center;
@@ -541,14 +541,6 @@ html.sv-motion .pn-builder .pn-sheet__value {
   border-radius: 999px;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    transform 160ms var(--pn-ease),
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease;
-}
-.pn-btn:active:not(:disabled) {
-  transform: scale(0.97);
 }
 .pn-btn:disabled {
   opacity: 0.45;
@@ -562,24 +554,16 @@ html.sv-motion .pn-builder .pn-sheet__value {
   outline-offset: 3px;
 }
 .pn-btn--ink {
+  --btn-fill: #1d3466;
   background: var(--sv-navy);
   color: #fff;
 }
 .pn-btn--line {
+  --btn-border: 1px;
+  --btn-line: var(--sv-navy);
   border: 1px solid rgb(18 30 59 / 0.28);
   background: #fff;
   color: var(--sv-navy);
-}
-@media (hover: hover) and (pointer: fine) {
-  .pn-btn:not(:disabled):hover {
-    transform: translateY(-1px);
-  }
-  .pn-btn--ink:not(:disabled):hover {
-    background: #1d3466;
-  }
-  .pn-btn--line:not(:disabled):hover {
-    border-color: var(--sv-navy);
-  }
 }
 .pn-icon {
   width: 1.15rem;
@@ -882,7 +866,6 @@ html.sv-motion .pn-hub-detail__in {
 
 @media (prefers-reduced-motion: reduce) {
   .pn-chip,
-  .pn-btn,
   .pn-hub__name {
     transition-property: background-color, border-color, color;
   }
@@ -956,9 +939,9 @@ html.sv-motion .pn-other {
   border-radius: 999px;
   border: 1px solid rgb(18 30 59 / 0.16);
   transition:
-    transform 200ms var(--pn-ease),
-    background-color 160ms ease,
-    color 160ms ease;
+    transform var(--btn-out) var(--btn-ease),
+    background-color var(--btn-out) var(--btn-ease),
+    color var(--btn-out) var(--btn-ease);
 }
 .pn-story__arrow svg {
   width: 0.95rem;

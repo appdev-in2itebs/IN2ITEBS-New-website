@@ -59,7 +59,7 @@ export function ScrollDown() {
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
       className={cn(
-        "group fixed bottom-24 right-6 z-30 h-12 w-12 items-center justify-center rounded-full border shadow-glass backdrop-blur-md transition-[background-color,border-color,color,transform,box-shadow] duration-300 ease-out hover:-translate-y-px hover:shadow-glass-hover motion-reduce:transition-none",
+        "btn-hold group fixed bottom-24 right-6 z-30 h-12 w-12 items-center justify-center rounded-full border shadow-glass backdrop-blur-md transition-[background-color,border-color,color,translate,box-shadow] duration-300 [transition-timing-function:var(--btn-ease)] hover:[translate:0_-2px] hover:shadow-glass-hover motion-reduce:transition-none",
         // The display class must not override the `hidden` attribute, so it only applies while shown.
         // Off below the large breakpoint: on a phone it sat over buttons beside the chat button.
         nearFooter && !focused ? "hidden" : "hidden lg:inline-flex",
