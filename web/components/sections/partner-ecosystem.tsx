@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { PartnerCategory } from "@/content/partner-ecosystem";
+import { isSapLogo, sapLogoClass } from "@/content/sap-logos";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 
 /** Four partner-category blocks — title, intro and partner list.
@@ -11,7 +12,7 @@ export function PartnerEcosystem({ categories }: { categories: PartnerCategory[]
       {categories.map((category) => (
         <StaggerItem key={category.title} className="h-full">
           <div className="glass-card flex h-full flex-col rounded-feature p-7">
-            <h3 className="text-h3 font-bold text-foreground">{category.title}</h3>
+            <h3 className="text-h3 font-medium text-foreground">{category.title}</h3>
             <p className="mt-2 text-[0.9rem] leading-relaxed text-foreground-muted">{category.intro}</p>
 
             <ul className="mt-5 flex flex-wrap gap-2.5">
@@ -22,7 +23,11 @@ export function PartnerEcosystem({ categories }: { categories: PartnerCategory[]
                       <img
                         src={partner.logo}
                         alt={partner.name}
-                        className="h-5 w-auto max-w-[88px] object-contain"
+                        className={
+                          isSapLogo(partner.logo)
+                            ? sapLogoClass(partner.logo, "tile")
+                            : "h-7 w-auto max-w-[150px] object-contain"
+                        }
                         loading="lazy"
                       />
                     ) : (

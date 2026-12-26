@@ -1,0 +1,2241 @@
+/*
+ * v1 services templates (December 2026): the pillar page and the service page.
+ *
+ * Same palette, type and motion language as the v1 homepage (components/home-v1/home-v1.css), so
+ * moving from the homepage into a pillar reads as one site. Self-contained: nothing here depends on
+ * the homepage stylesheet.
+ *
+ * Grounds: navy hero -> white -> navy (one signature visual) -> off-white -> white -> navy close.
+ * Motion: transform and opacity only, ease-out cubic-bezier(.22,1,.36,1). Content is visible
+ * without script; sv-motion.tsx adds `sv-motion` to <html> only when motion is allowed, and only
+ * then do [data-sv-reveal] blocks wait to rise in. Hover answers are gated to fine pointers.
+ */
+
+.sv {
+  --sv-navy: #121e3b;
+  --sv-scene: #0d2149;
+  --sv-white: #ffffff;
+  --sv-off: #f7f8fa;
+  --sv-light-blue: #94b8d0;
+  --sv-pale: #a3cbe6;
+  --sv-accent: #3f75a3;
+  --sv-bright: #3d8fe0;
+  --sv-grey: #5a6478;
+  --sv-hair: rgb(18 30 59 / 0.14);
+  --sv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sv-display: var(--font-newsreader), Georgia, Cambria, serif;
+  --sv-sans: var(--font-plex), Calibri, Arial, sans-serif;
+
+  position: relative;
+  font-family: var(--sv-sans);
+  color: var(--sv-navy);
+  background: var(--sv-white);
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+}
+.sv--off {
+  background: var(--sv-off);
+}
+.sv--navy {
+  --sv-hair: rgb(148 184 208 / 0.26);
+  background: var(--sv-scene);
+  color: var(--sv-white);
+}
+
+/* ---------------------------------------------------------------- type */
+main .sv :is(h1, h2, h3) {
+  font-family: var(--sv-display);
+  color: inherit;
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+}
+main .sv .sv-h1 {
+  font-weight: 600;
+  font-size: clamp(2.9rem, 6.2vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+/* Long headlines step down so the hero keeps 3 lines (owner, 19 Dec 2026); see h1Class(). */
+main .sv .sv-h1--long {
+  font-size: clamp(2.5rem, 4.7vw, 4.6rem);
+}
+main .sv .sv-h1--xlong {
+  font-size: clamp(2.25rem, 3.9vw, 3.8rem);
+}
+main .sv .sv-h2 {
+  font-weight: 600;
+  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+main .sv .sv-h3 {
+  font-weight: 500;
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+/* the accent word: the hero headline and the closing line. Upright, colour only: no italics
+   anywhere on the site (owner, 16 Dec 2026). */
+main .sv em.sv-accent {
+  font-family: var(--sv-display);
+  font-style: normal;
+  font-weight: inherit;
+  color: var(--sv-accent);
+  -webkit-text-fill-color: currentColor;
+}
+main .sv--navy em.sv-accent {
+  color: var(--sv-light-blue);
+}
+.sv-lede {
+  max-width: 56ch;
+  text-wrap: pretty;
+  font-size: clamp(1.0625rem, 1.25vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--sv-grey);
+}
+.sv--navy .sv-lede {
+  color: rgb(247 248 250 / 0.8);
+}
+.sv-body {
+  text-wrap: pretty;
+  line-height: 1.65;
+  color: var(--sv-grey);
+}
+.sv--navy .sv-body {
+  color: rgb(247 248 250 / 0.74);
+}
+.sv-head {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+@media (min-width: 1024px) {
+  .sv-head--split {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+
+/* ---------------------------------------------------------------- links and buttons */
+.sv a:focus-visible,
+.sv summary:focus-visible {
+  outline: 2px solid var(--sv-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.sv--navy a:focus-visible {
+  outline-color: var(--sv-light-blue);
+}
+.sv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+/* the hover itself is shared by every button: app/buttons.css */
+.sv-btn--primary {
+  --btn-fill: var(--sv-pale);
+  background: var(--sv-white);
+  color: var(--sv-navy);
+}
+.sv-btn--secondary {
+  --btn-border: 1px;
+  --btn-fill: rgb(148 184 208 / 0.14);
+  --btn-line: var(--sv-light-blue);
+  border: 1px solid rgb(148 184 208 / 0.7);
+  color: var(--sv-white);
+}
+/* the pair on a light ground */
+.sv-btn--ink {
+  --btn-fill: #1d3466;
+  background: var(--sv-navy);
+  color: var(--sv-white);
+}
+.sv-btn--line {
+  --btn-border: 1px;
+  --btn-line: var(--sv-navy);
+  gap: 0.6rem;
+  border: 1px solid rgb(18 30 59 / 0.28);
+  color: var(--sv-navy);
+}
+.sv-btn:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+.sv-arrow {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--sv-hair);
+  transition:
+    transform var(--btn-out) var(--btn-ease),
+    background-color var(--btn-out) var(--btn-ease),
+    border-color var(--btn-out) var(--btn-ease),
+    color var(--btn-out) var(--btn-ease),
+    opacity var(--btn-out) var(--btn-ease);
+}
+.sv-arrow svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* ================================================================ hero */
+.sv-hero {
+  overflow: hidden;
+  isolation: isolate;
+  min-height: min(100svh, 58rem);
+  padding-block: clamp(8rem, 18svh, 10rem) clamp(3.5rem, 8svh, 5.5rem);
+  display: flex;
+  align-items: stretch;
+}
+.sv-hero > .container {
+  width: 100%;
+}
+.sv-hero__dots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(148 184 208 / 0.22) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(70% 80% at 85% 40%, #000 0%, transparent 75%);
+}
+.sv-hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: radial-gradient(45% 60% at 78% 45%, rgb(30 74 140 / 0.5), rgb(30 74 140 / 0) 72%);
+}
+.sv-hero__grid {
+  display: grid;
+  gap: 3rem;
+  height: 100%;
+}
+@media (min-width: 1024px) {
+  .sv-hero__text {
+    max-width: calc(60vw - max(2rem, (100vw - 1280px) / 2 + 2rem) - 3rem);
+    min-height: 100%;
+  }
+}
+.sv-hero__text {
+  display: flex;
+  flex-direction: column;
+}
+.sv-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: rgb(247 248 250 / 0.6);
+}
+.sv-crumbs a {
+  color: rgb(247 248 250 / 0.78);
+  transition: color 200ms ease;
+}
+.sv-crumbs a:hover {
+  color: var(--sv-white);
+}
+.sv-crumbs [aria-current] {
+  color: var(--sv-light-blue);
+}
+.sv-crumbs li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+  color: rgb(247 248 250 / 0.35);
+}
+.sv-hero__text .sv-h1 {
+  margin-top: clamp(2.25rem, 7svh, 4rem);
+}
+.sv-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.sv-word__in {
+  display: inline-block;
+  animation: sv-up 1000ms var(--sv-ease) both;
+  animation-delay: calc(250ms + var(--i, 0) * 55ms);
+}
+@keyframes sv-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes sv-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.sv-enter {
+  animation: sv-fade-up 800ms var(--sv-ease) both;
+  animation-delay: var(--d, 600ms);
+}
+.sv-hero__sub {
+  margin-top: 1.75rem;
+  max-width: 44ch;
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  line-height: 1.55;
+  color: rgb(247 248 250 / 0.84);
+}
+.sv-hero__actions {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+@media (min-width: 1024px) {
+  .sv-hero__actions {
+    margin-top: auto;
+    padding-top: 2.5rem;
+  }
+}
+@media (max-width: 479px) {
+  .sv-hero__actions .sv-btn {
+    width: 100%;
+  }
+}
+.sv-hero__photo {
+  position: relative;
+  min-height: 22rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: var(--sv-navy);
+  animation: sv-clip 1400ms var(--sv-ease) both;
+  animation-delay: 150ms;
+}
+@media (min-width: 1024px) {
+  /* the photograph runs off the right edge of the screen */
+  .sv-hero__photo {
+    position: absolute;
+    top: clamp(7rem, 15svh, 8.5rem);
+    bottom: clamp(3.5rem, 8svh, 5.5rem);
+    right: 0;
+    width: min(40vw, 44rem);
+    min-height: 0;
+    border-radius: 1.25rem 0 0 1.25rem;
+  }
+}
+@keyframes sv-clip {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sv-hero__img {
+  object-fit: cover;
+  animation: sv-settle 2000ms var(--sv-ease) both;
+  animation-delay: 150ms;
+}
+@keyframes sv-settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+/* a navy wash so the photograph sits in the scene rather than on it */
+.sv-hero__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(200deg, rgb(13 33 73 / 0) 40%, rgb(13 33 73 / 0.55)),
+    linear-gradient(90deg, rgb(13 33 73 / 0.35), rgb(13 33 73 / 0) 35%);
+  mix-blend-mode: multiply;
+}
+
+/* ---------------------------------------------------------------- hero, object variant
+   A cut-out object floats on the navy, snug beside the text: no frame, a soft light behind it and
+   a shadow under it (owner, 13 Dec 2026: "a tid bit smaller, snug next to the text panel"). */
+.sv-hero__object {
+  position: relative;
+  width: min(80vw, 30rem);
+  margin: 1rem auto 0;
+  animation: sv-object-in 1400ms var(--sv-ease) both;
+  animation-delay: 350ms;
+}
+.sv-hero__object-glow {
+  position: absolute;
+  inset: -12% -6% -18%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 55%, rgb(148 184 208 / 0.28), transparent 70%);
+}
+.sv-hero__object-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 40px 50px rgb(2 8 24 / 0.65)) drop-shadow(0 0 1px rgb(163 203 230 / 0.6));
+  animation: sv-float 7s ease-in-out 1800ms infinite;
+}
+@keyframes sv-object-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.94);
+  }
+}
+@keyframes sv-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@media (min-width: 1024px) {
+  .sv-hero--object .sv-hero__grid {
+    grid-template-columns: fit-content(min(44rem, 54vw)) min(36vw, 560px);
+    column-gap: 3.5rem;
+    align-items: center;
+    justify-content: start;
+  }
+  .sv-hero--object .sv-hero__text {
+    max-width: none;
+    min-height: 0;
+  }
+  .sv-hero--object .sv-hero__actions {
+    margin-top: 2.5rem;
+    padding-top: 0;
+  }
+  /* Centre the dial on the headline-to-buttons block, not the breadcrumb. */
+  .sv-hero__object {
+    width: 100%;
+    margin: calc(1.3125rem + clamp(2.25rem, 7svh, 4rem)) 0 0;
+  }
+}
+
+/* ---------------------------------------------------------------- hero, live variant
+   A drawn visual in the object's place (Advisory: a course plotted; Enterprise Systems: the
+   platform core; Digital, Data & AI: the neural stack). It is wider than the
+   dial and does not float: the motion is in the drawing. */
+.sv-neural,
+.sv-live-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 0.86;
+}
+.sv-hero__object--live {
+  width: min(92vw, 34rem);
+  animation: sv-live-in 1600ms var(--sv-ease) both;
+  animation-delay: 300ms;
+}
+.sv-hero__object--live .sv-hero__object-glow {
+  inset: -4% -8% -4% -8%;
+  background:
+    radial-gradient(45% 45% at 58% 50%, rgb(30 74 140 / 0.55), transparent 72%),
+    radial-gradient(30% 30% at 82% 46%, rgb(61 143 224 / 0.18), transparent 70%);
+}
+@keyframes sv-live-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@media (min-width: 1024px) {
+  .sv-hero--live .sv-hero__grid {
+    grid-template-columns: fit-content(min(44rem, 52vw)) min(36vw, 540px);
+    column-gap: 2.5rem;
+  }
+  /* The drawing reaches into the page margin where there is one, so the network can be larger. */
+  .sv-hero__object--live {
+    --reach: clamp(0px, (100vw - 1280px) / 2 + 1rem, 6rem);
+    width: calc(100% + var(--reach));
+    margin: calc(1.3125rem + clamp(2.25rem, 7svh, 4rem) - 2.5rem) calc(-1 * var(--reach)) 0 0;
+  }
+}
+
+/* ================================================================ reveal (only with sv-motion) */
+.sv-motion [data-sv-reveal] {
+  transition:
+    opacity 900ms var(--sv-ease),
+    transform 900ms var(--sv-ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.sv-motion [data-sv-reveal]:not([data-in]) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* ================================================================ pillar: services index */
+.sv-index {
+  border-top: 1px solid var(--sv-hair);
+}
+.sv-index__row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0;
+  border-bottom: 1px solid var(--sv-hair);
+  transition:
+    color 350ms ease,
+    padding 450ms var(--sv-ease);
+}
+.sv-index__num {
+  align-self: start;
+  padding-top: 0.6rem;
+  font-family: var(--sv-display);
+  font-size: 1rem;
+  color: var(--sv-accent);
+  font-variant-numeric: tabular-nums;
+}
+.sv-index__name {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.sv-index__body {
+  grid-column: 2;
+  max-width: 52ch;
+  line-height: 1.6;
+  color: var(--sv-grey);
+  transition: color 350ms ease;
+}
+.sv-index__row .sv-arrow {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+  color: var(--sv-accent);
+  border-color: rgb(63 117 163 / 0.35);
+}
+@media (min-width: 1024px) {
+  .sv-index__row {
+    grid-template-columns: 4rem minmax(0, 6fr) minmax(0, 5fr) auto;
+  }
+  .sv-index__body {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .sv-index__row .sv-arrow {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}
+/* hover: a navy fill sweeps in from the left and the row inverts */
+.sv-index__row::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * clamp(1rem, 3vw, 2rem));
+  z-index: -1;
+  border-radius: 1rem;
+  background: var(--sv-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 550ms var(--sv-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-index__row:hover {
+    color: var(--sv-white);
+    padding-inline: 1rem;
+  }
+  .sv-index__row:hover::before {
+    transform: scaleX(1);
+  }
+  .sv-index__row:hover .sv-index__body {
+    color: rgb(255 255 255 / 0.86);
+  }
+  .sv-index__row:hover .sv-index__num {
+    color: var(--sv-white);
+  }
+  .sv-index__row:hover .sv-arrow {
+    background: var(--sv-white);
+    border-color: var(--sv-white);
+    color: var(--sv-accent);
+    transform: rotate(-45deg);
+  }
+}
+
+/* ================================================================ pillar: where each service fits */
+.sv-fit {
+  margin-top: clamp(1rem, 2vw, 2rem);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.sv-fit__grid {
+  position: relative;
+  min-width: 46rem;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  row-gap: 0.875rem;
+}
+.sv-fit__phase {
+  padding: 0 0 1.25rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sv-light-blue);
+}
+.sv-fit__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--sv-hair);
+}
+.sv-fit__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.25rem;
+  padding: 0 0.75rem 0 1.25rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 1px solid rgb(148 184 208 / 0.6);
+  color: var(--sv-white);
+  background: rgb(63 117 163 / 0.28);
+  transform-origin: left;
+  transition:
+    transform 1100ms var(--sv-ease),
+    background-color var(--btn-tint) var(--btn-ease),
+    border-color var(--btn-tint) var(--btn-ease);
+  transition-delay: calc(var(--i, 0) * 120ms), 0ms, 0ms; /* the bars arrive in turn; the hover never waits */
+}
+.sv-fit__bar--strong {
+  background: var(--sv-light-blue);
+  border-color: var(--sv-light-blue);
+  color: var(--sv-navy);
+}
+.sv-fit__bar .sv-arrow {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-color: currentColor;
+  opacity: 0.55;
+}
+.sv-fit__label {
+  transition: opacity 500ms ease;
+  transition-delay: calc(500ms + var(--i, 0) * 120ms);
+}
+.sv-motion .sv-fit:not([data-in]) .sv-fit__bar {
+  transform: scaleX(0.04);
+}
+.sv-motion .sv-fit:not([data-in]) .sv-fit__label,
+.sv-motion .sv-fit:not([data-in]) .sv-fit__bar .sv-arrow {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-fit__bar:hover {
+    border-color: var(--sv-light-blue);
+    background: rgb(148 184 208 / 0.18);
+  }
+  .sv-fit__bar--strong:hover {
+    background: var(--sv-pale);
+    border-color: var(--sv-pale);
+  }
+  .sv-fit__bar:hover .sv-arrow {
+    opacity: 1;
+    transform: rotate(-45deg);
+  }
+}
+.sv-fit__range {
+  display: none;
+}
+/* on a phone the bars stack, each saying which stages it spans */
+@media (max-width: 767px) {
+  .sv-fit__grid {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sv-fit__phase,
+  .sv-fit__line {
+    display: none;
+  }
+  .sv-fit__bar {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+    min-height: 4.75rem;
+    border-radius: 1.25rem;
+    padding-block: 0.875rem;
+  }
+  .sv-fit__range {
+    display: block;
+    margin-top: 0.25rem;
+    font-weight: 400;
+    font-size: 0.875rem;
+    opacity: 0.7;
+  }
+}
+.sv-fit__hint {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  color: rgb(247 248 250 / 0.55);
+}
+@media (min-width: 768px) {
+  .sv-fit__hint {
+    display: none;
+  }
+}
+
+/* ================================================================ pillar: selected work */
+.sv-work {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 768px) {
+  .sv-work {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.sv-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+  border-radius: 1.25rem;
+  background: var(--sv-white);
+  border: 1px solid var(--sv-hair);
+  transition:
+    transform 400ms var(--sv-ease),
+    box-shadow 400ms var(--sv-ease),
+    border-color 300ms ease;
+}
+.sv-card__figure {
+  font-family: var(--sv-display);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--sv-accent);
+}
+.sv-card__detail {
+  margin-top: 1rem;
+  max-width: 34ch;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+.sv-card__foot {
+  margin-top: auto;
+  padding-top: 2rem;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.sv-card__client {
+  display: block;
+  font-weight: 600;
+}
+.sv-card__service {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--sv-grey);
+}
+.sv-card__rule {
+  margin-top: 2rem;
+  height: 1px;
+  background: var(--sv-hair);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.sv-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(63 117 163 / 0.55);
+    box-shadow: 0 24px 48px -28px rgb(13 33 73 / 0.35);
+  }
+  a.sv-card:hover .sv-arrow {
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
+    color: var(--sv-white);
+    transform: rotate(-45deg);
+  }
+}
+
+/* ================================================================ pillar: standards */
+.sv-split {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .sv-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+  .sv-split--4-8 {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+  .sv-sticky {
+    position: sticky;
+    top: 8rem;
+    align-self: start;
+  }
+}
+.sv-standards li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+}
+.sv-standards li:first-child {
+  border-top: 1px solid var(--sv-hair);
+}
+@media (min-width: 640px) {
+  .sv-standards li {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: baseline;
+  }
+}
+.sv-standards__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  letter-spacing: -0.015em;
+}
+/* a half-square triangle, the cell of the logo mark */
+.sv-standards__code::before {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--sv-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.sv-standards__name {
+  color: var(--sv-grey);
+}
+.sv-note {
+  margin-top: 1.5rem;
+  max-width: 40ch;
+  color: var(--sv-grey);
+  line-height: 1.6;
+}
+
+/* ================================================================ service: overview
+ * Two or three facts across the full width, with the platforms row on the same columns. Two facts
+ * take the columns of the section that follows (.sv-split), so one vertical line runs down the page.
+ * A white section straight after this one drops most of its own top padding: both paddings together
+ * left an empty band between them (owner, 26 Dec 2026). */
+.sv.sv-over {
+  --facts: repeat(3, minmax(0, 1fr));
+  --facts-gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+.sv.sv-over[data-facts="2"] {
+  --facts: minmax(0, 5fr) minmax(0, 7fr);
+  --facts-gap: clamp(2rem, 5vw, 5rem);
+}
+.sv-over + .sv:not(.sv--off, .sv--navy) {
+  padding-top: clamp(0.5rem, 1.5vw, 1.5rem);
+}
+.sv-overview {
+  display: grid;
+  gap: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--sv-accent);
+}
+@media (min-width: 768px) {
+  .sv-overview {
+    grid-template-columns: var(--facts);
+    column-gap: var(--facts-gap);
+  }
+}
+.sv-overview__label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  color: var(--sv-accent);
+}
+.sv-overview__text {
+  font-family: var(--sv-display);
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.sv-overview a.sv-overview__text {
+  display: inline-flex;
+  align-items: start;
+  gap: 1rem;
+  text-decoration: underline;
+  text-decoration-color: var(--sv-hair);
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 250ms ease;
+}
+.sv-overview a.sv-overview__text:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ================================================================ platforms (greyed logos, 26 Dec 2026)
+ * Vendor marks in one grey, in place of the text tags. The files are drawn unaltered: black through
+ * a filter, then lightened by transparency, so every mark and every name set as text lands on the
+ * same grey. Sizes come from content/platforms.ts and are set by eye. */
+.sv-marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem clamp(1.75rem, 3vw, 2.75rem);
+}
+.sv-marks > li {
+  display: flex;
+}
+.sv-mark {
+  display: inline-flex;
+  align-items: center;
+  color: #000;
+  opacity: 0.62;
+}
+.sv-mark img {
+  width: auto;
+  max-width: none;
+  height: var(--h);
+  filter: brightness(0);
+}
+.sv-mark--name {
+  display: block;
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.sv-mark--name b {
+  font-weight: 700;
+}
+/* Azure, as Microsoft sets it: its own logo, a rule, then the product */
+.sv-mark__suffix {
+  margin-left: 0.625rem;
+  padding-left: 0.625rem;
+  border-left: 1.5px solid currentColor;
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+/* one row, under a service's overview */
+.sv-platforms {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--sv-hair);
+}
+.sv-platforms__label {
+  font-weight: 600;
+  color: var(--sv-accent);
+}
+@media (min-width: 768px) {
+  .sv-platforms {
+    grid-template-columns: var(--facts);
+    align-items: center;
+    column-gap: var(--facts-gap);
+  }
+  .sv-platforms .sv-marks {
+    grid-column: 2 / -1;
+  }
+}
+
+/* every platform of a pillar, grouped by the job it does: two columns of groups on a wide screen,
+   then one group a line with its name beside the marks, then the name above them on a phone */
+.sv-stack {
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
+}
+.sv-stack__groups {
+  display: grid;
+  margin-top: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+.sv-stack__group {
+  display: grid;
+  gap: 0.875rem;
+  padding-block: 1.25rem 1.5rem;
+  border-top: 1px solid var(--sv-hair);
+}
+.sv-stack__group dt {
+  font-weight: 600;
+  color: var(--sv-accent);
+}
+@media (min-width: 640px) {
+  .sv-stack__group {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    align-items: center;
+    padding-block: 1.125rem;
+  }
+  /* one centre line across the row, whatever the tallest mark in it */
+  .sv-stack .sv-marks {
+    row-gap: 0;
+  }
+  .sv-stack .sv-marks > li {
+    align-items: center;
+    min-height: 2.8125rem;
+  }
+  .sv-stack .sv-mark--name {
+    font-size: clamp(0.9375rem, 1.9vw, 1.125rem);
+  }
+}
+@media (min-width: 1200px) {
+  .sv-stack__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2.5rem, 4.5vw, 4rem);
+  }
+  .sv-stack__group {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.75rem;
+    padding-block: 1.375rem 1.5rem;
+  }
+  .sv-stack .sv-marks {
+    column-gap: clamp(1.5rem, 2.5vw, 2.25rem);
+  }
+  .sv-stack .sv-mark--name {
+    font-size: clamp(0.9375rem, 1.18vw, 1.0625rem);
+  }
+}
+
+/* plain text tags: now only the skills on a job page (app/careers/current-openings/[id]) */
+.sv-platforms__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.sv-platforms__tag {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--sv-hair);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* ================================================================ service: key dates */
+.sv-dates {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+@media (min-width: 768px) {
+  .sv-dates {
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    column-gap: 2rem;
+    padding-top: 2.5rem;
+  }
+  .sv-dates::before,
+  .sv-dates__fill {
+    content: "";
+    position: absolute;
+    top: 0.4375rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--sv-hair);
+  }
+  .sv-dates__fill {
+    background: var(--sv-accent);
+    transform-origin: left;
+    transition: transform 1600ms var(--sv-ease);
+  }
+  .sv-motion .sv-dates:not([data-in]) .sv-dates__fill {
+    transform: scaleX(0);
+  }
+}
+.sv-date {
+  position: relative;
+}
+.sv-date::before {
+  content: "";
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 9999px;
+  background: var(--sv-white);
+  border: 2px solid var(--sv-accent);
+}
+@media (min-width: 768px) {
+  .sv-date::before {
+    position: absolute;
+    top: -2.5rem;
+    margin: 0;
+  }
+}
+.sv-date:last-child::before {
+  background: var(--sv-accent);
+  box-shadow: 0 0 0 6px rgb(63 117 163 / 0.18);
+}
+.sv-date__when {
+  font-family: var(--sv-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+.sv-date__what {
+  margin-top: 0.5rem;
+  max-width: 30ch;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+.sv-markets {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--sv-hair);
+}
+.sv-markets ul {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.sv-markets li {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.625rem 1.125rem;
+  border-radius: 9999px;
+  background: var(--sv-white);
+  border: 1px solid var(--sv-hair);
+  font-size: 0.9375rem;
+}
+.sv-markets li span {
+  color: var(--sv-grey);
+}
+
+/* ================================================================ service: what we do */
+.sv-list {
+  counter-reset: sv;
+}
+.sv-list li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  padding: clamp(1.5rem, 2.5vw, 2rem) 0;
+  border-bottom: 1px solid var(--sv-hair);
+}
+.sv-list li:first-child {
+  border-top: 1px solid var(--sv-hair);
+}
+.sv-list__num {
+  padding-top: 0.35rem;
+  font-family: var(--sv-display);
+  color: var(--sv-accent);
+  font-variant-numeric: tabular-nums;
+}
+.sv-list .sv-body {
+  grid-column: 2;
+  max-width: 60ch;
+}
+/* the area pages' scope: the items are not a sequence, so no numbers (18 Dec 2026) */
+.sv-list--plain li {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sv-list--plain .sv-body {
+  grid-column: 1;
+}
+.sv-scope__intro {
+  margin-top: 1.5rem;
+  max-width: 40ch;
+}
+.sv-sticky .sv-platforms {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 2rem;
+  padding-top: 0;
+  border-top: 0;
+}
+.sv-sticky .sv-platforms .sv-marks {
+  grid-column: 1;
+}
+
+/* ================================================================ service: how it runs */
+.sv-steps {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 900px) {
+  .sv-steps {
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    padding-top: 3.5rem;
+  }
+}
+.sv-steps__track,
+.sv-steps__fill {
+  display: none;
+}
+@media (min-width: 900px) {
+  .sv-steps__track,
+  .sv-steps__fill {
+    display: block;
+    position: absolute;
+    top: 0.6875rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--sv-hair);
+  }
+  .sv-steps__fill {
+    background: linear-gradient(90deg, var(--sv-light-blue), var(--sv-white));
+    transform-origin: left;
+    transition: transform 2200ms var(--sv-ease);
+  }
+  .sv-motion .sv-steps:not([data-in]) .sv-steps__fill {
+    transform: scaleX(0);
+  }
+}
+.sv-step {
+  position: relative;
+  transition:
+    opacity 700ms var(--sv-ease),
+    transform 700ms var(--sv-ease);
+  transition-delay: calc(300ms + var(--i, 0) * 450ms);
+}
+.sv-motion .sv-steps:not([data-in]) .sv-step {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.sv-step__dot {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 9999px;
+  background: var(--sv-scene);
+  border: 2px solid var(--sv-light-blue);
+  box-shadow: 0 0 0 6px var(--sv-scene);
+}
+@media (min-width: 900px) {
+  .sv-step__dot {
+    position: absolute;
+    top: -3.5rem;
+    margin: 0;
+  }
+}
+.sv-step__dot::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sv-light-blue);
+  transform: scale(0.4);
+}
+.sv-step__num {
+  font-family: var(--sv-display);
+  font-size: 0.95rem;
+  color: var(--sv-light-blue);
+}
+.sv-step .sv-h3 {
+  margin-top: 0.5rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+}
+.sv-step .sv-body {
+  margin-top: 0.75rem;
+  max-width: 30ch;
+}
+
+/* ================================================================ service: what you receive */
+.sv-docs {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .sv-docs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  /* six tracks, so four, five or six documents all fill their rows */
+  .sv-docs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .sv-doc {
+    grid-column: span 2;
+  }
+  .sv-docs[data-count="4"] .sv-doc,
+  .sv-docs[data-count="5"] .sv-doc:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+.sv-doc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border-radius: 1rem;
+  background: var(--sv-white);
+  border: 1px solid var(--sv-hair);
+  overflow: hidden;
+}
+/* a folded corner: the deliverable as a document */
+.sv-doc::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: linear-gradient(225deg, var(--sv-off) 50%, rgb(63 117 163 / 0.3) 50%);
+  border-bottom-left-radius: 0.5rem;
+  transition:
+    width 350ms var(--sv-ease),
+    height 350ms var(--sv-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-doc:hover::after {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
+.sv-doc__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--sv-accent);
+}
+.sv-doc .sv-h3 {
+  margin-top: 1.75rem;
+  font-size: clamp(1.3rem, 1.7vw, 1.5rem);
+}
+.sv-doc .sv-body {
+  margin-top: 0.5rem;
+  font-size: 0.975rem;
+}
+
+/* ================================================================ service: client story */
+.sv-story__client {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+}
+.sv-facts {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0;
+  color: var(--sv-grey);
+}
+.sv-facts li + li::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 0.875rem;
+  vertical-align: middle;
+  border-radius: 9999px;
+  background: var(--sv-light-blue);
+}
+.sv-results {
+  display: grid;
+  gap: 1.5rem;
+  margin-block: clamp(2.5rem, 5vw, 4rem);
+}
+@media (min-width: 768px) {
+  .sv-results {
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+}
+.sv-result {
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--sv-accent);
+}
+.sv-result__figure {
+  font-family: var(--sv-display);
+  font-weight: 600;
+  color: var(--sv-accent);
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.sv-result__detail {
+  margin-top: 0.75rem;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+.sv-story__sub {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: var(--sv-accent);
+}
+.sv-story__situation {
+  font-size: clamp(1.0625rem, 1.25vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--sv-navy);
+}
+.sv-did li {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+}
+.sv-did li:first-child {
+  padding-top: 0;
+}
+.sv-did__title {
+  font-weight: 600;
+}
+.sv-did .sv-body {
+  margin-top: 0.375rem;
+}
+.sv-story__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 1.75rem;
+  font-weight: 600;
+  color: var(--sv-accent);
+}
+@media (hover: hover) {
+  .sv-story__more:hover .sv-arrow {
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
+    color: var(--sv-white);
+    transform: rotate(-45deg);
+  }
+}
+
+/* ================================================================ service: questions */
+.sv-faq details {
+  border-bottom: 1px solid var(--sv-hair);
+}
+.sv-faq details:first-child {
+  border-top: 1px solid var(--sv-hair);
+}
+.sv-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+.sv-faq summary::-webkit-details-marker {
+  display: none;
+}
+.sv-faq__icon {
+  position: relative;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(63 117 163 / 0.4);
+  color: var(--sv-accent);
+  transition:
+    transform 350ms var(--sv-ease),
+    background-color 250ms ease,
+    color 250ms ease;
+}
+.sv-faq__icon::before,
+.sv-faq__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.75rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.sv-faq__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.sv-faq details[open] .sv-faq__icon {
+  transform: rotate(45deg);
+  background: var(--sv-accent);
+  border-color: var(--sv-accent);
+  color: var(--sv-white);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-faq summary:hover {
+    color: var(--sv-accent);
+  }
+}
+.sv-faq__a {
+  max-width: 62ch;
+  padding-bottom: 1.75rem;
+  line-height: 1.65;
+  color: var(--sv-grey);
+}
+.sv-motion .sv-faq details[open] .sv-faq__a {
+  animation: sv-fade-up 450ms var(--sv-ease);
+}
+
+/* ================================================================ related */
+.sv-related {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .sv-related {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.sv-related .sv-card {
+  min-height: 15rem;
+  background: var(--sv-off);
+  border-color: transparent;
+}
+/* on a grey section (pages without a client story) the cards turn white */
+.sv--off .sv-related .sv-card {
+  background: var(--sv-white);
+}
+.sv-related__pillar {
+  font-size: 0.9375rem;
+  color: var(--sv-accent);
+  font-weight: 600;
+}
+.sv-related .sv-h3 {
+  margin-top: 1rem;
+}
+.sv-related .sv-body {
+  margin-top: 0.75rem;
+}
+
+/* ================================================================ closing */
+.sv-closing {
+  overflow: hidden;
+  padding-block: clamp(7rem, 14vw, 12rem);
+}
+.sv-closing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(50% 70% at 85% 30%, rgb(63 117 163 / 0.35), rgb(63 117 163 / 0) 70%);
+}
+.sv-closing__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(148 184 208 / 0.18) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(60% 70% at 20% 100%, #000, transparent 75%);
+}
+main .sv .sv-closing__line {
+  position: relative;
+  font-weight: 600;
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  max-width: 14ch;
+}
+.sv-closing__line .sv-word__in {
+  animation: none;
+  transition: transform 1100ms var(--sv-ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.sv-motion .sv-closing__line:not([data-in]) .sv-word__in {
+  transform: translateY(110%);
+}
+.sv-closing__body {
+  position: relative;
+  margin-top: 2rem;
+  max-width: 40ch;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  line-height: 1.55;
+  color: rgb(247 248 250 / 0.82);
+}
+.sv-closing__actions {
+  position: relative;
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+/* ================================================================ services hub (/services/)
+   The three practices as doors in the hero, each running its pillar's live drawing; every service
+   under its practice; the Fast tracks as index rows. Same grounds and motion as the pillar pages. */
+.sv-hero--hub {
+  padding-block: clamp(6.75rem, 13svh, 8.25rem) clamp(2.5rem, 6svh, 4rem);
+}
+.sv-hero--hub .sv-hero__glow {
+  background: radial-gradient(60% 55% at 50% 78%, rgb(30 74 140 / 0.5), rgb(30 74 140 / 0) 72%);
+}
+.sv-hero--hub .sv-hero__dots {
+  mask-image: radial-gradient(80% 60% at 50% 80%, #000 0%, transparent 75%);
+}
+.sv-hub {
+  display: flex;
+  flex-direction: column;
+}
+.sv-hub__head {
+  margin-top: clamp(1.5rem, 4svh, 2.5rem);
+  display: grid;
+  gap: 1.5rem;
+}
+.sv-hub__head .sv-hero__sub {
+  margin-top: 0;
+}
+.sv-hub__head .sv-hero__actions {
+  margin-top: 0;
+  padding-top: 0;
+}
+@media (min-width: 1024px) {
+  .sv-hub__head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    align-items: end;
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+}
+
+.sv-doors {
+  margin-top: clamp(2.25rem, 5.5svh, 3.75rem);
+  display: grid;
+  gap: 1rem;
+}
+.sv-doors > li {
+  display: flex;
+}
+.sv-door {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgb(148 184 208 / 0.2);
+  /* mostly opaque, so the hero's dot field stays behind the doors rather than inside them */
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015) 60%), rgb(13 33 73 / 0.78);
+  transition:
+    transform 400ms var(--sv-ease),
+    border-color 300ms ease,
+    box-shadow 400ms var(--sv-ease);
+}
+.sv-door__visual {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: radial-gradient(60% 75% at 50% 55%, rgb(30 74 140 / 0.42), rgb(30 74 140 / 0) 78%);
+  border-bottom: 1px solid rgb(148 184 208 / 0.12);
+}
+/* inset a little, so each drawing has air inside its door */
+.sv-door__visual > canvas {
+  position: absolute;
+  top: 7%;
+  left: 5%;
+  width: 90%;
+  height: 88%;
+  aspect-ratio: auto;
+  opacity: 0.88;
+  transition: opacity 400ms ease;
+  /* glows fade out before the canvas edge, so no light stops at a hard line */
+  mask-image:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.sv-door__text {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.35rem 1.5rem 0;
+}
+.sv-door__name {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.1vw, 2.05rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.sv-door__line {
+  max-width: 34ch;
+  font-size: 0.975rem;
+  line-height: 1.5;
+  color: rgb(247 248 250 / 0.74);
+}
+.sv-door__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgb(247 248 250 / 0.66);
+}
+.sv-door .sv-arrow {
+  border-color: rgb(148 184 208 / 0.4);
+}
+.sv-door:active {
+  transform: scale(0.985);
+}
+.sv-door:focus-visible {
+  outline-offset: 4px;
+  border-radius: 1.25rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-door:hover {
+    transform: translateY(-2px);
+    border-color: rgb(148 184 208 / 0.5);
+    box-shadow: 0 30px 60px -36px rgb(2 8 24 / 0.9);
+  }
+  .sv-door:hover .sv-door__visual > canvas {
+    opacity: 1;
+  }
+  .sv-door:hover .sv-arrow {
+    background: var(--sv-white);
+    border-color: var(--sv-white);
+    color: var(--sv-navy);
+    transform: rotate(-45deg);
+  }
+}
+/* Tablet: each door is a row, the drawing on the left. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .sv-door {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: 1fr auto;
+  }
+  .sv-door__visual {
+    grid-row: 1 / span 2;
+    aspect-ratio: 16 / 11;
+    border-bottom: 0;
+    border-right: 1px solid rgb(148 184 208 / 0.12);
+  }
+  .sv-door__text {
+    padding-top: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .sv-doors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+/* every service, under its practice */
+.sv-catalog {
+  display: grid;
+  gap: 3.5rem 2.5rem;
+}
+@media (min-width: 900px) {
+  .sv-catalog {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+main .sv .sv-catalog__head {
+  font-family: var(--sv-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.sv-catalog__head a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--sv-navy);
+}
+.sv-catalog__head .sv-arrow {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--sv-accent);
+  border-color: rgb(63 117 163 / 0.35);
+}
+.sv-catalog__item {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.15rem 2.25rem 1.15rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+  position: relative;
+}
+.sv-catalog__name {
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+.sv-catalog__name > span {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 350ms var(--sv-ease);
+}
+.sv-catalog__body {
+  text-wrap: pretty;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+/* a small arrow slides in at the row's right on hover */
+.sv-catalog__item::after {
+  content: "";
+  position: absolute;
+  right: 0.25rem;
+  top: 1.45rem;
+  width: 1rem;
+  height: 1rem;
+  background: var(--sv-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 250ms ease,
+    transform 300ms var(--sv-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-catalog__head a:hover .sv-arrow {
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
+    color: var(--sv-white);
+    transform: rotate(-45deg);
+  }
+  .sv-catalog__item:hover .sv-catalog__name > span {
+    background-size: 100% 1px;
+  }
+  .sv-catalog__item:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Fast tracks: the pillar index rows, with each offer's term */
+.sv-more {
+  margin-top: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--sv-accent);
+}
+.sv-more .sv-arrow {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-color: rgb(63 117 163 / 0.35);
+}
+/* "How we price" after the Fast tracks list */
+.sv-more--after {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+.sv-more:active .sv-arrow {
+  transform: scale(0.94);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-more:hover .sv-arrow {
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
+    color: var(--sv-white);
+    transform: rotate(-45deg);
+  }
+}
+.sv-index--tracks .sv-index__row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+.sv-index--tracks .sv-index__name {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+.sv-index--tracks .sv-index__body {
+  grid-column: 1;
+  text-wrap: pretty;
+}
+.sv-index__term {
+  grid-column: 1;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sv-accent);
+  transition: color 350ms ease;
+}
+.sv-index--tracks .sv-index__row .sv-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+@media (min-width: 1024px) {
+  .sv-index--tracks .sv-index__row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(9.5rem, 2fr) auto;
+  }
+  .sv-index--tracks .sv-index__body {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .sv-index__term {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right;
+  }
+  .sv-index--tracks .sv-index__row .sv-arrow {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-index__row:hover .sv-index__term {
+    color: var(--sv-white);
+  }
+}
+
+/* ================================================================ reduced motion: everything rests */
+@media (prefers-reduced-motion: reduce) {
+  .sv-word__in,
+  .sv-enter,
+  .sv-hero__photo,
+  .sv-hero__img,
+  .sv-hero__object,
+  .sv-hero__object-img,
+  .sv-hero__object--live {
+    animation: none !important;
+  }
+  .sv *,
+  .sv *::before,
+  .sv *::after {
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* ================================================================ business areas (18 Dec 2026)
+ * ERP's business areas as tiles: a hairline above each, the area, its scope and the client whose
+ * story the area page tells. Used on the Enterprise Systems pillar (navy), ERP transformation and
+ * each area page. Hover draws the hairline in the accent from the left. */
+.sv-areas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+@media (min-width: 640px) {
+  .sv-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .sv-areas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: clamp(2.5rem, 4vw, 3.5rem);
+  }
+}
+.sv-areas > li {
+  display: flex;
+}
+.sv-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-block: 1.5rem 1.75rem;
+  border-top: 1px solid var(--sv-hair);
+}
+.sv-area::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--sv-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 550ms var(--sv-ease);
+}
+.sv-area__name {
+  padding-right: 3.5rem;
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  transition: color 300ms ease;
+}
+/* two lines held for every name in the four-column grid, so the scope lines start level across a row */
+@media (min-width: 1024px) {
+  .sv-area__name {
+    min-height: 2.2em;
+  }
+}
+.sv-area__scope {
+  margin-top: 0.75rem;
+  max-width: 34ch;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+.sv-area__client {
+  margin-top: auto;
+  padding-top: 1.75rem;
+  font-weight: 600;
+}
+.sv-area__label {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  color: var(--sv-grey);
+}
+.sv-area .sv-arrow {
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  color: var(--sv-accent);
+  border-color: rgb(63 117 163 / 0.35);
+}
+.sv--navy .sv-area::before {
+  background: var(--sv-light-blue);
+}
+.sv--navy .sv-area__scope {
+  color: rgb(247 248 250 / 0.74);
+}
+.sv--navy .sv-area__label {
+  color: rgb(247 248 250 / 0.6);
+}
+.sv--navy .sv-area .sv-arrow {
+  color: var(--sv-light-blue);
+  border-color: rgb(148 184 208 / 0.4);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-area:hover::before {
+    transform: scaleX(1);
+  }
+  .sv-area:hover .sv-area__name {
+    color: var(--sv-accent);
+  }
+  .sv-area:hover .sv-arrow {
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
+    color: var(--sv-white);
+    transform: rotate(-45deg);
+  }
+  .sv--navy .sv-area:hover .sv-area__name {
+    color: var(--sv-light-blue);
+  }
+  .sv--navy .sv-area:hover .sv-arrow {
+    background: var(--sv-light-blue);
+    border-color: var(--sv-light-blue);
+    color: var(--sv-scene);
+  }
+}
+
+/* ================================================================ client story on navy (area pages) */
+.sv-story--navy .sv-facts {
+  color: rgb(247 248 250 / 0.72);
+}
+.sv-story--navy .sv-result {
+  border-top-color: var(--sv-light-blue);
+}
+.sv-story--navy .sv-result__figure {
+  color: #ecd6aa;
+}
+.sv-story--navy .sv-result__detail {
+  color: rgb(247 248 250 / 0.78);
+}
+.sv-story--navy .sv-story__sub,
+.sv-story--navy .sv-story__more {
+  color: var(--sv-light-blue);
+}
+.sv-story--navy .sv-story__situation {
+  color: var(--sv-white);
+}
+.sv-story--navy .sv-story__more .sv-arrow {
+  border-color: rgb(148 184 208 / 0.4);
+}
+@media (hover: hover) {
+  .sv-story--navy .sv-story__more:hover .sv-arrow {
+    background: var(--sv-light-blue);
+    border-color: var(--sv-light-blue);
+    color: var(--sv-scene);
+  }
+}
+
+/* ================================================================ operating responsibilities (Cloud migration, 18 Dec 2026)
+ * One row per layer of a running system, one column per hosting model. Provider cells sit in a
+ * grey tint, the buyer's cells in the accent tint, so reading down a column shows where the line
+ * between the provider and the buyer falls. The table reaches one cell gap past the page margins
+ * on each side, so its first and last columns line up with them. */
+.sv-who {
+  margin-inline: -0.375rem;
+  overflow-x: auto;
+}
+.sv-who__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0.375rem;
+  table-layout: fixed;
+}
+.sv-who__table thead th,
+.sv-who__table thead td {
+  padding: 0 1.25rem 1rem;
+  text-align: left;
+  vertical-align: bottom;
+}
+.sv-who__table thead td {
+  width: 40%;
+}
+.sv-who__model {
+  display: block;
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.sv-who__example {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--sv-grey);
+}
+.sv-who__table tbody th {
+  padding: 1.25rem 1.25rem 1.25rem 0;
+  border-top: 1px solid var(--sv-hair);
+  text-align: left;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.sv-who__table td[data-who] {
+  padding: 1.25rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.sv-who__table td[data-who="provider"] {
+  background: rgb(18 30 59 / 0.05);
+  color: var(--sv-grey);
+}
+.sv-who__table td[data-who="you"] {
+  background: rgb(63 117 163 / 0.16);
+  color: #2c5a82;
+}
+@media (max-width: 639px) {
+  .sv-who__table thead td {
+    width: 38%;
+  }
+  .sv-who__table thead th,
+  .sv-who__table td[data-who] {
+    padding-inline: 0.75rem;
+  }
+  .sv-who__table tbody th {
+    padding-right: 0.5rem;
+    font-size: 0.9375rem;
+  }
+  .sv-who__model {
+    font-size: 1.0625rem;
+  }
+  .sv-who__example {
+    font-size: 0.8125rem;
+  }
+}
+
+/* ================================================================ recent moves (Cloud migration, 18 Dec 2026)
+ * Client moves as rows on navy: the client in the display face, what moved, where it runs now and
+ * the result in sand. Each row links to its story; hover draws the hairline as on the area tiles. */
+.sv-moves__head {
+  display: none;
+}
+.sv-moves > li {
+  display: flex;
+}
+.sv-move {
+  position: relative;
+  display: grid;
+  gap: 0.875rem;
+  width: 100%;
+  padding-block: 1.75rem;
+  padding-right: 3.5rem;
+  border-top: 1px solid var(--sv-hair);
+}
+.sv-moves > li:last-child .sv-move {
+  border-bottom: 1px solid var(--sv-hair);
+}
+.sv-move::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--sv-light-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 550ms var(--sv-ease);
+}
+.sv-move__client {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  transition: color 300ms ease;
+}
+.sv-move__cell {
+  line-height: 1.55;
+  color: rgb(247 248 250 / 0.78);
+}
+.sv-move__result {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.2;
+  text-wrap: balance;
+  color: #ecd6aa;
+}
+.sv-move__label {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-family: var(--sv-sans);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  color: rgb(247 248 250 / 0.6);
+}
+.sv-move .sv-arrow {
+  position: absolute;
+  top: 1.5rem;
+  right: 0;
+  color: var(--sv-light-blue);
+  border-color: rgb(148 184 208 / 0.4);
+}
+@media (min-width: 1024px) {
+  .sv-moves__head,
+  .sv-move {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 3.1fr) minmax(0, 2.2fr) minmax(0, 2.7fr);
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: baseline;
+  }
+  .sv-moves__head {
+    padding-right: 3.5rem;
+    padding-bottom: 1rem;
+    font-size: 0.8125rem;
+    color: rgb(247 248 250 / 0.6);
+  }
+  .sv-move__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-move:hover::before {
+    transform: scaleX(1);
+  }
+  .sv-move:hover .sv-move__client {
+    color: var(--sv-light-blue);
+  }
+  .sv-move:hover .sv-arrow {
+    background: var(--sv-light-blue);
+    border-color: var(--sv-light-blue);
+    color: var(--sv-scene);
+    transform: rotate(-45deg);
+  }
+}

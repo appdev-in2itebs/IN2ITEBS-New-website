@@ -1,0 +1,104 @@
+/*
+ * The window in the Insights hero (insight-window.tsx): one still frame, a lit steel room above and
+ * a white panel below, with every piece laid over it. `--dist` is how far a piece is from the
+ * middle, to either side.
+ */
+.iv-window {
+  --room: clamp(14rem, 32svh, 18rem);
+  --panel: 11rem; /* room for a title of three lines */
+  --reach: 50%; /* how far to the side the next piece waits: its centre is on the frame's edge */
+}
+@media (min-width: 1024px) {
+  .iv-window {
+    --room: clamp(13rem, 48svh - 7.5rem, 23rem);
+  }
+}
+.iv-window .sc-stage {
+  height: calc(var(--room) + var(--panel));
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 78% at 50% 44%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 72%) top / 100% var(--room)
+      no-repeat,
+    linear-gradient(180deg, #dfe7f1 0%, #b9c8da 100%) top / 100% var(--room) no-repeat,
+    #fff;
+}
+.iv-window .sc-ruler {
+  width: 50%;
+  height: 1px;
+}
+.iv-window .sc-card {
+  --dist: max(var(--d), -1 * var(--d));
+  inset: 0;
+  pointer-events: none; /* the frame is shared: a piece answers only where its own art or words are */
+}
+.iv-window .sc-card__link {
+  color: #121e3b;
+}
+.iv-window__art {
+  position: absolute;
+  top: 6%;
+  left: 18%;
+  width: 64%;
+  height: calc(var(--room) * 0.88);
+  pointer-events: auto;
+  transform: translate3d(calc(var(--d) * var(--reach) / 0.64), calc(min(var(--dist), 1) * -4%), 0)
+    scale(calc(1 - min(var(--dist), 1.6) * 0.4));
+  opacity: calc((1 - min(var(--dist), 1) * 0.5) * clamp(0, (1.5 - var(--dist)) * 2.4, 1));
+}
+.iv-window__art img {
+  object-fit: contain;
+  /* the renders are cut out with their shadows running off the edge; this lets those trail away */
+  mask-image: linear-gradient(90deg, transparent 4%, #000 9.5%, #000 90.5%, transparent 96%);
+}
+.iv-window__text {
+  position: absolute;
+  inset: var(--room) 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem 1.25rem 1.75rem;
+  opacity: clamp(0, 1 - var(--dist) * 2.1, 1);
+  transform: translate3d(calc(var(--d) * 5rem), 0, 0);
+}
+.iv-window .sc-card[data-front] .iv-window__text {
+  pointer-events: auto;
+}
+.iv-window__title {
+  max-width: 26ch;
+  font-family: var(--sv-display);
+  font-size: clamp(1.375rem, 1.75vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.014em;
+  text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.iv-window__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.iv-window__meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #5a6478;
+}
+.iv-window .sv-arrow {
+  border-color: rgb(18 30 59 / 0.22);
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-window .sc-card[data-front] .sc-card__link:hover .sv-arrow {
+    background: #0d2149;
+    border-color: #0d2149;
+    color: #fff;
+    transform: rotate(-45deg);
+  }
+}

@@ -9,13 +9,14 @@ import { PageHero } from "@/components/sections/page-hero";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { ClientWall } from "@/components/sections/client-wall";
 import { CtaSection } from "@/components/sections/cta-section";
-import Image from "next/image";
 import { industries, getIndustry } from "@/content/industries";
 import { getClientsBySectors } from "@/lib/content";
 import { getIndustryBody } from "@/content/industry-bodies";
 import { legacyIndustries } from "@/content/legacy-industries";
 import { getIndustry as getEditedIndustry } from "@/lib/cms/content";
 import { LegacyIndustryPage } from "@/components/sections/legacy-industry-page";
+import { SectorPage } from "@/components/industries-v1/sector-page";
+import { getSectorPageV1 } from "@/content/industries-v1-pages";
 
 export async function generateStaticParams() {
   // The existing site's fourteen industry pages sit beside the three-pillar sector pages; where a
@@ -26,10 +27,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const v1 = getSectorPageV1(slug);
+  if (v1) return pageMetadata(`/industries/${slug}/`, { title: v1.metaTitle, description: v1.metaDescription });
   const legacy = await getEditedIndustry(slug);
   if (legacy)
     return pageMetadata(`/industries/${slug}/`, {
-      title: legacy.title ?? legacy.name,
+      title: legacy.metaTitle ?? legacy.title ?? legacy.name,
       description: legacy.metaDescription,
     });
   const ind = getIndustry(slug);
@@ -42,6 +45,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  // The nine sectors render the v1 template (December 2026); content/industries-v1-pages.ts.
+  const v1 = getSectorPageV1(slug);
+  if (v1)
+    return (
+      <>
+        <BreadcrumbJsonLd path={`/industries/${slug}/`} name={v1.name} />
+        <SectorPage page={v1} />
+      </>
+    );
   const legacy = await getEditedIndustry(slug);
   if (legacy) return <LegacyIndustryPage industry={legacy} />;
   const ind = getIndustry(slug);
@@ -53,24 +65,26 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   return (
     <>
       <BreadcrumbJsonLd path={`/industries/${ind.slug}/`} name={ind.name} />
+      {/*
+        This hero carries no media, deliberately.
+
+        It used to be `/stock/${ind.slug}.jpg`, which matched no file in public/stock/ for any
+        slug the site has — "power-utilities" against "energy-utilities.jpg", and so on for all
+        nine. It never rendered a broken image only because this branch never runs: every current
+        industry has edited content and returns above. Add a tenth without content and every
+        visitor to it would have met a broken hero.
+
+        Restoring it would mean inventing a slug-to-photograph mapping. The fallback renders
+        without a picture instead; the nine live pages get theirs from
+        components/sections/legacy-industry-page.tsx.
+      */}
       <PageHero
+        path={[{ label: "Industries", href: "/industries/" }, { label: ind.name }]}
         route={`/industries/${ind.slug}/`}
         eyebrow="Industries"
         headline={ind.headline}
         accentWord={ind.accentWord}
         subhead={ind.subhead}
-        media={
-          <div className="relative h-full w-full overflow-hidden rounded-[calc(var(--radius-feature)-0.5rem)]">
-            <Image
-              src={`/stock/${ind.slug}.jpg`}
-              alt={ind.name}
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-              priority
-            />
-          </div>
-        }
       />
 
       {/* OVERVIEW + CAPABILITIES */}
@@ -100,7 +114,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             <Reveal>
               <p className="max-w-measure text-lg leading-relaxed text-foreground-muted">
                 Public enterprises in this sector appear under{" "}
-                <Link href="/industries/government-psu/" className="font-semibold text-action">
+                <Link href="/industries/government-public-sector/" className="font-semibold text-action">
                   Government &amp; PSUs
                 </Link>
                 .

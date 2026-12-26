@@ -1,14 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { safeHref } from "@/lib/builder/blocks";
-import { cn } from "@/lib/utils";
 
 /**
  * The small text format of the Rich text block: "## " sub-headings, "- " bullet lists, blank lines
  * between paragraphs, **bold**, *italic* and [links](/path/). Turned into React elements, never
  * into HTML strings, so nothing an editor types can run as code.
  */
-export function Markdown({ text, onDark = false }: { text: string; onDark?: boolean }) {
+export function Markdown({ text }: { text: string }) {
   const blocks = text.replace(/\r\n/g, "\n").split(/\n\s*\n/);
   const out: ReactNode[] = [];
   blocks.forEach((block, i) => {
@@ -16,18 +15,9 @@ export function Markdown({ text, onDark = false }: { text: string; onDark?: bool
     if (!lines.length) return;
     if (lines.every((l) => /^\s*[-*]\s+/.test(l))) {
       out.push(
-        <ul key={i} className="mt-5 space-y-2.5">
+        <ul key={i}>
           {lines.map((l, j) => (
-            <li
-              key={j}
-              className={cn("flex gap-3 leading-relaxed", onDark ? "text-on-brand/80" : "text-foreground-muted")}
-            >
-              <span
-                aria-hidden
-                className={cn("mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full", onDark ? "bg-gold-on-brand" : "bg-gold")}
-              />
-              <span>{inline(l.replace(/^\s*[-*]\s+/, ""))}</span>
-            </li>
+            <li key={j}>{inline(l.replace(/^\s*[-*]\s+/, ""))}</li>
           ))}
         </ul>,
       );
@@ -37,24 +27,21 @@ export function Markdown({ text, onDark = false }: { text: string; onDark?: bool
     if (h) {
       const Tag = h[1].length === 2 ? "h3" : "h4";
       out.push(
-        <Tag key={`${i}h`} className={cn("mt-8 font-bold", Tag === "h3" ? "text-h3" : "text-lg")}>
+        <Tag key={`${i}h`} className={Tag === "h3" ? "sv-h3" : undefined}>
           {inline(h[2])}
         </Tag>,
       );
-      if (lines.length > 1) out.push(paragraph(`${i}p`, lines.slice(1), onDark));
+      if (lines.length > 1) out.push(paragraph(`${i}p`, lines.slice(1)));
       return;
     }
-    out.push(paragraph(i, lines, onDark));
+    out.push(paragraph(i, lines));
   });
   return <>{out}</>;
 }
 
-function paragraph(key: string | number, lines: string[], onDark: boolean) {
+function paragraph(key: string | number, lines: string[]) {
   return (
-    <p
-      key={key}
-      className={cn("mt-5 max-w-[70ch] leading-relaxed", onDark ? "text-on-brand/85" : "text-foreground-muted")}
-    >
+    <p key={key}>
       {lines.map((l, j) => (
         <span key={j}>
           {j ? <br /> : null}
@@ -79,11 +66,7 @@ function inline(text: string): ReactNode[] {
       const href = safeHref(m[4]);
       out.push(
         href ? (
-          <Link
-            key={m.index}
-            href={href}
-            className="font-semibold text-action underline decoration-gold/40 underline-offset-4 hover:decoration-gold"
-          >
+          <Link key={m.index} href={href} className="bk-link">
             {m[3]}
           </Link>
         ) : (

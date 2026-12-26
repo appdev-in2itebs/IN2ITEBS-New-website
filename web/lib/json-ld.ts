@@ -25,7 +25,7 @@ collect(primaryNav);
 // The three-pillar menu no longer sits in the header, but its pages still exist and still need
 // their own labels (and their parents known) for breadcrumbs.
 collect(whatWeDoMenu);
-collect([...footerNav.company, ...footerNav.practices, ...footerNav.legal]);
+collect([...footerNav.services, ...footerNav.company, ...footerNav.explore, ...footerNav.legal]);
 
 /** True when the path is a navigable page, i.e. somewhere in the primary or footer nav. */
 export function isKnownPage(path: string) {

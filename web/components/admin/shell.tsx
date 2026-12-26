@@ -2,9 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { ExternalLink, LogOut } from "lucide-react";
-import { GROUPS, SECTIONS, can, type Section } from "@/lib/admin/permissions";
+import { GROUPS, KEKA_MANAGED, SECTIONS, can, type Section } from "@/lib/admin/permissions";
 import type { AdminUser } from "@/lib/admin/session";
 import { signOut } from "@/app/admin/login/actions";
+import { kekaEnabled } from "@/lib/keka/config";
 import { AdminNav, type NavItem } from "./nav";
 
 /** "Good morning" / "Good afternoon" / "Good evening" by the office clock (Asia/Kolkata). */
@@ -28,8 +29,12 @@ function initials(admin: AdminUser) {
  */
 export function AdminShell({ admin, children }: { admin: AdminUser; children: ReactNode }) {
   // The menu: what this role may open, minus the parts reached from another page (Page heroes).
+  // With Keka Hire connected, jobs are posted and candidates handled in Keka, so Job openings and
+  // Applications leave the menu (the dashboard's Keka card covers them); they return if Keka is off.
+  const keka = kekaEnabled();
   const items: NavItem[] = (Object.keys(SECTIONS) as Section[])
     .filter((s) => can(admin.role, s) && !("menu" in SECTIONS[s] && SECTIONS[s].menu === false))
+    .filter((s) => !(keka && KEKA_MANAGED.includes(s)))
     .map((key) => ({ key, label: SECTIONS[key].label, href: SECTIONS[key].href, group: SECTIONS[key].group }));
   const groups = Object.entries(GROUPS).map(([key, label]) => ({ key, label }));
   const first = admin.name?.trim().split(/\s+/)[0];

@@ -59,10 +59,9 @@ export const BLOCKS = {
       anchor,
     ],
     defaults: {
-      eyebrow: "New",
       title: "A headline that says what you do",
       intro: "One or two sentences that tell the visitor why this page matters to them.",
-      buttonLabel: "Talk to us",
+      buttonLabel: "Plan your next change",
       buttonHref: "/contact/",
       tone: "canvas",
     },
@@ -81,7 +80,6 @@ export const BLOCKS = {
       anchor,
     ],
     defaults: {
-      eyebrow: "Overview",
       heading: "What this is about",
       paragraphs: ["Write the first paragraph here. It is shown a little larger.", "And the next one here."],
       tone: "canvas",
@@ -144,7 +142,6 @@ export const BLOCKS = {
     ],
     defaults: {
       side: "left",
-      eyebrow: "Why it matters",
       heading: "A heading beside the picture",
       paragraphs: ["A short paragraph that explains the picture."],
       tone: "canvas",
@@ -163,7 +160,7 @@ export const BLOCKS = {
         label: "Layout",
         kind: "select",
         options: [
-          { value: "bento", label: "Mixed sizes (first card navy)" },
+          { value: "bento", label: "Mixed sizes (first card wide)" },
           { value: "grid2", label: "2 per row" },
           { value: "grid3", label: "3 per row" },
           { value: "grid4", label: "4 per row" },
@@ -189,7 +186,6 @@ export const BLOCKS = {
       anchor,
     ],
     defaults: {
-      eyebrow: "What we offer",
       heading: "Three things we do well",
       layout: "grid3",
       tone: "subtle",
@@ -203,7 +199,7 @@ export const BLOCKS = {
   stats: {
     label: "Numbers",
     group: "Layout",
-    description: "Key figures that count up as they scroll in.",
+    description: "Key figures in a row.",
     fields: [
       eyebrow,
       heading,
@@ -223,14 +219,13 @@ export const BLOCKS = {
       anchor,
     ],
     defaults: {
-      eyebrow: "In numbers",
-      heading: "Proof, not promises",
+      heading: "Key figures",
       tone: "canvas",
       items: [
-        { value: "20+", label: "Years in SAP" },
-        { value: "500+", label: "Projects delivered" },
-        { value: "30+", label: "Countries" },
-        { value: "98%", label: "Clients who return" },
+        { value: "00", label: "What it counts" },
+        { value: "00", label: "What it counts" },
+        { value: "00", label: "What it counts" },
+        { value: "00", label: "What it counts" },
       ],
     },
   },
@@ -246,7 +241,7 @@ export const BLOCKS = {
       anchor,
     ],
     defaults: {
-      quote: "In2IT EBS brought the right people at the right time. The migration ran on plan.",
+      quote: "The client's words, exactly as they approved them.",
       name: "Client name",
       role: "CIO, Company",
       tone: "subtle",
@@ -275,12 +270,11 @@ export const BLOCKS = {
       anchor,
     ],
     defaults: {
-      eyebrow: "FAQ",
       heading: "Common questions",
       tone: "canvas",
       items: [
-        { question: "How long does it take?", answer: "It depends on scope. Most projects start within two weeks." },
-        { question: "Do you work outside India?", answer: "Yes, across more than 30 countries." },
+        { question: "A question visitors ask", answer: "The answer, in a sentence or two." },
+        { question: "Another question", answer: "The answer, in a sentence or two." },
       ],
     },
   },
@@ -323,7 +317,7 @@ export const BLOCKS = {
       tone,
       anchor,
     ],
-    defaults: { heading: "See it in action", url: "", tone: "canvas" },
+    defaults: { heading: "A heading for the video", url: "", tone: "canvas" },
   },
   testimonials: {
     label: "Client testimonials",
@@ -337,7 +331,7 @@ export const BLOCKS = {
     group: "Site content",
     description: "The moving strip of client logos.",
     fields: [eyebrow, tone],
-    defaults: { eyebrow: "Trusted in complex operating environments", tone: "canvas" },
+    defaults: { eyebrow: "Some of our clients", tone: "canvas" },
   },
   contact: {
     label: "Enquiry form",
@@ -345,7 +339,6 @@ export const BLOCKS = {
     description: "The contact form. Enquiries arrive in Leads.",
     fields: [eyebrow, heading, { key: "intro", label: "Text", kind: "textarea", max: 600, rows: 3 }, tone, anchor],
     defaults: {
-      eyebrow: "Contact",
       heading: "Tell us what you need",
       intro: "We reply within one working day.",
       tone: "subtle",
@@ -356,7 +349,6 @@ export const BLOCKS = {
     group: "Headers",
     description: "A closing band that asks the visitor to get in touch.",
     fields: [
-      eyebrow,
       heading,
       { key: "body", label: "Text", kind: "textarea", max: 400, rows: 3 },
       ...button(),
@@ -371,10 +363,9 @@ export const BLOCKS = {
       },
     ],
     defaults: {
-      eyebrow: "Let's begin",
-      heading: "Talk to us.",
-      body: "Tell us where you want to go. We will map the first move with you in one conversation.",
-      buttonLabel: "Talk to us",
+      heading: "Plan your next change.",
+      body: "Tell us what you are working on and we will put you in touch with the right team.",
+      buttonLabel: "Plan your next change",
       buttonHref: "/contact/",
       style: "navy",
     },
@@ -423,11 +414,25 @@ export const BLOCKS = {
 export type BlockType = keyof typeof BLOCKS;
 export const isBlockType = (t: unknown): t is BlockType => typeof t === "string" && t in BLOCKS;
 
-/** The homepage's own sections, in the order the site ships them. */
+/**
+ * Every homepage section the builder can place. This is the catalogue, not the running order —
+ * `DEFAULT_HOME_ORDER` below decides what actually ships, and anything in here but not in that
+ * list stays available to add from the builder's panel.
+ */
 export const HOME_SECTIONS = {
-  hero: "Hero (video)",
+  hero: "Hero",
+  heroVideo: "Hero (video carousel, retired)",
+  glance: "Our services at a glance",
+  clientGrid: "Client logo grid",
+  industryGrid: "Industries photo grid",
+  trust: "Why clients trust us",
+  insights: "Insights",
+  closing: "Closing call to action",
   clients: "Client logos",
+  manifesto: "What only we can say",
+  industries: "Industry strip",
   services: "Services",
+  tools: "Interactive tools",
   metrics: "Ecosystem numbers",
   partners: "Partners",
   team: "Leadership",
@@ -439,8 +444,51 @@ export const HOME_SECTIONS = {
 export type HomeSection = keyof typeof HOME_SECTIONS;
 export const HOME_KEY = "home";
 
+/**
+ * THE HOMEPAGE, AS IT SHIPS — eight bands under the hero, down from eleven.
+ *
+ * ── WHAT CAME OFF, AND WHY ───────────────────────────────────────────────────────────────────
+ * The page ran hero → logos → industries → services → tools → metrics → partners → leadership →
+ * testimonials → YouTube → news → map. Eleven bands after the hero, and the last four were all
+ * answering the same question — "who are you" — which the visitor stopped asking somewhere around
+ * band six. The page was 14,000 pixels and spent its final third on material that has its own
+ * page and a navigation link pointing at it.
+ *
+ *   metrics  → folded into Partners. Two consecutive bands about the partner ecosystem is one
+ *              band about the partner ecosystem and one band of repetition.
+ *   team     → /about/leadership/ exists, is better, and is one click from the header.
+ *   youtube  → a video wall below the fold on a page nobody scrolls that far down.
+ *   map      → /about/ and /contact/ both carry the footprint, and the footer carries the
+ *              addresses. It closed the homepage with logistics.
+ *
+ * None of them are deleted. All four are still in HOME_SECTIONS and can be dropped back in from
+ * the builder in about four seconds, which is the right amount of friction for a decision like
+ * this one.
+ *
+ * ── WHAT WENT ON ─────────────────────────────────────────────────────────────────────────────
+ * `manifesto`, third. See components/sections/home-manifesto.tsx for what it is and why the
+ * homepage needed a band that makes a claim rather than describing a capability.
+ * ─────────────────────────────────────────────────────────────────────────────────────────────
+ */
+/**
+ * v1 REDESIGN (December 2026, owner-approved order): hero, services at a glance, client logos,
+ * industries, why clients trust us, insights, closing call to action. The bands that came off
+ * (the logo ribbon, the claims band, the old services grid, the tools band, the partner band,
+ * testimonials and the news carousel) all stay in HOME_SECTIONS and the codebase.
+ */
+export const DEFAULT_HOME_ORDER = [
+  "hero",
+  "glance",
+  "clientGrid",
+  "industryGrid",
+  "trust",
+  // the newest insights stand straight after the hero (owner, 25 Dec 2026; latest-insights.tsx),
+  // so the band no longer ships here; it stays in HOME_SECTIONS for the builder
+  "closing",
+] as const satisfies readonly HomeSection[];
+
 export const defaultHomeBlocks = (): Block[] =>
-  (Object.keys(HOME_SECTIONS) as HomeSection[]).map((s) => ({
+  DEFAULT_HOME_ORDER.map((s) => ({
     id: `home-${s}`,
     type: "section",
     props: { section: s },

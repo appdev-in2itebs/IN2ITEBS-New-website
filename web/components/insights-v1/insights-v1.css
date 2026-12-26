@@ -1,0 +1,1059 @@
+/*
+ * v1 Insights (December 2026): the /insights/ index, the article template and the editorial rows
+ * the homepage band shares with the index.
+ *
+ * Builds on components/services-v1/services-v1.css (palette, type, hero, reveal, closing) and adds
+ * only what an editorial page needs: the pillar filter, list rows, the article's text-only hero and
+ * a reading measure. The index hero is components/showcase/showcase-hero.tsx, with the newest pieces
+ * moving past in insight-window.css; everything below it is typographic, with no pictures.
+ * Motion: one authored moment per page (the index's window, an article's headline); nothing fades in
+ * on scroll. Rows rise only when the visitor changes the filter. Hover answers are short (under
+ * 300ms) and gated to fine pointers; under reduced motion only opacity changes remain.
+ */
+
+/* The rows are used outside a .sv section (the homepage band), so they carry their own tokens. */
+.iv-rows,
+.iv-finder,
+.iv-hero,
+.iv-body {
+  --iv-navy: #121e3b;
+  --iv-accent: #3f75a3;
+  --iv-grey: #5a6478;
+  --iv-sand: #d4b578;
+  --iv-hair: rgb(18 30 59 / 0.14);
+  --iv-tint: #f7f8fa;
+  --iv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --iv-display: var(--font-newsreader), Georgia, Cambria, serif;
+  --iv-sans: var(--font-plex), Calibri, Arial, sans-serif;
+}
+
+/* ================================================================ hero (an article, a client story) */
+.sv-hero.iv-hero {
+  min-height: auto;
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* themed selection and numerals across the three surfaces */
+.iv-rows ::selection,
+.iv-finder ::selection,
+.iv-body ::selection {
+  background: rgb(63 117 163 / 0.22);
+  color: var(--iv-navy);
+}
+.iv-hero ::selection {
+  background: rgb(148 184 208 / 0.35);
+  color: #fff;
+}
+.iv-article-head__meta,
+.iv-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================================================================ filter */
+.iv-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.iv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid var(--iv-hair);
+  background: #fff;
+  font-family: var(--iv-sans);
+  font-weight: 500;
+  color: var(--iv-navy);
+  transition:
+    background-color var(--btn-tint) var(--btn-ease),
+    border-color var(--btn-tint) var(--btn-ease),
+    color var(--btn-tint) var(--btn-ease),
+    transform var(--btn-press) var(--btn-ease);
+}
+.iv-chip__n {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--iv-grey);
+  transition: color var(--btn-tint) var(--btn-ease);
+}
+.iv-chip:active {
+  transform: scale(0.97);
+}
+.iv-chip[aria-pressed="true"] {
+  background: var(--iv-navy);
+  border-color: var(--iv-navy);
+  color: #fff;
+}
+.iv-chip[aria-pressed="true"] .iv-chip__n {
+  color: rgb(255 255 255 / 0.7);
+}
+.iv-chip:focus-visible,
+.iv-link:focus-visible,
+.iv-row:focus-visible {
+  outline: 2px solid var(--iv-accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-chip:hover {
+    border-color: var(--iv-accent);
+  }
+}
+.iv-count {
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  color: var(--iv-grey);
+}
+
+/* ================================================================ rows */
+.iv-rows {
+  margin-top: 1rem;
+  border-top: 1px solid var(--iv-hair);
+}
+.iv-rows__item {
+  border-bottom: 1px solid var(--iv-hair);
+}
+/* only after the visitor changes the filter: the new set rises in, quickly, so the change reads */
+[data-animate] > .iv-rows__item,
+.iv-empty[data-animate] {
+  animation: iv-rise 360ms var(--iv-ease) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes iv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes iv-fade {
+  from {
+    opacity: 0;
+  }
+}
+.iv-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1.25rem;
+  padding: clamp(1.5rem, 2.6vw, 2.25rem) 0;
+  color: var(--iv-navy);
+  font-family: var(--iv-sans);
+}
+/* hover: a pale fill sweeps in from the left */
+.iv-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * clamp(0.75rem, 2vw, 1.5rem));
+  z-index: -1;
+  border-radius: 1rem;
+  background: var(--iv-tint);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms var(--iv-ease);
+}
+.iv-row__when {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0;
+  font-size: 0.875rem;
+  color: var(--iv-grey);
+  font-variant-numeric: tabular-nums;
+}
+.iv-row__when > * + *::before {
+  content: "·";
+  margin: 0 0.6em;
+}
+.iv-row__main {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.iv-row__pillar {
+  font-weight: 600;
+  color: var(--iv-accent);
+}
+main .iv-row__title,
+.iv-row__title {
+  font-family: var(--iv-display);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: inherit;
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+  text-wrap: balance;
+  /* the underline is always there, invisible, so hover only fades its colour in (multi-line safe) */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 200ms ease;
+}
+.iv-row__stand {
+  max-width: 60ch;
+  line-height: 1.6;
+  color: var(--iv-grey);
+}
+.iv-row__by {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--iv-grey);
+}
+/* phone: pillar · format · author on one wrapping line under the standfirst */
+.iv-row__by > * + *::before {
+  content: "·";
+  margin: 0 0.6em;
+}
+.iv-row__format {
+  color: var(--iv-navy);
+}
+/* the byline takes its own line on a phone, with no leading separator */
+.iv-row__by > .iv-row__author {
+  flex-basis: 100%;
+  margin-top: 0.15rem;
+}
+.iv-row__by > .iv-row__author::before {
+  content: none;
+}
+.iv-row__author {
+  display: inline-flex;
+  flex-direction: column;
+}
+/* the arrow carries its own shape, so the homepage (without services-v1.css) draws it too */
+.iv-row__arrow {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid;
+  transition:
+    transform var(--btn-out) var(--btn-ease),
+    background-color var(--btn-out) var(--btn-ease),
+    border-color var(--btn-out) var(--btn-ease),
+    color var(--btn-out) var(--btn-ease);
+}
+.iv-row:active .iv-row__arrow {
+  transform: scale(0.94);
+}
+.iv-row__arrow svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.iv-row__arrow {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+}
+.iv-row .iv-row__arrow {
+  color: var(--iv-accent);
+  border-color: rgb(63 117 163 / 0.35);
+}
+@media (min-width: 1024px) {
+  .iv-row {
+    grid-template-columns: 9.5rem minmax(0, 1fr) 15rem auto;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .iv-row__when {
+    flex-direction: column;
+    padding-top: 0.2rem;
+  }
+  .iv-row__when > * + *::before {
+    content: none;
+  }
+  .iv-row__main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .iv-row__by {
+    grid-column: 3;
+    grid-row: 1;
+    flex-direction: column;
+    padding-top: 0.2rem;
+  }
+  .iv-row__by > * + *::before {
+    content: none;
+  }
+  .iv-row__arrow {
+    grid-column: 4;
+    grid-row: 1;
+    align-self: start;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-row:hover::before {
+    transform: scaleX(1);
+  }
+  .iv-row:hover .iv-row__title {
+    text-decoration-color: currentColor;
+  }
+  .iv-row:hover .iv-row__arrow {
+    background: var(--iv-accent);
+    border-color: var(--iv-accent);
+    color: #fff;
+    transform: rotate(-45deg);
+  }
+}
+/* on an off-white ground the hover fill is white */
+.sv--off .iv-row::before,
+.v1--off-white .iv-row::before {
+  background: #fff;
+}
+
+/* ================================================================ empty state */
+.iv-empty {
+  margin-top: 1rem;
+  padding: clamp(2rem, 4vw, 3rem) 0;
+  border-top: 1px solid var(--iv-hair);
+  border-bottom: 1px solid var(--iv-hair);
+}
+.iv-empty__line {
+  font-family: var(--iv-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.15;
+  color: var(--iv-navy);
+}
+.iv-empty__body {
+  margin-top: 0.75rem;
+  max-width: 52ch;
+  line-height: 1.6;
+  color: var(--iv-grey);
+}
+.iv-empty__actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+
+/* ================================================================ links */
+.iv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-family: var(--iv-sans, inherit);
+  font-weight: 600;
+  color: var(--iv-accent, #3f75a3);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 calc(100% - 0.6rem);
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
+  font-size: inherit;
+}
+/* the same arrow as the row and button arrows (services-v1 Arrow), drawn as a mask */
+.iv-link::after,
+.iv-link--back::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: transform var(--btn-in) var(--btn-ease);
+}
+.iv-link--back::after {
+  content: none;
+}
+.iv-link--back::before {
+  transform: scaleX(-1);
+}
+.iv-link:active {
+  opacity: 0.8;
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-link:hover::after {
+    transform: translateX(3px);
+  }
+  .iv-link--back:hover::before {
+    transform: scaleX(-1) translateX(3px);
+  }
+}
+
+/* ================================================================ flagship slot */
+.iv-flagship__card {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
+  border-top: 1px solid rgb(148 184 208 / 0.35);
+  border-bottom: 1px solid rgb(148 184 208 / 0.35);
+}
+.iv-flagship__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--iv-sand, #d4b578);
+}
+.iv-flagship__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+}
+
+/* ================================================================ article header */
+/* the header shares the body's reading column, so title, byline and text sit on one left edge */
+.iv-hero--article .iv-article-head {
+  margin-inline: auto;
+  max-width: 68ch;
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+}
+main .sv .iv-article-head__title {
+  margin-top: clamp(2.25rem, 7svh, 4rem);
+  font-family: var(--iv-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 4.8vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.iv-article-head__stand {
+  margin-top: 1.5rem;
+  max-width: 48ch;
+  font-size: 1.1em;
+  line-height: 1.55;
+  color: rgb(247 248 250 / 0.84);
+}
+.iv-article-head__meta {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(148 184 208 / 0.26);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  justify-content: start;
+  gap: 1.25rem 2.5rem;
+}
+@media (min-width: 768px) {
+  .iv-article-head__meta {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    justify-content: space-between;
+    gap: 1.25rem 1.5rem;
+  }
+}
+.iv-article-head__meta dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sv-light-blue, #94b8d0);
+}
+.iv-article-head__meta dd {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+.iv-article-head__meta dd a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgb(148 184 208 / 0.6);
+  transition: text-decoration-color 200ms ease;
+}
+.iv-article-head__meta dd a:hover {
+  text-decoration-color: #fff;
+}
+.iv-article-head__meta dd a:focus-visible {
+  outline: 2px solid var(--sv-light-blue, #94b8d0);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.iv-article-head__meta dd span {
+  font-size: 0.875rem;
+  color: rgb(247 248 250 / 0.7);
+}
+
+/* related services: the pillar's index rows without sequence numbers (the order carries none) */
+.sv-index__row.iv-index__row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.iv-index__row .sv-index__body {
+  grid-column: 1;
+}
+.iv-index__row .sv-arrow {
+  grid-column: 2;
+}
+@media (min-width: 1024px) {
+  .sv-index__row.iv-index__row {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) auto;
+  }
+  .iv-index__row .sv-index__body {
+    grid-column: 2;
+  }
+  .iv-index__row .sv-arrow {
+    grid-column: 3;
+  }
+}
+
+/* ================================================================ article body: a reading measure */
+.sv.iv-body {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+.iv-prose {
+  max-width: 68ch;
+  margin-inline: auto;
+  font-family: var(--iv-sans);
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  line-height: 1.75;
+  color: #2b3448;
+}
+.iv-prose > * + * {
+  margin-top: 1.35em;
+}
+.iv-prose:not(.iv-rest) > p:first-child {
+  font-size: 1.18em;
+  line-height: 1.6;
+  color: var(--iv-navy);
+}
+main .sv .iv-prose__h2 {
+  margin-top: 2.4em;
+  font-family: var(--iv-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--iv-navy);
+}
+.iv-prose__h2 + p {
+  margin-top: 0.85em;
+}
+.iv-prose strong {
+  font-weight: 600;
+  color: var(--iv-navy);
+}
+.iv-prose__item {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.iv-prose__item::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.75em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background: var(--iv-sand);
+}
+.iv-prose__link {
+  margin-top: 2.25em;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--iv-hair);
+}
+.iv-prose__note {
+  font-size: 0.9375rem;
+  color: var(--iv-grey);
+}
+.iv-body__back {
+  max-width: 68ch;
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+}
+
+/* ================================================================ white paper blocks (20 Dec 2026) */
+main .sv .iv-prose__h3 {
+  margin-top: 2em;
+  font-family: var(--iv-sans);
+  font-weight: 600;
+  font-size: 1.0625em;
+  line-height: 1.4;
+  color: var(--iv-navy);
+}
+.iv-prose__h3 + * {
+  margin-top: 0.75em;
+}
+.iv-prose__item + .iv-prose__item {
+  margin-top: 0.7em;
+}
+.iv-prose__item--num {
+  padding-left: 2.25rem;
+}
+.iv-prose__item--num::before {
+  content: none;
+}
+.iv-prose__n {
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  width: 1.5rem;
+  font-family: var(--iv-display);
+  font-weight: 600;
+  font-size: 1.15em;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--iv-accent);
+  text-align: right;
+}
+.iv-prose__note {
+  line-height: 1.6;
+}
+
+/* figures and the wider blocks step out of the reading measure, up to 60rem */
+.iv-figure,
+.iv-columns {
+  --iv-wide: min(calc(100vw - 2 * var(--gutter, 1.25rem)), 60rem);
+  width: var(--iv-wide);
+  margin-left: calc(50% - var(--iv-wide) / 2);
+}
+.iv-prose > .iv-figure,
+.iv-prose > .iv-table,
+.iv-prose > .iv-callout,
+.iv-prose > .iv-columns {
+  margin-top: 2.25em;
+}
+.iv-prose > .iv-figure + *,
+.iv-prose > .iv-table + *,
+.iv-prose > .iv-callout + *,
+.iv-prose > .iv-columns + * {
+  margin-top: 2em;
+}
+.iv-figure__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.iv-figure__cap {
+  max-width: 68ch;
+  margin: 1rem auto 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--iv-grey);
+}
+.iv-figure__label {
+  margin-right: 0.6em;
+  font-weight: 600;
+  color: var(--iv-navy);
+}
+
+.iv-table {
+  overflow-x: auto;
+  border-top: 2px solid var(--iv-navy);
+  border-radius: 2px;
+  scrollbar-width: thin;
+}
+.iv-table:focus-visible {
+  outline: 2px solid var(--iv-accent);
+  outline-offset: 4px;
+}
+.iv-table table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.iv-table table[data-cols="6"] {
+  min-width: 40rem;
+  font-size: 0.875rem;
+}
+.iv-table th,
+.iv-table td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--iv-hair);
+  text-align: left;
+  vertical-align: top;
+}
+.iv-table thead th {
+  padding-block: 0.7rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--iv-grey);
+}
+.iv-table tbody th {
+  font-weight: 600;
+  color: var(--iv-navy);
+}
+.iv-table table[data-cols="6"] td {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.iv-table table[data-cols="6"] thead th:not(:first-child) {
+  text-align: center;
+}
+
+.iv-callout {
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+  border-radius: 14px;
+  background: #f1f4f8;
+  box-shadow: inset 3px 0 0 var(--iv-sand);
+  font-size: 0.97em;
+  line-height: 1.65;
+}
+.iv-callout__title {
+  font-family: var(--iv-display);
+  font-weight: 600;
+  font-size: 1.3em;
+  line-height: 1.25;
+  color: var(--iv-navy);
+}
+.iv-callout__text strong {
+  display: block;
+  margin-bottom: 0.35em;
+  font-family: var(--iv-display);
+  font-size: 1.2em;
+  line-height: 1.3;
+}
+.iv-callout__list {
+  margin-top: 1em;
+  padding: 0;
+  list-style: none;
+  counter-reset: iv-rule;
+}
+.iv-callout__list li {
+  position: relative;
+  padding-left: 2.25rem;
+  counter-increment: iv-rule;
+}
+.iv-callout__list li + li {
+  margin-top: 0.8em;
+}
+.iv-callout__list li::before {
+  content: counter(iv-rule);
+  position: absolute;
+  left: 0;
+  width: 1.5rem;
+  font-family: var(--iv-display);
+  font-weight: 600;
+  font-size: 1.15em;
+  line-height: 1.45;
+  color: var(--iv-accent);
+  text-align: right;
+}
+
+.iv-columns {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  padding-block: 1.75rem;
+  border-block: 1px solid var(--iv-hair);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+@media (min-width: 768px) {
+  .iv-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.iv-columns__title {
+  margin-bottom: 0.4rem;
+  font-family: var(--iv-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--iv-navy);
+}
+
+/* ================================================================ reading gate (20 Dec 2026)
+   The preview's last lines white out into the form. A registered length lets the fade lift
+   (900ms) when the reader opens the piece; browsers without @property just drop it. */
+@property --iv-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.iv-preview {
+  --iv-fade: 12em;
+  -webkit-mask-image: linear-gradient(to bottom, #000 max(50%, calc(100% - var(--iv-fade))), transparent);
+  mask-image: linear-gradient(to bottom, #000 max(50%, calc(100% - var(--iv-fade))), transparent);
+  transition: --iv-fade 900ms var(--iv-ease);
+}
+html[data-reader="open"] .iv-preview {
+  --iv-fade: 0px;
+}
+.iv-rest {
+  display: none;
+  margin-top: 1.35em;
+}
+html[data-reader="open"] .iv-rest {
+  display: block;
+}
+
+.iv-gate {
+  position: relative;
+  z-index: 1;
+  max-width: 68ch;
+  margin: -1.25rem auto 0;
+  font-family: var(--iv-sans);
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  color: var(--iv-navy);
+}
+html[data-reader="open"] .iv-gate {
+  margin-top: 0;
+}
+html[data-reader="open"] .iv-gate__card {
+  display: none;
+}
+.iv-gate__card {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--iv-hair);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(18 30 59 / 0.06),
+    0 32px 64px -32px rgb(18 30 59 / 0.3);
+  transition:
+    opacity 200ms var(--iv-ease),
+    transform 200ms var(--iv-ease);
+}
+.iv-gate[data-state="opening"] .iv-gate__card {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0) scale(0.98);
+}
+main .sv .iv-gate__title {
+  font-family: var(--iv-display);
+  font-weight: 600;
+  font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--iv-navy);
+}
+.iv-gate__lede {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--iv-grey);
+}
+.iv-gate__form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+@media (min-width: 560px) {
+  .iv-gate__form {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .iv-gate__error {
+    grid-column: 1 / -1;
+  }
+}
+.iv-gate__label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.iv-gate__input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 1.25rem;
+  border: 1px solid rgb(18 30 59 / 0.3);
+  border-radius: 9999px;
+  background: #fff;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--iv-navy);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.iv-gate__input::placeholder {
+  color: #8a93a6;
+}
+.iv-gate__input:focus {
+  outline: none;
+  border-color: var(--iv-navy);
+  box-shadow: 0 0 0 3px rgb(63 117 163 / 0.28);
+}
+.iv-gate__input[aria-invalid="true"] {
+  border-color: #b42318;
+}
+/* the hover fill, lift and press are in app/buttons.css */
+.iv-gate__button {
+  --btn-fill: #1d2c52;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0 1.5rem 0 1.75rem;
+  border-radius: 9999px;
+  background: var(--iv-navy);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+.iv-gate__button svg {
+  transition: transform var(--btn-in) var(--btn-ease);
+}
+.iv-gate__button:focus-visible {
+  outline: 2px solid var(--iv-accent);
+  outline-offset: 3px;
+}
+.iv-gate__button:disabled {
+  cursor: progress;
+  background: #2c3a5e;
+}
+@media (hover: hover) and (pointer: fine) {
+  .iv-gate__button:not(:disabled):hover svg {
+    transform: translateX(3px);
+  }
+}
+.iv-gate__error {
+  font-size: 0.9375rem;
+  color: #b42318;
+}
+.iv-gate__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.iv-gate__fine {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--iv-grey);
+}
+.iv-gate__fine a {
+  color: var(--iv-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.iv-gate__next {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--iv-hair);
+}
+.iv-gate__next-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.iv-gate__next-head span + span {
+  font-weight: 400;
+  color: var(--iv-grey);
+  font-variant-numeric: tabular-nums;
+}
+.iv-gate__sections {
+  display: grid;
+  gap: 0.45rem 2rem;
+  margin-top: 0.85rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: #2b3448;
+}
+@media (min-width: 640px) {
+  .iv-gate__sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.iv-gate__sections li {
+  position: relative;
+  padding-left: 1rem;
+}
+.iv-gate__sections li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 9999px;
+  background: var(--iv-sand);
+}
+.iv-gate__sections .iv-gate__more {
+  color: var(--iv-grey);
+}
+.iv-gate__sections .iv-gate__more::before {
+  background: var(--iv-hair);
+}
+
+/* the opening, once per reader: the rest rises in under the lifting fade */
+html[data-reader-opening] .iv-rest > :nth-child(-n + 6) {
+  animation: iv-rest-in 700ms var(--iv-ease) both;
+}
+html[data-reader-opening] .iv-rest > :nth-child(2) {
+  animation-delay: 60ms;
+}
+html[data-reader-opening] .iv-rest > :nth-child(3) {
+  animation-delay: 110ms;
+}
+html[data-reader-opening] .iv-rest > :nth-child(4) {
+  animation-delay: 150ms;
+}
+html[data-reader-opening] .iv-rest > :nth-child(5) {
+  animation-delay: 185ms;
+}
+html[data-reader-opening] .iv-rest > :nth-child(6) {
+  animation-delay: 215ms;
+}
+@keyframes iv-rest-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+.iv-rest > :focus {
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .iv-preview,
+  .iv-gate__card,
+  .iv-gate__button,
+  .iv-gate__button svg {
+    transition: none;
+  }
+  html[data-reader-opening] .iv-rest > :nth-child(-n + 6) {
+    animation: iv-fade 300ms ease both;
+    animation-delay: 0ms;
+  }
+}
+@media print {
+  .iv-preview {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* the filter change still reads, as a fade with no movement */
+  [data-animate] > .iv-rows__item,
+  .iv-empty[data-animate] {
+    animation: iv-fade 200ms ease both !important;
+    animation-delay: 0ms !important;
+  }
+  .iv-row__title {
+    transition: none !important;
+  }
+  .iv-row,
+  .iv-row::before,
+  .iv-row__arrow,
+  .iv-chip,
+  .iv-link,
+  .iv-link::after {
+    transition: none !important;
+  }
+}
+
+/* homepage band: the head already draws the top rule */
+.v1-insights .iv-rows {
+  margin-top: 0;
+  border-top: 0;
+}

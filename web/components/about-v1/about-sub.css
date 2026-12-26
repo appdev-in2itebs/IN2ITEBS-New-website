@@ -1,0 +1,697 @@
+/*
+ * About sub-pages (v1, December 2026). Builds on services-v1.css (the "sv" system) and
+ * about-v1.css; every class here starts "as-". Motion: transform and opacity only, hover gated to
+ * fine pointers, one settled state under reduced motion.
+ */
+
+/* ================================================================ hero */
+.as-hero--short {
+  min-height: 0;
+  padding-block: clamp(8.5rem, 19svh, 11rem) clamp(3.5rem, 8svh, 5.5rem);
+}
+.as-hero--short .sv-hero__text {
+  max-width: 58rem;
+}
+.as-hero--short .sv-hero__sub {
+  max-width: 52ch;
+}
+.as-hero--short .sv-h1 {
+  max-width: 16ch;
+}
+.as-hero--wide .sv-hero__sub {
+  max-width: 40ch;
+}
+/* a longer headline (Where we stand): one step smaller so it holds three lines */
+.as-hero__aside {
+  align-self: end;
+}
+@media (min-width: 1024px) {
+  .as-hero--wide .sv-hero__grid {
+    grid-template-columns: fit-content(min(44rem, 54vw)) min(34vw, 520px);
+    column-gap: clamp(2.5rem, 4vw, 4rem);
+    align-items: center;
+  }
+  .as-hero--wide .as-hero__aside {
+    align-self: center;
+  }
+}
+
+/* ================================================================ section heads */
+.as-head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+@media (min-width: 1024px) {
+  .as-head {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+  .as-head .sv-lede {
+    max-width: 48ch;
+  }
+  .as-head--below {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .as-head--below .sv-lede {
+    max-width: 68ch;
+  }
+}
+.as-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: var(--sv-accent);
+}
+.sv--navy .as-link {
+  color: var(--sv-light-blue);
+}
+.as-link .sv-arrow {
+  width: 2rem;
+  height: 2rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .as-link:hover .sv-arrow {
+    transform: translateX(3px);
+  }
+}
+
+/* ================================================================ more about us */
+.as-more .sv-h2 {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.as-more__list {
+  display: grid;
+  border-top: 1px solid var(--sv-hair);
+}
+@media (min-width: 768px) {
+  .as-more__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    border-top: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .as-more__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.as-more__list > li {
+  border-bottom: 1px solid var(--sv-hair);
+}
+@media (min-width: 768px) {
+  .as-more__list > li {
+    border-top: 1px solid var(--sv-hair);
+    border-bottom: 0;
+  }
+}
+.as-more__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  /* a one-line entry keeps its text under its name, whatever its neighbours hold */
+  align-content: start;
+  gap: 0.5rem 1rem;
+  height: 100%;
+  padding: 1.5rem 0 1.75rem;
+}
+.as-more__name {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  transition: color 200ms ease;
+}
+.as-more__line {
+  grid-column: 1;
+  max-width: 38ch;
+  font-size: 0.975rem;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+.as-more__link .sv-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  color: var(--sv-accent);
+  border-color: rgb(63 117 163 / 0.35);
+}
+@media (hover: hover) and (pointer: fine) {
+  .as-more__link:hover .as-more__name {
+    color: var(--sv-accent);
+  }
+  .as-more__link:hover .sv-arrow {
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
+    color: var(--sv-white);
+    transform: rotate(-45deg);
+  }
+}
+.as-more__link:active .sv-arrow {
+  transform: scale(0.94);
+}
+
+/* ================================================================ notes */
+.as-note {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  font-size: 0.875rem;
+  color: var(--sv-grey);
+}
+.sv--navy .as-note {
+  color: rgb(247 248 250 / 0.62);
+}
+
+/* ================================================================ glyph: the mark's triangle */
+.as-glyph {
+  display: inline-block;
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  color: var(--sv-accent);
+}
+
+/* ================================================================ credentials: hero seal */
+
+/* ================================================================ credentials: SAP */
+
+/* ================================================================ credentials: assessments */
+
+/* ================================================================ credentials: security */
+
+/* ================================================================ credentials: footprint */
+
+/* ================================================================ credentials: not claimed */
+
+/* a link inside running text */
+
+/* ================================================================ awards: honours board */
+.as-board {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+.as-board__list {
+  border-top: 1px solid rgb(236 214 170 / 0.5);
+}
+.as-award {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem 1.25rem;
+  align-items: baseline;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  border-bottom: 1px solid var(--sv-hair);
+}
+.as-award__glyph {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: #ecd6aa;
+}
+.as-award__text {
+  display: grid;
+  gap: 0.35rem;
+}
+main .sv .as-award__name {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--sv-white);
+}
+.as-award__presented {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: rgb(247 248 250 / 0.82);
+}
+.as-award__by {
+  font-size: 0.9375rem;
+  color: rgb(247 248 250 / 0.6);
+}
+.as-award__year {
+  grid-column: 2;
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: #ecd6aa;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.as-award__year:empty {
+  display: none;
+}
+/* the hover fill, lift and press are in app/buttons.css */
+.as-award__view {
+  --btn-border: 1px;
+  --btn-fill: rgb(148 184 208 / 0.14);
+  --btn-line: var(--sv-light-blue);
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(148 184 208 / 0.4);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sv-white);
+}
+.as-award__view:focus-visible {
+  outline: 2px solid var(--sv-light-blue);
+  outline-offset: 3px;
+}
+@media (min-width: 900px) {
+  .as-award {
+    grid-template-columns: auto minmax(0, 1fr) 6rem auto;
+    align-items: center;
+    column-gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .as-award__glyph {
+    align-self: start;
+    margin-top: 0.85rem;
+  }
+  .as-award__year {
+    grid-column: 3;
+    grid-row: 1;
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    text-align: right;
+  }
+  .as-award__year:empty {
+    display: block;
+  }
+  .as-award__view {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}
+
+/* the award, opened on request */
+.as-dialog {
+  max-width: min(92vw, 30rem);
+  max-height: 92svh;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--sv-white, #fff);
+  color: #121e3b;
+  overflow: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+@starting-style {
+  .as-dialog[open] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.as-dialog::backdrop {
+  background: rgb(13 33 73 / 0.72);
+  backdrop-filter: blur(4px);
+}
+.as-dialog__figure {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1rem 1.25rem;
+}
+.as-dialog__figure img {
+  width: 100%;
+  height: auto;
+  max-height: calc(92svh - 6rem);
+  object-fit: contain;
+  border-radius: 0.75rem;
+}
+.as-dialog__figure figcaption {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 500;
+  font-size: 1.125rem;
+}
+.as-dialog__close {
+  position: absolute;
+  top: -0.75rem;
+  right: -0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background: #121e3b;
+  color: #fff;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.as-dialog__close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.as-dialog__close:active {
+  transform: scale(0.94);
+}
+.as-dialog__close:focus-visible {
+  outline: 2px solid #3f75a3;
+  outline-offset: 3px;
+}
+
+/* ================================================================ awards: registrations */
+.as-reg__grid {
+  display: grid;
+  gap: 0 clamp(2rem, 5vw, 5rem);
+}
+@media (min-width: 900px) {
+  .as-reg__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.as-reg__item {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: 2rem 0;
+  border-top: 1px solid var(--sv-hair);
+}
+.as-reg__logo {
+  display: inline-grid;
+  /* a fixed track, so a tall logo is held inside the frame */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  justify-self: start;
+  width: 9rem;
+  height: 5.5rem;
+  margin-bottom: 0.5rem;
+  /* both files carry their own white margin */
+  padding: 0.125rem;
+  border: 1px solid var(--sv-hair);
+  border-radius: 0.875rem;
+  background: var(--sv-white);
+}
+.as-reg__logo img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.as-reg__name {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.15;
+}
+.as-reg__item .sv-body {
+  max-width: 52ch;
+}
+.as-reg__quality {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--sv-navy);
+}
+.as-reg__quality .sv-body {
+  max-width: 70ch;
+}
+
+/* ================================================================ partnerships: SAP */
+
+/* ================================================================ partnerships: Salesforce, Workday */
+
+/* ================================================================ partnerships: cloud */
+
+/* ================================================================ partnerships: data table */
+.as-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.as-table thead th {
+  padding: 0 1.5rem 1rem 0;
+  border-bottom: 1px solid var(--sv-navy);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.as-table tbody th,
+.as-table td {
+  padding: 1.5rem 1.5rem 1.5rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+  vertical-align: top;
+  line-height: 1.6;
+}
+.as-table tbody th {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  line-height: 1.2;
+}
+.as-table td {
+  color: var(--sv-grey);
+}
+@media (min-width: 768px) {
+  .as-table tbody th {
+    width: 24%;
+  }
+}
+@media (max-width: 767px) {
+  .as-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .as-table tr {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--sv-hair);
+  }
+  .as-table tbody th,
+  .as-table td {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .as-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--sv-navy);
+  }
+}
+
+/* ================================================================ partnerships: integrations */
+
+/* ================================================================ partnerships: alliances */
+
+/* ================================================================ where we operate: explorer */
+.as-explore {
+  padding-top: clamp(1rem, 3vw, 2rem);
+}
+.as-explorer {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+@media (min-width: 1024px) {
+  .as-explorer {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .as-explorer__map {
+    position: sticky;
+    top: 7rem;
+  }
+}
+.as-explorer__map {
+  position: relative;
+  width: 100%;
+}
+@media (max-width: 1023px) {
+  .as-explorer__map {
+    order: -1;
+  }
+}
+.as-explorer__label {
+  transition:
+    opacity 300ms var(--sv-ease),
+    translate 300ms var(--sv-ease);
+  transition-delay: 0ms;
+}
+.as-explorer__label[data-show="false"] {
+  opacity: 0;
+  translate: 0 4px;
+}
+.as-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.as-tab {
+  min-height: 2.75rem;
+  padding: 0 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(148 184 208 / 0.36);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgb(247 248 250 / 0.86);
+  transition:
+    background-color var(--btn-tint) var(--btn-ease),
+    border-color var(--btn-tint) var(--btn-ease),
+    color var(--btn-tint) var(--btn-ease),
+    transform var(--btn-press) var(--btn-ease);
+}
+.as-tab:active {
+  transform: scale(0.97);
+}
+.as-tab[aria-selected="true"] {
+  background: var(--sv-white);
+  border-color: var(--sv-white);
+  color: var(--sv-scene);
+}
+.as-tab:focus-visible {
+  outline: 2px solid var(--sv-light-blue);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .as-tab:not([aria-selected="true"]):hover {
+    border-color: var(--sv-light-blue);
+    color: var(--sv-white);
+  }
+}
+.as-panel {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+.as-panel:not([hidden]) {
+  animation: as-panel-in 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes as-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+main .sv .as-panel__name {
+  font-family: var(--sv-display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.as-panel__lead {
+  margin-top: 1rem;
+  max-width: 46ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: rgb(247 248 250 / 0.82);
+}
+.as-panel__rows {
+  margin: 1.75rem 0 1.25rem;
+  border-top: 1px solid var(--sv-hair);
+}
+.as-panel__rows > div {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+}
+@media (min-width: 640px) {
+  .as-panel__rows > div {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    gap: 1.25rem;
+  }
+}
+.as-panel__rows dt {
+  font-size: 0.9375rem;
+  color: rgb(247 248 250 / 0.62);
+}
+.as-panel__rows dd {
+  line-height: 1.55;
+  color: var(--sv-white);
+}
+
+/* ================================================================ where we operate: residency, offices */
+@media (min-width: 768px) {
+  .as-table--residency tbody th {
+    width: 20%;
+  }
+  .as-table--residency td:nth-child(2) {
+    width: 34%;
+  }
+}
+.as-offices__grid {
+  display: grid;
+  gap: 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+@media (min-width: 640px) {
+  .as-offices__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .as-offices__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.as-office {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid var(--sv-hair);
+}
+.as-office__kind {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sv-grey);
+}
+.as-office__kind--centre {
+  color: #8a6a2c;
+}
+.as-office__city {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  line-height: 1.1;
+}
+.as-office__address {
+  display: grid;
+  gap: 0.4rem;
+  font-style: normal;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+.as-office__address a {
+  justify-self: start;
+  color: var(--sv-accent);
+  font-weight: 500;
+}
+@media (hover: hover) and (pointer: fine) {
+  .as-office__address a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ================================================================ where we stand: status glyphs */
+
+/* ================================================================ where we stand: hero */
+
+/* ================================================================ where we stand: legend */
+
+/* ================================================================ where we stand: register */
+@media (prefers-reduced-motion: reduce) {
+  .as-panel:not([hidden]) {
+    animation: none;
+  }
+}
+
+/* ================================================================ where we stand: uses, upkeep */

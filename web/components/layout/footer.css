@@ -1,0 +1,331 @@
+/*
+ * Site footer, v1 (15 Dec 2026). Same ground, faces and sand accent as the v1 pages
+ * (components/services-v1/services-v1.css, components/home-v1/home-v1.css).
+ *
+ * Text colours are tinted from the navy's own blue, never grey, and every one clears 7:1 on
+ * #0D2149 (body 4.5:1 is the floor): soft #C9D4E2 13:1, quiet #A9B8CC 7.8:1, label #94B8D0 7.5:1.
+ *
+ * Motion: one moment, the hairline drawn across the top as the footer comes into view, with the two
+ * top blocks rising once behind it (the shared `.reveal`). Links answer the pointer with a sand
+ * underline that draws from the left. Nothing loops; under reduced motion everything rests.
+ */
+
+.ft {
+  --ft-ground: #0d2149;
+  --ft-ink: #ffffff;
+  --ft-link: #dde4ee;
+  --ft-soft: #c9d4e2;
+  --ft-quiet: #a9b8cc;
+  --ft-label: #94b8d0;
+  --ft-sand: #ecd6aa;
+  --ft-hair: rgb(148 184 208 / 0.22);
+  --ft-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  background: var(--ft-ground);
+  color: var(--ft-ink);
+  font-family: var(--font-plex), Calibri, Arial, sans-serif;
+}
+.ft ::selection {
+  background: var(--ft-sand);
+  color: var(--ft-ground);
+}
+
+/* ---------------------------------------------------------------- the seam */
+.ft-seam {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+}
+.ft-seam__line {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ft-sand) 0, rgb(236 214 170 / 0.5) 18%, var(--ft-hair) 46%);
+  transform-origin: left center;
+}
+/* the shared reveal fades and lifts a block; the seam only draws */
+html[data-motion-ready]:not([data-motion-paused="true"]) .ft-seam.reveal:not([data-reveal="in"]) {
+  opacity: 1;
+  transform: none;
+}
+html[data-motion-ready]:not([data-motion-paused="true"]) .ft-seam.reveal:not([data-reveal="in"]) .ft-seam__line {
+  transform: scaleX(0);
+}
+.ft-seam.reveal[data-reveal="in"] .ft-seam__line {
+  transition: transform 1400ms var(--ft-ease);
+}
+
+/* ---------------------------------------------------------------- layout */
+.ft-wrap {
+  padding-block: clamp(4.5rem, 8vw, 7rem) clamp(5rem, 6vw, 4.5rem);
+}
+.ft-top {
+  display: grid;
+  gap: 4rem;
+}
+@media (min-width: 1200px) {
+  .ft-top {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(3rem, 6vw, 7rem);
+  }
+}
+
+/* ---------------------------------------------------------------- the firm, left */
+.ft-logo {
+  height: 2.75rem;
+  width: auto;
+}
+.ft-statement {
+  margin-top: clamp(2rem, 3.5vw, 3rem);
+  max-width: 19ch;
+  font-family: var(--font-newsreader), Georgia, Cambria, serif;
+  font-weight: 500;
+  font-size: clamp(1.875rem, 3.1vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.ft-pillars {
+  margin-top: 1.25rem;
+  max-width: 42ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ft-soft);
+}
+.ft-mail {
+  margin-top: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  font-weight: 500;
+  color: var(--ft-ink);
+  text-decoration: none;
+}
+.ft-mail__text {
+  padding-bottom: 0.2rem;
+  background:
+    linear-gradient(var(--ft-sand), var(--ft-sand)) 0 100% / 0% 1px no-repeat,
+    linear-gradient(var(--ft-hair), var(--ft-hair)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 320ms var(--ft-ease);
+}
+.ft-mail__arrow {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--ft-sand);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--btn-in) var(--btn-ease);
+}
+.ft-offices {
+  margin-top: 0.75rem;
+  max-width: 54ch;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ft-quiet);
+}
+
+/* ---------------------------------------------------------------- link columns, right */
+.ft-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.75rem 1.5rem;
+  align-content: start;
+}
+@media (min-width: 640px) {
+  .ft-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 44rem;
+  }
+}
+@media (min-width: 1200px) {
+  /* the column titles sit on the statement's first line, not on the logo */
+  .ft-cols {
+    padding-top: calc(2.75rem + clamp(2rem, 3.5vw, 3rem) + 0.45rem);
+  }
+}
+.ft .ft-col__title {
+  font-family: var(--font-plex), Calibri, Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ft-label);
+}
+.ft-col__list {
+  margin-top: 0.75rem;
+  display: grid;
+  justify-items: start;
+}
+
+/* one link look for the footer: a sand underline that draws from the left */
+.ft-link {
+  display: inline-block;
+  padding-block: 0.7rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ft-link);
+  text-decoration: none;
+  background: linear-gradient(var(--ft-sand), var(--ft-sand)) 0 100% / 0% 1px no-repeat;
+  background-origin: content-box;
+  background-clip: content-box;
+  transition:
+    color 200ms ease,
+    background-size 320ms var(--ft-ease);
+}
+@media (min-width: 1024px) and (pointer: fine) {
+  .ft-link {
+    padding-block: 0.4rem;
+  }
+}
+.ft-link--small {
+  font-size: 0.8125rem;
+  color: var(--ft-quiet);
+  cursor: pointer;
+}
+.ft-link:focus-visible,
+.ft-mail:focus-visible .ft-mail__text {
+  color: var(--ft-ink);
+  background-size: 100% 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ft-link:hover {
+    color: var(--ft-ink);
+    background-size: 100% 1px;
+  }
+  .ft-mail:hover .ft-mail__text {
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+  .ft-mail:hover .ft-mail__arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* ---------------------------------------------------------------- credentials and social */
+.ft-band {
+  margin-top: clamp(4rem, 7vw, 6rem);
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--ft-hair);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+}
+.ft-creds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.25rem;
+}
+.ft-sap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ft-sap img {
+  height: 3.5rem;
+  width: auto;
+}
+.ft-certs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ft-soft);
+}
+.ft-certs li + li::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin-inline: 0.9rem;
+  border-radius: 50%;
+  background: var(--ft-label);
+  vertical-align: middle;
+  transform: translateY(-1px);
+}
+.ft-socials {
+  display: flex;
+  gap: 0.625rem;
+}
+.ft-social {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--ft-hair);
+  color: var(--ft-link);
+  transition:
+    background-color var(--btn-tint) var(--btn-ease),
+    border-color var(--btn-tint) var(--btn-ease),
+    color var(--btn-tint) var(--btn-ease),
+    transform var(--btn-press) var(--btn-ease);
+}
+.ft-social svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.ft-social svg.ft-social__x {
+  width: 15px;
+  height: 15px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ft-social:hover {
+    background-color: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+  }
+}
+.ft-social:active {
+  transform: scale(0.96);
+}
+
+/* ---------------------------------------------------------------- legal */
+.ft-legal {
+  padding-top: 1.5rem;
+  display: grid;
+  gap: 0.25rem 2rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ft-quiet);
+}
+.ft-legal > p:first-child {
+  padding-block: 0.4rem;
+}
+.ft-legal__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.ft-legal__sap {
+  margin-top: 0.75rem;
+  max-width: 96ch;
+}
+@media (min-width: 1024px) {
+  .ft-legal {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ft-legal__sap {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-seam__line,
+  .ft-mail__arrow,
+  .ft-social {
+    transition: none !important;
+    transform: none !important;
+  }
+}

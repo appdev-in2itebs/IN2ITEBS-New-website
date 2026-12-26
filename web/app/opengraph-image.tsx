@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-export const alt = "In2IT EBS: enterprise transformation";
+export const alt = "In2IT EBS. Change with confidence. Run without compromise.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default function Image() {
@@ -29,10 +29,10 @@ export default function Image() {
             maxWidth: 950,
           }}
         >
-          <div>Enterprise transformation.</div>
-          <div>One accountable partner.</div>
+          <div>Change with confidence.</div>
+          <div>Run without compromise.</div>
         </div>
-        <div style={{ fontSize: 24, color: "#285d85" }}>Platforms · Advisory · Digital engineering</div>
+        <div style={{ fontSize: 24, color: "#285d85" }}>Advisory · Enterprise Systems · Digital, Data &amp; AI</div>
       </div>
     ),
     size,

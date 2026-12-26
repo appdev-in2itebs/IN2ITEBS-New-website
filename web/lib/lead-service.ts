@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { leadSchema, type Lead } from "./lead-schema";
 import { SITE_URL } from "./utils";
 import { supabaseConfigured } from "./supabase";
+import { defaultSettings } from "./cms/settings";
 /** Origins a browser may submit from: the socket origin, the public site (with and without www),
  *  the proxy-forwarded origin when TRUST_PROXY_HEADERS=1, and any ALLOWED_ORIGINS entries. */
 export function allowedOrigins(request: Request): Set<string> {
@@ -46,7 +47,19 @@ function limited(key: string, max: number) {
 const LIMIT_PER_ADDRESS = 10,
   LIMIT_PER_EMAIL = 3,
   LIMIT_PROCESS = 120;
-export type LeadTransport = (lead: Lead, requestId: string) => Promise<void>;
+/**
+ * A document attached to a brief (/contact/), sent to the webhook as base64 so the CRM can attach
+ * the file to the lead. Only when LEAD_WEBHOOK_DOCUMENTS=1: the receiving flow must expect it
+ * (owner, 26 Dec 2026). PDF, Word, PowerPoint or Excel, at most 10 MB before encoding.
+ */
+export type LeadDocument = { name: string; mimeType: string; contentBase64: string };
+export const webhookDocumentsEnabled = () => process.env.LEAD_WEBHOOK_DOCUMENTS === "1";
+export type LeadTransport = (lead: Lead, requestId: string, document?: LeadDocument) => Promise<void>;
+/** For a caller that hands over a document: whether the webhook accepted the lead. */
+export type LeadOptions = {
+  document?: LeadDocument;
+  result?: { delivered: boolean; documentDelivered?: boolean };
+};
 /** Saves the lead and returns its id. The default writes to Supabase when it is configured. */
 export type LeadStore = (lead: Lead, requestId: string, request: Request) => Promise<string>;
 export const supabaseLeadStore: LeadStore = async (lead, requestId, request) => {
@@ -73,16 +86,39 @@ async function markDelivered(id: string) {
   const { supabaseAdmin } = await import("./supabase");
   await supabaseAdmin().from("leads").update({ delivered: true, delivered_at: new Date().toISOString() }).eq("id", id);
 }
-export async function configuredTransport(lead: Lead, requestId: string) {
+/**
+ * Where an enquiry from any form on the site is delivered.
+ *
+ * The recipient was hardcoded to info@, which quietly made the "Contact email" field in
+ * /admin/settings a lie: an administrator could change it, see it change on the contact page and
+ * in the assistant, and never discover that lead delivery was still going somewhere else. It now
+ * reads the configured address, so there is one place to change it and no deploy to do it.
+ *
+ * It reads `contact.salesEmail`, not `contact.email`. The first is where an enquiry GOES; the
+ * second is what the site SHOWS. A visitor writing to us themselves should see the catch-all; a
+ * lead the site captured is new business and belongs with whoever owns the pipeline.
+ *
+ * The default is sales@, live since 18 November 2026. If it stops being watched, change it in
+ * /admin/settings rather than here — and note that nothing in this file can tell whether anybody
+ * is reading the other end. That one needs a person.
+ */
+export async function configuredTransport(lead: Lead, requestId: string, document?: LeadDocument) {
   const url = process.env.LEAD_WEBHOOK_URL;
   const token = process.env.LEAD_WEBHOOK_TOKEN;
   if (!url || !token || new URL(url).protocol !== "https:") throw new Error("transport unavailable");
+  const { getSettings } = await import("./cms/store");
+  const recipient = await getSettings()
+    .then((s) => s.contact.salesEmail)
+    .catch(() => defaultSettings.contact.salesEmail);
+  // a document goes as a top-level "document" object, left out when there is none, so a flow that
+  // does not know it sees the same body as before; up to 10 MB is about 14 MB of JSON, given more time
+  const withDocument = Boolean(document && webhookDocumentsEnabled());
   const response = await fetch(url, {
     method: "POST",
     redirect: "error",
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(withDocument ? 30000 : 8000),
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}`, "Idempotency-Key": requestId },
-    body: JSON.stringify({ requestId, recipient: "info@in2itebs.com", lead }),
+    body: JSON.stringify(withDocument ? { requestId, recipient, lead, document } : { requestId, recipient, lead }),
   });
   if (!response.ok) throw new Error("delivery not accepted");
 }
@@ -103,7 +139,12 @@ function secureRequest(request: Request) {
  * webhook is tried, so a webhook outage no longer loses it. Either one succeeding is a success for
  * the visitor; both failing (or neither being configured) is a 503 with the email fallback.
  */
-export async function handleLead(request: Request, transport?: LeadTransport, store?: LeadStore) {
+export async function handleLead(
+  request: Request,
+  transport?: LeadTransport,
+  store?: LeadStore,
+  options: LeadOptions = {},
+) {
   if (!request.headers.get("content-type")?.startsWith("application/json"))
     return json(415, { ok: false, error: "Use JSON." });
   const origin = request.headers.get("origin");
@@ -159,8 +200,18 @@ export async function handleLead(request: Request, transport?: LeadTransport, st
     let delivered = false;
     if (webhook)
       try {
-        await webhook(parsed.data, requestId);
+        try {
+          await webhook(parsed.data, requestId, options.document);
+          if (options.result && options.document) options.result.documentDelivered = true;
+        } catch (err) {
+          // a receiver that refuses or times out on the document still gets the lead: once more
+          // without it, under the same requestId (Idempotency-Key), so the brief is never lost to it
+          if (!options.document) throw err;
+          console.error(JSON.stringify({ event: "lead_document_delivery_failed", requestId }));
+          await webhook(parsed.data, requestId);
+        }
         delivered = true;
+        if (options.result) options.result.delivered = true;
         if (savedId) await markDelivered(savedId).catch(() => {});
       } catch {
         console.error(JSON.stringify({ event: "lead_delivery_failed", requestId }));

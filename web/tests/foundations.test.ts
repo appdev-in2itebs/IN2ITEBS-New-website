@@ -151,19 +151,17 @@ test("every partner logo path resolves to a file and the homepage grid mirrors t
     assert.equal(entry.logo, source!.logo ?? null);
   }
   const withLogo: string[] = homeEcosystem.filter((e) => e.logo).map((e) => e.name);
-  for (const name of [
-    "SAP",
-    "Microsoft",
-    "Oracle",
-    "Salesforce",
-    "Workday",
-    "IBM",
-    "HP",
-    "OpenText",
-    "SAP Concur",
-    "Qualtrics",
-  ])
+  for (const name of ["SAP", "Microsoft", "Oracle", "Salesforce", "Workday", "IBM", "HP", "OpenText", "Qualtrics"])
     assert.ok(withLogo.includes(name), `${name} should have artwork`);
+  // SAP issues partner logos for RISE, GROW and S/4HANA only (Marketing's pack, 2 Dec 2026); every
+  // other SAP product is a name, and the SAP corporate logo is never used.
+  assert.ok(!withLogo.includes("SAP Concur"), "SAP gives partners no Concur logo: show the name");
+  const sapArtwork = partnerCategories.flatMap((c) => c.partners).filter((p) => p.logo?.includes("/sap"));
+  for (const p of sapArtwork)
+    assert.match(
+      p.logo!,
+      /\/logos\/sap\/(sap-gold-partner\.svg|rise-with-sap\.svg|grow-with-sap\.svg|sap-s4hana\.png)$/,
+    );
 });
 
 // --- Enquiry origin allowlist (public site + trusted proxy forwarding) ---

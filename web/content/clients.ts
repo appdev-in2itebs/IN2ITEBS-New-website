@@ -87,7 +87,6 @@ export const clients: Client[] = [
     sectors: ["Health & Pharma"],
     logo: "/logos/deck-clients/natural-remedies.png",
   },
-  { slug: "bata", name: "Bata", sectors: ["Apparel & Fashion"], logo: "/logos/clients/bata.svg" },
   {
     slug: "rasasi",
     name: "Rasasi Perfumes",
@@ -153,12 +152,6 @@ export const clients: Client[] = [
     name: "ShareChat",
     sectors: ["IT & Professional Services"],
     logo: "/logos/clients/sharechat.jpg",
-  },
-  {
-    slug: "avaso",
-    name: "AVASO Technology",
-    sectors: ["IT & Professional Services"],
-    logo: "/logos/deck-clients/p42-Image288.png",
   },
   {
     slug: "wissen",
@@ -340,7 +333,6 @@ export const clients: Client[] = [
     logo: "/logos/deck-clients/p43-Image412.png",
   },
   { slug: "orient-cement", name: "Orient Cement", sectors: ["Others"], logo: "/logos/deck-clients/p43-Image327.png" },
-  { slug: "physics-wallah", name: "Physics Wallah", sectors: ["Others"], logo: "/logos/clients/physics-wallah.svg" },
   { slug: "jk-paper", name: "JK Paper", sectors: ["Others"], logo: "/logos/deck-clients/p43-Image329.png" },
   { slug: "bajaj-allianz", name: "Bajaj Allianz", sectors: ["Others"], logo: "/logos/clients/bajaj-allianz.svg" },
   { slug: "inlife", name: "InLife / Insular Life", sectors: ["Others"], logo: "/logos/clients/inlife.png" },

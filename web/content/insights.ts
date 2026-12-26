@@ -2,81 +2,102 @@ import type { Insight } from "./types";
 import { insightBodies } from "./insight-bodies";
 
 /**
- * "News & articles" — the existing site's archive, ported one for one from in2itebs.com/news/
- * (both listing pages, captured 2026-09-17). Every title, date label, blurb, image and running
- * order is the live site's; nothing here is rewritten or invented.
+ * Insights (v1, December 2026): a curated point-of-view page, owner's choice of 15 Dec 2026.
  *
- * `date` is an ISO date only where the article prints one in its author byline. The rest show the
- * day and month the listing shows and no year, because the live site does not state one — so
- * `dateLabel` carries that exact label and `date` stays empty rather than guessing a year.
+ * Four articles and, from 20 Dec 2026, the owner's white paper, each placed in one of the three service pillars, which are the site's only
+ * categorisation. The two SAP qualified partner packages that used to sit here (SimplifyTalent and
+ * SimplifyHiring) are services, not articles; their old URLs redirect to the SuccessFactors service
+ * page (content/redirects.mjs) and their scope lives in content/qpps.ts.
  *
- * Slugs are the live site's own URL slugs, several of which do not match their headline (the CRM
- * piece lives at /what-you-do-today-improve-your-tomorrows/). They are kept as-is so the old links
- * and content/redirects.mjs keep lining up.
+ * Rules for an entry:
+ *   - `date` is a full ISO date with the year. Reading time is computed from the body, never typed.
+ *   - `authorName` / `authorRole` only where the article prints a byline. Never invent a person.
+ *   - `standfirst` is one line, taken from the article's own argument.
+ *   - No images: the v1 listing, the article page and the homepage band are typographic.
+ *
+ * Slugs are the live site's own URL slugs, several of which do not match their headline. They are
+ * kept as-is so the old links and content/redirects.mjs keep lining up.
  */
 export const insights: Insight[] = [
   {
+    // The owner's paper (20 Dec 2026), the homepage lead; shown as an article (owner, 20 Dec). Pillar: the paper closes on the
+    // Harness Readiness Assessment from our advisory services, so it sits with Advisory.
+    // Standfirst and excerpt are the paper's own subtitle, the first cut to fit one line.
+    slug: "integrated-enterprise-harness",
+    title: "The Integrated Enterprise Harness",
+    date: "2026-12-20",
+    category: "Integration",
+    pillar: "advisory",
+    format: "Article",
+    standfirst:
+      "One live digital replica of the business, across ERP, business applications and operational technology.",
+    excerpt:
+      "Designing the connected enterprise from the start: one live digital replica of the business, across ERP, business applications and operational technology.",
+    authorName: "Rudra Shankar Shatapathy",
+    authorRole: "Managing Director, In2IT EBS",
+    industries: ["manufacturing", "power-utilities", "metals-mining-steel", "pharma-healthcare-life-sciences"],
+    topics: ["Integration", "Data", "AI", "Architecture"],
+  },
+  {
     slug: "revolutionizing-hr-with-sap-successfactors-a-strategic-approach-to-modern-hcm-solutions",
-    title: "Revolutionizing HR with SAP SuccessFactors: A Strategic Approach to Modern HCM Solutions",
-    date: "",
-    dateLabel: "25 Feb",
+    title: "Why a SuccessFactors rollout should start with Employee Central",
+    date: "2026-11-18",
+    dateLabel: "18 Nov 2026",
     category: "SuccessFactors",
+    pillar: "enterprise-systems",
+    format: "Point of view",
+    standfirst:
+      "Other modules read their structure and employee records from Employee Central, so settling it first saves rework later.",
     excerpt:
-      "In the modern business landscape, effective Human Capital Management (HCM) is essential for driving success. Organizations need to attract, retain, and…",
-    image: "/insights/revolutionizing-hr-with-sap-successfactors-a-strategic-approach-to-modern-hcm-solutions.jpg",
+      "SuccessFactors modules read their structure and employee records from Employee Central, so agree the organisational model before you configure anything else.",
+    topics: ["SuccessFactors"],
   },
   {
+    // Pillar: the piece is about what the AI capabilities in the suite do and how to pilot them,
+    // so it sits with Digital, Data & AI (Applied AI, AI feasibility) rather than with the platform.
     slug: "igniting-organizational-potential-sap-successfactors-ai-innovations-revealed-at-sap-successconnect-las-vegas",
-    title:
-      "Igniting Organizational Potential: SAP SuccessFactors AI Innovations Revealed at SAP SuccessConnect, Las Vegas",
-    date: "",
-    dateLabel: "12 Oct",
+    title: "Where to start with AI in SuccessFactors",
+    date: "2026-11-18",
+    dateLabel: "18 Nov 2026",
     category: "AI",
+    pillar: "digital-data-ai",
+    format: "Article",
+    standfirst:
+      "Pick a process where a wrong answer is cheap, and judge the pilot by who still uses it after ninety days.",
     excerpt:
-      "At the annual SuccessConnect event at the Venetian Convention Center in Las Vegas, SAP unveiled how AI now encompasses the entire SAP SuccessFactors Human…",
-    image:
-      "/insights/igniting-organizational-potential-sap-successfactors-ai-innovations-revealed-at-sap-successconnect-las-vegas.jpg",
+      "SuccessFactors AI is at different stages across the suite. Pilot it where a wrong answer is cheap, and judge it by who still uses it after ninety days.",
+    topics: ["AI", "vision", "Analytics", "Data"],
   },
   {
-    // An event landing page on the live site rather than a written article: a forum title, a
-    // strapline and a "Register Now" button. Its "Read more" opens exactly that here, like every
-    // other card, so nothing that is not on the live page is shown.
     slug: "grow-with-sap",
-    title: "GROW WITH SAP",
-    date: "",
-    dateLabel: "17 Aug",
+    title: "What GROW with SAP asks of your business",
+    date: "2026-11-18",
+    dateLabel: "18 Nov 2026",
     category: "SAP",
-    excerpt: "Quickly and Confidently Adopt Cloud ERP",
-    image: "/insights/grow-with-sap.jpg",
-  },
-  {
-    slug: "in2it-ebs-simplify-talent-2",
-    title: "In2IT EBS-Simplify Talent",
-    date: "",
-    dateLabel: "26 Jul",
-    category: "SuccessFactors",
+    pillar: "enterprise-systems",
+    format: "Article",
+    standfirst:
+      "Go-live comes in weeks if you adopt SAP's standard processes. Test that fit, and the full price, before you sign.",
     excerpt:
-      "SimplifyTalent, an SAP Qualified Partner Package which leverages the global best practices of SAP SuccessFactors software solution portfolio aligning with…",
-    image: "/insights/in2it-ebs-simplify-talent-2.jpg",
-  },
-  {
-    slug: "in2it-ebs-simplify-hiring",
-    title: "In2IT EBS – Simplify Hiring",
-    date: "",
-    dateLabel: "26 Jul",
-    category: "SuccessFactors",
-    excerpt:
-      "Simplify Hiring is an SAP Qualified Partner Package which leverages the global best practices of SAP SuccessFactors solution portfolio, aligning with…",
-    image: "/insights/in2it-ebs-simplify-hiring.png",
+      "GROW with SAP puts a business on S/4HANA Cloud Public Edition in weeks if it adopts SAP's standard processes. Check the fit and the full price before you sign.",
+    topics: ["GROW", "Public Edition", "Cloud ERP", "ByDesign"],
   },
   {
     slug: "how-rise-with-sap-s-4hana-cloud-can-transform-your-business",
-    title: "How Rise with SAP S/4HANA Cloud Can Transform Your Business",
-    date: "",
-    dateLabel: "17 Jul",
+    title: "What a RISE with SAP subscription covers",
+    date: "2026-11-18",
+    dateLabel: "18 Nov 2026",
     category: "SAP",
-    excerpt: "Explore how RISE with SAP supports S/4HANA Cloud migration, process change and enterprise planning.",
-    image: "/insights/how-rise-with-sap-s-4hana-cloud-can-transform-your-business.png",
+    pillar: "enterprise-systems",
+    format: "Point of view",
+    standfirst:
+      "One contract covers the software, its hosting and a set of SAP services. The conversion stays with you and your partner.",
+    excerpt:
+      "RISE with SAP brings S/4HANA Cloud Private Edition, its hosting and a defined set of SAP services into one contract. Your conversion work sits outside it.",
+    authorName: "Sridhar Ayalam",
+    authorRole: "Chief Solutions Officer, In2IT EBS",
+    industries: ["power-utilities", "government-public-sector"],
+    topics: ["RISE", "S/4HANA"],
   },
 ];
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlockList } from "@/components/blocks/render";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { SvMotion } from "@/components/services-v1/sv-motion";
 import { getLivePage } from "@/lib/builder/store";
 import { getCms } from "@/lib/cms/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -34,6 +35,7 @@ export default async function BuiltPage({ params }: Props) {
   return (
     <>
       <BreadcrumbJsonLd path={`/${page.slug}/`} name={page.title} />
+      <SvMotion />
       <BlockList blocks={page.blocks} ctx={{ testimonials }} />
     </>
   );

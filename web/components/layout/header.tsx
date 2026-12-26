@@ -2,16 +2,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
-import { primaryNav } from "@/content/nav";
-import { serviceGroups, serviceMenuColumns } from "@/content/legacy-services";
+import { ArrowRight, ChevronDown, House, Menu, X } from "lucide-react";
+import { COUNTRY_PAGES_SHOWN, mobileNav, primaryNav, primaryCta, servicesMenuPractices } from "@/content/nav";
 import type { NavItem } from "@/content/types";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
+import { MobileRegionLinks, RegionMenu } from "./region-menu";
 
-/** The logo now carries "home", so the desktop row does not repeat it as a link. The full list,
- *  Home included, still drives the mobile drawer and the breadcrumb labels in lib/json-ld.ts. */
+/** The desktop row: the primary items. Off the homepage a Home link leads the row (owner, 26 Dec
+ *  2026); below the desktop breakpoint it is a house button beside the menu button. */
 const desktopNav = primaryNav.filter((item) => item.href !== "/");
+const homeItem = { label: "Home", href: "/" };
 
 /**
  * Window event that opens the site menu from outside the header: the homepage hero's hamburger
@@ -39,6 +40,7 @@ const menuKind: Record<string, MenuKind> = {
 
 export function Header() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [expanded, setExpanded] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -86,23 +88,53 @@ export function Header() {
     return () => mq.removeEventListener("change", resize);
   }, [pinned]);
   const triggers = useRef<Record<string, HTMLAnchorElement | null>>({});
-  // Hover-open menus: the trigger wrapper is stretched to the header row so the vertical path into
-  // the panel never leaves it, and a diagonal path that does leave it gets a short grace timer;
-  // re-entering the trigger or its panel cancels the close.
+  // Hover-open menus: the trigger wrapper is stretched to the pill's height and each panel hangs
+  // from it with a transparent bridge, so the path into the panel never leaves the hover area; a
+  // diagonal path that does leave it gets a short grace timer. The first panel opens after a short
+  // intent delay so a pointer crossing the bar does not flash menus; once one is open, the next
+  // word swaps it at once and without the drop-in (data-swap), the way a menu bar behaves.
   const closeTimer = useRef<number | null>(null);
+  const openTimer = useRef<number | null>(null);
+  const current = useRef<string | null>(null);
+  const [swap, setSwap] = useState(false);
+  useEffect(() => {
+    current.current = expanded;
+  }, [expanded]);
+  const show = (href: string | null) => {
+    setSwap(current.current !== null && href !== null && current.current !== href);
+    current.current = href;
+    setExpanded(href);
+  };
   const cancelClose = () => {
     if (closeTimer.current !== null) {
       window.clearTimeout(closeTimer.current);
       closeTimer.current = null;
     }
   };
+  const cancelOpen = () => {
+    if (openTimer.current !== null) {
+      window.clearTimeout(openTimer.current);
+      openTimer.current = null;
+    }
+  };
   const scheduleClose = () => {
     cancelClose();
-    closeTimer.current = window.setTimeout(() => setExpanded(null), 160);
+    cancelOpen();
+    closeTimer.current = window.setTimeout(() => show(null), 160);
+  };
+  const scheduleOpen = (href: string) => {
+    cancelClose();
+    cancelOpen();
+    if (current.current !== null) {
+      show(href);
+      return;
+    }
+    openTimer.current = window.setTimeout(() => show(href), 120);
   };
   useEffect(
     () => () => {
       if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+      if (openTimer.current !== null) window.clearTimeout(openTimer.current);
     },
     [],
   );
@@ -150,14 +182,36 @@ export function Header() {
     const el = header.current;
     if (!el) return;
     const update = () => {
+      // On the v1 homepage the bar waits until the services sheet has nearly covered the hero, so
+      // the white bar never sits over the navy hero mid-transition.
+      const edge = document.querySelector("[data-hero-track]") ? window.innerHeight * 0.85 : 20;
       el.dataset.scrolled = String(window.scrollY > 20);
       // On the homepage the header stays out of the hero's way until the first scroll, then slides
       // in. `data-at-top` drives that; the CSS keeps it visible whenever something inside has focus,
       // so the keyboard can always reach the navigation.
-      el.dataset.atTop = String(window.scrollY <= 20);
+      el.dataset.atTop = String(window.scrollY <= edge);
       // Once the visitor scrolls, the bar is in on its own terms; the call-in is over, so coming
       // back to the top hides it again as usual.
-      if (window.scrollY > 20) setPinned(false);
+      if (window.scrollY > edge) setPinned(false);
+      // The observer below can lag a jump by a second or more while the page is busy; a direct
+      // check on scroll switches the theme as soon as a section edge passes under the bar.
+      probe();
+    };
+    const themedNow = () => document.querySelectorAll<HTMLElement>("main [data-theme], footer[data-theme]");
+    const probe = () => {
+      let top: HTMLElement | null = null;
+      let at = -Infinity;
+      for (const t of themedNow()) {
+        const r = t.getBoundingClientRect();
+        if (r.top <= 40 && r.bottom > 40 && r.top > at) {
+          at = r.top;
+          top = t;
+        }
+      }
+      // The pill contrasts with what is under it (owner, 26 Dec 2026): navy over light sections,
+      // frosted white over dark ones. data-theme="dark" on the header means "the pill is dark".
+      if (top?.dataset.theme === "dark") delete el.dataset.theme;
+      else el.dataset.theme = "dark";
     };
     update();
     // The first application must not animate, or the bar paints and then slides away in front of
@@ -174,19 +228,64 @@ export function Header() {
       });
     });
     window.addEventListener("scroll", update, { passive: true });
+    // Over a dark section (data-theme="dark": the v1 homepage's navy bands) the bar turns
+    // dark-transparent with the white logo; over everything else it is the white bar. The observer
+    // watches a thin band where the bar sits.
+    // A section may change its own theme as it scrolls (the homepage's halftone turns the services
+    // section white); it says so with a "v1-theme" event.
+    const under = new Set<HTMLElement>();
+    // where themed sections overlap (the homepage's services section lies over the pinned hero),
+    // the one that starts lowest is the one on top
+    const paint = () => {
+      let top: HTMLElement | null = null;
+      let at = -Infinity;
+      for (const t of under) {
+        const y = t.getBoundingClientRect().top;
+        if (y > at) {
+          at = y;
+          top = t;
+        }
+      }
+      // The pill contrasts with what is under it (owner, 26 Dec 2026): navy over light sections,
+      // frosted white over dark ones. data-theme="dark" on the header means "the pill is dark".
+      if (top?.dataset.theme === "dark") delete el.dataset.theme;
+      else el.dataset.theme = "dark";
+    };
+    const themed = document.querySelectorAll<HTMLElement>("main [data-theme], footer[data-theme]");
+    const io = themed.length
+      ? new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) under.add(e.target as HTMLElement);
+              else under.delete(e.target as HTMLElement);
+            }
+            paint();
+          },
+          { rootMargin: "-40px 0px -95% 0px" },
+        )
+      : null;
+    themed.forEach((t) => io?.observe(t));
+    window.addEventListener("v1-theme", paint);
     return () => {
+      io?.disconnect();
+      window.removeEventListener("v1-theme", paint);
       cancelAnimationFrame(arm);
       cancelAnimationFrame(ready);
       window.removeEventListener("scroll", update);
     };
-  }, []);
+    // Re-run per page: the themed sections are looked up once, so a new page needs a new lookup.
+  }, [pathname]);
   return (
     <header
       ref={header}
       data-over-hero={pathname === "/" ? "true" : undefined}
+      // first paint, before the script measures: the homepage opens on its navy hero (white pill);
+      // other pages assume a light top (navy pill) until the check below runs
+      data-theme={pathname === "/" ? undefined : "dark"}
       data-hero-menu={heroMenu && mobileOpen ? "true" : undefined}
       data-pinned={pinned ? "true" : undefined}
-      className="site-header fixed inset-x-0 top-0 z-40 bg-surface text-foreground shadow-sm data-[scrolled=true]:shadow-glass"
+      data-swap={swap ? "true" : undefined}
+      className="site-header pointer-events-none fixed inset-x-0 top-0 z-40 text-foreground"
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
         if (expanded) {
@@ -202,34 +301,37 @@ export function Header() {
         if (!event.currentTarget.contains(event.relatedTarget as Node)) setExpanded(null);
       }}
     >
-      {/* Main Transparent Header Row */}
-      <div className="container relative flex h-20 items-center justify-between gap-2 sm:gap-4 md:h-24">
-        {/* Left Side: Circular Menu Button (Mobile/Tablet Only) + In2IT EBS Logo */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <button
-            ref={opener}
-            type="button"
-            aria-label="Open menu"
-            aria-haspopup="dialog"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setMobileOpen(true)}
-            className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-[#F8FAFD] text-foreground shadow-md transition-transform hover:scale-105 xl:hidden"
-          >
-            <Menu size={20} className="sm:w-[22px] sm:h-[22px]" aria-hidden />
-          </button>
-          {/* The logo is the only "home" affordance now, so it carries the accessible name. */}
-          <Link href="/" aria-label="In2IT EBS home" className="shrink-0 rounded-sm">
-            <Logo priority asLink={false} variant="navy" className="h-8 w-auto sm:h-11" />
-          </Link>
-        </div>
+      {/* The row keeps the old bar's height (80 / 96px), so no page below moves. The bar itself is a
+          floating pill inside it: its outer edge sits a few pixels outside the page's content
+          lines, so the logo and the button land exactly on them. */}
+      <div className="container flex h-20 items-center md:h-24">
+        <div className="site-pill pointer-events-auto relative -mx-2 flex h-14 flex-1 items-center justify-between gap-2 rounded-full pl-3 pr-2 sm:gap-4 lg:-mx-3 lg:pl-5 xl:h-[3.75rem]">
+          {/* Left: the logo */}
+          <div className="flex shrink-0 items-center pl-1 lg:pl-0">
+            {/* The logo is the only "home" affordance, so it carries the accessible name. */}
+            <Link href="/" aria-label="In2IT EBS home" className="flex shrink-0 rounded-md">
+              {/* Both marks share one box, so the swap over dark sections moves nothing. */}
+              <span className="site-logo">
+                <Logo priority asLink={false} variant="navy" className="site-logo__navy h-8 w-auto xl:h-9" />
+                <Logo asLink={false} variant="white" className="site-logo__white h-8 w-auto xl:h-9" />
+              </span>
+            </Link>
+          </div>
 
-        {/* Center: the flat navigation (Desktop Only) */}
-        <div className="hidden items-center gap-4 self-stretch xl:flex">
-          {/* Flat on the header's own white — no pill, no panel, nothing behind the links. The nav
-              still spans the full row height so each trigger's hover area reaches the bottom of the
-              header and a pointer travelling into the mega-menu never crosses dead space. */}
-          <nav aria-label="Primary" className="flex h-full items-center gap-1.5">
+          {/* Centre: the flat navigation (desktop only) */}
+          <nav aria-label="Primary" className="hidden h-full items-center gap-0.5 xl:flex">
+            {isHome ? null : (
+              <div className="flex h-full items-center" onMouseEnter={() => scheduleClose()}>
+                <Link
+                  href="/"
+                  onFocus={() => show(null)}
+                  className="pill-link pill-home inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[0.9375rem] font-medium"
+                >
+                  <House aria-hidden size={15} strokeWidth={2} />
+                  Home
+                </Link>
+              </div>
+            )}
             {desktopNav.map((item, index) => {
               const id = `desktop-nav-${index}`;
               const kind: MenuKind = menuKind[item.label] ?? "list";
@@ -238,12 +340,8 @@ export function Header() {
               return (
                 <div
                   key={item.label}
-                  className={cn("flex items-center self-stretch", kind === "list" && "relative")}
-                  onMouseEnter={() => {
-                    if (!item.children) return;
-                    cancelClose();
-                    setExpanded(item.href);
-                  }}
+                  className={cn("flex h-full items-center", kind === "list" && "relative")}
+                  onMouseEnter={() => (item.children ? scheduleOpen(item.href) : scheduleClose())}
                   onMouseLeave={() => item.children && scheduleClose()}
                 >
                   <Link
@@ -255,24 +353,23 @@ export function Header() {
                     aria-haspopup={item.children ? "true" : undefined}
                     aria-expanded={item.children ? expanded === item.href : undefined}
                     aria-controls={item.children ? id : undefined}
-                    onFocus={() => setExpanded(item.children ? item.href : null)}
+                    data-open={expanded === item.href ? "true" : undefined}
+                    onFocus={() => show(item.children ? item.href : null)}
                     onKeyDown={(event) => {
                       if (!item.children || event.key !== "ArrowDown") return;
                       event.preventDefault();
-                      setExpanded(item.href);
+                      show(item.href);
                       requestAnimationFrame(() => document.querySelector<HTMLElement>(`#${id} a[href]`)?.focus());
                     }}
-                    className={cn(
-                      "nav-link inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold transition-colors hover:text-action",
-                      active && "text-action",
-                    )}
+                    className="pill-link inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[0.9375rem] font-medium"
                   >
                     {item.label}
                     {item.children ? (
                       <ChevronDown
                         aria-hidden
-                        size={15}
-                        className={`transition-transform ${expanded === item.href ? "rotate-180" : ""}`}
+                        size={14}
+                        strokeWidth={2.25}
+                        className={cn("pill-chevron opacity-80", expanded === item.href && "rotate-180")}
                       />
                     ) : null}
                   </Link>
@@ -280,35 +377,62 @@ export function Header() {
                     <div
                       id={id}
                       hidden={expanded !== item.href}
-                      className={cn(
-                        "glass-elevated absolute top-full max-h-[calc(100dvh-6.5rem)] overflow-y-auto border-t-0 [--glass-alpha-elevated:0.94]",
-                        kind === "list"
-                          ? "left-0 w-72 rounded-b-feature p-4"
-                          : "inset-x-0 rounded-b-feature px-8 py-6 md:px-10",
-                      )}
+                      className={cn("nav-drop absolute top-full pt-2.5", kind === "list" ? "left-0 w-72" : "inset-x-0")}
                     >
-                      {kind === "mega" ? (
-                        <MegaMenu onNavigate={close} />
-                      ) : kind === "list" ? (
-                        <LinkList items={item.children} onNavigate={close} />
-                      ) : (
-                        <LinkGrid items={item.children} columns={kind === "grid-4" ? 4 : 3} onNavigate={close} />
-                      )}
+                      <div
+                        className={cn(
+                          "nav-panel max-h-[calc(100dvh-7rem)] overflow-y-auto",
+                          kind === "list" ? "rounded-[1.25rem] p-2" : "rounded-[1.75rem] px-8 py-7",
+                        )}
+                      >
+                        {kind === "mega" ? (
+                          <MegaMenu onNavigate={close} />
+                        ) : kind === "list" ? (
+                          <LinkList items={item.children} onNavigate={close} />
+                        ) : (
+                          <LinkGrid items={item.children} columns={kind === "grid-4" ? 4 : 3} onNavigate={close} />
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>
               );
             })}
           </nav>
-        </div>
 
-        {/* Right: the one call to action, in the site's action blue rather than the gold pill. */}
-        <Link
-          href="/contact/"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-action px-4 py-2 text-xs font-semibold text-on-action transition-colors hover:bg-action-hover sm:px-5 sm:text-sm"
-        >
-          Talk to us <span aria-hidden>↗</span>
-        </Link>
+          {/* Right: the region menu (desktop), the one call to action, and the menu button below the
+              desktop breakpoint, where a thumb expects it */}
+          <div className="flex h-full items-center gap-1.5">
+            {COUNTRY_PAGES_SHOWN ? <RegionMenu /> : null}
+            <Link
+              href={primaryCta.href}
+              className="pill-cta hidden h-10 shrink-0 items-center rounded-full px-5 text-[0.9375rem] font-semibold sm:inline-flex xl:h-11"
+            >
+              {primaryCta.label}
+            </Link>
+            {isHome ? null : (
+              <Link
+                href="/"
+                aria-label="Home"
+                className="pill-icon inline-flex h-10 w-10 items-center justify-center rounded-full xl:hidden"
+              >
+                <House size={19} aria-hidden />
+              </Link>
+            )}
+            <button
+              ref={opener}
+              type="button"
+              aria-label="Open menu"
+              aria-haspopup="dialog"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMobileOpen(true)}
+              className="pill-icon inline-flex h-10 w-10 items-center justify-center rounded-full xl:hidden"
+            >
+              <Menu size={20} aria-hidden />
+            </button>
+          </div>
+        </div>
       </div>
       <dialog
         ref={drawer}
@@ -342,7 +466,7 @@ export function Header() {
         className="fixed inset-0 m-0 h-dvh max-h-dvh w-screen max-w-none overflow-y-auto bg-canvas p-5 text-foreground backdrop:bg-brand/60"
       >
         <div className="mb-5 flex items-center justify-between border-b border-border-subtle pb-4">
-          <h2 id="mobile-menu-title" className="heading-plain text-xl font-semibold">
+          <h2 id="mobile-menu-title" className="heading-plain text-xl font-medium">
             Explore In2IT EBS
           </h2>
           <button
@@ -350,150 +474,166 @@ export function Header() {
             type="button"
             onClick={close}
             aria-label="Close menu"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-control hover:bg-surface-subtle"
+            className="pill-icon inline-flex h-11 w-11 items-center justify-center rounded-full"
           >
-            <X size={24} aria-hidden />
+            <X size={22} aria-hidden />
           </button>
         </div>
         <nav aria-label="Mobile">
-          <MobileLinks items={primaryNav} onNavigate={close} />
+          <MobileLinks items={isHome ? mobileNav : [homeItem, ...mobileNav]} onNavigate={close} />
         </nav>
+        {COUNTRY_PAGES_SHOWN ? <MobileRegionLinks onNavigate={close} /> : null}
         <div className="mt-6 flex flex-col gap-4 border-t border-border-subtle pt-5">
           <div className="flex flex-col gap-0.5">
             <span className="text-xs text-foreground-muted">Direct Email</span>
-            <a href="mailto:info@in2itebs.com" className="text-sm font-bold text-action hover:underline">
+            <a
+              href="mailto:info@in2itebs.com"
+              className="text-sm font-semibold text-foreground underline-offset-4 hover:underline"
+            >
               info@in2itebs.com
             </a>
           </div>
-          <div className="flex items-center justify-between gap-4">
-            <Link
-              href="/contact/"
-              onClick={close}
-              className="glass-gold inline-flex items-center gap-1.5 px-5 py-2 text-sm font-bold rounded-full shadow-md hover:scale-105 transition-transform"
-            >
-              Talk to us <span aria-hidden>↗</span>
-            </Link>
-          </div>
+          <Link
+            href={primaryCta.href}
+            onClick={close}
+            className="pill-cta inline-flex h-12 w-full items-center justify-center rounded-full px-6 text-base font-semibold"
+          >
+            {primaryCta.label}
+          </Link>
         </div>
       </dialog>
     </header>
   );
 }
 
-/** One link row with the hairline the existing site draws under every dropdown item. */
+/** One row in a dropdown: a neutral chip that fills on hover, no hairlines inside the floating panel. */
 function MenuLink({ item, onNavigate, className }: { item: NavItem; onNavigate: () => void; className?: string }) {
   return (
     <Link
       onClick={onNavigate}
       href={item.href}
       className={cn(
-        "flex min-h-11 items-center justify-between gap-3 border-b border-border-subtle/70 py-2.5 text-[0.95rem] text-foreground-muted transition-colors hover:text-action",
+        "panel-link group flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 py-2 text-[0.95rem]",
         className,
       )}
     >
       {item.label}
+      <ArrowRight aria-hidden size={14} className="panel-arrow shrink-0" />
     </Link>
   );
 }
 
-/** The narrow About / Career panel: one column of hairlined links. */
+/** The narrow About / Careers panel: one column of links. */
 function LinkList({ items, onNavigate }: { items: NavItem[]; onNavigate: () => void }) {
   return (
     <ul>
       {items.map((item) => (
         <li key={item.label}>
-          <MenuLink item={item} onNavigate={onNavigate} className="last:border-b-0" />
+          <MenuLink item={item} onNavigate={onNavigate} />
         </li>
       ))}
     </ul>
   );
 }
 
-/** The Industries (three-up) and Partners (four-up) panels: a full-width grid of hairlined links. */
+/** The Industries (three-up) panel: a grid of links across the pill's width. */
 function LinkGrid({ items, columns, onNavigate }: { items: NavItem[]; columns: 3 | 4; onNavigate: () => void }) {
   return (
-    <ul className={cn("grid gap-x-8", columns === 4 ? "grid-cols-4" : "grid-cols-3")}>
+    <ul className={cn("grid gap-x-4 gap-y-0.5", columns === 4 ? "grid-cols-4" : "grid-cols-3")}>
       {items.map((item) => (
         <li key={item.label}>
-          <MenuLink item={item} onNavigate={onNavigate} className="text-base text-foreground" />
+          <MenuLink item={item} onNavigate={onNavigate} className="text-base" />
         </li>
       ))}
     </ul>
   );
 }
 
-/** Items inside a Services group; a nested item (Microsoft, Data Analytics & AI) indents its children. */
-function GroupItems({ items, onNavigate, level = 0 }: { items: NavItem[]; onNavigate: () => void; level?: number }) {
+/**
+ * The Services dropdown (content/nav.ts, redesigned 13 Dec 2026): three pillar columns, each its
+ * name and its pages, and the fixed-scope offers in one tinted card on the right. Names in the
+ * display serif, links in the sans, nothing else: no heading row, no taglines, no dividers, no
+ * repeated "Explore" links. Space does the separating.
+ */
+function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
+  const menu = servicesMenuPractices;
   return (
-    <ul className={cn(level > 0 && "ml-4")}>
-      {items.map((item) => (
-        <li key={item.label}>
+    <div className="grid grid-cols-[1fr_1fr_1fr_minmax(0,0.95fr)] gap-x-10">
+      {menu.practices.map((practice) => (
+        <div key={practice.name} className="flex flex-col">
           <Link
             onClick={onNavigate}
-            href={item.href}
-            className={cn(
-              "flex min-h-9 items-center justify-between gap-3 py-1.5 text-[0.92rem] leading-snug transition-colors hover:text-action",
-              item.children ? "font-semibold text-foreground" : "text-foreground-muted",
-            )}
+            href={practice.href}
+            className="panel-title group inline-flex items-center gap-2 self-start font-display text-[1.375rem] font-medium leading-tight text-foreground"
           >
-            {item.label}
-            {item.children ? <ChevronRight aria-hidden size={16} className="shrink-0 text-foreground-muted" /> : null}
+            {practice.name}
+            <ArrowRight aria-hidden size={16} className="panel-arrow shrink-0" />
           </Link>
-          {item.children ? <GroupItems items={item.children} onNavigate={onNavigate} level={level + 1} /> : null}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** The Services mega-menu: four columns of group headings, each ruled off, with the group's items under it. */
-function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
-  return (
-    <div className="grid grid-cols-4 gap-x-8 gap-y-7">
-      {serviceMenuColumns.map((column, index) => (
-        <div key={index} className="space-y-7">
-          {column.map((slug) => {
-            const group = serviceGroups.find((candidate) => candidate.slug === slug);
-            if (!group) return null;
-            return (
-              <div key={group.slug}>
+          <ul className="-mx-3 mt-3">
+            {practice.links.map((link) => (
+              <li key={link.href}>
                 <Link
                   onClick={onNavigate}
-                  href={group.href}
-                  className="flex min-h-10 items-center border-b border-border-subtle pb-1.5 text-base font-semibold text-foreground transition-colors hover:text-action"
+                  href={link.href}
+                  className="panel-link flex min-h-10 items-center rounded-lg px-3 py-2 text-[0.9375rem]"
                 >
-                  {group.name}
+                  {link.label}
                 </Link>
-                <div className="mt-2">
-                  <GroupItems items={group.items} onNavigate={onNavigate} />
-                </div>
-              </div>
-            );
-          })}
+              </li>
+            ))}
+          </ul>
         </div>
       ))}
+      <div className="panel-well flex flex-col rounded-2xl p-5">
+        <p className="font-display text-lg font-medium leading-tight text-foreground">{menu.offers.heading}</p>
+        <p className="mt-1 text-[0.8125rem] leading-snug text-foreground-muted">{menu.offers.body}</p>
+        <ul className="-mx-2 mt-3">
+          {menu.offers.links.map((link) => (
+            <li key={link.href}>
+              <Link
+                onClick={onNavigate}
+                href={link.href}
+                className="panel-link flex min-h-9 items-center rounded-lg px-2 py-1.5 text-[0.875rem]"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link
+          onClick={onNavigate}
+          href={menu.offers.more.href}
+          className="panel-more mt-auto inline-flex items-center gap-1.5 self-start pt-3 text-[0.8125rem] font-semibold text-foreground"
+        >
+          {menu.offers.more.label} <ArrowRight aria-hidden size={13} />
+        </Link>
+      </div>
     </div>
   );
 }
 
 function MobileLinks({ items, onNavigate, level = 0 }: { items: NavItem[]; onNavigate: () => void; level?: number }) {
   return (
-    <ul className={cn("space-y-1", level > 0 && "ml-3 border-l border-border-subtle/60 pl-3.5 my-1.5 space-y-1")}>
+    <ul className={cn("space-y-1", level > 0 && "my-1.5 ml-3 space-y-1 border-l border-border-subtle/60 pl-3.5")}>
       {items.map((item) => (
         <li key={item.label}>
           {item.children ? (
             <details className="group py-1" open={level === 0}>
-              <summary className="flex min-h-11 cursor-pointer items-center justify-between py-2 text-base font-semibold text-foreground hover:text-action transition-colors list-none">
-                <Link
-                  href={item.href}
-                  onClick={onNavigate}
-                  className="hover:text-action transition-colors text-foreground font-semibold"
-                >
-                  {item.label}
-                </Link>
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between py-2 text-base font-semibold text-foreground">
+                {item.href ? (
+                  <Link
+                    href={item.href}
+                    onClick={onNavigate}
+                    className="font-semibold text-foreground underline-offset-4 hover:underline"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <span>{item.label}</span>
+                )}
                 <ChevronDown
                   size={16}
-                  className="text-foreground-muted group-open:rotate-180 transition-transform ml-2 shrink-0"
+                  className="ml-2 shrink-0 text-foreground-muted transition-transform [details[open]>summary>&]:rotate-180"
                 />
               </summary>
               <div className="pb-1">
@@ -504,7 +644,10 @@ function MobileLinks({ items, onNavigate, level = 0 }: { items: NavItem[]; onNav
             <Link
               href={item.href}
               onClick={onNavigate}
-              className="inline-flex min-h-10 items-center text-sm font-medium text-foreground-muted hover:text-action transition-colors py-1"
+              className={cn(
+                "inline-flex min-h-11 items-center py-1 underline-offset-4 hover:underline",
+                level === 0 ? "text-base font-semibold text-foreground" : "text-sm font-medium text-foreground-muted",
+              )}
             >
               {item.label}
             </Link>

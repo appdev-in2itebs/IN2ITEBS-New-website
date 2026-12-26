@@ -1,0 +1,106 @@
+/*
+ * The shelf of client stories in the Our work hero (story-shelf.tsx). Every card is as wide as an
+ * open one and is shown through a window (`clip-path`) that narrows to a spine, so a story unfolds
+ * without its words ever reflowing. The gap between two cards stays the same all the way through.
+ */
+.ow-shelf {
+  --w: clamp(15.5rem, 72vw, 22rem); /* a story, open */
+  --s: clamp(3.25rem, 5vw, 4.5rem); /* a spine */
+  --g: 0.625rem;
+  --h: clamp(23rem, 47svh, 26rem);
+  --step: 0.875rem; /* each spine stands this much shorter, top and bottom, than the one before */
+}
+@media (min-width: 1024px) {
+  .ow-shelf {
+    --w: clamp(18rem, 29.5vw, 31rem);
+    --h: clamp(22rem, 47svh, 31rem);
+  }
+}
+.ow-shelf .sc-stage {
+  height: var(--h);
+}
+.ow-shelf .sc-ruler {
+  width: calc(var(--w) + var(--g));
+  height: calc(var(--s) + var(--g));
+}
+.ow-shelf .sc-card {
+  --open: calc(1 - var(--near) - var(--gone));
+  --down: calc((var(--near) + min(var(--far), 5)) * var(--step));
+  width: var(--w);
+  height: 100%;
+  transform: translate3d(
+    calc(var(--near) * (var(--w) + var(--g)) + (var(--far) - var(--gone)) * (var(--s) + var(--g))),
+    0,
+    0
+  );
+  clip-path: inset(var(--down) calc((1 - var(--open)) * (var(--w) - var(--s))) var(--down) 0 round 1.25rem);
+  /* gone from the front before it joins the far end, and there again by the time the shelf rests */
+  opacity: min(clamp(0, (0.8 - var(--gone)) * 2.4, 1), clamp(0, (var(--n) - 0.8 - var(--d)) * 5, 1));
+}
+.ow-shelf .sc-card__link {
+  color: #121e3b;
+}
+/* the spine: a pane of the hero's own light, dimmer the longer the wait */
+.ow-shelf__spine {
+  position: absolute;
+  inset: 0;
+  background: rgb(148 184 208 / 0.16);
+  color: #fff;
+  opacity: calc(1 - min(var(--far), 6) * 0.1);
+  transition: background-color var(--btn-tint) var(--btn-ease);
+}
+.ow-shelf__spine > span {
+  position: absolute;
+  top: 1.5rem;
+  left: 0;
+  width: var(--s);
+  max-height: calc(100% - 3rem);
+  display: flex;
+  align-items: center;
+  writing-mode: vertical-rl;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: var(--s);
+  white-space: nowrap;
+  opacity: clamp(0, 1 - var(--open) * 3, 1);
+  transform: translate3d(0, var(--down), 0);
+}
+/* the open story: the client-story card of the services pages */
+.ow-shelf__open {
+  position: absolute;
+  inset: 0;
+  padding: clamp(1.5rem, 2.2vw, 2.25rem);
+  background: #fff;
+  opacity: clamp(0, (var(--open) - 0.12) * 1.7, 1);
+}
+/* as large as fits on one line: story-shelf.tsx works out `--fit` from the figure's length */
+.ow-shelf .sv-card__figure {
+  font-size: calc(var(--w) * var(--fit));
+  white-space: nowrap;
+}
+.ow-shelf .sv-card__detail {
+  font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
+  text-wrap: pretty;
+}
+.ow-shelf .sv-card__client,
+.ow-shelf .sv-card__service {
+  text-wrap: balance;
+}
+.ow-shelf__in {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  opacity: clamp(0, (var(--open) - 0.5) * 2.2, 1);
+  transform: translate3d(calc(var(--near) * 1.5rem), 0, 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ow-shelf .sc-card:not([data-front]) .sc-card__link:hover .ow-shelf__spine {
+    background: rgb(148 184 208 / 0.3);
+  }
+  .ow-shelf .sc-card[data-front] .sc-card__link:hover .sv-arrow {
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
+    color: #fff;
+    transform: rotate(-45deg);
+  }
+}

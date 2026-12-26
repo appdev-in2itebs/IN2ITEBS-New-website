@@ -1,0 +1,242 @@
+/*
+ * Fast track pages (16 Dec 2026): the two blocks the v1 service page gains for a packaged offer.
+ * Sand (the warm route colour of the Advisory hero, rgb 236 214 170) marks what is fixed.
+ */
+
+/* ================================================================ the terms strip */
+.sv.ft-terms {
+  --ft-sand: #f3e6cb;
+  --ft-sand-deep: #c9a96a;
+  background: var(--ft-sand);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+.ft-terms__layout {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3.5rem);
+}
+@media (min-width: 1024px) {
+  .ft-terms__layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+}
+.ft-terms__for {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+}
+.ft-terms__for-text {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+  color: var(--sv-navy);
+  text-wrap: pretty;
+}
+.ft-terms__grid {
+  position: relative;
+  display: grid;
+  gap: 0;
+}
+@media (min-width: 640px) {
+  .ft-terms__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+}
+/* a navy rule drawn across the top once the strip is in view */
+.ft-terms__rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--sv-scene);
+  transform-origin: left;
+  transition: transform 1400ms var(--sv-ease);
+}
+.ft-term {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding-block: 1.4rem;
+  border-bottom: 1px solid rgb(18 30 59 / 0.16);
+  transition:
+    opacity 700ms var(--sv-ease),
+    transform 700ms var(--sv-ease);
+  transition-delay: calc(250ms + var(--i, 0) * 140ms);
+}
+.sv-motion .ft-terms__grid:not([data-in]) .ft-terms__rule {
+  transform: scaleX(0);
+}
+.sv-motion .ft-terms__grid:not([data-in]) .ft-term {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.ft-term__label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgb(18 30 59 / 0.72);
+}
+.ft-term__value {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  color: var(--sv-navy);
+  text-wrap: balance;
+}
+.ft-terms__link {
+  margin-top: 0.75rem;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--sv-navy);
+}
+.ft-terms__link .sv-arrow {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-color: rgb(18 30 59 / 0.3);
+}
+.ft-terms__link:active .sv-arrow {
+  transform: scale(0.94);
+}
+.ft-terms a:focus-visible {
+  outline: 2px solid var(--sv-scene);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ft-terms__link:hover .sv-arrow {
+    background: var(--sv-scene);
+    border-color: var(--sv-scene);
+    color: var(--sv-white);
+    transform: rotate(-45deg);
+  }
+}
+
+/* ================================================================ the scope boundary */
+.ft-out {
+  border-top: 1px solid var(--sv-hair);
+}
+.ft-out li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding-block: clamp(1.25rem, 2.2vw, 1.75rem);
+  border-bottom: 1px solid var(--sv-hair);
+  font-family: var(--sv-display);
+  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+/* a ring with a bar through it: outside the package */
+.ft-out__mark {
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.2em;
+  border: 1.5px solid var(--sv-accent);
+  border-radius: 999px;
+}
+.ft-out__mark::after {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  right: 0.3rem;
+  top: 50%;
+  height: 1.5px;
+  background: var(--sv-accent);
+  transform: translateY(-50%);
+}
+.ft-out__note {
+  margin-top: clamp(1.75rem, 3vw, 2.25rem);
+  max-width: 40rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+  background: #f3e6cb;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--sv-navy);
+}
+
+/* ================================================================ How we price */
+.ft-models {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .ft-models {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ft-model {
+  display: grid;
+  align-content: start;
+  gap: 1.75rem;
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+  border-radius: 1rem;
+  background: var(--sv-white);
+  border: 1px solid var(--sv-hair);
+}
+.ft-model__name {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.ft-model__when {
+  margin-top: -0.75rem;
+}
+.ft-model__group {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sv-hair);
+}
+.ft-model__label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  color: var(--sv-accent);
+}
+.ft-model__group li {
+  position: relative;
+  padding-left: 1.25rem;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+.ft-model__group li + li {
+  margin-top: 0.6rem;
+}
+.ft-model__group li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--sv-light-blue);
+}
+.ft-model__group--ours li::before {
+  background: var(--ft-sand-deep, #c9a96a);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-terms__rule,
+  .ft-term {
+    transition: none;
+  }
+}
+
+/* an unnumbered sv-list */
+.ft-plain li {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ft-plain .sv-body {
+  grid-column: 1;
+}

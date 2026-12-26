@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
-import { loadSiteConfig, type SiteConfig } from "@/components/chat/site-config";
+import { loadSiteConfig, type SiteConfig } from "@/components/layout/site-config";
 
 const DISMISSED = "in2it-announcement-dismissed";
 
@@ -49,7 +49,7 @@ export function Announcement() {
           } catch {}
           setItem(null);
         }}
-        className="shrink-0 rounded-full p-1 text-foreground-muted hover:text-foreground"
+        className="btn-tint shrink-0 rounded-full p-1 text-foreground-muted hover:text-foreground"
       >
         <X size={16} aria-hidden />
       </button>

@@ -1,0 +1,64 @@
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import { Container } from "@/components/ui/container";
+import { HeroChrome } from "@/components/sections/hero-chrome";
+import { HeroGlobe } from "@/components/home-v1/hero-globe";
+import { SheetScroll } from "@/components/home-v1/sheet-scroll";
+
+/**
+ * v1 homepage hero (December 2026 redesign, owner-approved copy, word for word).
+ *
+ * Navy, one screen. The headline stands on two lines at every width, one sentence to a line
+ * (owner, 25 Dec 2026), with the sub-line and the buttons under it. The dotted globe (the page's
+ * one effect, see hero-globe.tsx) fills the right, large and cut by the right and bottom edges,
+ * with arcs only between the five office cities. On a phone it rises from the foot of the screen
+ * under the copy. The headline is all white (owner, 26 Dec 2026) and upright: no italics in
+ * the hero (owner, 16 Dec 2026).
+ *
+ * The tops of the latest insights close this first screen at every width. Scrolling on, hero,
+ * insights and services are one navy scene (sheet-scroll.tsx).
+ *
+ * Entrance, once, CSS only so it runs before hydration: the h1's lines rise out of their own masks
+ * 80ms apart, then the sub-line and the buttons, then the globe settles in. Under
+ * prefers-reduced-motion everything simply stands.
+ */
+const step = (n: number) => ({ "--v1-step": n }) as CSSProperties;
+
+export function HomeHero() {
+  return (
+    // The track holds the hero pinned for one screen of scroll (sheet-scroll.tsx).
+    <div className="v1-hero-track" data-hero-track data-theme="dark">
+      <section aria-labelledby="home-hero-title" className="v1 v1--navy v1-hero">
+        <span aria-hidden className="v1-hero__glow" />
+        <HeroGlobe />
+        <HeroChrome logo="white" flat />
+        <Container className="v1-hero__inner">
+          <h1 id="home-hero-title" className="v1-h1">
+            <span className="v1-line">
+              <span className="v1-line__in" style={step(0)}>
+                Change with confidence.
+              </span>
+            </span>{" "}
+            <span className="v1-line">
+              <span className="v1-line__in" style={step(1.4)}>
+                Run without compromise.
+              </span>
+            </span>
+          </h1>
+          <p className="v1-hero__sub v1-enter" style={step(4)}>
+            500+ specialists across the globe, transforming and running the technology at the heart of your business.
+          </p>
+          <div className="v1-hero__actions v1-enter" style={step(5)}>
+            <Link href="/contact/" className="v1-btn v1-btn--primary">
+              Plan your next change
+            </Link>
+            <Link href="/our-work/" className="v1-btn v1-btn--secondary">
+              See our work
+            </Link>
+          </div>
+        </Container>
+      </section>
+      <SheetScroll />
+    </div>
+  );
+}

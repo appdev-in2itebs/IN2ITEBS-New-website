@@ -1,86 +1,59 @@
 import { test, expect, type Page } from "@playwright/test";
 
-// The homepage hero is a five-slide, auto-rotating carousel on ambient footage (2026-09-15 15:28):
-// the brand copy plus the four service slides that used to follow it in their own section, one
-// clip each, advancing every 4.5 s with no controls of any kind. Since 2026-09-21 the footage is
-// not a video file at all: each clip is a frame sequence (scripts/extract-hero-frames.mjs) that
-// `FrameSequence` draws on a canvas, reporting on `data-frame-sequence`: "playing", "loading",
-// "paused" (hidden tab, motion flag or offscreen) or "poster" (reduced motion or data saver: no
-// frame is ever fetched). The hero carries the `.on-video` palette (the former dark theme) over a
-// 55% black veil; the page's second video section went with the services directory on 2026-09-17.
+// The homepage hero is a five-slide, auto-rotating carousel of copy on navy (`theme-on-brand`),
+// advancing every 4.5 s with no controls of any kind. Behind the copy sits one Firefly motion clip
+// per slide (components/sections/hero-videos.tsx, 27 Nov 2026): a muted, looping <video> (the
+// 1920 px VP9 WebM on a desktop, the 1080 px one on a phone) over the slide's still frame. Under
+// reduced motion or data saver only the still is shown and no clip is ever fetched. Only the clip
+// on screen (and, for the one-second cross-fade, the one leaving) is in the page. The hero leaves
+// room beneath it for the client logo band, so hero plus band fill the first screen.
 const brandHero = "section[data-brand-hero]";
-const heroVideo = `${brandHero} [data-frame-sequence]`;
 const activeSlide = `${brandHero} [data-hero-slide][data-active="true"]`;
-const activeClip = `${brandHero} [data-hero-video][data-active="true"] [data-frame-sequence]`;
-const activeCanvas = `${activeClip} canvas`;
-const activePoster = `${activeClip} img`;
-
-/** The Discover cue went on 2026-09-17 at the owner's request; nothing replaced it in that corner. */
-async function noDiscoverCue(page: Page) {
-  await expect(page.getByRole("link", { name: "Scroll to featured services" })).toHaveCount(0);
-}
+const heroVideo = `${brandHero} video.hero-motion-layer`;
+const heroStill = `${brandHero} img.hero-motion-layer`;
 
 /** Keyboard focus inside the hero holds the rotation, which pins the brand slide for slow runs. */
 async function holdOnBrandSlide(page: Page) {
-  await page.locator(`${brandHero} [data-hero-slide="0"]`).getByRole("link", { name: "Start a conversation" }).focus();
+  await page.locator(`${brandHero} [data-hero-slide="0"]`).getByRole("link").first().focus();
 }
 
-test("desktop: the hero is a five-slide carousel on ambient video with no controls", async ({ page }) => {
+test("desktop: the hero is a five-slide carousel on a motion clip with no controls", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await holdOnBrandSlide(page);
   const hero = page.locator(brandHero);
   await expect(hero).toHaveAttribute("aria-roledescription", "carousel");
-  await expect(hero).toHaveClass(/on-video/);
+  await expect(hero).toHaveClass(/theme-on-brand/);
   await expect(page.locator(`${brandHero} [data-hero-slide]`)).toHaveCount(5);
   await expect(page.locator(activeSlide)).toHaveAttribute("data-hero-slide", "0");
   await expect(page.locator(`${activeSlide} h1`)).toContainText("Change with confidence.");
-  // Only the active clip and the next one are mounted; the active one plays the entry clip.
-  await expect(page.locator(heroVideo)).toHaveCount(2);
-  await expect(page.locator(activeClip)).toHaveAttribute("data-frame-sequence", "playing", { timeout: 20000 });
-  // A flip book, not a video: no <video> anywhere in the hero, a canvas that is being drawn on,
-  // the wide frame set on a desktop, and the first slide's poster underneath.
-  await expect(page.locator(`${brandHero} video`)).toHaveCount(0);
-  await expect(page.locator(activeClip)).toHaveAttribute("data-frame-set", "w1280");
-  await expect(page.locator(activeClip)).toHaveAttribute("data-frame-count", "120");
-  await expect(page.locator(activePoster)).toHaveAttribute("src", /hero-frames\/slide-1\/poster\.jpg$/);
-  const drawn = await page.locator(activeCanvas).evaluate((c: HTMLCanvasElement) => {
-    const data = c.getContext("2d")!.getImageData(0, 0, Math.min(64, c.width), Math.min(64, c.height)).data;
-    return data.some((v, i) => i % 4 === 3 && v > 0);
-  });
-  expect(drawn, "the canvas has frames painted on it").toBe(true);
-  // One 55% black veil sits between the clips and the copy (owner, 2026-09-15 16:20); none of the
-  // earlier layers survive.
-  const veil = page.locator(`${brandHero} .video-veil`);
-  await expect(veil).toHaveCount(1);
-  expect(await veil.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0.55)");
-  for (const gone of [".video-tint", ".video-wash", ".video-wash-copy", ".video-wash-methods"])
-    await expect(page.locator(`${brandHero} ${gone}`)).toHaveCount(0);
-  // The clip wrappers carry z-indexes for the cross-fade. Their container must be its own stacking
-  // context, or those z-indexes escape into the section's and the clips paint above the veil
-  // (which is exactly what happened on 2026-09-15 before this assertion existed).
-  const clips = page.locator(`${brandHero} [data-hero-video]`).first().locator("..");
-  expect(await clips.evaluate((el) => getComputedStyle(el).isolation)).toBe("isolate");
+  // One clip for the slide on screen: the wide WebM in desktop Chrome, over the slide's still.
+  await expect(page.locator(heroVideo)).toHaveCount(1);
+  await expect(page.locator(heroVideo)).toHaveAttribute("src", "/video/hero/brand-1920.webm");
+  await expect(page.locator(heroVideo)).toHaveAttribute("poster", "/video/hero/brand.jpg");
+  expect(await page.locator(heroVideo).evaluate((v: HTMLVideoElement) => v.muted && v.loop)).toBe(true);
+  // The whole background layer is decoration, hidden from assistive technology.
+  await expect(page.locator(heroVideo).locator("xpath=..")).toHaveAttribute("aria-hidden", "true");
   await expect(page.locator(`${brandHero} .hero-ambient`)).toHaveCount(1);
-  // The copy is centred over the footage (owner, 2026-09-17; it used to sit bottom-left), and
-  // nothing in the carousel is a control.
+  // The copy is centred over the footage, and nothing in the carousel is a control.
   const heroBox = (await hero.boundingBox())!;
   const headline = (await page.locator(`${activeSlide} h1`).boundingBox())!;
   const headlineCentre = headline.x + headline.width / 2;
   expect(Math.abs(headlineCentre - (heroBox.x + heroBox.width / 2))).toBeLessThan(40);
-  expect(headline.y).toBeGreaterThan(heroBox.y + heroBox.height * 0.2);
-  expect(headline.y + headline.height).toBeLessThan(heroBox.y + heroBox.height * 0.8);
-  // No carousel controls. The hero's own chrome (2026-09-21) is one button that is not a control:
-  // the hamburger that opens the site drawer.
+  expect(headline.y).toBeGreaterThan(heroBox.y + heroBox.height * 0.15);
+  expect(headline.y + headline.height).toBeLessThan(heroBox.y + heroBox.height * 0.85);
+  // The hero's only button is the hamburger that opens the site menu; it is not a carousel control.
   await expect(page.locator(`${brandHero} button:not([aria-label="Open site menu"])`)).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: /page animation|service carousel|Next service|Previous service/ }),
   ).toHaveCount(0);
-  await noDiscoverCue(page);
-  // The former service carousel and the unapproved testimonial carousel are both absent.
+  await expect(page.getByRole("link", { name: "Scroll to featured services" })).toHaveCount(0);
+  // The former service carousel stays gone. The page's one other carousel is the news card deck.
   await expect(page.locator("#featured-services")).toHaveCount(0);
-  await expect(page.locator('[aria-roledescription="carousel"]')).toHaveCount(1);
-  await expect(page.locator('[aria-roledescription="carousel"]').first()).toHaveAttribute("data-brand-hero", "true");
+  const carousels = page.locator('[aria-roledescription="carousel"]');
+  await expect(carousels).toHaveCount(2);
+  await expect(carousels.first()).toHaveAttribute("data-brand-hero");
+  await expect(carousels.nth(1)).toHaveAttribute("data-news-track");
 });
 
 test("the hero advances on its own every 4.5 seconds and keeps the h1 in the document", async ({ page }) => {
@@ -89,60 +62,85 @@ test("the hero advances on its own every 4.5 seconds and keeps the h1 in the doc
   await expect(page.locator(activeSlide)).toHaveAttribute("data-hero-slide", "0");
   await expect(page.locator(activeSlide)).toHaveAttribute("data-hero-slide", "1", { timeout: 7000 });
   await expect(page.locator(`${activeSlide} h2`)).toContainText("Transform your enterprise with SAP.");
-  await expect(page.locator(activePoster)).toHaveAttribute("src", /hero-frames\/slide-2\/poster\.jpg$/);
-  // Slide 1's h1 stays in the document, hidden, and the leaving clip unmounts once the fade ends.
+  // The arriving slide brings its own clip, and it is the visible layer.
+  const arriving = page.locator(`${heroVideo}[src="/video/hero/sap-1920.webm"]`);
+  await expect(arriving).toHaveCount(1);
+  await expect.poll(() => arriving.evaluate((v) => getComputedStyle(v).opacity)).toBe("1");
+  // Slide 1's h1 stays in the document, hidden.
   await expect(page.locator(`${brandHero} h1`)).toHaveCount(1);
-  await expect(page.locator(heroVideo)).toHaveCount(2, { timeout: 3000 });
   await expect(page.locator(activeSlide)).toHaveAttribute("data-hero-slide", "2", { timeout: 7000 });
 });
 
-test("phones get the narrow frame set and no Discover cue", async ({ page }) => {
+// Fixed 2 December 2026: the leaving clip's release timer lives on its own effect in hero-videos.tsx.
+test("the leaving clip is released once the one-second cross-fade ends", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator(activeSlide)).toHaveAttribute("data-hero-slide", "1", { timeout: 7000 });
+  await expect(page.locator(heroVideo)).toHaveCount(1, { timeout: 3000 });
+});
+
+test("phones get the narrow clip, and no scroll cue sits over the hero", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   await holdOnBrandSlide(page);
-  await expect(page.locator(activeClip)).toHaveAttribute("data-frame-sequence", "playing", { timeout: 20000 });
-  await expect(page.locator(activeClip)).toHaveAttribute("data-frame-set", "w768");
-  // The old Discover cue is gone; the floating scroll-down button in the corner took its job.
-  await expect(page.locator('a[aria-label="Scroll to featured services"]')).toBeHidden();
+  await expect(page.locator(heroVideo)).toHaveAttribute("src", "/video/hero/brand-1080.webm");
+  await expect(page.locator('a[aria-label="Scroll to featured services"]')).toHaveCount(0);
+  // The floating scroll-down button is a desktop affordance only (hidden below lg).
+  await expect(page.getByRole("button", { name: "Scroll down", exact: true })).toBeHidden();
 });
 
-test("reduced motion holds the first slide on its poster and never plays a clip", async ({ page }) => {
+test("reduced motion holds the first slide on its still frame", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await expect(page.locator(activeClip)).toHaveAttribute("data-frame-sequence", "poster");
-  // Not one frame is fetched: only the poster JPEG.
-  await page.waitForTimeout(1500);
-  const frameRequests = await page.evaluate(
-    () => performance.getEntriesByType("resource").filter((e) => /\/hero-frames\/.*\.webp$/.test(e.name)).length,
-  );
-  expect(frameRequests).toBe(0);
+  await expect(page.locator(heroStill)).toHaveAttribute("src", "/video/hero/brand.jpg");
+  await expect(page.locator(`${brandHero} video`)).toHaveCount(0);
   // No rotation under reduced motion: still the brand slide after a full interval and a half.
   await page.waitForTimeout(7000);
   await expect(page.locator(activeSlide)).toHaveAttribute("data-hero-slide", "0");
 });
 
-test("the motion-paused flag pauses the active clip and holds the slide", async ({ page }) => {
+// Fixed 2 December 2026: hero-videos.tsx starts in a "pending" mode that renders the still and fetches nothing.
+test("reduced motion never fetches a hero clip", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await expect(page.locator(activeClip)).toHaveAttribute("data-frame-sequence", "playing", { timeout: 20000 });
+  await page.waitForTimeout(1500);
+  const clips = await page.evaluate(() =>
+    performance
+      .getEntriesByType("resource")
+      .map((e) => e.name)
+      .filter((name) => /\/video\/hero\/.*\.(webm|mp4|webp)$/.test(name)),
+  );
+  expect(clips).toEqual([]);
+});
+
+test("the motion-paused flag holds the slide, and clearing it resumes the rotation", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
   // There is no visible pause control; MotionObserver sets the flag for reduced motion and hidden
-  // tabs, and both the clip and the rotation must keep honouring it.
+  // tabs, and the rotation must keep honouring it. MotionObserver writes the flag itself once it
+  // has hydrated, so wait for that before overriding it, or the override is simply overwritten.
+  await page.locator("html[data-motion-ready]").waitFor({ state: "attached" });
   await page.evaluate(() => (document.documentElement.dataset.motionPaused = "true"));
-  await expect(page.locator(activeClip)).toHaveAttribute("data-frame-sequence", "paused");
   await page.waitForTimeout(6000);
   await expect(page.locator(activeSlide)).toHaveAttribute("data-hero-slide", "0");
   await page.evaluate(() => (document.documentElement.dataset.motionPaused = "false"));
-  await expect(page.locator(activeClip)).toHaveAttribute("data-frame-sequence", "playing", { timeout: 20000 });
+  await expect(page.locator(activeSlide)).toHaveAttribute("data-hero-slide", "1", { timeout: 7000 });
 });
 
-test("the brand hero fills the viewport", async ({ page }) => {
+test("the brand hero and the client band beneath it fill the first screen", async ({ page }) => {
+  // Full motion on purpose: under reduced motion the logo ribbon lays every client out as a static
+  // grid, which makes the band many rows tall by design.
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.screenshot({ path: "test-results/home-brand-hero.png" });
-  const heroBox = await page.locator(brandHero).boundingBox();
-  expect(heroBox!.height).toBeGreaterThanOrEqual(900);
+  const heroBox = (await page.locator(brandHero).boundingBox())!;
+  const band = (await page.locator(`${brandHero} + section[aria-label="Selected clients"]`).boundingBox())!;
+  // The hero is the viewport less the band's reserved height, and the band sits fully on screen.
+  expect(heroBox.height).toBeGreaterThanOrEqual(900 - 150);
+  expect(heroBox.height + band.height).toBeGreaterThanOrEqual(900 - 4);
+  expect(band.y + band.height).toBeLessThanOrEqual(900 + 4);
 });
 
 test("inner-page heroes retain the full-screen rhythm", async ({ page }) => {
@@ -166,8 +164,10 @@ test("the brand slide converges on the centre from four directions", async ({ pa
       label: slide.querySelector("p")!,
       line1: slide.querySelector("h1 span:nth-child(1)")!,
       line2: slide.querySelector("h1 span:nth-child(2)")!,
-      cta: slide.querySelector('a[href="/contact/"]')!,
-      alt: slide.querySelector('a[href="/what-we-do/"]')!,
+      // The slide's two links, primary then secondary. Their destinations are CMS-editable, so
+      // they are picked by order rather than by href.
+      cta: slide.querySelectorAll("a")[0],
+      alt: slide.querySelectorAll("a")[1],
     };
     const seen: Record<string, { minX: number; maxX: number; minY: number; maxY: number; x: number; y: number }> = {};
     const started = performance.now();

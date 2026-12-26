@@ -1,0 +1,466 @@
+/*
+ * About (v1, December 2026). Builds on the services-v1 system (services-v1.css): same palette,
+ * type, buttons, reveal and closing. Only what the About page adds lives here.
+ */
+
+.av-u {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: inherit;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--sv-hair), var(--sv-hair));
+  background-repeat: no-repeat;
+  background-size:
+    0% 1px,
+    100% 1px;
+  background-position:
+    0 calc(50% + 0.8em),
+    0 calc(50% + 0.8em);
+  transition: background-size 220ms var(--sv-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .av-u:hover {
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+}
+.av-u:focus-visible {
+  background-size:
+    100% 1px,
+    100% 1px;
+}
+
+/* ---------------------------------------------------------------- shared splits */
+.av-split {
+  display: grid;
+  gap: 1.75rem;
+}
+@media (min-width: 1024px) {
+  .av-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .av-sticky {
+    position: sticky;
+    top: 7.5rem;
+  }
+}
+.av-statement {
+  max-width: 34ch;
+  font-family: var(--sv-display);
+  font-size: clamp(1.45rem, 2.3vw, 2.15rem);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: -0.012em;
+  color: var(--sv-navy);
+  text-wrap: pretty;
+}
+.av-statement--navy {
+  color: rgb(247 248 250 / 0.88);
+}
+/* a heading with its statement below it, never beside it (owner, 26 Dec 2026) */
+.av-lead {
+  display: grid;
+  gap: clamp(1.25rem, 2.2vw, 2rem);
+}
+.av-lead .av-statement {
+  max-width: 52ch;
+}
+
+/* ---------------------------------------------------------------- hero */
+@media (min-width: 1024px) {
+  .av-hero .sv-hero__grid {
+    grid-template-columns: fit-content(min(46rem, 54vw)) min(34vw, 520px);
+  }
+}
+.av-hero .sv-hero__object-glow {
+  background:
+    radial-gradient(42% 42% at 50% 50%, rgb(30 74 140 / 0.6), transparent 72%),
+    radial-gradient(22% 22% at 64% 64%, rgb(236 214 170 / 0.1), transparent 70%);
+}
+.av-mark {
+  aspect-ratio: 1 / 1;
+}
+
+/* ---------------------------------------------------------------- who we are */
+.av-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  border-top: 1px solid var(--sv-navy);
+}
+@media (min-width: 768px) {
+  .av-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .av-facts {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.av-fact {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1.25rem 1.25rem 1.5rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+}
+.av-fact dt {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--sv-grey);
+}
+.av-fact dd {
+  font-family: var(--sv-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.av-pillars {
+  margin-top: clamp(4rem, 8vw, 7rem);
+  border-top: 1px solid var(--sv-hair);
+}
+.av-pillar {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  border-bottom: 1px solid var(--sv-hair);
+  transition:
+    color 350ms ease,
+    padding 450ms var(--sv-ease);
+}
+.av-pillar__name {
+  font-family: var(--sv-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.av-pillar__line {
+  grid-column: 1 / -1;
+  max-width: 52ch;
+  line-height: 1.6;
+  color: var(--sv-grey);
+  transition: color 350ms ease;
+}
+.av-pillar .sv-arrow {
+  grid-column: 2;
+  grid-row: 1;
+}
+@media (min-width: 1024px) {
+  .av-pillar {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+  .av-pillar__line {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .av-pillar .sv-arrow {
+    grid-column: 3;
+  }
+}
+.av-pillar::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * clamp(1rem, 3vw, 2rem));
+  z-index: -1;
+  border-radius: 1rem;
+  background: var(--sv-scene);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 550ms var(--sv-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .av-pillar:hover {
+    color: var(--sv-white);
+    padding-inline: 1.25rem;
+  }
+  .av-pillar:hover::before {
+    transform: scaleX(1);
+  }
+  .av-pillar:hover .av-pillar__line {
+    color: rgb(255 255 255 / 0.8);
+  }
+  .av-pillar:hover .sv-arrow {
+    background: var(--sv-white);
+    border-color: var(--sv-white);
+    color: var(--sv-scene);
+    transform: rotate(-45deg);
+  }
+}
+
+/* ---------------------------------------------------------------- how we work */
+.av-how__list {
+  border-top: 1px solid var(--sv-navy);
+}
+.av-how__item {
+  display: grid;
+  gap: 0.875rem;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
+  border-bottom: 1px solid var(--sv-hair);
+}
+.av-how__item .sv-body {
+  max-width: 58ch;
+  font-size: 1.0625rem;
+}
+
+/* ---------------------------------------------------------------- leadership */
+.av-roster {
+  border-top: 1px solid var(--sv-navy);
+}
+.av-leader {
+  border-bottom: 1px solid var(--sv-hair);
+  interpolate-size: allow-keywords;
+}
+.av-leader summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.35rem clamp(1rem, 2.5vw, 2rem);
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  cursor: pointer;
+  list-style: none;
+}
+.av-leader summary::-webkit-details-marker {
+  display: none;
+}
+.av-leader__name {
+  font-family: var(--sv-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.av-leader__photo {
+  grid-row: 1 / span 2;
+  width: clamp(4.5rem, 8vw, 7rem);
+  height: clamp(4.5rem, 8vw, 7rem);
+  border-radius: 0.875rem;
+  object-fit: cover;
+  object-position: 50% 20%;
+  background: var(--sv-off);
+}
+.av-leader__name {
+  grid-column: 2;
+  align-self: end;
+}
+.av-leader__title {
+  grid-column: 2;
+  align-self: start;
+  font-size: 0.9375rem;
+  color: var(--sv-grey);
+}
+.av-leader__toggle {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--sv-hair);
+  transition:
+    transform 140ms var(--sv-ease),
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+.av-leader__toggle svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.av-leader summary:active .av-leader__toggle {
+  transform: scale(0.94);
+}
+.av-leader__vert {
+  transform-origin: 10px 10px;
+  transition: transform 300ms var(--sv-ease);
+}
+.av-leader[open] .av-leader__vert {
+  transform: scaleY(0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .av-leader summary:hover .av-leader__toggle {
+    background: var(--sv-scene);
+    border-color: var(--sv-scene);
+    color: var(--sv-white);
+  }
+}
+.av-leader summary:focus-visible {
+  outline: 2px solid var(--sv-accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.av-leader__bio {
+  display: grid;
+  gap: 1rem;
+  max-width: 62ch;
+  padding-bottom: 2.25rem;
+  line-height: 1.7;
+  color: var(--sv-grey);
+}
+.av-leader__bio .av-u {
+  justify-self: start;
+  color: var(--sv-navy);
+}
+/* the bio opens by height where the browser can animate it, and simply appears elsewhere */
+.av-leader::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    height 300ms var(--sv-ease),
+    opacity 220ms ease,
+    content-visibility 300ms allow-discrete;
+}
+.av-leader[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------- where we are */
+.av-where__grid {
+  display: grid;
+  gap: 3rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+@media (min-width: 1024px) {
+  .av-where__grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: end;
+  }
+}
+.av-map {
+  position: relative;
+  width: 100%;
+}
+@media (max-width: 1023px) {
+  .av-map {
+    order: -1;
+  }
+}
+.av-map__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.av-map__label {
+  position: absolute;
+  transform: translate(0.75rem, -50%);
+  font-size: clamp(0.75rem, 1vw, 0.875rem);
+  font-weight: 500;
+  white-space: nowrap;
+  color: rgb(247 248 250 / 0.9);
+  transition:
+    opacity 600ms var(--sv-ease),
+    translate 600ms var(--sv-ease);
+  transition-delay: calc(900ms + var(--i) * 70ms);
+}
+.av-map__label--centre {
+  color: var(--sv-sand, #ecd6aa);
+}
+.av-map__label[data-side="left"] {
+  transform: translate(calc(-100% - 0.75rem), -50%);
+}
+.av-map__label[data-side="above"] {
+  transform: translate(-50%, calc(-100% - 0.6rem));
+}
+.sv-motion .av-map:not([data-in]) .av-map__label {
+  opacity: 0;
+  translate: 0 6px;
+}
+@media (max-width: 639px) {
+  /* on a phone the four Indian cities crowd: name Bengaluru only, the list below names the rest */
+  .av-map__label--centre:not(:first-of-type) {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  /* the smallest phones: the easternmost label (Singapore) sits on the map side of its pin */
+  .av-map__label--office:last-of-type {
+    transform: translate(calc(-100% - 0.6rem), -50%);
+  }
+}
+
+.av-places {
+  display: grid;
+  gap: 2.25rem 2rem;
+  align-content: end;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .av-places {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .av-places__more {
+    grid-column: 1 / -1;
+  }
+}
+main .sv .av-places__label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-family: var(--sv-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgb(247 248 250 / 0.72);
+}
+.av-key {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+}
+.av-key--centre {
+  background: #ecd6aa;
+}
+.av-key--office {
+  background: #ffffff;
+}
+.av-places ul {
+  display: grid;
+  gap: 0.4rem;
+  font-family: var(--sv-display);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.25;
+}
+.av-places li span {
+  font-family: var(--sv-sans);
+  font-size: 0.875rem;
+  color: rgb(247 248 250 / 0.6);
+  margin-left: 0.35rem;
+}
+.av-places__more {
+  justify-self: start;
+  color: var(--sv-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-leader::details-content,
+  .av-pillar,
+  .av-pillar::before {
+    transition: none;
+  }
+}
+
+/* the bio lines up under the name, past the portrait */
+@media (min-width: 768px) {
+  .av-leader__bio {
+    margin-left: calc(clamp(4.5rem, 8vw, 7rem) + clamp(1rem, 2.5vw, 2rem));
+  }
+}

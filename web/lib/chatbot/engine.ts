@@ -28,7 +28,8 @@ export type SiteEntry = {
   aliases?: string[];
 };
 
-export type Opening = { id: string; title: string; location: string; employment_type: string };
+/** `href` is set when the role's page is elsewhere (a Keka job page), otherwise its page here is used. */
+export type Opening = { id: string; title: string; location: string; employment_type: string; href?: string };
 
 export type BotLink = { label: string; url: string };
 
@@ -165,10 +166,10 @@ export function reply(
       intent: "careers",
       text: open.length
         ? `We have ${open.length} open ${open.length === 1 ? "role" : "roles"} right now. Pick one to see the details and apply with your CV.`
-        : "There are no open roles listed right now, but you can still send us your CV through the careers page.",
+        : "There are no open roles listed right now. New roles appear on the careers page as soon as they are published.",
       openings: open.slice(0, 8),
-      links: [{ label: "All current openings", url: "/careers/current-openings/" }],
-      suggestions: ["Our culture", "Share my requirement"],
+      links: [{ label: "All open roles", url: "/careers/#roles" }],
+      suggestions: ["Share my requirement"],
     };
   }
 

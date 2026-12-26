@@ -119,10 +119,7 @@ export function HomeTeam({ leadership = shippedLeadership }: { leadership?: Lead
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">The people behind the work</p>
           </StaggerItem>
           <StaggerItem>
-            <h2
-              id="home-team-title"
-              className="mx-auto mt-5 max-w-[16ch] text-[clamp(2.4rem,4.4vw,4rem)] font-semibold leading-[0.98] tracking-[-0.05em]"
-            >
+            <h2 id="home-team-title" className="mx-auto mt-5 max-w-[16ch] text-band font-medium">
               <Words>Meet our team.</Words>
             </h2>
           </StaggerItem>
@@ -176,7 +173,7 @@ export function HomeTeam({ leadership = shippedLeadership }: { leadership?: Lead
                       {/* Fixed line budgets for the name and the title: a two-line name must not push
                           one card's bio below its neighbours'. */}
                       <div className="min-w-0 flex-1">
-                        <h3 className="line-clamp-2 min-h-[2.4rem] text-[0.95rem] font-semibold leading-tight tracking-[-0.02em] text-foreground">
+                        <h3 className="line-clamp-2 min-h-[2.4rem] text-[0.95rem] font-medium leading-tight tracking-[-0.01em] text-foreground">
                           {leader.name}
                         </h3>
                         <p className="label-caps mt-1 line-clamp-2 block text-[0.66rem] leading-tight text-gold">
@@ -186,7 +183,7 @@ export function HomeTeam({ leadership = shippedLeadership }: { leadership?: Lead
                     </div>
 
                     {/* The bios run from one line to a full page on the source pages, so the card shows
-                        a fixed five and /about/#leadership carries every word. */}
+                        a fixed five and /about/our-leadership/ carries every word. */}
                     <p className="line-clamp-4 min-h-[5.1rem] text-[0.84rem] leading-relaxed text-foreground-muted">
                       {leader.bio}
                     </p>
@@ -214,7 +211,7 @@ export function HomeTeam({ leadership = shippedLeadership }: { leadership?: Lead
 
         <div className="mt-8 flex justify-center">
           <Link
-            href="/about/#leadership"
+            href="/about/our-leadership/"
             className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold hover:underline"
           >
             Read the full profiles <ArrowUpRight aria-hidden size={18} />

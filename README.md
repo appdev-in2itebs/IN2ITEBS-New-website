@@ -10,7 +10,9 @@ passes CI ships to the Azure VM (see docs/AZURE_VM_HOSTING.md).
 .
 ├── README.md                 # this file
 ├── .github/workflows/        # ci.yml (checks + tests) and deploy.yml (Azure VM over SSH)
-├── docs/                     # ADMIN_AND_CHATBOT_SETUP.md (connect Supabase, first admin),
+├── docs/                     # CONTENT_REBUILD_2026-11.md (READ FIRST: the November 2026 content and
+│                             # structure rebuild, what changed and what is still outstanding),
+│                             # ADMIN_AND_CHATBOT_SETUP.md (connect Supabase, first admin),
 │                             # AZURE_VM_HOSTING.md (the VM, Supabase, go-live), DNS_MIGRATION.md (Cloudflare, historical),
 │                             # website-platform-blueprint.docx (architecture and roadmap)
 ├── assets/hero-images/       # original hero artwork (PNG), one folder per site menu; see its README
@@ -64,6 +66,7 @@ Copy `web/.env.example` to `web/.env.local` and fill in what you need. `.env.loc
 | `NEXT_PUBLIC_SITE_URL` | build | Public origin used for canonical URLs, sitemap and the enquiry origin allow-list. Defaults to `https://www.in2itebs.com`. |
 | `LEAD_WEBHOOK_URL` | for lead delivery | HTTPS endpoint that durably accepts an enquiry before returning 2xx. Unset: the form answers 503 asking the visitor to email instead, and `/api/health/` reports `leadDeliveryConfigured: false`. |
 | `LEAD_WEBHOOK_TOKEN` | for lead delivery | Bearer token sent to the webhook. |
+| `LEAD_WEBHOOK_DOCUMENTS` | optional | `1` sends a document attached to a brief (/contact/) in the webhook body as `document: {name, mimeType, contentBase64}` (up to 10 MB, about 14 MB of JSON). Off (`0`) until the receiving flow expects it. |
 | `ALLOWED_ORIGINS` | optional | Extra browser origins (comma-separated) allowed to submit the enquiry form, e.g. a staging host. |
 | `TRUST_PROXY_HEADERS` | optional | `1` only behind an ingress that overwrites `X-Forwarded-*`; leave `0` otherwise (see the comments in `.env.example`). |
 

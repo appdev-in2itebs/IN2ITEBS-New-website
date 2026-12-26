@@ -31,7 +31,14 @@ function transporter() {
   return transport;
 }
 
-export type Mail = { to: string | string[]; subject: string; html: string; text: string; replyTo?: string };
+export type Mail = {
+  to: string | string[];
+  subject: string;
+  html: string;
+  text: string;
+  replyTo?: string;
+  attachments?: { filename: string; content: Buffer; contentType?: string }[];
+};
 
 export async function sendMail(mail: Mail) {
   if (!mailConfigured()) throw new Error("Email is not configured: set SMTP_HOST, SMTP_USER and SMTP_PASS.");

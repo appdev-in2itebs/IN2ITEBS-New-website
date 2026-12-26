@@ -1,0 +1,20 @@
+/* Wide screens (owner, 16 Dec 2026): on monitors wider than about 1600px the page sat in a fixed
+   1280px column and the sides read as blank. Two changes, both off below 1600px so laptops and
+   phones are untouched:
+   1. The root size grows gently with the window (to at most 115% at about 2560px). Type, spacing
+      and the column all scale together, so line lengths in `ch` stay the same and stay readable.
+   2. The shared `.container` column widens from 80rem to as much as 100rem, keeping a margin of
+      at least 6vw on each side.
+   Section backgrounds, the hero globe and other art were already full-bleed; they now meet a
+   wider column instead of a narrow one. This file loads after globals.css so it wins over
+   Tailwind's own `.container` rule. */
+
+@media (min-width: 1600px) {
+  html {
+    font-size: clamp(100%, calc(75% + 0.25vw), 115%);
+  }
+
+  .container {
+    max-width: min(88vw, 100rem);
+  }
+}

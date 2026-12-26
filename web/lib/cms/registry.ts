@@ -203,7 +203,21 @@ export const CONTENT_TYPES = {
           { key: "src", label: "Picture (for a picture block)", kind: "picture" },
           { key: "href", label: "Link address (for a link block)", kind: "text", max: 300 },
         ],
-        keep: ["strong", "alt"],
+        keep: [
+          "strong",
+          "alt",
+          "lead",
+          "n",
+          "level",
+          "width",
+          "height",
+          "label",
+          "caption",
+          "head",
+          "rows",
+          "title",
+          "items",
+        ],
         max: 200,
       },
     ] as Field[],
@@ -232,7 +246,10 @@ export const CONTENT_TYPES = {
   },
   homeHero: {
     label: "Homepage hero",
-    collection: "home-hero",
+    // New key 3 Dec 2026: copies saved under "home-hero" predate the current slides (old links,
+    // Oracle and Microsoft on slide 4) and replaced them on every site that had one. Those rows are
+    // left in place, unused; edits from now on save here. Keep in step with lib/cms/content.ts.
+    collection: "home-hero-2026-12",
     shape: "list",
     intro: "The big headline slides at the top of the homepage: label, headline, text and the two buttons on each.",
     fields: [
@@ -243,8 +260,8 @@ export const CONTENT_TYPES = {
         itemLabel: "slide",
         titleKey: "label",
         max: 5,
-        keep: ["id", "frames"],
-        hint: "Five slides, each over its own film. Drag to change the order.",
+        keep: ["id"],
+        hint: "Five slides of copy over the brand ground. Drag to change the order.",
         fields: [
           { key: "label", label: "Small label", kind: "text", max: 80, required: true },
           {
@@ -349,7 +366,9 @@ export function pathsToRefresh(type: ContentType, key: string): { path: string; 
     case "industries":
       return [{ path: `/industries/${key}/` }];
     case "partners":
-      return [{ path: `/partners/${key}/` }, { path: "/partners/" }];
+      // Partners have no page of their own (the Partnerships page was removed, owner, 15 Dec 2026):
+      // revalidate the About page and the homepage, whose partner bands list them.
+      return [{ path: "/about/" }, { path: "/" }];
     case "news":
       return [{ path: `/insights/${key}/` }, { path: "/insights/" }, { path: "/" }, { path: "/sitemap.xml" }];
     case "leadership":

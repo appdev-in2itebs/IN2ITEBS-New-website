@@ -32,18 +32,21 @@ export function ScrollDown() {
   const scrollDown = () => {
     const bar = document.querySelector<HTMLElement>(".site-header");
     const offset = bar?.offsetHeight ?? 0;
-    // The next page block whose top is still below the header: the top-level blocks of <main>,
-    // then the footer. Anything within 40px of where we are does not count, or a click could
-    // stall on a block that merely overlaps the current one.
-    const blocks = [
-      ...Array.from(document.querySelectorAll<HTMLElement>("main > *")),
-      ...Array.from(document.querySelectorAll<HTMLElement>("footer")),
-    ].filter((el) => el.getClientRects().length > 0);
-    const next = blocks.find((el) => el.getBoundingClientRect().top - offset > 40);
-    const top = next
-      ? next.getBoundingClientRect().top + window.scrollY - offset
-      : window.scrollY + window.innerHeight * 0.85;
-    window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+    // The next page block whose top is still below the header: the top-level blocks of <main>, then
+    // the footer. Anything within 40px of where we are does not count, or a click could stall on a
+    // block that merely overlaps the current one. A block that holds several full-screen stages (the
+    // homepage's opening scene) marks each one with data-scroll-stop; those park at the very top of
+    // the screen, since a stage already leaves room for the header.
+    const y = window.scrollY;
+    const top = (selector: string, room: number) =>
+      Array.from(document.querySelectorAll<HTMLElement>(selector))
+        .filter((el) => el.getClientRects().length > 0)
+        .map((el) => el.getBoundingClientRect().top - room);
+    const next = [...top("main > *", offset), ...top("footer", offset), ...top("main [data-scroll-stop]", 0)].filter(
+      (distance) => distance > 40,
+    );
+    const target = y + (next.length ? Math.min(...next) : window.innerHeight * 0.85);
+    window.scrollTo({ top: target, behavior: reduced ? "auto" : "smooth" });
   };
 
   return (
@@ -56,9 +59,10 @@ export function ScrollDown() {
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
       className={cn(
-        "group fixed bottom-24 right-6 z-30 h-12 w-12 items-center justify-center rounded-full border shadow-glass backdrop-blur-md transition-[background-color,border-color,color,transform,box-shadow] duration-300 ease-out hover:-translate-y-px hover:shadow-glass-hover motion-reduce:transition-none",
+        "btn-hold group fixed bottom-24 right-6 z-30 h-12 w-12 items-center justify-center rounded-full border shadow-glass backdrop-blur-md transition-[background-color,border-color,color,translate,box-shadow] duration-300 [transition-timing-function:var(--btn-ease)] hover:[translate:0_-2px] hover:shadow-glass-hover motion-reduce:transition-none",
         // The display class must not override the `hidden` attribute, so it only applies while shown.
-        nearFooter && !focused ? "hidden" : "inline-flex",
+        // Off below the large breakpoint: on a phone it sat over buttons beside the chat button.
+        nearFooter && !focused ? "hidden" : "hidden lg:inline-flex",
         overHero
           ? "border-on-brand/30 bg-on-brand/10 text-on-brand hover:bg-on-brand/20"
           : "border-glass-line/60 bg-glass/85 text-foreground hover:border-action/40 hover:text-action",

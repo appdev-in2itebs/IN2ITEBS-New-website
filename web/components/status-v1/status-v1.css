@@ -1,0 +1,116 @@
+/* Page not found and the enquiry confirmation (v1, December 2026). Builds on services-v1.css. */
+
+.st {
+  display: grid;
+  align-items: stretch;
+  min-height: min(100svh, 60rem);
+  padding-block: clamp(8.5rem, 20svh, 12rem) clamp(2rem, 5svh, 3.5rem);
+}
+.st-grid {
+  display: grid;
+  gap: 3rem;
+  width: 100%;
+  align-content: space-between;
+}
+main .sv.st .sv-h1 {
+  max-width: 14ch;
+}
+.st-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 2.5rem;
+}
+.st-ref {
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  color: rgb(247 248 250 / 0.74);
+  overflow-wrap: anywhere;
+}
+.st-mark {
+  width: min(52vw, 13rem);
+  overflow: visible;
+}
+@media (min-width: 900px) {
+  .st-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: center;
+  }
+  .st-mark {
+    justify-self: end;
+    width: min(27vw, 24rem);
+  }
+  .st-links {
+    grid-column: 1 / -1;
+  }
+}
+.st-mark__a {
+  fill: rgb(148 184 208);
+}
+.st-mark__b {
+  fill: rgb(92 140 186);
+}
+.st-mark__c {
+  fill: rgb(163 203 230);
+}
+.st-mark__d {
+  fill: rgb(236 214 170);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-mark="apart"] .st-mark__d {
+  transform: translate(0.42px, 0.4px) rotate(24deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-mark="apart"] .st-mark__d {
+    animation: st-slip 1100ms cubic-bezier(0.77, 0, 0.175, 1) 900ms both;
+  }
+  [data-mark="whole"] .st-mark__d {
+    animation: st-home 1200ms var(--sv-ease) 500ms both;
+  }
+}
+@keyframes st-slip {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+@keyframes st-home {
+  from {
+    transform: translate(0.42px, 0.4px) rotate(24deg);
+  }
+  to {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+.st-links {
+  padding-top: 1rem;
+  border-top: 1px solid var(--sv-hair);
+}
+.st-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+}
+.st-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: rgb(247 248 250 / 0.8);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .st-links a:hover {
+    color: var(--sv-white);
+    text-decoration-color: #ecd6aa;
+  }
+}
+@media (max-width: 479px) {
+  .st-actions .sv-btn {
+    width: 100%;
+  }
+}

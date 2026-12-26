@@ -27,7 +27,7 @@ export function FeatureGrid({
       {features.map((f) => (
         <StaggerItem key={f.title} className="h-full">
           <Card bezel={bezel} className="h-full">
-            <h3 className="text-h3 font-bold text-foreground">{f.title}</h3>
+            <h3 className="text-h3 font-medium text-foreground">{f.title}</h3>
             {f.body ? <p className="mt-3 text-[0.95rem] leading-relaxed text-foreground-muted">{f.body}</p> : null}
             {f.bullets?.length ? (
               <ul className="mt-4 space-y-2">

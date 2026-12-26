@@ -1,229 +1,278 @@
 import type { NavItem, PracticeSummary } from "./types";
 import { servicesMenu } from "./legacy-services";
 
-/** Three-pillar architecture (Content Blueprint, Deck 2). */
+/**
+ * NAVIGATION — the approved architecture, November 2026.
+ *
+ * Six top-level items plus one persistent button, "Plan your next change" (the sections review,
+ * 13 Dec 2026: Client work became "Our work" to match the hero's "See our work", and Contact left
+ * the list to become the button). Every item resolves to a real hub page.
+ * None points at a dropdown only, and none points at "#".
+ *
+ * Three rules this file enforces:
+ *  1. Service URLs are FLAT — /services/<slug>/. The pillar is a grouping in the menu and on the
+ *     hub page, never a path segment, so renaming or regrouping a pillar later moves no URL.
+ *  2. No count appears in a label. "Industries", never "Our nine industries".
+ *  3. A page is listed here only when it exists and has proof behind it. Build the slot, not the
+ *     page: a capability without evidence belongs in the credentials register, not the menu.
+ */
 
-// SAP flagship sub-pages (the deep-dive set).
-export const sapChildren: NavItem[] = [
-  { label: "SAP Overview", href: "/sap-enterprise-solutions/" },
-  { label: "RISE with SAP", href: "/sap-enterprise-solutions/rise-with-sap/" },
-  { label: "SAP GROW Fast", href: "/sap-enterprise-solutions/grow-fast/" },
-  { label: "RISE vs GROW", href: "/sap-enterprise-solutions/rise-vs-grow/" },
-  { label: "Migrations", href: "/sap-enterprise-solutions/migrations/" },
-  { label: "SuccessFactors / HXM", href: "/sap-enterprise-solutions/successfactors/" },
-  { label: "Health Check 360", href: "/sap-enterprise-solutions/health-check-360/" },
-  { label: "Concur", href: "/sap-enterprise-solutions/concur/" },
-  { label: "Ariba", href: "/sap-enterprise-solutions/ariba/" },
-  { label: "Joule", href: "/sap-enterprise-solutions/joule/" },
-  { label: "Clean Core / BTP", href: "/sap-enterprise-solutions/clean-core/" },
-  { label: "Syniti Data Management", href: "/sap-enterprise-solutions/syniti/" },
-  { label: "SAP Analytics Cloud", href: "/sap-enterprise-solutions/analytics-cloud/" },
-  { label: "ABAP Factory", href: "/sap-enterprise-solutions/abap-factory/" },
-];
-
-/** Pillars used on hub pages + the mega-menu. */
+/** The three service pillars. Categories, not vendors — each absorbs new platforms without renaming. */
 export const pillars: PracticeSummary[] = [
   {
-    slug: "platform-services",
-    name: "Platform Services",
-    tagline: "SAP, SuccessFactors, Salesforce, Workday, Oracle and Microsoft: full lifecycle, one accountable partner.",
-    href: "/platform-services/",
+    slug: "advisory",
+    name: "Advisory",
+    tagline: "Transformation strategy, enterprise architecture, governance, risk and data protection.",
+    href: "/services/advisory/",
   },
   {
-    slug: "advisory-services",
-    name: "Advisory Services",
-    tagline: "Consulting-led transformation — strategy, enterprise architecture, AI strategy and program governance.",
-    href: "/advisory/",
+    slug: "enterprise-systems",
+    name: "Enterprise Systems",
+    tagline: "The systems behind finance, supply chain, manufacturing, sales and HR, implemented and supported.",
+    href: "/services/enterprise-systems/",
   },
   {
     slug: "digital-data-ai",
     name: "Digital, Data & AI",
-    tagline:
-      "Engineering-led transformation — application engineering, AI & automation, data & analytics, integration & cloud.",
-    href: "/digital-data-ai/",
+    tagline: "Engineering around and beyond the packaged core — applications, data, AI and the integration spine.",
+    href: "/services/digital-data-ai/",
   },
-  {
-    slug: "delivery-excellence",
-    name: "Delivery Excellence",
-    tagline: "FastForward methodology, development factory and global AMS bench behind every engagement.",
-    href: "/delivery-excellence/",
-  },
-];
-
-// Practice cards used on the Platform Services hub.
-export const platformPractices: PracticeSummary[] = [
-  {
-    slug: "sap",
-    name: "SAP Enterprise Solutions",
-    tagline: "SAP Gold Partner across S/4HANA, SuccessFactors, Ariba, Concur, analytics and BTP.",
-    href: "/sap-enterprise-solutions/",
-  },
-  {
-    slug: "salesforce",
-    name: "Salesforce",
-    tagline: "Customer experience across Sales, Service, Marketing, Commerce and Industry Clouds.",
-    href: "/salesforce/",
-  },
-  {
-    slug: "workday",
-    name: "Workday",
-    tagline: "HR and finance transformation on a single cloud platform.",
-    href: "/workday/",
-  },
-  {
-    slug: "successfactors",
-    name: "SAP SuccessFactors",
-    tagline: "HR transformation across core HR, talent and workforce experience.",
-    href: "/sap-enterprise-solutions/successfactors/",
-  },
-  {
-    slug: "oracle",
-    name: "Oracle",
-    tagline: "Enterprise applications, Oracle Cloud ERP, JD Edwards and database services.",
-    href: "/oracle/",
-  },
-  {
-    slug: "microsoft",
-    name: "Microsoft",
-    tagline: "Dynamics 365, Microsoft 365, SharePoint and Azure services.",
-    href: "/microsoft/",
-  },
-];
-
-/** The "What We Do" mega-menu — pillar-grouped with nested sub-items. */
-export const whatWeDoMenu: NavItem[] = [
-  {
-    label: "Platform Services",
-    href: "/platform-services/",
-    children: [
-      { label: "SAP Enterprise Solutions", href: "/sap-enterprise-solutions/", children: sapChildren },
-      { label: "Salesforce", href: "/salesforce/" },
-      { label: "Workday", href: "/workday/" },
-      { label: "SAP SuccessFactors", href: "/sap-enterprise-solutions/successfactors/" },
-      { label: "Oracle", href: "/oracle/" },
-      { label: "Microsoft", href: "/microsoft/" },
-    ],
-  },
-  {
-    label: "Advisory Services",
-    href: "/advisory/",
-    children: [
-      { label: "Transformation Advisory", href: "/advisory/#transformation-advisory" },
-      { label: "Strategy & Governance", href: "/advisory/#strategy-governance" },
-      { label: "Enterprise Architecture", href: "/advisory/#enterprise-architecture" },
-      { label: "Change & Assurance", href: "/advisory/#change-assurance" },
-    ],
-  },
-  {
-    label: "Digital, Data & AI",
-    href: "/digital-data-ai/",
-    children: [
-      { label: "Application Engineering", href: "/digital-data-ai/application-engineering/" },
-      { label: "AI & Automation", href: "/digital-data-ai/ai-automation/" },
-      { label: "Data & Analytics", href: "/digital-data-ai/#data-analytics" },
-      { label: "Integration & Cloud", href: "/digital-data-ai/#integration-cloud" },
-    ],
-  },
-  {
-    label: "Delivery Excellence",
-    href: "/delivery-excellence/",
-    children: [
-      { label: "FastForward Methodology", href: "/delivery-excellence/#fastforward" },
-      { label: "AMS Transition", href: "/delivery-excellence/#transition" },
-      { label: "Development Factory", href: "/delivery-excellence/#factory" },
-    ],
-  },
-];
-
-/** The Industries dropdown, item for item as the existing site's menu lists it, each to that page. */
-export const industriesMenu: NavItem[] = [
-  { label: "Automobiles", href: "/industries/automobiles/" },
-  { label: "FMCG", href: "/industries/fmcg/" },
-  { label: "Manufacturing", href: "/industries/manufacturing/" },
-  { label: "Textiles", href: "/industries/textiles/" },
-  { label: "Professional Services", href: "/industries/professional-services/" },
-  { label: "Heavy Engineering", href: "/industries/heavy-engineering/" },
-  { label: "Retail & Ecommerce", href: "/industries/retail-ecommerce/" },
-  { label: "Energy and Utilities", href: "/industries/energy-and-utilities/" },
-  { label: "Chemical & Fertilizers", href: "/industries/chemical-fertilizers/" },
-  { label: "Banking, Financial Services & Insurance", href: "/industries/banking/" },
-  { label: "Government & Public Enterprises", href: "/industries/government/" },
-  { label: "Pharma, Healthcare & Life Science", href: "/industries/healthcare-life-science/" },
-  { label: "Media & Telecommunications", href: "/industries/telecom/" },
-  { label: "Engineering & Constructions (ECNO)", href: "/industries/engineering-constructions-ecno/" },
-];
-
-/** The Partners dropdown, in the existing site's order; each goes to that partner's own page. */
-export const partnersMenu: NavItem[] = [
-  { label: "SAP", href: "/partners/sap/" },
-  { label: "SAP Qualtrics", href: "/partners/sap-qualtrics/" },
-  { label: "SAP Concur", href: "/partners/sap-concur/" },
-  { label: "Microsoft", href: "/partners/microsoft/" },
-  { label: "Oracle", href: "/partners/oracle/" },
-  { label: "Open Text", href: "/partners/open-text/" },
-  { label: "IBM", href: "/partners/ibm/" },
-  { label: "Newgen", href: "/partners/newgen/" },
-  { label: "HP", href: "/partners/hp/" },
-  { label: "AWS", href: "/partners/aws/" },
 ];
 
 /**
- * The primary navigation, rebuilt on 2026-09-19 to the existing in2itebs.com menu: Home, Services
- * (its eight-group mega-menu), Industries, Partners, About, Contact and Career, with the same
- * items under each. The landing page itself is untouched; only the header follows the old site.
+ * Enterprise Systems: five capabilities (HR and payroll left out of the menu, owner 17 Dec 2026), then the Fast tracks that belong to the pillar
+ * (owner, 17 Dec 2026). Vendor products are not menu items; they appear as platform tags.
  */
+export const enterpriseSystemsChildren: NavItem[] = [
+  { label: "ERP transformation", href: "/services/erp-transformation/" },
+  { label: "Cloud migration and modernisation", href: "/services/cloud-migration/" },
+  { label: "Integration and automation", href: "/services/integration-and-automation/" },
+  { label: "Managed services and support", href: "/services/managed-services/" },
+  { label: "Industry solutions", href: "/services/industry-solutions/" },
+  { label: "Converged Pulse", href: "/services/converged-pulse/" },
+  { label: "Converged Flow", href: "/services/converged-flow/" },
+  { label: "Converged Momentum", href: "/services/converged-momentum/" },
+  { label: "ECC Prism", href: "/services/ecc-prism/" },
+  { label: "Smart Meter to Cash", href: "/services/smart-meter-to-cash/" },
+];
+
+/**
+ * Advisory — the hub and four service pages (owner's production brief, 27 Nov 2026). The four were
+ * held back until each was scoped as a standalone offer with a case study behind it; the brief
+ * settles that, and publishes them under /services/advisory/.
+ */
+export const advisoryChildren: NavItem[] = [
+  {
+    label: "Transformation strategy and governance",
+    href: "/services/advisory/transformation-strategy-and-governance/",
+  },
+  { label: "Enterprise architecture", href: "/services/advisory/enterprise-architecture/" },
+  { label: "Data protection and privacy", href: "/services/advisory/data-protection-and-privacy/" },
+  { label: "AI governance", href: "/services/advisory/ai-governance/" },
+];
+
+/** Digital, Data & AI — five pages plus the hub. */
+export const digitalDataAiChildren: NavItem[] = [
+  { label: "Applied AI", href: "/services/applied-ai/" },
+  { label: "Application Engineering", href: "/services/application-engineering/" },
+  { label: "The Application Estate Review", href: "/services/application-estate-review/" },
+  { label: "Data Engineering and Analytics", href: "/services/data-engineering-analytics/" },
+  { label: "Enterprise Data Management", href: "/services/enterprise-data-management/" },
+];
+
+/**
+ * The Services dropdown (redesigned 13 Dec 2026, after the owner found the 27 Nov version
+ * cluttered). One job: get to the right page in one move. Three columns, one per pillar, each the
+ * pillar's name and the same pages its homepage card links to, so the site says one thing one way.
+ * The named, fixed-scope offers sit together in one quiet card on the right instead of being mixed
+ * into the platform list. No heading, intro, taglines or repeated "Explore" links: the pillar name
+ * is the way in, and the pillar page does the explaining.
+ */
+export const servicesMenuPractices = {
+  practices: [
+    {
+      name: "Advisory",
+      href: "/services/advisory/",
+      links: [
+        {
+          label: "Transformation strategy and governance",
+          href: "/services/advisory/transformation-strategy-and-governance/",
+        },
+        { label: "Enterprise architecture", href: "/services/advisory/enterprise-architecture/" },
+        { label: "Data protection and DPDP", href: "/services/advisory/data-protection-and-privacy/" },
+        { label: "AI governance", href: "/services/advisory/ai-governance/" },
+      ],
+    },
+    {
+      name: "Enterprise Systems",
+      href: "/services/enterprise-systems/",
+      links: [
+        { label: "ERP transformation", href: "/services/erp-transformation/" },
+        { label: "Cloud migration and modernisation", href: "/services/cloud-migration/" },
+        { label: "Integration and automation", href: "/services/integration-and-automation/" },
+        { label: "Managed services and support", href: "/services/managed-services/" },
+        { label: "Industry solutions", href: "/services/industry-solutions/" },
+      ],
+    },
+    {
+      name: "Digital, Data & AI",
+      href: "/services/digital-data-ai/",
+      links: [
+        { label: "Applied AI", href: "/services/applied-ai/" },
+        { label: "Application Engineering", href: "/services/application-engineering/" },
+        { label: "Data Engineering and Analytics", href: "/services/data-engineering-analytics/" },
+        { label: "Enterprise Data Management", href: "/services/enterprise-data-management/" },
+      ],
+    },
+  ],
+  offers: {
+    heading: "Fast tracks",
+    body: "Pre-built offerings with a fixed scope and fixed pricing.",
+    links: [
+      { label: "ECC Prism", href: "/services/ecc-prism/" },
+      { label: "The Application Estate Review", href: "/services/application-estate-review/" },
+      { label: "Converged Pulse", href: "/services/converged-pulse/" },
+      { label: "Converged Flow", href: "/services/converged-flow/" },
+      { label: "Converged Momentum", href: "/services/converged-momentum/" },
+      { label: "Smart Meter to Cash", href: "/services/smart-meter-to-cash/" },
+    ],
+    more: { label: "How we price", href: "/services/how-we-price/" },
+  },
+};
+
+/** The Services mega-menu, grouped by pillar. */
+export const whatWeDoMenu: NavItem[] = [
+  { label: "Advisory", href: "/services/advisory/", children: advisoryChildren },
+  { label: "Enterprise Systems", href: "/services/enterprise-systems/", children: enterpriseSystemsChildren },
+  { label: "Digital, Data & AI", href: "/services/digital-data-ai/", children: digitalDataAiChildren },
+];
+
+/**
+ * Industries — nine pages, down from fourteen.
+ *
+ * Every one of these has at least one named client engagement behind it, evidenced by a purchase
+ * order or a signed contract. The five that were retired had navigation entries and nothing else.
+ */
+export const industriesMenu: NavItem[] = [
+  { label: "Metals, mining and steel", href: "/industries/metals-mining-steel/" },
+  { label: "Power and utilities", href: "/industries/power-utilities/" },
+  { label: "Government and public sector", href: "/industries/government-public-sector/" },
+  { label: "Manufacturing", href: "/industries/manufacturing/" },
+  { label: "Consumer goods and distribution", href: "/industries/consumer-goods-distribution/" },
+  { label: "Pharma, healthcare and life sciences", href: "/industries/pharma-healthcare-life-sciences/" },
+  { label: "Technology and digital natives", href: "/industries/technology-digital-natives/" },
+  { label: "Banking and financial services", href: "/industries/banking-financial-services/" },
+  { label: "Real estate and infrastructure", href: "/industries/real-estate-infrastructure/" },
+];
+
+/**
+ * Partners — one page, not ten.
+ *
+ * The old site gave each partner a page it could not fill. The Partnerships page states what tier
+ * we hold, what we deliver under it and, where there is one, where we have delivered it. Partners
+ * we hold no current designation from are named as absent rather than implied by a logo.
+ */
+export const partnersMenu: NavItem[] = [];
+
+/** The header's one button, the same words as the hero's primary action. */
+export const primaryCta: NavItem = { label: "Plan your next change", href: "/contact/" };
+
+/** Primary navigation — six items. The button above is rendered separately, after them. */
 export const primaryNav: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services/", children: servicesMenu },
+  { label: "Services", href: "/services/", children: whatWeDoMenu },
   { label: "Industries", href: "/industries/", children: industriesMenu },
-  { label: "Partners", href: "/partners/", children: partnersMenu },
+  { label: "Our work", href: "/our-work/" },
+  { label: "Insights", href: "/insights/" },
   {
     label: "About",
     href: "/about/",
     children: [
       { label: "Who we are", href: "/about/who-we-are/" },
-      { label: "Our Leadership", href: "/about/our-leadership/" },
-      { label: "Accreditation", href: "/accreditation-awards/" },
-      { label: "Case Studies", href: "/case-studies/" },
-      { label: "Blogs & Articles", href: "/insights/" },
+      { label: "Leadership", href: "/about/our-leadership/" },
+      { label: "Awards", href: "/about/awards/" },
+      { label: "Where we operate", href: "/about/markets/" },
     ],
   },
-  { label: "Contact", href: "/contact/" },
   {
-    label: "Career",
+    label: "Careers",
     href: "/careers/",
-    children: [
-      { label: "Our Culture", href: "/careers/our-culture/" },
-      { label: "Events & Celebrations", href: "/careers/events-celebrations/" },
-      { label: "Current Openings", href: "/careers/current-openings/" },
-    ],
   },
 ];
 
-// Back-compat: some existing components import `practices`.
+/**
+ * The phone menu (owner, 26 Dec 2026): the same structure as the desktop Services dropdown, so the
+ * Fast tracks are their own group straight after Services instead of sitting inside Enterprise
+ * Systems. Services lists each pillar with the links from its dropdown column. The Fast tracks
+ * group has no page of its own (empty href), so its heading is a label, not a link.
+ */
+export const mobileNav: NavItem[] = primaryNav.flatMap((item) =>
+  item.label === "Services"
+    ? [
+        {
+          ...item,
+          children: servicesMenuPractices.practices.map((practice) => ({
+            label: practice.name,
+            href: practice.href,
+            children: practice.links,
+          })),
+        },
+        {
+          label: servicesMenuPractices.offers.heading,
+          href: "",
+          children: [...servicesMenuPractices.offers.links, servicesMenuPractices.offers.more],
+        },
+      ]
+    : [item],
+);
+
+/** Back-compat: some components import `platformPractices` / `practices`. */
+export const platformPractices: PracticeSummary[] = pillars;
 export const practices = platformPractices;
 
+/** Back-compat for components that still import the SAP deep-dive list. */
+export const sapChildren: NavItem[] = enterpriseSystemsChildren;
+
+/**
+ * The site footer's three link columns (v1, 15 Dec 2026). Services lists the three pillars, the one
+ * service structure used across the site, and nothing below them, so no pillar outweighs another.
+ * Credentials, Partnerships and Where we stand were removed by the owner on 15 Dec 2026: do not add
+ * them back.
+ */
 export const footerNav = {
+  services: [
+    { label: "Advisory", href: "/services/advisory/" },
+    { label: "Enterprise Systems", href: "/services/enterprise-systems/" },
+    { label: "Digital, Data & AI", href: "/services/digital-data-ai/" },
+    { label: "How we price", href: "/services/how-we-price/" },
+  ],
   company: [
-    { label: "Who We Are", href: "/about/" },
-    { label: "Why In2IT EBS", href: "/why-in2it-ebs/" },
-    { label: "Our Awards", href: "/accreditation-awards/" },
-    { label: "Industries", href: "/industries/" },
-    { label: "Clients & Case Studies", href: "/case-studies/" },
-    { label: "Partners & Ecosystem", href: "/partners/" },
-    { label: "Insights", href: "/insights/" },
+    { label: "About us", href: "/about/" },
+    { label: "Leadership", href: "/about/our-leadership/" },
+    { label: "Awards", href: "/about/awards/" },
+    { label: "Where we operate", href: "/about/markets/" },
     { label: "Careers", href: "/careers/" },
   ],
-  practices: [
-    { label: "Platform Services", href: "/platform-services/" },
-    { label: "SAP Enterprise Solutions", href: "/sap-enterprise-solutions/" },
-    { label: "Advisory Services", href: "/advisory/" },
-    { label: "Digital, Data & AI", href: "/digital-data-ai/" },
-    { label: "Delivery Excellence", href: "/delivery-excellence/" },
+  explore: [
+    { label: "Industries", href: "/industries/" },
+    { label: "Our work", href: "/our-work/" },
+    { label: "Insights", href: "/insights/" },
+    { label: "Contact", href: "/contact/" },
   ],
   legal: [
-    { label: "Privacy Notice", href: "/legal/privacy-notice/" },
-    { label: "Privacy Policy", href: "/legal/privacy-policy/" },
+    { label: "Privacy Notice", href: "/legal/privacy-policy/" },
     { label: "Disclaimer", href: "/legal/disclaimer/" },
   ],
 };
+
+export { servicesMenu };
+
+/**
+ * Whether the site links to the country pages (/in/, /ae/, /ke/, /za/, /sg/): the country lists in
+ * the header and the phone menu, and the links on Where we operate. Off until the redesigned
+ * country pages are released (owner, 23 Dec 2026); set it to true to bring them all back.
+ */
+export const COUNTRY_PAGES_SHOWN: boolean = false;
+
+/** The new country pages: always in local development, otherwise once they are released. */
+export const COUNTRY_PAGES_NEW =
+  COUNTRY_PAGES_SHOWN || process.env.NODE_ENV === "development" || process.env.COUNTRY_PAGES_PREVIEW === "true";

@@ -3,8 +3,11 @@ import type { ReactNode } from "react";
 import { Bot, ImagePlus, Inbox, LayoutTemplate, Paintbrush, Plus, UserRoundSearch } from "lucide-react";
 import { supabaseAdmin } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/admin/session";
-import { can, type Section } from "@/lib/admin/permissions";
+import { KEKA_MANAGED, can, type Section } from "@/lib/admin/permissions";
 import { Badge, Card, Notice, PageTitle, Stat, Table, td, when } from "@/components/admin/ui";
+import { KekaCard } from "@/components/admin/keka-card";
+import { kekaEnabled } from "@/lib/keka/config";
+import { syncKekaNow } from "./openings/actions";
 import { AdminSplash, SPLASH_MS } from "@/components/admin/splash";
 
 /** What people come to the admin to do, one tap away (each shown only to roles that may open it). */
@@ -65,20 +68,25 @@ async function count(table: string, where?: { eq?: [string, string]; since?: [st
 export default async function AdminDashboard({
   searchParams,
 }: {
-  searchParams: Promise<{ denied?: string; welcome?: string }>;
+  searchParams: Promise<{ denied?: string; welcome?: string; synced?: string }>;
 }) {
   const admin = await requireAdmin("dashboard");
-  const { denied, welcome } = await searchParams;
+  const { denied, welcome, synced } = await searchParams;
   // Straight after sign-in the In2IT brand splash plays over the page, and the page's own entrance
   // choreography waits for it (every .aura-rise delays by --splash-wait).
   const splash = welcome === "1";
   const db = supabaseAdmin();
   const week = new Date(Date.now() - 7 * 86_400_000).toISOString();
   const sales = can(admin.role, "leads");
-  const hr = can(admin.role, "applications");
+  // With Keka Hire connected, jobs and candidates live in Keka: the dashboard shows a Keka card
+  // instead of the application and opening figures.
+  const keka = kekaEnabled();
+  const hrRole = can(admin.role, "applications");
+  const hr = hrRole && !keka;
+  const kekaCard = hrRole && keka;
   const chats = can(admin.role, "chats");
 
-  const [newLeads, allLeads, newApps, openRoles, recentChats, leads, apps] = await Promise.all([
+  const [newLeads, allLeads, newApps, openRoles, recentChats, leads, apps, lastRun, undelivered] = await Promise.all([
     sales ? count("leads", { eq: ["status", "new"] }) : 0,
     sales ? count("leads") : 0,
     hr ? count("job_applications", { eq: ["status", "new"] }) : 0,
@@ -98,6 +106,22 @@ export default async function AdminDashboard({
           .order("created_at", { ascending: false })
           .limit(6)
       : { data: [] },
+    kekaCard
+      ? db
+          .from("keka_sync_runs")
+          .select("started_at, finished_at, ok, error")
+          .order("started_at", { ascending: false })
+          .limit(1)
+          .maybeSingle()
+      : { data: null },
+    kekaCard
+      ? db
+          .from("job_applications")
+          .select("id, created_at, name, email, role_applied, resume_path, keka_sync_status, keka_error")
+          .in("keka_sync_status", ["pending", "failed"])
+          .order("created_at", { ascending: false })
+          .limit(20)
+      : { data: [] },
   ]);
 
   const stats = [
@@ -107,7 +131,9 @@ export default async function AdminDashboard({
     hr ? { label: "Open roles", value: openRoles, href: "/admin/openings/" } : null,
     chats ? { label: "Chats this week", value: recentChats, href: "/admin/chats/" } : null,
   ].filter((s) => s !== null);
-  const actions = ACTIONS.filter((a) => can(admin.role, a.section));
+  const actions = ACTIONS.filter((a) => can(admin.role, a.section) && !(keka && KEKA_MANAGED.includes(a.section)));
+  const run = lastRun.data;
+  const stuck = undelivered.data ?? [];
 
   return (
     <div style={splash ? ({ "--splash-wait": `${SPLASH_MS}ms` } as React.CSSProperties) : undefined}>
@@ -118,6 +144,11 @@ export default async function AdminDashboard({
         intro="What has come in from the website."
       />
       {denied ? <Notice tone="warn">Your role does not include that section.</Notice> : null}
+      {synced ? (
+        <Notice tone={synced === "1" ? "ok" : "warn"}>
+          {synced === "1" ? "Synced with Keka." : "The Keka sync did not finish. The last good jobs are still shown."}
+        </Notice>
+      ) : null}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (
           <Stat key={s.label} label={s.label} value={s.value} href={s.href} index={i + 1} />
@@ -136,6 +167,7 @@ export default async function AdminDashboard({
           </div>
         </section>
       ) : null}
+      {kekaCard ? <KekaCard run={run} stuck={stuck} syncAction={syncKekaNow} /> : null}
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         {sales ? (
           <section className="aura-rise" style={{ "--i": 6 } as React.CSSProperties}>
@@ -180,7 +212,7 @@ export default async function AdminDashboard({
             </Table>
           </section>
         ) : null}
-        {!sales && !hr ? (
+        {!sales && !hr && !kekaCard ? (
           <Card>
             <p className="text-sm text-foreground-muted">
               Use the menu to edit the chatbot&apos;s answers, the site settings or the page heroes.

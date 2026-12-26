@@ -6,17 +6,18 @@ const BRAND = "In2IT EBS";
 const seoTitleOverrides: Record<string, string> = {
   "/services/other-enterprise-solutions/": "Other Enterprise Services",
   "/services/sap-enterprise-solutions/": "SAP Consulting and Implementation",
-  "/services/sap-grow-fast/": "GROW Fast Cloud ERP Services",
+  "/services/sap-grow-fast/": "Converged Pulse Cloud ERP Services",
   "/partners/sap-concur/": "SAP Concur Technology Overview",
   "/partners/oracle/": "Oracle Technology Overview",
   "/partners/microsoft/": "Microsoft Technology Overview",
   "/industries/banking/": "Banking and Insurance Services",
   "/industries/telecom/": "Telecommunications Industry Services",
   "/insights/revolutionizing-hr-with-sap-successfactors-a-strategic-approach-to-modern-hcm-solutions/":
-    "Modern HCM with SAP SuccessFactors",
+    "Start Your SAP SuccessFactors Rollout with Employee Central",
   "/insights/igniting-organizational-potential-sap-successfactors-ai-innovations-revealed-at-sap-successconnect-las-vegas/":
-    "SAP SuccessFactors AI Innovations",
-  "/insights/how-rise-with-sap-s-4hana-cloud-can-transform-your-business/": "How RISE with SAP Can Transform Business",
+    "Where to Start with AI in SAP SuccessFactors",
+  "/insights/how-rise-with-sap-s-4hana-cloud-can-transform-your-business/": "What a RISE with SAP Subscription Covers",
+  "/insights/grow-with-sap/": "What GROW with SAP Asks of Your Business",
 };
 
 export function pageMetadata(path: string, input: Metadata): Metadata {
@@ -29,7 +30,8 @@ export function pageMetadata(path: string, input: Metadata): Metadata {
   const plain = typeof metadataInput.title === "string" ? metadataInput.title : null;
   const socialTitle = absolute ?? (plain ? `${plain} · ${BRAND}` : BRAND);
   const description =
-    metadataInput.description ?? "Enterprise platforms, advisory and digital engineering from In2IT EBS.";
+    metadataInput.description ??
+    "In2IT EBS is an enterprise technology consultancy. We advise on transformation, implement SAP, Salesforce and Workday, and build data and AI systems.";
   return {
     ...metadataInput,
     alternates: { canonical },

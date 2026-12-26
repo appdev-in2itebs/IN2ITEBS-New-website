@@ -403,7 +403,7 @@ function ResultPanel({
       aria-label="Your recommendation"
     >
       <Eyebrow>{result.eyebrow}</Eyebrow>
-      <h3 className="mt-4 text-h2 font-bold leading-[1.05] text-foreground">
+      <h3 className="mt-4 text-h2 font-medium text-foreground">
         {result.verdict === "Hybrid" ? (
           <>
             A <Accent>Hybrid</Accent> path

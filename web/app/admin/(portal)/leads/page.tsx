@@ -13,7 +13,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   const page = pageOf(sp.page);
   const q = searchTerm(sp.q);
   const status = LEAD_STATUSES.includes(sp.status as never) ? sp.status : undefined;
-  const source = ["website", "chatbot", "voice"].includes(sp.source ?? "") ? sp.source : undefined;
+  const source = ["website", "chatbot", "voice", "insights"].includes(sp.source ?? "") ? sp.source : undefined;
 
   let query = supabaseAdmin()
     .from("leads")
@@ -53,6 +53,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
           <option value="website">Contact form</option>
           <option value="chatbot">Chat assistant</option>
           <option value="voice">Voice</option>
+          <option value="insights">Insights readers</option>
         </select>
         <button type="submit" className={secondaryBtn}>
           Filter
@@ -74,7 +75,15 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
               {l.phone ? <span className="block text-xs text-foreground-muted">{l.phone}</span> : null}
             </td>
             <td className={td}>{l.interest ?? "—"}</td>
-            <td className={td}>{l.source === "website" ? "Form" : l.source === "chatbot" ? "Chat" : l.source}</td>
+            <td className={td}>
+              {l.source === "website"
+                ? "Form"
+                : l.source === "chatbot"
+                  ? "Chat"
+                  : l.source === "insights"
+                    ? "Reader"
+                    : l.source}
+            </td>
             <td className={td}>
               <Badge>{l.status}</Badge>
             </td>

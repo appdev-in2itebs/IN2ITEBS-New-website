@@ -73,7 +73,7 @@ export async function POST(request: Request) {
         ? loadConversation({ conversationId: input.conversationId, pageUrl: input.pageUrl, ipHash, language })
         : Promise.resolve(null),
     ]);
-    const { settings, faqs, openings, cms, index } = ctx;
+    const { settings, faqs, openings, closedOpenings, cms, index } = ctx;
     if (!settings.chatbot.enabled) return emit({ t: "error", error: "The assistant is not available right now." });
 
     if (settings.assistant.aiEnabled && convoOrNull) {
@@ -124,6 +124,7 @@ export async function POST(request: Request) {
               cms,
               faqs,
               openings,
+              closedOpenings,
               language: replyLanguage,
               state: s,
               pageUrl: input.pageUrl,
@@ -203,7 +204,13 @@ export async function POST(request: Request) {
     const answer = reply(input.message, {
       faqs,
       site: index,
-      openings: openings.map(({ id, title, location, employment_type }) => ({ id, title, location, employment_type })),
+      openings: openings.map(({ id, title, location, employment_type, href }) => ({
+        id,
+        title,
+        location,
+        employment_type,
+        ...(href ? { href } : {}),
+      })),
       quickReplies: settings.chatbot.quickReplies,
       contactEmail: settings.contact.email,
     });
