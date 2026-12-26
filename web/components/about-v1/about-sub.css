@@ -376,12 +376,15 @@ main .sv .as-award__name {
 }
 .as-reg__logo {
   display: inline-grid;
+  /* a fixed track, so a tall logo is held inside the frame */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   justify-self: start;
   width: 9rem;
   height: 5.5rem;
   margin-bottom: 0.5rem;
-  padding: 0.75rem;
+  /* both files carry their own white margin */
+  padding: 0.125rem;
   border: 1px solid var(--sv-hair);
   border-radius: 0.875rem;
   background: var(--sv-white);
