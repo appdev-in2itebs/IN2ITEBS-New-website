@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { BriefSheet } from "@/components/plan-v1/brief-sheet";
 import {
   briefDate,
   buildBrief,
   changeOptions,
+  cleanAnswers,
   docAccept,
   docNameOk,
   DOC_MAX_BYTES,
@@ -72,7 +73,67 @@ export function BriefBuilder({ date, stories }: { date: string; stories: StoryLi
   const related = useMemo(() => matchStories(answers, stories), [answers, stories]);
   const otherRef = useRef<HTMLInputElement>(null);
   const otherOn = change.includes(OTHER);
-  const asked = change.length > 0 || Boolean(industry);
+
+  // The brief is kept on this device while it is being written, so a visitor can open a
+  // recommended service or a client story and come back to the same answers (owner, 26 Dec 2026).
+  // It loads after hydration, so the server and the first client render agree.
+  const [ready, setReady] = useState(false);
+  const [restored, setRestored] = useState<{ lostDocument: boolean } | null>(null);
+  const storiesRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const saved = readSaved();
+    if (saved) {
+      const a = cleanAnswers(saved);
+      setChange(a.change);
+      setOther(saved.other ?? "");
+      setOtherSettled(saved.other ?? "");
+      setDriver(a.driver ?? "");
+      setStart(a.start ?? "");
+      setRegion(a.region ?? "");
+      setIndustry(a.industry ?? "");
+      setName(saved.name ?? "");
+      setEmail(saved.email ?? "");
+      setCompany(saved.company ?? "");
+      setNote(saved.note ?? "");
+      if (a.change.length || a.driver || a.start || a.industry) setRestored({ lostDocument: Boolean(saved.document) });
+      // back from a page the brief linked to: put the visitor where they left
+      const back = takeReturn();
+      if (back)
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            const el = back === "stories" ? storiesRef.current : formRef.current;
+            el?.scrollIntoView({ block: back === "stories" ? "center" : "start" });
+          }),
+        );
+    }
+    setReady(true);
+  }, []);
+  useEffect(() => {
+    if (!ready || state === "sent") return;
+    const t = window.setTimeout(
+      () =>
+        writeSaved({
+          change,
+          other,
+          driver,
+          start,
+          region,
+          industry,
+          name,
+          email,
+          company,
+          note,
+          document: file?.name,
+        }),
+      300,
+    );
+    return () => window.clearTimeout(t);
+  }, [ready, state, change, other, driver, start, region, industry, name, email, company, note, file]);
+  // a click on any link in the brief notes where to come back to
+  const noteReturn = (e: MouseEvent) => {
+    const link = (e.target as HTMLElement).closest("a[href^='/']");
+    if (link) markReturn(link.closest(".pn-stories") ? "stories" : "sheet");
+  };
 
   // "Start a brief for this region" in the hubs section
   useEffect(() => {
@@ -166,6 +227,8 @@ export function BriefBuilder({ date, stories }: { date: string; stories: StoryLi
       };
       if (!res.ok || !body.ok) throw new Error(body.error || copy.errors.send);
       setReceipt({ ref: (body.requestId ?? "").slice(0, 8).toUpperCase(), docFailed: body.document === "failed" });
+      clearSaved();
+      setRestored(null);
       setState("sent");
     } catch (err) {
       // a TypeError is the network failing, and its text is the browser's own ("Failed to fetch")
@@ -188,6 +251,18 @@ export function BriefBuilder({ date, stories }: { date: string; stories: StoryLi
     setState("edit");
   };
 
+  // "Start a new brief" on a brief brought back from earlier clears everything, contact details too
+  const startOver = () => {
+    reset();
+    setRegion("");
+    setName("");
+    setEmail("");
+    setCompany("");
+    setRestored(null);
+    clearSaved();
+    formRef.current?.querySelector<HTMLElement>('[data-field="change"]')?.focus();
+  };
+
   const err = (k: keyof Errors) =>
     errors[k] ? (
       <p id={`pn-err-${k}`} className="pn-error">
@@ -198,7 +273,7 @@ export function BriefBuilder({ date, stories }: { date: string; stories: StoryLi
     [hint, errors[k] ? `pn-err-${k}` : null].filter(Boolean).join(" ") || undefined;
 
   const sheet = (
-    <aside className="pn-builder__sheet" aria-label="Your brief">
+    <aside className="pn-builder__sheet" aria-label="Your brief" onClickCapture={noteReturn}>
       <div className="pn-builder__sticky">
         <BriefSheet brief={brief} company={company.trim()} note={note.trim()} document={file?.name} date={today} />
         <button
@@ -245,6 +320,17 @@ export function BriefBuilder({ date, stories }: { date: string; stories: StoryLi
   return (
     <form ref={formRef} className="pn-builder" onSubmit={submit} noValidate>
       <div className="pn-builder__questions">
+        {restored ? (
+          <p className="pn-restored" role="status">
+            <span>
+              {copy.saved.restored}
+              {restored.lostDocument ? ` ${copy.saved.document}` : ""}
+            </span>
+            <button type="button" className="pn-textlink" onClick={startOver}>
+              {copy.saved.startOver}
+            </button>
+          </p>
+        ) : null}
         {/* 1 What is changing */}
         <fieldset className="pn-step" aria-describedby={described("change", "pn-hint-change")}>
           <legend className="pn-step__legend">
@@ -440,37 +526,38 @@ export function BriefBuilder({ date, stories }: { date: string; stories: StoryLi
           </div>
         </fieldset>
 
-        {/* Client stories like the brief (owner, 26 Dec 2026) */}
-        {asked ? (
-          <section className="pn-stories" aria-labelledby="pn-stories-title" aria-live="polite">
+        {/* Client stories like the brief, only when one fits; none shows nothing (owner, 26 Dec 2026) */}
+        {related.length ? (
+          <section
+            ref={storiesRef}
+            className="pn-stories"
+            aria-labelledby="pn-stories-title"
+            onClickCapture={noteReturn}
+          >
             <h3 id="pn-stories-title" className="pn-stories__title">
               {copy.stories.heading}
             </h3>
-            {related.length ? (
-              <ul className="pn-stories__list">
-                {related.map((r, i) => (
-                  <li key={r.key} className="pn-story" style={{ "--i": i } as CSSProperties}>
-                    <Link href={r.href} className="pn-story__link">
-                      <span className="pn-story__client">{r.client}</span>
-                      <span className="pn-story__what">{r.what}</span>
-                      <span className="pn-story__arrow" aria-hidden>
-                        <svg
-                          viewBox="0 0 20 20"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                        >
-                          <path d="M4 10h12M11 5l5 5-5 5" />
-                        </svg>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="pn-stories__none">{copy.stories.none}</p>
-            )}
+            <ul className="pn-stories__list">
+              {related.map((r, i) => (
+                <li key={r.key} className="pn-story" style={{ "--i": i } as CSSProperties}>
+                  <Link href={r.href} className="pn-story__link">
+                    <span className="pn-story__client">{r.client}</span>
+                    <span className="pn-story__what">{r.what}</span>
+                    <span className="pn-story__arrow" aria-hidden>
+                      <svg
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                      >
+                        <path d="M4 10h12M11 5l5 5-5 5" />
+                      </svg>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         ) : null}
       </div>
@@ -651,4 +738,91 @@ function DocIcon() {
       <path d="M14.5 2.75v4.5H19M9 12h7M9 15.5h7M9 19h4" strokeLinecap="round" />
     </svg>
   );
+}
+
+/* ------------------------------------------------------------------ the brief kept on this device */
+
+const SAVE_KEY = "in2it:brief";
+const RETURN_KEY = "in2it:brief:return";
+const SAVE_DAYS = 30;
+
+type Saved = {
+  change?: string[];
+  other?: string;
+  driver?: string;
+  start?: string;
+  region?: string;
+  industry?: string;
+  name?: string;
+  email?: string;
+  company?: string;
+  note?: string;
+  /** the name of an attached document: the file itself cannot be kept, so the visitor is asked again */
+  document?: string;
+};
+
+function readSaved(): Saved | null {
+  try {
+    const raw = window.localStorage.getItem(SAVE_KEY);
+    if (!raw) return null;
+    const { at, brief } = JSON.parse(raw) as { at?: number; brief?: Saved };
+    if (!brief || typeof at !== "number" || Date.now() - at > SAVE_DAYS * 864e5) {
+      window.localStorage.removeItem(SAVE_KEY);
+      return null;
+    }
+    const text = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
+    return {
+      ...brief,
+      other: text(brief.other, OTHER_MAX),
+      name: text(brief.name, 120),
+      email: text(brief.email, 254),
+      company: text(brief.company, 160),
+      note: text(brief.note, 3000),
+      document: text(brief.document, 200) || undefined,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeSaved(brief: Saved) {
+  try {
+    const empty =
+      !brief.change?.length &&
+      !brief.driver &&
+      !brief.start &&
+      !brief.region &&
+      !brief.industry &&
+      !brief.name &&
+      !brief.email &&
+      !brief.company &&
+      !brief.note;
+    if (empty) window.localStorage.removeItem(SAVE_KEY);
+    else window.localStorage.setItem(SAVE_KEY, JSON.stringify({ at: Date.now(), brief }));
+  } catch {
+    // storage full or blocked: the brief still works, it is just not kept
+  }
+}
+
+function clearSaved() {
+  try {
+    window.localStorage.removeItem(SAVE_KEY);
+    window.sessionStorage.removeItem(RETURN_KEY);
+  } catch {}
+}
+
+function markReturn(to: "stories" | "sheet") {
+  try {
+    window.sessionStorage.setItem(RETURN_KEY, to);
+  } catch {}
+}
+
+function takeReturn(): "stories" | "sheet" | null {
+  try {
+    const v = window.sessionStorage.getItem(RETURN_KEY);
+    window.sessionStorage.removeItem(RETURN_KEY);
+    return v === "stories" || v === "sheet" ? v : null;
+  } catch {
+    return null;
+  }
 }

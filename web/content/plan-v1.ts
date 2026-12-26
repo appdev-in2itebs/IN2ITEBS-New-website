@@ -57,7 +57,12 @@ export const planBuilder = {
   /** Client stories that match the answers (lib/brief.ts matchStories; owner, 26 Dec 2026). */
   stories: {
     heading: "Client stories like yours",
-    none: "None of our published client stories matches this brief yet. Our team can share related work when they reply.",
+  },
+  /** The brief is kept on this device while it is written (owner, 26 Dec 2026). */
+  saved: {
+    restored: "Your answers are as you left them.",
+    document: "Attach your document again before you send.",
+    startOver: "Start a new brief",
   },
   send: "Send your brief",
   sending: "Sending",

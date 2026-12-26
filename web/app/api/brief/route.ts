@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { handleLead } from "@/lib/lead-service";
-import { briefText, buildBrief, cleanAnswers, DOC_MAX_BYTES, docType, matchStories } from "@/lib/brief";
+import { briefText, buildBrief, cleanAnswers, DOC_MAX_BYTES, docType, matchStories, OTHER } from "@/lib/brief";
 import { briefStories } from "@/lib/brief-stories";
 import { supabaseAdmin, supabaseConfigured } from "@/lib/supabase";
 import { mailConfigured, sendMail } from "@/lib/mail/send";
@@ -62,6 +62,8 @@ export async function POST(request: Request) {
     other: field("other"),
   });
   if (!answers.change.length) return json(400, { ok: false, error: "Choose at least one thing you want to change." });
+  if (answers.change.includes(OTHER) && !answers.other)
+    return json(400, { ok: false, error: "Tell us what you want to change, or untick Something else." });
   const brief = buildBrief(answers);
   const company = field("company");
   const note = field("note").slice(0, 3000);
