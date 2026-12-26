@@ -391,6 +391,12 @@
     display: none;
   }
 }
+@media (max-width: 359px) {
+  /* the smallest phones: the easternmost label (Singapore) sits on the map side of its pin */
+  .av-map__label--office:last-of-type {
+    transform: translate(calc(-100% - 0.6rem), -50%);
+  }
+}
 
 .av-places {
   display: grid;
