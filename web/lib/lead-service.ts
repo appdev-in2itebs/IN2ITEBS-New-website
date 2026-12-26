@@ -56,7 +56,10 @@ export type LeadDocument = { name: string; mimeType: string; contentBase64: stri
 export const webhookDocumentsEnabled = () => process.env.LEAD_WEBHOOK_DOCUMENTS === "1";
 export type LeadTransport = (lead: Lead, requestId: string, document?: LeadDocument) => Promise<void>;
 /** For a caller that hands over a document: whether the webhook accepted the lead. */
-export type LeadOptions = { document?: LeadDocument; result?: { delivered: boolean } };
+export type LeadOptions = {
+  document?: LeadDocument;
+  result?: { delivered: boolean; documentDelivered?: boolean };
+};
 /** Saves the lead and returns its id. The default writes to Supabase when it is configured. */
 export type LeadStore = (lead: Lead, requestId: string, request: Request) => Promise<string>;
 export const supabaseLeadStore: LeadStore = async (lead, requestId, request) => {
@@ -197,7 +200,16 @@ export async function handleLead(
     let delivered = false;
     if (webhook)
       try {
-        await webhook(parsed.data, requestId, options.document);
+        try {
+          await webhook(parsed.data, requestId, options.document);
+          if (options.result && options.document) options.result.documentDelivered = true;
+        } catch (err) {
+          // a receiver that refuses or times out on the document still gets the lead: once more
+          // without it, under the same requestId (Idempotency-Key), so the brief is never lost to it
+          if (!options.document) throw err;
+          console.error(JSON.stringify({ event: "lead_document_delivery_failed", requestId }));
+          await webhook(parsed.data, requestId);
+        }
         delivered = true;
         if (options.result) options.result.delivered = true;
         if (savedId) await markDelivered(savedId).catch(() => {});

@@ -88,7 +88,7 @@ export async function POST(request: Request) {
     const v = request.headers.get(h);
     if (v) headers.set(h, v);
   }
-  const toCrm = { delivered: false };
+  const toCrm: { delivered: boolean; documentDelivered?: boolean } = { delivered: false };
   const leadResponse = await handleLead(
     new Request(request.url, {
       method: "POST",
@@ -160,7 +160,7 @@ export async function POST(request: Request) {
     }
   }
 
-  const inCrm = toCrm.delivered && webhookDocumentsEnabled();
+  const inCrm = Boolean(toCrm.documentDelivered) && webhookDocumentsEnabled();
   const res = json(200, { ...accepted, document: stored || emailed || inCrm ? "received" : "failed" });
   const cookie = leadResponse.headers.get("set-cookie");
   if (cookie) res.headers.set("set-cookie", cookie);

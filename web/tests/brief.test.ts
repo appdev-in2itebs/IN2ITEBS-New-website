@@ -155,3 +155,38 @@ test("webhook documents: only with LEAD_WEBHOOK_DOCUMENTS=1, as a top-level docu
   assert.equal((bodies[1].lead as { name: string }).name, "Test Person");
   assert.equal("document" in bodies[2], false);
 });
+
+test("webhook documents: a refused document still delivers the lead, without it", async () => {
+  const { handleLead, resetRateLimitsForTest } = await import("../lib/lead-service");
+  resetRateLimitsForTest();
+  const calls: { id: string; doc: boolean }[] = [];
+  const result: { delivered: boolean; documentDelivered?: boolean } = { delivered: false };
+  const res = await handleLead(
+    new Request("http://localhost/api/brief/", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        name: "Test Person",
+        email: "doc-test@example.com",
+        company: "Test Company",
+        region: "IN",
+        interest: "SAP",
+        message: "Test only",
+      }),
+    }),
+    async (_lead, id, doc) => {
+      calls.push({ id, doc: Boolean(doc) });
+      if (doc) throw new Error("too large");
+    },
+    undefined,
+    { document: { name: "rfp.pdf", mimeType: "application/pdf", contentBase64: "JVBERi0=" }, result },
+  );
+  assert.equal(res.status, 200);
+  assert.deepEqual(
+    calls.map((c) => c.doc),
+    [true, false],
+  );
+  assert.equal(calls[0].id, calls[1].id);
+  assert.equal(result.delivered, true);
+  assert.notEqual(result.documentDelivered, true);
+});
