@@ -15,8 +15,10 @@ import { GLOBE_RUN } from "@/components/home-v1/hero-globe";
  * From 1024px the insights' stage is laid over the hero and held there too, and the scroll plays:
  *
  * 1. Enter, one screen. At rest the tiles' tops wait along the foot of the hero, upright and level
- *    (owner, 25 Dec 2026: a tilted, bowed row looked like a hand of playing cards). The copy lifts
- *    and fades; the row comes up as one, at the pace of the scroll at first and slowing into place.
+ *    (owner, 25 Dec 2026: a tilted, bowed row looked like a hand of playing cards), with their heading
+ *    small and close above them, so it is plain what they are (owner, 26 Dec 2026). The copy lifts and
+ *    fades; heading and tiles come up together, at the pace of the scroll at first and slowing into
+ *    place, the heading growing to its full size and its link to all insights appearing.
  *    The globe glides from the right to the middle and dims, so it ends up standing behind the row.
  * 2. Hold, under half a screen. The row stands still, to be read and hovered.
  * 3. Leave, one screen. The row goes up with the page, still level, and the services come up right
@@ -57,6 +59,14 @@ const STAGGER = [0, 0, 110, 230, 370];
 const OVERLAY = "(min-width: 1024px) and (min-height: 600px) and (scripting: enabled)";
 /** where the tiles' tops wait at the foot of the hero, as a share of the screen's height */
 const WAIT = 0.87;
+/** the waiting heading: its share of its full size, and how close it sits to the tiles, in pixels */
+const SMALL = 0.72;
+const NEAR = 24;
+/** how far the hero's copy lifts as it fades, and how near the top it may get (the menu), in pixels */
+const COPY_LIFT = 80;
+const COPY_TOP = 72;
+/** the share of a screen's scroll in which the row comes to rest */
+const RISE = 0.96;
 /** the little extra the row rises on its way out, so it is clear of the screen as the services hold */
 const LIFT = 0.1;
 
@@ -68,12 +78,16 @@ export function SheetScroll() {
     // the scene has to follow the hero directly (the page builder can move either)
     if (!track || !scene || track.nextElementSibling !== scene) return;
     const inner = track.querySelector<HTMLElement>(".v1-hero__inner");
+    const h1 = inner?.querySelector<HTMLElement>(".v1-h1") ?? null;
+    const actions = inner?.querySelector<HTMLElement>(".v1-hero__actions") ?? null;
     const globe = track.querySelector<HTMLElement>(".v1-globe-lift");
     const chrome = track.querySelector<HTMLElement>(".v1-hero > div:not(.v1-globe-lift)");
     const glow = track.querySelector<HTMLElement>(".v1-hero__glow");
     const insights = scene.querySelector<HTMLElement>("[data-insights]");
     const stage = insights?.querySelector<HTMLElement>(".v1-hi__stage") ?? null;
     const head = insights?.querySelector<HTMLElement>("[data-insights-head]") ?? null;
+    const title = head?.querySelector<HTMLElement>(".v1-hi__title") ?? null;
+    const all = head?.querySelector<HTMLElement>(".v1-hi__all") ?? null;
     const tiles = [...(insights?.querySelectorAll<HTMLElement>(".v1-hi__item") ?? [])];
     const clients = scene.nextElementSibling?.classList.contains("v1-clients")
       ? (scene.nextElementSibling as HTMLElement)
@@ -83,8 +97,15 @@ export function SheetScroll() {
     document.documentElement.dataset.sheet = "live";
 
     // Sizes, read once per layout. rest: the row's top in the held stage; leave: the scroll position
-    // at which the stage lets go; exit: how far from there until the services hold.
-    const at = { over: false, vh: 1, vw: 1, rest: 0, leave: 0, exit: 1 };
+    // at which the stage lets go; exit: how far from there until the services hold; near: how much
+    // closer to the tiles the heading waits; lift, fade: how far the hero's copy goes up and the share of a
+    // screen in which it is gone.
+    const at = { over: false, vh: 1, vw: 1, rest: 0, leave: 0, exit: 1, near: 0, lift: COPY_LIFT, fade: 0.36 };
+    const topIn = (el: HTMLElement | null, root: HTMLElement) => {
+      let top = 0;
+      for (; el && el !== root; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
+      return top;
+    };
     const size = () => {
       at.over = overlay.matches && !!stage && tiles.length > 0;
       const h = scene.offsetHeight;
@@ -92,14 +113,23 @@ export function SheetScroll() {
       track.style.height = !wide.matches ? "" : at.over ? `${h}px` : `calc(100svh + ${h}px)`;
       scene.style.marginTop = wide.matches ? `${-h}px` : "";
       at.vh = window.innerHeight;
+      at.lift = COPY_LIFT;
       at.vw = document.documentElement.clientWidth;
       if (at.over && insights && stage) {
-        at.rest = 0;
-        for (let el: HTMLElement | null = tiles[0]; el && el !== stage; el = el.offsetParent as HTMLElement | null)
-          at.rest += el.offsetTop;
+        at.rest = topIn(tiles[0], stage);
         at.leave = insights.offsetHeight - stage.offsetHeight;
         const services = insights.nextElementSibling as HTMLElement | null;
         at.exit = Math.max(1, (services?.offsetTop ?? insights.offsetHeight) - at.leave);
+        // the copy is gone by the time the heading comes up to where its buttons were: sooner on a
+        // short screen, where the two start close together
+        if (head && title && h1 && actions) {
+          at.lift = Math.min(COPY_LIFT, Math.max(24, topIn(h1, track) - COPY_TOP));
+          at.near = at.rest - topIn(head, stage) - head.offsetHeight - NEAR;
+          const way = Math.max(1, WAIT * at.vh - at.rest);
+          const waits = WAIT * at.vh - NEAR - SMALL * title.offsetHeight;
+          const room = waits - (topIn(actions, track) + actions.offsetHeight) + at.lift;
+          at.fade = Math.min(0.36, Math.max(0.14, (RISE * 2 * Math.asin(clamp(room / way))) / Math.PI));
+        }
       }
     };
     size();
@@ -154,11 +184,11 @@ export function SheetScroll() {
       // 0 to 1 across the hero's own screen, then 0 to 1 as the insights leave
       const p = clamp(y / vh);
       const t = over ? clamp((y - at.leave) / at.exit) : 0;
-      // the hero's copy lifts and fades, out of the way before the tiles reach it; on a phone the page
+      // the hero's copy lifts and fades, out of the way before the row reaches it; on a phone the page
       // carries it up, and it stays readable until it is well on its way
-      const out = wide.matches ? smooth(0, over ? 0.36 : 0.45, p) : smooth(0.12, 0.62, p);
+      const out = wide.matches ? smooth(0, over ? at.fade : 0.45, p) : smooth(0.12, 0.62, p);
       if (inner) {
-        inner.style.transform = p && wide.matches ? `translate3d(0, ${(-80 * out).toFixed(1)}px, 0)` : "";
+        inner.style.transform = p && wide.matches ? `translate3d(0, ${(-at.lift * out).toFixed(1)}px, 0)` : "";
         inner.style.opacity = p ? (1 - out).toFixed(3) : "";
         inner.style.pointerEvents = out > 0.6 ? "none" : "";
       }
@@ -167,19 +197,20 @@ export function SheetScroll() {
         chrome.style.opacity = p ? (1 - c).toFixed(3) : "";
         chrome.style.visibility = c >= 1 ? "hidden" : "";
       }
-      // the tiles, as one level row: from the foot of the hero into place, slowing as they arrive; on
-      // the way out the page itself carries them up
+      // heading and tiles, as one level row: from the foot of the hero into place, slowing as they
+      // arrive; on the way out the page itself carries them up
       if (stage) {
-        const left = over ? 1 - Math.sin((clamp(p / 0.96) * Math.PI) / 2) : 0;
+        const left = over ? 1 - Math.sin((clamp(p / RISE) * Math.PI) / 2) : 0;
         const away = over ? t * t * (3 - 2 * t) : 0;
         const dy = (WAIT * vh - at.rest) * left - LIFT * vh * away;
-        const move = Math.abs(dy) < 0.05 ? "" : `translate3d(0, ${dy.toFixed(1)}px, 0)`;
-        for (const li of tiles) li.style.transform = move;
-        if (head) {
-          const h = over ? smooth(0.55, 0.95, p) : 1;
-          head.style.opacity = h < 1 ? h.toFixed(3) : "";
-          head.style.transform = h < 1 ? `translate3d(0, ${(28 * (1 - h)).toFixed(1)}px, 0)` : "";
-          head.style.pointerEvents = h < 0.5 ? "none" : ""; // unseen, it lies over the hero's copy
+        const move = (d: number) => (Math.abs(d) < 0.05 ? "" : `translate3d(0, ${d.toFixed(1)}px, 0)`);
+        for (const li of tiles) li.style.transform = move(dy);
+        if (head) head.style.transform = move(dy + at.near * left);
+        if (title) title.style.transform = left > 0.001 ? `scale(${mix(1, SMALL, left).toFixed(4)})` : "";
+        if (all) {
+          const a = over ? smooth(0.4, 0.85, p) : 1;
+          all.style.opacity = a < 1 ? a.toFixed(3) : "";
+          all.style.pointerEvents = a < 0.5 ? "none" : "";
         }
         const now = over && p > 0.35 && t < 0.4;
         if (now !== held) {

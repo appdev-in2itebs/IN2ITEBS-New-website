@@ -326,13 +326,19 @@ main .v1 .v1-accent {
   flex-direction: column;
   align-items: flex-start;
 }
-/* From 1024px the copy is one group, centred in the screen above the waiting insights. */
+/* From 1024px the copy is one group, high in the screen (owner, 26 Dec 2026): of the room left between
+   the menu and the insights waiting at the foot, a fifth goes above it and the rest below. */
 @media (min-width: 1024px) {
   .v1-hero {
     padding-block: 6rem 13svh;
   }
-  .v1-hero__inner {
-    justify-content: center;
+  .v1-hero__inner::before,
+  .v1-hero__inner::after {
+    content: "";
+    flex: 1 0 0;
+  }
+  .v1-hero__inner::after {
+    flex-grow: 4;
   }
 }
 /* Owner, 25 Dec 2026: a smaller headline on two lines only, one sentence to a line, at every width.
@@ -437,6 +443,11 @@ main .v1 .v1-h1 {
 /* ---------------------------------------------------------------- 1b. latest insights */
 /* One row of tiles straight after the hero (owner, 25 Dec 2026). latest-insights.tsx has the
    reasoning, insights-dock.tsx the hover, sheet-scroll.tsx the way in and out. */
+.v1-hero,
+.v1-hi {
+  --hi-title: clamp(1.75rem, 2.9vw, 2.75rem);
+  --hi-row: clamp(18.5rem, 45svh, 26rem); /* a tile's height */
+}
 .v1-hi {
   --hi-n: 4; /* tiles in the row */
   --hi-gap: 0.875rem;
@@ -466,7 +477,7 @@ main .v1 .v1-h1 {
 }
 main .v1 .v1-hi__title {
   font-family: var(--v1-display);
-  font-size: clamp(1.75rem, 2.9vw, 2.75rem);
+  font-size: var(--hi-title);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -500,7 +511,7 @@ main .v1 .v1-hi__title {
 .v1-hi__item {
   position: relative;
   min-width: 0;
-  height: var(--hi-h, clamp(18.5rem, 45svh, 26rem));
+  height: var(--hi-h, var(--hi-row));
 }
 @media (min-width: 1024px) {
   .v1-hi__item:nth-child(n + 5) {
@@ -651,7 +662,9 @@ main .v1 .v1-hi__title {
   .v1-hi__tile {
     transform: translate3d(0, 0, 0) scale(1);
     transform-origin: 50% 34%; /* a tile grows a little more downwards than up, clear of the heading */
-    transition: transform 560ms cubic-bezier(0.32, 0.72, 0, 1);
+    transition:
+      transform 560ms cubic-bezier(0.32, 0.72, 0, 1),
+      transform-origin 560ms cubic-bezier(0.32, 0.72, 0, 1);
   }
   .v1-hi__item[data-dock="before"] .v1-hi__tile {
     transform: translate3d(calc((var(--i) + 0.5) * var(--hi-give) * -100%), 0, 0) scale(calc(1 - var(--hi-give)));
@@ -675,16 +688,29 @@ main .v1 .v1-hi__title {
     padding-bottom: 2rem;
   }
 }
+/* with reduced motion or no script its heading and the tops of the tiles still close the first screen */
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce), (min-width: 1024px) and (scripting: none) {
+  .v1-hero {
+    min-height: calc(100svh - 13svh - 1.05 * var(--hi-title) - 1.25rem);
+    padding-bottom: 2rem;
+  }
+  .v1-hi__stage {
+    padding-top: 0;
+  }
+}
 
 /* The held stage (sheet-scroll.tsx, the OVERLAY query): laid over the hero from the top of the page,
-   by CSS alone and from the first paint, so nothing jumps when the script takes over; the tiles stay
-   unseen until it has put them in their waiting places. One screen for the tiles to come up, 45% of
-   one to stand, one to leave. The row sits a little above the middle, with room above and below for
-   a tile to grow. */
+   by CSS alone and from the first paint, so nothing jumps when the script takes over; the row stays
+   unseen until it has put it in its waiting place, the heading over the tops of the tiles. One screen
+   for the row to come up, 45% of one to stand, one to leave. It sits a little above the middle, with
+   room above and below for a tile to grow. */
 @media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .v1-hero-track:has(+ .v1-scene [data-insights]) > .v1-hero {
     height: 100svh;
     min-height: 0;
+    /* what waits at the foot: the tops of the tiles and their heading, small (WAIT, NEAR and SMALL in
+       sheet-scroll.tsx), and the least room above them */
+    padding-bottom: calc(13svh + 1.5rem + 0.76 * var(--hi-title) + 1.5rem);
   }
   .v1-hero-track + .v1-scene:has([data-insights]) {
     position: relative;
@@ -710,7 +736,10 @@ main .v1 .v1-hi__title {
   }
   .v1-hero-track + .v1-scene .v1-hi__head {
     /* a tile grows upwards by 12% of the row's height: the heading stands clear of that */
-    margin-bottom: calc(0.12 * clamp(18.5rem, 45svh, 26rem) + 1.25rem);
+    margin-bottom: calc(0.12 * var(--hi-row) + 1.25rem);
+  }
+  .v1-hero-track + .v1-scene .v1-hi__title {
+    transform-origin: 0 80%; /* its baseline: it grows from a label to a heading on the way up */
   }
   /* the services come up right behind the row: their stage opens with a fifth of a screen of plain
      navy, which slides under the tiles as they leave */
@@ -732,11 +761,16 @@ main .v1 .v1-hi__title {
     position: absolute;
     inset: 0 calc(var(--hi-gap) / -2);
   }
+  /* and a waiting tile grows downwards only: its heading is right above it */
+  html:not([data-row="held"]) .v1-hero-track + .v1-scene .v1-hi__tile {
+    transform-origin: 50% 0;
+  }
   html:not([data-sheet="live"]) .v1-hero-track + .v1-scene .v1-hi__stage {
     opacity: 0;
   }
-  /* the first sight of the tiles: they come up to the foot of the hero once, after the copy */
-  html[data-sheet="live"] .v1-hero-track + .v1-scene .v1-hi__list {
+  /* the first sight of the row: heading and tiles come up to the foot of the hero once, after the copy
+     (by the translate property: the script holds the heading in place with its transform) */
+  html[data-sheet="live"] .v1-hero-track + .v1-scene :is(.v1-hi__head, .v1-hi__list) {
     animation: v1-hi-in 1000ms var(--v1-ease) backwards 520ms;
   }
 }
@@ -771,7 +805,7 @@ main .v1 .v1-hi__title {
 @keyframes v1-hi-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 14svh, 0);
+    translate: 0 14svh;
   }
 }
 /* Phones and tablets: the row swipes sideways, each tile most of the width so the next one shows at
