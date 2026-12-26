@@ -153,7 +153,10 @@ export const fastTracks = {
 } as const;
 export type FastTrackId = keyof typeof fastTracks;
 
-export type ChangeId = (typeof changeOptions)[number]["id"];
+/** "Something else": the visitor types the change in their own words (owner, 26 Dec 2026). */
+export const OTHER = "other";
+export const OTHER_MAX = 120;
+export type ChangeId = (typeof changeOptions)[number]["id"] | typeof OTHER;
 export type DriverId = (typeof driverOptions)[number]["id"];
 export type StartId = (typeof startOptions)[number]["id"];
 export type RegionId = (typeof regionOptions)[number]["id"];
@@ -161,6 +164,8 @@ export type IndustryId = (typeof industryOptions)[number]["id"];
 
 export type Answers = {
   change: ChangeId[];
+  /** The words typed under "Something else"; read only when `change` holds "other". */
+  other?: string;
   driver?: DriverId | "";
   start?: StartId | "";
   region?: RegionId | "";
@@ -181,15 +186,21 @@ export function cleanAnswers(raw: {
   start?: unknown;
   region?: unknown;
   industry?: unknown;
+  other?: unknown;
 }): Answers {
   const list = Array.isArray(raw.change) ? raw.change : typeof raw.change === "string" ? raw.change.split(",") : [];
   const change = [...new Set(list.map(String))]
-    .filter((id): id is ChangeId => changeOptions.some((o) => o.id === id))
+    .filter((id): id is ChangeId => id === OTHER || changeOptions.some((o) => o.id === id))
     .slice(0, MAX_CHANGES);
   const pick = <T extends { id: string }>(opts: readonly T[], v: unknown) =>
     (typeof v === "string" && opts.some((o) => o.id === v) ? v : "") as T["id"] | "";
+  const other =
+    change.includes(OTHER) && typeof raw.other === "string"
+      ? raw.other.replace(/\s+/g, " ").trim().slice(0, OTHER_MAX)
+      : "";
   return {
     change,
+    other,
     driver: pick(driverOptions, raw.driver),
     start: pick(startOptions, raw.start),
     region: pick(regionOptions, raw.region),
@@ -233,9 +244,40 @@ export type Brief = {
   interest: "Advisory" | "Enterprise Systems" | "Digital, Data & AI" | "Not sure";
 };
 
+/**
+ * Words that tie a change to a service and to client stories. They match the answer's own subject
+ * and, for "Something else", the visitor's words: "an Ariba rollout" points to Enterprise Systems
+ * and to stories that mention Ariba.
+ */
+export const changeWords: Record<Exclude<ChangeId, typeof OTHER>, RegExp> = {
+  strategy: /\b(strategy|roadmap|architecture|assessment|governance|blueprint)\b/i,
+  erp: /\b(erp|s\/?4\s?hana|s4|rise|grow|bydesign|business one|sap|oracle|dynamics|finance)\b/i,
+  ecc: /\b(ecc|conversion|brownfield|greenfield)\b/i,
+  hr: /\b(hr|hcm|payroll|successfactors|workday|people|talent|recruit\w*)\b/i,
+  cloud: /\b(cloud|migrat\w*|rise|aws|azure|gcp|hosting|infrastructure)\b/i,
+  integration: /\b(integrat\w*|btp|api|automat\w*|workflow|middleware|ariba|concur|salesforce|crm)\b/i,
+  support: /\b(ams|support|managed|run|maintenance|basis|helpdesk|service desk)\b/i,
+  data: /\b(data|analytics|reporting|dashboards?|bw|warehouse|lake|bi|power bi|insight\w*)\b/i,
+  ai: /\b(ai|machine learning|ml|genai|generative|agents?|copilot|llm|prediction|predictive)\b/i,
+  software: /\b(apps?|applications?|portal|software|mobile|custom|engineering)\b/i,
+  privacy: /\b(privacy|dpdp|gdpr|protection|consent|compliance)\b/i,
+  unsure: /$^/,
+};
+
+/** The options the typed words point to, so a typed change still names its practice. */
+export function readOther(text: string) {
+  return changeOptions.filter((o) => o.id !== "unsure" && changeWords[o.id].test(text));
+}
+
 export function buildBrief(a: Answers): Brief {
-  const picked = a.change.map((id) => byId(changeOptions, id)!).filter(Boolean);
-  const ids = new Set(picked.map((o) => o.pillar as PillarId));
+  const listed = a.change
+    .filter((id) => id !== OTHER)
+    .map((id) => byId(changeOptions, id)!)
+    .filter(Boolean);
+  const other = a.change.includes(OTHER) ? (a.other ?? "").trim() : "";
+  const fromOther = other ? readOther(other) : [];
+  const picked = listed;
+  const ids = new Set([...listed, ...fromOther].map((o) => o.pillar as PillarId));
   // AI in a process also brings in Advisory's AI governance
   if (a.change.includes("ai")) ids.add("advisory");
   const practices = pillarOrder.filter((p) => ids.has(p)).map((id) => ({ id, ...pillars[id] }));
@@ -244,9 +286,9 @@ export function buildBrief(a: Answers): Brief {
   if (a.change.includes("ai") && starts.length < 3)
     starts.push({ label: "AI governance", href: `${S}advisory/ai-governance/` });
   const tracks = suggestTracks(a).map((id) => ({ id, ...fastTracks[id] }));
-  const first = picked.find((o) => o.id !== "unsure");
+  const first = [...listed, ...fromOther].find((o) => o.id !== "unsure");
   return {
-    change: picked.map((o) => o.label),
+    change: a.change.flatMap((id) => (id === OTHER ? (other ? [other] : []) : (byId(changeOptions, id)?.label ?? []))),
     driver: byId(driverOptions, a.driver)?.label ?? "",
     start: byId(startOptions, a.start)?.label ?? "",
     region: byId(regionOptions, a.region)?.label ?? "",
@@ -258,8 +300,102 @@ export function buildBrief(a: Answers): Brief {
   };
 }
 
+/* ------------------------------------------------------------------ client stories */
+
+/** A client story as the builder needs it (built from content/our-work.ts workCards on the server). */
+export type StoryLite = {
+  key: string;
+  client: string;
+  what: string;
+  line: string;
+  href: string;
+  pillar: "advisory" | "enterprise-systems" | "digital-data-ai";
+  sector: string | null;
+  regions: string[];
+};
+
+const storyPillar: Record<PillarId, StoryLite["pillar"]> = {
+  advisory: "advisory",
+  "enterprise-systems": "enterprise-systems",
+  ddai: "digital-data-ai",
+};
+const storyRegion: Partial<Record<RegionId, string>> = {
+  IN: "india",
+  ME: "middle-east",
+  KE: "africa",
+  ZA: "africa",
+  SG: "south-east-asia",
+};
+const STOP = new Set(
+  "about after also and are but can for from have into more need our over that the their them they this those want what when where which will with would your system systems change changes changing business company".split(
+    " ",
+  ),
+);
+/** The visitor's own words worth looking for in a story: four letters or more, common words left out. */
+export const otherTokens = (text: string) =>
+  [
+    ...new Set(
+      (text.toLowerCase().match(/[a-z0-9/]{4,}|\b(?:ai|hr|bi|bw|crm|erp|sap|ecc|ams|btp|s4)\b/g) ?? []).filter(
+        (w) => !STOP.has(w),
+      ),
+    ),
+  ].slice(0, 8);
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Client stories like the brief, at most three, best first. A story scores for what it shares
+ * with the answers: the subject of a picked change (3), a word the visitor typed under "Something
+ * else" (2 each, 3 when it is in the client's name, up to three words) or a subject those words point to (2), the industry (3), a practice
+ * in the brief (2) and the region (1). It needs at least one of the specific matches (a subject,
+ * a typed word or the industry) and a score of 4, so a brief that shares only a practice or a
+ * region shows no stories rather than loose ones.
+ */
+export function matchStories(a: Answers, stories: StoryLite[], max = 3): StoryLite[] {
+  const listed = a.change.filter((id): id is Exclude<ChangeId, typeof OTHER> => id !== OTHER && id !== "unsure");
+  const other = a.change.includes(OTHER) ? (a.other ?? "").trim() : "";
+  const tokens = other ? otherTokens(other) : [];
+  const hinted = other ? readOther(other).map((o) => o.id) : [];
+  if (!listed.length && !tokens.length && !a.industry) return [];
+  const practices = new Set(buildBrief(a).practices.map((p) => storyPillar[p.id]));
+  const region = a.region ? storyRegion[a.region] : undefined;
+  return stories
+    .map((story, order) => {
+      const text = `${story.client} ${story.what} ${story.line}`;
+      let score = 0;
+      let specific = false;
+      for (const id of listed)
+        if (changeWords[id].test(text)) {
+          score += 3;
+          specific = true;
+        }
+      // a typed word scores 2, or 3 when it names the client's own business ("railway")
+      const hits = tokens.filter((t) => new RegExp(`\\b${escapeRe(t)}`, "i").test(text)).slice(0, 3);
+      for (const t of hits) score += new RegExp(`\\b${escapeRe(t)}`, "i").test(story.client) ? 3 : 2;
+      if (hits.length) specific = true;
+      for (const id of hinted)
+        if (!listed.includes(id) && changeWords[id].test(text)) {
+          score += 2;
+          specific = true;
+        }
+      if (a.industry && story.sector === a.industry) {
+        score += 3;
+        specific = true;
+      }
+      if (practices.has(story.pillar)) score += 2;
+      if (region && story.regions.includes(region)) score += 1;
+      return { story, score, specific, order };
+    })
+    .filter((r) => r.specific && r.score >= 4)
+    .sort((x, y) => y.score - x.score || x.order - y.order)
+    .slice(0, max)
+    .map((r) => r.story);
+}
+
 /** The brief as plain text: the lead's message and the email body. */
-export function briefText(b: Brief, extra: { company?: string; note?: string; document?: string } = {}) {
+export function briefText(
+  b: Brief,
+  extra: { company?: string; note?: string; document?: string; stories?: string[] } = {},
+) {
   const line = (k: string, v: string) => (v ? `${k}: ${v}` : null);
   return [
     `Brief from the website${extra.company ? ` (${extra.company})` : ""}`,
@@ -272,6 +408,7 @@ export function briefText(b: Brief, extra: { company?: string; note?: string; do
     line("Practices involved", b.practices.map((p) => p.label).join(", ")),
     line("Where we would start", b.starts.map((s) => s.label).join(", ")),
     line("Fast track to look at", b.tracks.map((t) => t.label).join(", ")),
+    line("Client stories shown", (extra.stories ?? []).join("; ")),
     line("Document", extra.document ?? ""),
     extra.note ? `\nNote:\n${extra.note}` : null,
   ]

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { handleLead } from "@/lib/lead-service";
-import { briefText, buildBrief, cleanAnswers, DOC_MAX_BYTES, docType } from "@/lib/brief";
+import { handleLead, webhookDocumentsEnabled } from "@/lib/lead-service";
+import { briefText, buildBrief, cleanAnswers, DOC_MAX_BYTES, docType, matchStories, OTHER } from "@/lib/brief";
+import { briefStories } from "@/lib/brief-stories";
 import { supabaseAdmin, supabaseConfigured } from "@/lib/supabase";
 import { mailConfigured, sendMail } from "@/lib/mail/send";
 import { defaultSettings } from "@/lib/cms/settings";
@@ -20,7 +21,10 @@ const json = (status: number, body: object) =>
  * visitor saw. A document cannot travel in the webhook's JSON, so once the lead is accepted it is:
  * - kept in the private `enquiry-documents` bucket (supabase/migrations/0009) when Supabase is set
  *   up, its path on the lead, and
- * - emailed to the sales inbox (Settings > contact.salesEmail) with the brief, when SMTP is set up.
+ * - emailed to the sales inbox (Settings > contact.salesEmail) with the brief, when SMTP is set up,
+ * - and, with LEAD_WEBHOOK_DOCUMENTS=1, sent in the webhook itself as base64, so the CRM flow that
+ *   creates the lead (Odoo) can attach the file to it (owner, 26 Dec 2026). Off by default: the
+ *   receiving flow has to expect the extra "document" object first.
  * A document that cannot be stored or sent never loses the brief: the visitor is told to email it.
  */
 export async function POST(request: Request) {
@@ -58,12 +62,16 @@ export async function POST(request: Request) {
     start: field("start"),
     region: field("region"),
     industry: field("industry"),
+    other: field("other"),
   });
   if (!answers.change.length) return json(400, { ok: false, error: "Choose at least one thing you want to change." });
+  if (answers.change.includes(OTHER) && !answers.other)
+    return json(400, { ok: false, error: "Tell us what you want to change, or untick Something else." });
   const brief = buildBrief(answers);
   const company = field("company");
   const note = field("note").slice(0, 3000);
-  const message = briefText(brief, { company, note, document: doc?.name }).slice(0, 5000);
+  const stories = matchStories(answers, briefStories()).map((s) => s.client);
+  const message = briefText(brief, { company, note, document: doc?.name, stories }).slice(0, 5000);
 
   // hand the brief to the lead pipeline as the JSON lead it already accepts
   const headers = new Headers({ "content-type": "application/json" });
@@ -80,6 +88,7 @@ export async function POST(request: Request) {
     const v = request.headers.get(h);
     if (v) headers.set(h, v);
   }
+  const toCrm: { delivered: boolean; documentDelivered?: boolean } = { delivered: false };
   const leadResponse = await handleLead(
     new Request(request.url, {
       method: "POST",
@@ -95,6 +104,15 @@ export async function POST(request: Request) {
         company_url: field("website"), // the honeypot
       }),
     }),
+    undefined,
+    undefined,
+    {
+      document:
+        doc && webhookDocumentsEnabled()
+          ? { name: doc.name, mimeType: doc.mime, contentBase64: Buffer.from(doc.bytes).toString("base64") }
+          : undefined,
+      result: toCrm,
+    },
   );
   if (!leadResponse.ok || !doc) return leadResponse;
 
@@ -142,7 +160,8 @@ export async function POST(request: Request) {
     }
   }
 
-  const res = json(200, { ...accepted, document: stored || emailed ? "received" : "failed" });
+  const inCrm = Boolean(toCrm.documentDelivered) && webhookDocumentsEnabled();
+  const res = json(200, { ...accepted, document: stored || emailed || inCrm ? "received" : "failed" });
   const cookie = leadResponse.headers.get("set-cookie");
   if (cookie) res.headers.set("set-cookie", cookie);
   return res;

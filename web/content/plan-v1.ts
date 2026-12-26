@@ -27,7 +27,13 @@ export const planBuilder = {
   heading: "Build your brief",
   lede: "Pick what fits. You can change any answer before you send it.",
   steps: {
-    change: { legend: "What do you want to change?", hint: "Choose up to three." },
+    change: {
+      legend: "What do you want to change?",
+      hint: "Choose up to three.",
+      // "Something else" opens a short text field (owner, 26 Dec 2026)
+      other: "Something else",
+      otherLabel: "Tell us in a few words",
+    },
     driver: { legend: "What is driving it?", hint: "Choose the main one." },
     start: { legend: "When would you like to start?" },
     region: { legend: "Where is the work?" },
@@ -48,6 +54,16 @@ export const planBuilder = {
     link: "privacy notice",
     href: "/legal/privacy-policy/",
   },
+  /** Client stories that match the answers (lib/brief.ts matchStories; owner, 26 Dec 2026). */
+  stories: {
+    heading: "Client stories like yours",
+  },
+  /** The brief is kept on this device while it is written (owner, 26 Dec 2026). */
+  saved: {
+    restored: "Your answers are as you left them.",
+    document: "Attach your document again before you send.",
+    startOver: "Start a new brief",
+  },
   send: "Send your brief",
   sending: "Sending",
   download: "Download your brief (PDF)",
@@ -60,6 +76,7 @@ export const planBuilder = {
   },
   errors: {
     change: "Choose at least one thing you want to change.",
+    other: "Tell us what you want to change, or untick Something else.",
     name: "Enter your name.",
     email: "Enter a work email we can reply to.",
     company: "Enter your company name.",
@@ -83,6 +100,7 @@ export const planSheet = {
     practices: "Practices involved",
     starts: "Where we would start",
     tracks: "Fast track to look at",
+    stories: "Client stories like yours",
     note: "Note",
     document: "Document",
   },

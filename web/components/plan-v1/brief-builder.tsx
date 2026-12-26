@@ -1,17 +1,22 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
+import Link from "next/link";
 import { BriefSheet } from "@/components/plan-v1/brief-sheet";
 import {
   briefDate,
   buildBrief,
   changeOptions,
+  cleanAnswers,
   docAccept,
   docNameOk,
   DOC_MAX_BYTES,
   driverOptions,
   industryOptions,
+  matchStories,
   MAX_CHANGES,
+  OTHER,
+  OTHER_MAX,
   regionOptions,
   startOptions,
   type Answers,
@@ -20,19 +25,23 @@ import {
   type IndustryId,
   type RegionId,
   type StartId,
+  type StoryLite,
 } from "@/lib/brief";
 import { planBuilder as copy } from "@/content/plan-v1";
 
 /** The hubs section asks for a region with this event (hub-picker.tsx). */
 export const PLAN_REGION = "plan:region";
 
-type Errors = Partial<Record<"change" | "name" | "email" | "company" | "region" | "document" | "send", string>>;
+type Errors = Partial<
+  Record<"change" | "other" | "name" | "email" | "company" | "region" | "document" | "send", string>
+>;
 
-export function BriefBuilder({ date }: { date: string }) {
+export function BriefBuilder({ date, stories }: { date: string; stories: StoryLite[] }) {
   // the server's date paints first; the visitor's own date replaces it after hydration
   const [today, setToday] = useState(date);
   useEffect(() => setToday(briefDate(new Date())), []);
   const [change, setChange] = useState<ChangeId[]>([]);
+  const [other, setOther] = useState("");
   const [driver, setDriver] = useState<DriverId | "">("");
   const [start, setStart] = useState<StartId | "">("");
   const [region, setRegion] = useState<RegionId | "">("");
@@ -49,8 +58,82 @@ export function BriefBuilder({ date }: { date: string }) {
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
 
-  const answers: Answers = { change, driver, start, region, industry };
-  const brief = useMemo(() => buildBrief(answers), [change, driver, start, region, industry]); // eslint-disable-line react-hooks/exhaustive-deps
+  // the typed words settle for a moment before the sheet and the stories follow them, so the sheet
+  // row writes in once rather than on every key
+  const [otherSettled, setOtherSettled] = useState("");
+  useEffect(() => {
+    const t = window.setTimeout(() => setOtherSettled(other), 350);
+    return () => window.clearTimeout(t);
+  }, [other]);
+  const answers = useMemo<Answers>(
+    () => ({ change, other: otherSettled, driver, start, region, industry }),
+    [change, otherSettled, driver, start, region, industry],
+  );
+  const brief = useMemo(() => buildBrief(answers), [answers]);
+  const related = useMemo(() => matchStories(answers, stories), [answers, stories]);
+  const otherRef = useRef<HTMLInputElement>(null);
+  const otherOn = change.includes(OTHER);
+
+  // The brief is kept on this device while it is being written, so a visitor can open a
+  // recommended service or a client story and come back to the same answers (owner, 26 Dec 2026).
+  // It loads after hydration, so the server and the first client render agree.
+  const [ready, setReady] = useState(false);
+  const [restored, setRestored] = useState<{ lostDocument: boolean } | null>(null);
+  const storiesRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const saved = readSaved();
+    if (saved) {
+      const a = cleanAnswers(saved);
+      setChange(a.change);
+      setOther(saved.other ?? "");
+      setOtherSettled(saved.other ?? "");
+      setDriver(a.driver ?? "");
+      setStart(a.start ?? "");
+      setRegion(a.region ?? "");
+      setIndustry(a.industry ?? "");
+      setName(saved.name ?? "");
+      setEmail(saved.email ?? "");
+      setCompany(saved.company ?? "");
+      setNote(saved.note ?? "");
+      if (a.change.length || a.driver || a.start || a.industry) setRestored({ lostDocument: Boolean(saved.document) });
+      // back from a page the brief linked to: put the visitor where they left
+      const back = takeReturn();
+      if (back)
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            const el = back === "stories" ? storiesRef.current : formRef.current;
+            el?.scrollIntoView({ block: back === "stories" ? "center" : "start" });
+          }),
+        );
+    }
+    setReady(true);
+  }, []);
+  useEffect(() => {
+    if (!ready || state === "sent") return;
+    const t = window.setTimeout(
+      () =>
+        writeSaved({
+          change,
+          other,
+          driver,
+          start,
+          region,
+          industry,
+          name,
+          email,
+          company,
+          note,
+          document: file?.name,
+        }),
+      300,
+    );
+    return () => window.clearTimeout(t);
+  }, [ready, state, change, other, driver, start, region, industry, name, email, company, note, file]);
+  // a click on any link in the brief notes where to come back to
+  const noteReturn = (e: MouseEvent) => {
+    const link = (e.target as HTMLElement).closest("a[href^='/']");
+    if (link) markReturn(link.closest(".pn-stories") ? "stories" : "sheet");
+  };
 
   // "Start a brief for this region" in the hubs section
   useEffect(() => {
@@ -94,7 +177,13 @@ export function BriefBuilder({ date }: { date: string }) {
 
   const download = async () => {
     const { briefPdf } = await import("@/lib/brief-pdf");
-    const blob = briefPdf(brief, { company, note, document: file?.name });
+    const now = { ...answers, other };
+    const blob = briefPdf(buildBrief(now), {
+      company,
+      note,
+      document: file?.name,
+      stories: matchStories(now, stories).map((r) => r.client),
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -109,6 +198,7 @@ export function BriefBuilder({ date }: { date: string }) {
     event.preventDefault();
     const next: Errors = {};
     if (!change.length) next.change = copy.errors.change;
+    else if (otherOn && !other.trim()) next.other = copy.errors.other;
     if (!region) next.region = copy.errors.region;
     if (name.trim().length < 2) next.name = copy.errors.name;
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) next.email = copy.errors.email;
@@ -123,6 +213,8 @@ export function BriefBuilder({ date }: { date: string }) {
     setState("sending");
     const data = new FormData(event.currentTarget);
     data.set("change", change.join(","));
+    if (otherOn) data.set("other", other.trim());
+    else data.delete("other");
     if (file) data.set("document", file);
     else data.delete("document");
     try {
@@ -135,6 +227,8 @@ export function BriefBuilder({ date }: { date: string }) {
       };
       if (!res.ok || !body.ok) throw new Error(body.error || copy.errors.send);
       setReceipt({ ref: (body.requestId ?? "").slice(0, 8).toUpperCase(), docFailed: body.document === "failed" });
+      clearSaved();
+      setRestored(null);
       setState("sent");
     } catch (err) {
       // a TypeError is the network failing, and its text is the browser's own ("Failed to fetch")
@@ -146,6 +240,7 @@ export function BriefBuilder({ date }: { date: string }) {
 
   const reset = () => {
     setChange([]);
+    setOther("");
     setDriver("");
     setStart("");
     setIndustry("");
@@ -154,6 +249,18 @@ export function BriefBuilder({ date }: { date: string }) {
     setReceipt(null);
     setErrors({});
     setState("edit");
+  };
+
+  // "Start a new brief" on a brief brought back from earlier clears everything, contact details too
+  const startOver = () => {
+    reset();
+    setRegion("");
+    setName("");
+    setEmail("");
+    setCompany("");
+    setRestored(null);
+    clearSaved();
+    formRef.current?.querySelector<HTMLElement>('[data-field="change"]')?.focus();
   };
 
   const err = (k: keyof Errors) =>
@@ -166,7 +273,7 @@ export function BriefBuilder({ date }: { date: string }) {
     [hint, errors[k] ? `pn-err-${k}` : null].filter(Boolean).join(" ") || undefined;
 
   const sheet = (
-    <aside className="pn-builder__sheet" aria-label="Your brief">
+    <aside className="pn-builder__sheet" aria-label="Your brief" onClickCapture={noteReturn}>
       <div className="pn-builder__sticky">
         <BriefSheet brief={brief} company={company.trim()} note={note.trim()} document={file?.name} date={today} />
         <button
@@ -213,6 +320,17 @@ export function BriefBuilder({ date }: { date: string }) {
   return (
     <form ref={formRef} className="pn-builder" onSubmit={submit} noValidate>
       <div className="pn-builder__questions">
+        {restored ? (
+          <p className="pn-restored" role="status">
+            <span>
+              {copy.saved.restored}
+              {restored.lostDocument ? ` ${copy.saved.document}` : ""}
+            </span>
+            <button type="button" className="pn-textlink" onClick={startOver}>
+              {copy.saved.startOver}
+            </button>
+          </p>
+        ) : null}
         {/* 1 What is changing */}
         <fieldset className="pn-step" aria-describedby={described("change", "pn-hint-change")}>
           <legend className="pn-step__legend">
@@ -255,8 +373,61 @@ export function BriefBuilder({ date }: { date: string }) {
                 </label>
               );
             })}
+            <label
+              className="pn-chip"
+              data-on={otherOn || undefined}
+              data-full={(!otherOn && change.length >= MAX_CHANGES) || undefined}
+            >
+              <input
+                type="checkbox"
+                name="change-pick"
+                value={OTHER}
+                checked={otherOn}
+                disabled={!otherOn && change.length >= MAX_CHANGES}
+                aria-expanded={otherOn}
+                aria-controls="pn-other"
+                onChange={() => {
+                  toggleChange(OTHER);
+                  if (!otherOn) requestAnimationFrame(() => otherRef.current?.focus());
+                }}
+              />
+              <span className="pn-chip__tick" aria-hidden>
+                <svg
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M2.5 6.2 5 8.6l4.5-5" />
+                </svg>
+              </span>
+              {copy.steps.change.other}
+            </label>
           </div>
           {err("change")}
+          {otherOn ? (
+            <div className="pn-field pn-other" id="pn-other">
+              <label htmlFor="pn-other-text">{copy.steps.change.otherLabel}</label>
+              <input
+                ref={otherRef}
+                id="pn-other-text"
+                name="other"
+                value={other}
+                maxLength={OTHER_MAX}
+                autoComplete="off"
+                onChange={(e) => {
+                  setOther(e.target.value);
+                  if (errors.other) setErrors((x) => ({ ...x, other: undefined }));
+                }}
+                aria-invalid={!!errors.other || undefined}
+                aria-describedby={described("other")}
+                data-field="other"
+              />
+              {err("other")}
+            </div>
+          ) : null}
         </fieldset>
 
         {/* 2 What is driving it */}
@@ -354,6 +525,41 @@ export function BriefBuilder({ date }: { date: string }) {
             </select>
           </div>
         </fieldset>
+
+        {/* Client stories like the brief, only when one fits; none shows nothing (owner, 26 Dec 2026) */}
+        {related.length ? (
+          <section
+            ref={storiesRef}
+            className="pn-stories"
+            aria-labelledby="pn-stories-title"
+            onClickCapture={noteReturn}
+          >
+            <h3 id="pn-stories-title" className="pn-stories__title">
+              {copy.stories.heading}
+            </h3>
+            <ul className="pn-stories__list">
+              {related.map((r, i) => (
+                <li key={r.key} className="pn-story" style={{ "--i": i } as CSSProperties}>
+                  <Link href={r.href} className="pn-story__link">
+                    <span className="pn-story__client">{r.client}</span>
+                    <span className="pn-story__what">{r.what}</span>
+                    <span className="pn-story__arrow" aria-hidden>
+                      <svg
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                      >
+                        <path d="M4 10h12M11 5l5 5-5 5" />
+                      </svg>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
 
       {sheet}
@@ -532,4 +738,99 @@ function DocIcon() {
       <path d="M14.5 2.75v4.5H19M9 12h7M9 15.5h7M9 19h4" strokeLinecap="round" />
     </svg>
   );
+}
+
+/* ------------------------------------------------------------------ the brief kept on this device */
+
+const SAVE_KEY = "in2it:brief";
+const CONTACT_KEY = "in2it:brief:contact";
+const RETURN_KEY = "in2it:brief:return";
+const SAVE_DAYS = 30;
+
+/**
+ * The answers are kept for 30 days in localStorage. The contact details, the note and the name of an
+ * attached document are kept in sessionStorage only, so they survive a visit to a linked page and Back
+ * but go when the tab closes, and a shared computer does not show them to the next person.
+ */
+type Saved = {
+  change?: string[];
+  other?: string;
+  driver?: string;
+  start?: string;
+  region?: string;
+  industry?: string;
+  name?: string;
+  email?: string;
+  company?: string;
+  note?: string;
+  /** the name of an attached document: the file itself cannot be kept, so the visitor is asked again */
+  document?: string;
+};
+
+const parse = (raw: string | null) => {
+  try {
+    return raw ? (JSON.parse(raw) as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+};
+
+function readSaved(): Saved | null {
+  try {
+    const kept = parse(window.localStorage.getItem(SAVE_KEY));
+    const fresh = kept && typeof kept.at === "number" && Date.now() - kept.at <= SAVE_DAYS * 864e5;
+    if (kept && !fresh) window.localStorage.removeItem(SAVE_KEY);
+    const answers = (fresh ? kept.brief : null) as Saved | null;
+    const contact = parse(window.sessionStorage.getItem(CONTACT_KEY)) as Saved | null;
+    if (!answers && !contact) return null;
+    const text = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
+    return {
+      ...(answers ?? {}),
+      other: text(answers?.other, OTHER_MAX),
+      name: text(contact?.name, 120),
+      email: text(contact?.email, 254),
+      company: text(contact?.company, 160),
+      note: text(contact?.note, 3000),
+      document: text(contact?.document, 200) || undefined,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeSaved({ name, email, company, note, document, ...answers }: Saved) {
+  try {
+    const anyAnswer = answers.change?.length || answers.driver || answers.start || answers.region || answers.industry;
+    if (anyAnswer) window.localStorage.setItem(SAVE_KEY, JSON.stringify({ at: Date.now(), brief: answers }));
+    else window.localStorage.removeItem(SAVE_KEY);
+    if (name || email || company || note || document)
+      window.sessionStorage.setItem(CONTACT_KEY, JSON.stringify({ name, email, company, note, document }));
+    else window.sessionStorage.removeItem(CONTACT_KEY);
+  } catch {
+    // storage full or blocked: the brief still works, it is just not kept
+  }
+}
+
+function clearSaved() {
+  try {
+    window.localStorage.removeItem(SAVE_KEY);
+    window.sessionStorage.removeItem(CONTACT_KEY);
+    window.sessionStorage.removeItem(RETURN_KEY);
+  } catch {}
+}
+
+function markReturn(to: "stories" | "sheet") {
+  try {
+    window.sessionStorage.setItem(RETURN_KEY, to);
+  } catch {}
+}
+
+function takeReturn(): "stories" | "sheet" | null {
+  try {
+    const v = window.sessionStorage.getItem(RETURN_KEY);
+    window.sessionStorage.removeItem(RETURN_KEY);
+    return v === "stories" || v === "sheet" ? v : null;
+  } catch {
+    return null;
+  }
 }
