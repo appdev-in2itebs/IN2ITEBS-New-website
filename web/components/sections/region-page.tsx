@@ -11,7 +11,7 @@ import { RememberRegion } from "@/components/layout/remember-region";
 import { publicCaseStudies } from "@/content/case-studies";
 import { industries } from "@/content/industries";
 import { offices } from "@/content/offices";
-import { arabicUae, arabicValidated, getRegion, regionPath, type RegionCode } from "@/content/regions";
+import { arabicUae, arabicValidated, getRegion, regionPath, type RegionCode } from "@/content/regions-held";
 import { SAP_LOGOS, sapLogoSize } from "@/content/sap-logos";
 import { SAP_PROFILE_URL } from "@/content/qpps";
 import { services } from "@/content/services";

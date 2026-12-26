@@ -1,0 +1,388 @@
+/*
+ * Page-builder blocks (v1, December 2026). Builds on services-v1.css; only what a block adds lives
+ * here, under "bk-".
+ */
+.bk--tight {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+.bk[data-space] {
+  padding-block: 3rem;
+}
+.bk[data-space="s"] {
+  padding-block: 1.5rem;
+}
+.bk[data-space="l"] {
+  padding-block: 6rem;
+}
+.bk-rule {
+  border: 0;
+  border-top: 1px solid var(--sv-hair);
+}
+.bk-label {
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: var(--sv-accent);
+}
+.sv--navy .bk-label {
+  color: var(--sv-light-blue);
+}
+.bk-link {
+  font-weight: 600;
+  color: var(--sv-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.sv--navy .bk-link {
+  color: var(--sv-pale);
+}
+.bk-after {
+  margin-top: 1.5rem;
+}
+.bk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 2.5rem;
+}
+
+/* ---------------------------------------------------------------- headings and splits */
+.bk-head {
+  display: grid;
+  gap: 1.5rem;
+}
+.bk-head--above {
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+.bk-head .sv-h2 {
+  max-width: 18ch;
+}
+.bk-split,
+.bk-pair {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .bk-head--note {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+  .bk-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+  }
+  .bk-split--even,
+  .bk-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(3rem, 6vw, 6rem);
+  }
+  .bk-pair {
+    align-items: center;
+  }
+  .bk-pair[data-side="right"] > :first-child {
+    order: 2;
+  }
+}
+
+/* ---------------------------------------------------------------- hero */
+.bk-hero--first {
+  padding-top: clamp(8.5rem, 20svh, 12rem);
+}
+.bk-hero__grid {
+  display: grid;
+  gap: 3rem;
+}
+.bk-hero__grid .sv-h1 {
+  max-width: 16ch;
+}
+.bk-hero .sv-lede {
+  margin-top: 1.75rem;
+}
+@media (min-width: 1024px) {
+  .bk-hero__grid--media {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+  }
+}
+
+/* ---------------------------------------------------------------- text */
+.bk-prose {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 62ch;
+  line-height: 1.65;
+  color: var(--sv-grey);
+}
+.sv--navy .bk-prose {
+  color: rgb(247 248 250 / 0.78);
+}
+.bk-prose:not(.bk-prose--even) > :first-child {
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--sv-navy);
+}
+.sv--navy .bk-prose:not(.bk-prose--even) > :first-child {
+  color: var(--sv-white);
+}
+.bk-rich {
+  line-height: 1.7;
+  color: var(--sv-grey);
+}
+.sv--navy .bk-rich {
+  color: rgb(247 248 250 / 0.8);
+}
+.bk-rich--narrow {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.bk-rich :is(h2, h3, h4, strong) {
+  color: var(--sv-navy);
+}
+.sv--navy .bk-rich :is(h2, h3, h4, strong) {
+  color: var(--sv-white);
+}
+.bk-rich > * + * {
+  margin-top: 1.25rem;
+}
+.bk-rich > * + :is(h3, h4) {
+  margin-top: 2.5rem;
+}
+.bk-rich h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.bk-rich p {
+  max-width: 70ch;
+}
+.bk-rich li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--sv-hair);
+}
+.bk-quote blockquote {
+  max-width: 28ch;
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3.6vw, 3.4rem);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.bk-quote figcaption {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 2rem;
+}
+.bk-quote figcaption span {
+  color: var(--sv-grey);
+}
+.sv--navy .bk-quote figcaption span,
+.sv--navy .sv-faq__a {
+  color: rgb(247 248 250 / 0.74);
+}
+.sv--navy .sv-faq summary:hover,
+.sv--navy .sv-faq__icon {
+  color: var(--sv-pale);
+}
+
+/* ---------------------------------------------------------------- numbers */
+.bk-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
+}
+@media (min-width: 1024px) {
+  .bk-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+}
+.bk-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid currentColor;
+}
+.bk-stats dd {
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums;
+}
+.bk-stats dt {
+  color: var(--sv-grey);
+}
+.sv--navy .bk-stats dt {
+  color: rgb(247 248 250 / 0.74);
+}
+
+/* ---------------------------------------------------------------- cards */
+.bk-cards {
+  display: grid;
+  gap: 2.5rem clamp(1.5rem, 3vw, 3rem);
+}
+@media (min-width: 640px) {
+  .bk-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .bk-cards:is([data-layout="grid3"], [data-layout="bento"]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bk-cards[data-layout="grid4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .bk-cards[data-layout="bento"] > :first-child {
+    grid-column: span 2;
+  }
+}
+.bk-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  height: 100%;
+  padding-top: 1.35rem;
+  border-top: 1px solid currentColor;
+}
+.bk-card__pic {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+.bk-card__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--sv-ease);
+}
+.bk-card__pic[data-object] img {
+  object-fit: contain;
+}
+.bk-card__list {
+  display: grid;
+  width: 100%;
+}
+.bk-card__list > span {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--sv-hair);
+}
+.bk-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  a.bk-card:hover .bk-card__pic img {
+    transform: scale(1.025);
+  }
+  a.bk-card:hover .sv-arrow {
+    transform: translateX(4px);
+    background: var(--sv-accent);
+    border-color: var(--sv-accent);
+    color: var(--sv-white);
+  }
+}
+
+/* ---------------------------------------------------------------- pictures, video, form, logos */
+.bk-media img {
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+  border-radius: 1.25rem;
+  object-fit: cover;
+}
+.bk-media[data-object] img {
+  border-radius: 0;
+  object-fit: contain;
+}
+.bk-figure--narrow {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.bk-figure__img {
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+}
+.bk-figure figcaption {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: var(--sv-grey);
+}
+.sv--navy .bk-figure figcaption {
+  color: rgb(247 248 250 / 0.74);
+}
+.bk-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--sv-navy);
+}
+.bk-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bk-form {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 1.25rem;
+  background: var(--sv-white);
+  color: var(--sv-navy);
+  box-shadow: inset 0 0 0 1px rgb(18 30 59 / 0.14);
+}
+.bk-logos {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+.bk-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  padding: 1.5rem;
+  border: 2px dashed var(--sv-hair);
+  border-radius: 1.25rem;
+  text-align: center;
+  color: var(--sv-grey);
+}
+.sv--navy .bk-placeholder {
+  border-color: rgb(247 248 250 / 0.3);
+  color: rgb(247 248 250 / 0.74);
+}
+.bk-quotes {
+  display: flex;
+  gap: clamp(2rem, 4vw, 4rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1.5rem;
+}
+.bk-quote--card {
+  flex: 0 0 min(100%, 34rem);
+  scroll-snap-align: start;
+  padding-top: 1.35rem;
+  border-top: 1px solid currentColor;
+}
+.bk-quote--card blockquote {
+  max-width: none;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+/* client logos keep their own colours, so on navy they sit on a white plate */
+.sv--navy .client-ribbon {
+  padding-block: 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--sv-white);
+}

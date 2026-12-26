@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { arabicUae, arabicValidated, regionList, regionOfPath, regionPath } from "../content/regions";
+import { regionTiles } from "../content/region-tiles";
+import { COUNTRY_PAGES_NEW, COUNTRY_PAGES_SHOWN } from "../content/nav";
 import { offices } from "../content/offices";
 import { regions as formRegions } from "../content/site";
 
@@ -46,4 +48,22 @@ test("UAE and Singapore show no case studies until they are approved", () => {
     assert.equal(r.caseStudies, false, `${r.name}: case studies need internal approval first`);
     assert.doesNotMatch(r.intro.join(" "), /delivered for/i, `${r.name}: names clients before approval`);
   }
+});
+
+test("every region has a map: even rows, and the office stands on the country", () => {
+  for (const r of regionList) {
+    const { rows, office } = regionTiles[r.code];
+    assert.equal(new Set(rows.map((row) => row.length)).size, 1, `${r.name}: uneven rows`);
+    const [col, row] = office;
+    const around = [rows[row - 1]?.[col - 1], rows[row - 1]?.[col], rows[row]?.[col - 1], rows[row]?.[col]];
+    assert.ok(
+      around.some((cell) => cell && cell !== "."),
+      `${r.name}: the office is off the map`,
+    );
+  }
+});
+
+test("the new country pages stay out of a normal build until they are released", () => {
+  // Owner, 23 Dec 2026: the country pages come back after the full release.
+  if (process.env.COUNTRY_PAGES_PREVIEW !== "true") assert.equal(COUNTRY_PAGES_NEW, COUNTRY_PAGES_SHOWN);
 });

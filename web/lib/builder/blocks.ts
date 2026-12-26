@@ -59,10 +59,9 @@ export const BLOCKS = {
       anchor,
     ],
     defaults: {
-      eyebrow: "New",
       title: "A headline that says what you do",
       intro: "One or two sentences that tell the visitor why this page matters to them.",
-      buttonLabel: "Talk to us",
+      buttonLabel: "Plan your next change",
       buttonHref: "/contact/",
       tone: "canvas",
     },
@@ -81,7 +80,6 @@ export const BLOCKS = {
       anchor,
     ],
     defaults: {
-      eyebrow: "Overview",
       heading: "What this is about",
       paragraphs: ["Write the first paragraph here. It is shown a little larger.", "And the next one here."],
       tone: "canvas",
@@ -144,7 +142,6 @@ export const BLOCKS = {
     ],
     defaults: {
       side: "left",
-      eyebrow: "Why it matters",
       heading: "A heading beside the picture",
       paragraphs: ["A short paragraph that explains the picture."],
       tone: "canvas",
@@ -163,7 +160,7 @@ export const BLOCKS = {
         label: "Layout",
         kind: "select",
         options: [
-          { value: "bento", label: "Mixed sizes (first card navy)" },
+          { value: "bento", label: "Mixed sizes (first card wide)" },
           { value: "grid2", label: "2 per row" },
           { value: "grid3", label: "3 per row" },
           { value: "grid4", label: "4 per row" },
@@ -189,7 +186,6 @@ export const BLOCKS = {
       anchor,
     ],
     defaults: {
-      eyebrow: "What we offer",
       heading: "Three things we do well",
       layout: "grid3",
       tone: "subtle",
@@ -203,7 +199,7 @@ export const BLOCKS = {
   stats: {
     label: "Numbers",
     group: "Layout",
-    description: "Key figures that count up as they scroll in.",
+    description: "Key figures in a row.",
     fields: [
       eyebrow,
       heading,
@@ -223,14 +219,13 @@ export const BLOCKS = {
       anchor,
     ],
     defaults: {
-      eyebrow: "In numbers",
-      heading: "Proof, not promises",
+      heading: "Key figures",
       tone: "canvas",
       items: [
-        { value: "20+", label: "Years in SAP" },
-        { value: "500+", label: "Projects delivered" },
-        { value: "30+", label: "Countries" },
-        { value: "98%", label: "Clients who return" },
+        { value: "00", label: "What it counts" },
+        { value: "00", label: "What it counts" },
+        { value: "00", label: "What it counts" },
+        { value: "00", label: "What it counts" },
       ],
     },
   },
@@ -246,7 +241,7 @@ export const BLOCKS = {
       anchor,
     ],
     defaults: {
-      quote: "In2IT EBS brought the right people at the right time. The migration ran on plan.",
+      quote: "The client's words, exactly as they approved them.",
       name: "Client name",
       role: "CIO, Company",
       tone: "subtle",
@@ -275,12 +270,11 @@ export const BLOCKS = {
       anchor,
     ],
     defaults: {
-      eyebrow: "FAQ",
       heading: "Common questions",
       tone: "canvas",
       items: [
-        { question: "How long does it take?", answer: "It depends on scope. Most projects start within two weeks." },
-        { question: "Do you work outside India?", answer: "Yes, across more than 30 countries." },
+        { question: "A question visitors ask", answer: "The answer, in a sentence or two." },
+        { question: "Another question", answer: "The answer, in a sentence or two." },
       ],
     },
   },
@@ -323,7 +317,7 @@ export const BLOCKS = {
       tone,
       anchor,
     ],
-    defaults: { heading: "See it in action", url: "", tone: "canvas" },
+    defaults: { heading: "A heading for the video", url: "", tone: "canvas" },
   },
   testimonials: {
     label: "Client testimonials",
@@ -337,7 +331,7 @@ export const BLOCKS = {
     group: "Site content",
     description: "The moving strip of client logos.",
     fields: [eyebrow, tone],
-    defaults: { eyebrow: "Trusted in complex operating environments", tone: "canvas" },
+    defaults: { eyebrow: "Some of our clients", tone: "canvas" },
   },
   contact: {
     label: "Enquiry form",
@@ -345,7 +339,6 @@ export const BLOCKS = {
     description: "The contact form. Enquiries arrive in Leads.",
     fields: [eyebrow, heading, { key: "intro", label: "Text", kind: "textarea", max: 600, rows: 3 }, tone, anchor],
     defaults: {
-      eyebrow: "Contact",
       heading: "Tell us what you need",
       intro: "We reply within one working day.",
       tone: "subtle",
@@ -356,7 +349,6 @@ export const BLOCKS = {
     group: "Headers",
     description: "A closing band that asks the visitor to get in touch.",
     fields: [
-      eyebrow,
       heading,
       { key: "body", label: "Text", kind: "textarea", max: 400, rows: 3 },
       ...button(),
@@ -371,10 +363,9 @@ export const BLOCKS = {
       },
     ],
     defaults: {
-      eyebrow: "Let's begin",
-      heading: "Talk to us.",
-      body: "Tell us where you want to go. We will map the first move with you in one conversation.",
-      buttonLabel: "Talk to us",
+      heading: "Plan your next change.",
+      body: "Tell us what you are working on and we will put you in touch with the right team.",
+      buttonLabel: "Plan your next change",
       buttonHref: "/contact/",
       style: "navy",
     },

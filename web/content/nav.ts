@@ -246,3 +246,7 @@ export { servicesMenu };
  * country pages are released (owner, 23 Dec 2026); set it to true to bring them all back.
  */
 export const COUNTRY_PAGES_SHOWN: boolean = false;
+
+/** The new country pages: always in local development, otherwise once they are released. */
+export const COUNTRY_PAGES_NEW =
+  COUNTRY_PAGES_SHOWN || process.env.NODE_ENV === "development" || process.env.COUNTRY_PAGES_PREVIEW === "true";
