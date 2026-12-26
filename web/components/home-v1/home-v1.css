@@ -415,6 +415,10 @@ main .v1 .v1-h1 {
   .v1-globe {
     transform-origin: 50% 100%;
   }
+  /* the globe's dots pass behind the outlined button here: a navy ground keeps its label clear */
+  .v1-hero__actions .v1-btn--secondary {
+    background-color: rgb(16 40 88 / 0.86);
+  }
 }
 
 /* a phone on its side: the copy closes up so the insights' heading still shows */

@@ -2,6 +2,9 @@
 // the kit). Changes for the homepage hero: the network is the five office cities only, the front
 // view is fixed near 60E (India, the Gulf, Africa and Singapore face the viewer), the pixel ratio
 // is capped at 1.5, and the globe is placed large, bleeding off the right and bottom edges.
+// Refined 26 Dec 2026 (owner: muted sand, a little more eye-catching). All of it is opt-in, so the
+// contact page's hub picker is unchanged: `warm` (a colour) lights the upper-left limb, the offices and
+// the leading end of each arc; `body` (a colour) tints the sphere; `gain`, `bow` and `pulse` are params.
 // dotted-globe: a sphere of fine dots on a Fibonacci lattice, turning slowly about a tilted axis.
 // Front dots are larger and brighter, the rim fades, the far half shows faintly through a softly lit
 // body. The land is the real continents (a coarse coastline traced into a small equirectangular mask),
@@ -30,6 +33,9 @@ const params = {
   calmY:   { default: 0.7,  min: 0,   max: 1,   step: 0.01 },
   view:    { default: 60,   min: -180, max: 180, step: 1 },   // front longitude at rest (In2IT)
   bleed:   { default: 1,    min: 0,   max: 1,   step: 1 },    // 1: large, off the right and bottom edges (In2IT)
+  gain:    { default: 1,    min: 0.5, max: 1.6, step: 0.05 }, // brightness of every dot (In2IT)
+  bow:     { default: 0,    min: 0,   max: 0.6, step: 0.01 }, // arcs curve up the screen, so none reads as a straight line (In2IT)
+  pulse:   { default: 0,    min: 0,   max: 12,  step: 0.5 },  // seconds between the soft rings an office gives off (0: none) (In2IT)
 };
 
 const MAX_DPR = 1.5, MAX_DPR_2D = 1.5;
@@ -38,6 +44,7 @@ const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 const LIGHT = [-0.5, 0.55, 0.67];                  // view-space light, upper left, toward the viewer
 const DRAW = 1.8, HOLD = 1.7, FADE = 1.1;          // an arc: travel, stay, fade (seconds)
 const LIFE = DRAW + HOLD + FADE;
+const WARM_DIR = [-0.42, 0.908];                   // where the warm light meets the limb, in view space (x, y up)
 const HUBS = 5;
 const STILL_T = 7;                                 // the reduced-motion frame
 const BOX = 1.32;                                  // canvases cover the globe's centre +- BOX * R
@@ -392,7 +399,8 @@ attribute vec3 a_pos;
 attribute vec2 a_info;      // x land 0..1, y a random 0..1
 uniform mat3 u_rot;
 uniform vec2 u_res;
-uniform vec3 u_globe;       // centre x, y (device px in the box, y down), radius
+uniform vec3 u_globe;
+uniform vec4 u_warm;       // centre x, y (device px in the box, y down), radius
 uniform float u_dot, u_pass;
 uniform vec3 u_k;           // sea, back, gain
 uniform vec3 u_light;
@@ -417,6 +425,12 @@ void main() {
   a *= u_k.z * (1.0 - u_calm.w * (1.0 - smoothstep(u_calm.z * 0.35, u_calm.z, length(s - u_calm.xy))));
   float edge = 1.0 - abs(p.z);
   v_col = mix(u_col, u_col2, u_pass > 0.5 ? edge * edge : 1.0);
+  if (u_pass > 0.5 && u_warm.w > 0.0) {
+    // the warm light grazes the dots nearest the lit limb and falls off quickly inward
+    float w = u_warm.w * smoothstep(0.55, 1.0, dot(p.xy, vec2(-0.42, 0.908)));
+    v_col = mix(v_col, u_warm.rgb, w);
+    a = min(1.0, a + 0.4 * w * mix(0.35, 1.0, land));
+  }
   v_a = a;
   v_r = r;
   gl_PointSize = 2.0 * max(r, 0.75) + 2.0;
@@ -459,7 +473,7 @@ function makeGL(canvas) {
     gl.deleteShader(f);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(prog));
     const u = {};
-    for (const n of ['rot', 'res', 'globe', 'dot', 'pass', 'k', 'light', 'calm', 'col', 'col2']) u[n] = gl.getUniformLocation(prog, 'u_' + n);
+    for (const n of ['rot', 'res', 'globe', 'dot', 'pass', 'k', 'light', 'calm', 'col', 'col2', 'warm']) u[n] = gl.getUniformLocation(prog, 'u_' + n);
     return { gl, prog, buf: gl.createBuffer(), u, n: 0 };
   } catch (err) {
     console.warn('dotted-globe: ' + err.message);
@@ -470,7 +484,7 @@ function makeGL(canvas) {
 
 /* ------------------------------------------------------------------ the effect */
 
-function mountGlobe(el, { palette, params: given, seed, cities, mark }) {
+function mountGlobe(el, { palette, params: given, seed, cities, mark, warm = null, body = null }) {
   // In2IT: `cities` replaces the network ([lon, lat] pairs); `mark` colours the chosen hub (focus())
   const markCol = mark || '#ECD6AA';
   let offA = 0, offB = 0, offT0 = 0, selV = null;
@@ -488,7 +502,17 @@ function mountGlobe(el, { palette, params: given, seed, cities, mark }) {
   if (cs.isolation !== 'isolate') el.style.isolation = 'isolate';
   const ownBg = !!el.dataset.fxOwnBg || !cs.backgroundColor || cs.backgroundColor === 'transparent' || /rgba\(.*,\s*0\)$/.test(cs.backgroundColor);
   if (ownBg) { el.style.backgroundColor = P.bg; el.dataset.fxOwnBg = '1'; }
-  let T = tones(P, prm);
+  // the kit's tones, with the homepage's own sphere tint and warm accent laid over them
+  const toned = () => {
+    const t = tones(P, prm);
+    t.gain *= prm.gain;
+    if (body) { t.lit = color.mix(P.bg, body, 0.55 * prm.glow); t.edge = color.mix(P.bg, body, 0.06 * prm.glow); }
+    t.node = warm || t.arc;
+    t.lead = warm || t.arc;
+    if (warm) t.head = color.mix(warm, '#ffffff', 0.5);
+    return t;
+  };
+  let T = toned();
   const r0 = rng(`globe:${sd}`);
   const view = prm.view; r0(); r0();
   const roll = (r0() - 0.5) * 22 * DEG;
@@ -593,8 +617,49 @@ function mountGlobe(el, { palette, params: given, seed, cities, mark }) {
       g.fillRect(gx - R, gy - R, R * 2, R * 2);
     }
     g.restore();
+    if (warm) paintWarm(g, k);
     // a still grain over the whole frame (one CSS tile), so the body's soft gradient never bands
     Object.assign(grainEl.style, { position: 'absolute', inset: '0', zIndex: '-1', pointerEvents: 'none', borderRadius: 'inherit', backgroundImage: grainCSS(T.dark ? 0.045 : 0.05) });
+  }
+  // In2IT: first light on the limb. A sand haze just outside the sphere and a thinner one inside it,
+  // strongest at WARM_DIR and gone about 30 degrees either side, so it stays clear of the headline.
+  function warmFade(c, a) {
+    const { gx, gy, R } = pl, [dx, dy] = WARM_DIR;
+    const lg = c.createLinearGradient(gx + dx * R * 0.84, gy - dy * R * 0.84, gx + dx * R, gy - dy * R);
+    for (let i = 0; i <= 8; i++) { const q = i / 8; lg.addColorStop(q, rgba(warm, a * q * q * (3 - 2 * q))); }
+    return lg;
+  }
+  function paintWarm(g, k) {
+    const { gx, gy, R } = pl, c = document.createElement('canvas');
+    c.width = ground.width; c.height = ground.height;
+    const x = c.getContext('2d');
+    if (!x) return;
+    x.setTransform(k, 0, 0, k, -box.x * k, -box.y * k);
+    const r0 = R * 0.84, r1 = R * 1.2, at = (R - r0) / (r1 - r0);
+    const hg = x.createRadialGradient(gx, gy, r0, gx, gy, r1);
+    for (let i = 0; i <= 8; i++) {
+      const q = i / 8;
+      hg.addColorStop(at * q, rgba(warm, 0.14 * q * q * q));
+      hg.addColorStop(at + (1 - at) * q, rgba(warm, 0.14 * Math.exp(-q * q * 4) * (1 - q)));
+    }
+    x.fillStyle = hg;
+    x.fillRect(gx - r1, gy - r1, r1 * 2, r1 * 2);
+    x.globalCompositeOperation = 'destination-in';
+    x.fillStyle = warmFade(x, 1);
+    x.fillRect(box.x, box.y, box.w, box.h);
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(c, 0, 0);
+    g.restore();
+  }
+  // the limb itself, a hairline: on the arcs' canvas, which has the full pixel ratio
+  function warmLimb() {
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = warmFade(ctx, 0.75);
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.arc(pl.gx, pl.gy, pl.R, 0, Math.PI * 2);
+    ctx.stroke();
   }
   function makeHead() {
     const S = 32, c = document.createElement('canvas');
@@ -811,6 +876,8 @@ function mountGlobe(el, { palette, params: given, seed, cities, mark }) {
     g.uniform4f(U.calm, (prm.calmX * W - box.x) * dpr, (prm.calmY * H - box.y) * dpr, calmRadius() * dpr, prm.calm * 0.85);
     g.uniform3fv(U.col, color.rgb(T.dot));
     g.uniform3fv(U.col2, color.rgb(T.dot2));
+    const wc = warm ? color.rgb(warm) : [0, 0, 0];
+    g.uniform4f(U.warm, wc[0], wc[1], wc[2], warm ? 0.85 : 0);
     if (prm.back > 0) { g.uniform1f(U.pass, 0); g.drawArrays(g.POINTS, 0, glr.n); }
     g.uniform1f(U.pass, 1);
     g.drawArrays(g.POINTS, 0, glr.n);
@@ -860,7 +927,8 @@ function mountGlobe(el, { palette, params: given, seed, cities, mark }) {
       const wa = Math.sin((1 - s) * om) / so, wb = Math.sin(s * om) / so, h = 1 + lift * Math.sin(Math.PI * s);
       const p = rot(m, (wa * a[0] + wb * b[0]) * h, (wa * a[1] + wb * b[1]) * h, (wa * a[2] + wb * b[2]) * h);
       const vis = p[2] >= 0 ? 1 : 1 - (1 - sstep(0.985, 1.02, Math.hypot(p[0], p[1]))) * sstep(0, 0.05, -p[2]);
-      pts[i * 3] = pl.gx + p[0] * pl.R; pts[i * 3 + 1] = pl.gy - p[1] * pl.R; pts[i * 3 + 2] = vis;
+      const up = p[1] + prm.bow * om * Math.sin(Math.PI * s);
+      pts[i * 3] = pl.gx + p[0] * pl.R; pts[i * 3 + 1] = pl.gy - up * pl.R; pts[i * 3 + 2] = vis;
     }
     return pts;
   }
@@ -871,9 +939,9 @@ function mountGlobe(el, { palette, params: given, seed, cities, mark }) {
     const gr = ctx.createLinearGradient(x0, y0, x1, y1);
     gr.addColorStop(0, rgba(T.arc, alpha * 0.08));
     gr.addColorStop(0.5, rgba(T.arc, alpha * 0.42));
-    gr.addColorStop(1, rgba(T.arc, alpha));
+    gr.addColorStop(1, rgba(T.lead, alpha));
     ctx.strokeStyle = gr;
-    ctx.lineWidth = 1.25;
+    ctx.lineWidth = warm ? 1.5 : 1.25;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.beginPath();
@@ -882,6 +950,7 @@ function mountGlobe(el, { palette, params: given, seed, cities, mark }) {
       if (pts[i * 3 + 2] < 0.5) { pen = false; continue; }
       if (pen) ctx.lineTo(pts[i * 3], pts[i * 3 + 1]); else { ctx.moveTo(pts[i * 3], pts[i * 3 + 1]); pen = true; }
     }
+    if (warm) { ctx.save(); ctx.globalAlpha = 0.14; ctx.lineWidth = 6; ctx.stroke(); ctx.restore(); } // a soft glow under the line
     ctx.stroke();
   }
   function dot(x, y, r, fill, a) {
@@ -913,7 +982,7 @@ function mountGlobe(el, { palette, params: given, seed, cities, mark }) {
       }
     }
     // hubs: small steady nodes that never change with the traffic
-    hubs.forEach(h => {
+    hubs.forEach((h, hi) => {
       const p = rot(m, h[0], h[1], h[2]);
       if (p[2] <= 0.15) return;
       const [x, y] = screen(p);
@@ -924,6 +993,14 @@ function mountGlobe(el, { palette, params: given, seed, cities, mark }) {
         dot(x, y, 3, markCol, fade);
         ring(x, y, 8, markCol, fade * 0.55, 1.2);
         ring(x, y, 14, markCol, fade * 0.18);
+      } else if (warm) {
+        dot(x, y, 2.4, T.node, fade * 0.95);
+        ring(x, y, 6, T.node, fade * 0.4);
+        if (prm.pulse > 0 && !still) {
+          // each office in its turn gives off one slow ring
+          const q = ((t / prm.pulse + hi / hubs.length) % 1) * prm.pulse / 2.4;
+          if (q < 1) ring(x, y, 6 + 12 * easeOut(q), T.node, fade * 0.4 * (1 - q) * (1 - q));
+        }
       } else {
         dot(x, y, 1.6, T.arc, fade * 0.7);
         ring(x, y, 4.2, T.arc, fade * 0.2);
@@ -951,7 +1028,7 @@ function mountGlobe(el, { palette, params: given, seed, cities, mark }) {
         // one faint ring on arrival, 7 px at most
         const q = age - DRAW;
         const [x, y] = screen(rot(m, B[0], B[1], B[2]));
-        ring(x, y, 2.5 + 4.5 * easeOut(q), T.arc, 0.3 * (1 - q) * (1 - q) * cm);
+        ring(x, y, 2.5 + (warm ? 13 : 4.5) * easeOut(q), T.lead, (warm ? 0.6 : 0.3) * (1 - q) * (1 - q) * cm);
       }
     }
     ctx.globalAlpha = 1;
@@ -975,6 +1052,7 @@ function mountGlobe(el, { palette, params: given, seed, cities, mark }) {
     ctx.setTransform(dpr, 0, 0, dpr, -box.x * dpr, -box.y * dpr);
     if (glr) glDraw(m); else dots2D(m);
     if (!headSprite) headSprite = makeHead();
+    if (warm) warmLimb();
     drawNetwork(t, m, still);
     if (!shown) { shown = true; for (const c of [ground, over, dotsCv]) if (c) c.style.opacity = '1'; }
   }
@@ -993,7 +1071,7 @@ function mountGlobe(el, { palette, params: given, seed, cities, mark }) {
   if (fit(false)) lc.redraw();
 
   function refresh() {
-    T = tones(P, prm);
+    T = toned();
     if (ownBg) el.style.backgroundColor = P.bg;
     headSprite = null;
     if (fallbackOn) { pl = place(W || el.clientWidth || 1200, H || el.clientHeight || 675, prm, sd); fallbackPaint(); return; }

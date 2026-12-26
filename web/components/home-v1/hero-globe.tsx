@@ -5,8 +5,11 @@ import { useEffect, useRef } from "react";
 /**
  * The hero's one effect: taste-skill's dotted globe, ported for In2IT EBS
  * (public/assets/fx/in2it-globe.js; the kit's own file is unchanged). Dots in Light Blue, the land
- * brighter than the sea; arcs in Pale Blue lift only between the five office cities (Mumbai, Dubai,
+ * brighter than the sea; arcs lift only between the five office cities (Mumbai, Dubai,
  * Nairobi, Johannesburg, Singapore); the front sits near 60°E and turns slowly.
+ *
+ * Muted sand is the accent (owner, 26 Dec 2026): the light on the upper-left limb, the five offices,
+ * and the leading end of each arc, which starts in Pale Blue. Nothing else on the globe is warm.
  *
  * - One WebGL context, made after the first paint (requestIdleCallback), so the headline paints
  *   first and stays the LCP element.
@@ -18,7 +21,9 @@ type Mounted = { destroy: () => void; pause: () => void; resume: () => void };
 /** sheet-scroll.tsx sends this when the globe has faded out (false) or comes back (true) */
 export const GLOBE_RUN = "v1-globe-run";
 
-const PALETTE = { bg: "#0D2149", ink: "#94B8D0", accent: "#A3CBE6" };
+const PALETTE = { bg: "#0D2149", ink: "#A3C4DA", accent: "#A3CBE6" };
+const SAND = "#ECD6AA"; // --v1-sand
+const BODY = "#24549C"; // the sphere: a clearer blue than the ground
 const MODULE_URL = "/assets/fx/in2it-globe.js";
 
 export function HeroGlobe() {
@@ -37,6 +42,8 @@ export function HeroGlobe() {
         const phone = window.matchMedia("(max-width: 1023px)").matches;
         mounted = mod.default.mount(el, {
           palette: PALETTE,
+          warm: SAND,
+          body: BODY,
           seed: "in2it-home",
           params: {
             speed: 1.6, // degrees a second: one turn in under four minutes
@@ -44,7 +51,10 @@ export function HeroGlobe() {
             dot: 1.35,
             sea: 0.12,
             back: 0.07,
-            arcs: 4.5,
+            arcs: 3,
+            gain: 1.2,
+            bow: 0.16,
+            pulse: 5,
             glow: 0.7,
             tilt: 10,
             calm: 0, // the text sits beside the globe, not over it
