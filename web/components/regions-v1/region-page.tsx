@@ -4,6 +4,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { RememberRegion } from "@/components/layout/remember-region";
 import { RoleRow } from "@/components/careers-v1/role-row";
 import { toRoles } from "@/components/careers-v1/types";
+import { StoryCards } from "@/components/our-work/story-cards";
 import { Arrow, SvClosing, Words, h1Class } from "@/components/services-v1/parts";
 import { SvMotion } from "@/components/services-v1/sv-motion";
 import { Container } from "@/components/ui/container";
@@ -12,7 +13,7 @@ import { aboutPlaces } from "@/content/about-v1";
 import { publicCaseStudies } from "@/content/case-studies";
 import { industries } from "@/content/industries";
 import { offices } from "@/content/offices";
-import { rowMeta, workCards } from "@/content/our-work";
+import { workCards } from "@/content/our-work";
 import { regionTiles } from "@/content/region-tiles";
 import {
   arabicUae,
@@ -25,9 +26,9 @@ import {
 } from "@/content/regions";
 import { servicesHub } from "@/content/services-v1/hub";
 import { certifications } from "@/content/site";
+import { storyCards } from "@/content/story-cards";
 import { getListedOpenings } from "@/lib/cms/store";
 import { pageMetadata } from "@/lib/metadata";
-import { ClientNames } from "./client-names";
 import { CountryShape } from "./country-shape";
 import { LocalTime } from "./local-time";
 import type { Place } from "./region-map";
@@ -42,12 +43,13 @@ import "@/components/regions-v1/regions-v1.css";
  * One country page (v1, second round, 26 December 2026; data in content/regions.ts). It opens on
  * one live map (region-scene.tsx): the country built from the logo mark's triangle, then its
  * office, then the routes to the delivery centres, then the border with the data protection law
- * that applies inside it. After that the services by practice, client names where the stories are
+ * that applies inside it. After that the services by practice, client stories where they are
  * approved, the nine industries, open roles, the office, and the other four countries. One layout
  * serves every country in English and the UAE in Arabic.
  *
  * Grounds: navy scene -> white services -> off-white work -> white industries and roles ->
- * off-white office -> navy countries and close. No eyebrows, cards, icons or photographs.
+ * off-white office -> navy countries and close. No eyebrows, icons or photographs. Client stories
+ * use the site's one story card (owner, 26 Dec 2026); nothing else is a card.
  */
 
 /** The city the office is known by on this site. */
@@ -115,16 +117,12 @@ function regionStories(r: Region) {
   const here = new Set(
     publicCaseStudies.filter((s) => s.markets?.includes(r.code) || r.caseMatch.test(s.region)).map((s) => s.slug),
   );
-  return workCards()
-    .filter((c) => c.href && here.has(c.key))
-    .slice(0, 6)
-    .map((c) => ({
-      key: c.key,
-      client: c.client,
-      line: c.line,
-      meta: rowMeta(c.sector, c.pillar, c.place),
-      href: c.href,
-    }));
+  return storyCards(
+    workCards()
+      .filter((c) => c.href && here.has(c.key))
+      .slice(0, 6)
+      .map((c) => c.key),
+  );
 }
 
 export async function RegionPage({ code, lang = "en" }: { code: RegionCode; lang?: "en" | "ar" }) {
@@ -354,7 +352,7 @@ export async function RegionPage({ code, lang = "en" }: { code: RegionCode; lang
                 Our work {r.inName}
               </h2>
             </div>
-            <ClientNames items={stories} />
+            <StoryCards items={stories} />
             <Link href="/our-work/" className="sv-more sv-more--after">
               See all client stories
               <Arrow />
