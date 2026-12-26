@@ -116,6 +116,8 @@ export const caseStudies: CaseStudy[] = [
     },
     client: "Nippon Koei India",
     named: true,
+    // Owner, 26 Dec 2026: do not name this client.
+    withhold: true,
     industry: "Real estate and infrastructure",
     sapPath: "S/4HANA",
     featuredSolution: "SAP S/4HANA Cloud, SuccessFactors and Sales Cloud, then support",
@@ -135,7 +137,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     solution: ["S/4HANA Cloud: FI, SD, MM, PS", "SAP Sales Cloud (C4C)", "BTP and Integration Suite", "SuccessFactors"],
     differentiator:
-      "Nippon Koei India's support desk is staffed by the consultants who implemented S/4HANA Cloud, SuccessFactors and Sales Cloud.",
+      "The client's support desk is staffed by the consultants who implemented S/4HANA Cloud, SuccessFactors and Sales Cloud.",
     outcome:
       "The legacy ECC system is retired. Sales, projects, finance and HR run on one cloud system, project budgets are checked as costs are booked, and invoices follow project milestones with GST and TDS applied.",
   },
@@ -1007,16 +1009,18 @@ export const caseStudies: CaseStudy[] = [
     // Named from the Case Study Library, Dec 2026 v10 (GOV-14).
     slug: "transnet-port-terminals",
     anonymous: {
-      slug: "state-port-operator-south-africa",
-      client: "A South African state-owned port operator",
+      slug: "public-sector-logistics-operator-southern-africa",
+      client: "A public sector logistics operator, Southern Africa",
       scenario:
-        "The client runs port terminal operations across South Africa as part of the country's state-owned freight and logistics group. With a global systems-integrator partner, it had to complete an in-flight conversion of SAP ECC 6.0 to SAP S/4HANA 2020, with complex custom code, alongside several enterprise integration programmes, on tight timelines and with no tolerance for downtime.",
+        "A public sector logistics operator had an SAP ECC 6.0 to S/4HANA 2020 conversion already under way. With a global systems-integrator partner, it had to finish the conversion, complex custom code included, while several other integration programmes ran and with no tolerance for downtime.",
       summary:
-        "An in-flight SAP ECC 6.0 to S/4HANA 2020 conversion for a South African state-owned port operator, completed without disrupting port operations.",
-      region: "South Africa",
+        "An in-flight SAP ECC 6.0 to S/4HANA 2020 conversion for a public sector logistics operator, completed without disrupting operations.",
+      region: "Southern Africa",
     },
     client: "Transnet Port Terminals",
     named: true,
+    // Owner, 26 Dec 2026: do not name this client.
+    withhold: true,
     industry: "Government and public sector",
     sapPath: "S/4HANA",
     featuredSolution: "SAP ECC 6.0 to SAP S/4HANA 2020 conversion",
@@ -1030,8 +1034,8 @@ export const caseStudies: CaseStudy[] = [
     benefits: [
       "The in-flight programme taken through Realize, Deploy, go-live and hypercare",
       "System conversion across sandbox, development, quality and production, with mock conversions to test downtime and risk",
-      "A gap analysis of Transnet's custom fixed-asset solution against S/4HANA",
-      "Integration with Transnet's corporate shared services, travel management and capital management systems",
+      "A gap analysis of the client's custom fixed-asset solution against S/4HANA",
+      "Integration with corporate shared services, travel management and capital management systems",
       "Cutover planning and execution, then eight weeks of hypercare",
     ],
     solution: [
@@ -1041,19 +1045,19 @@ export const caseStudies: CaseStudy[] = [
       "Hybrid onsite and offshore",
     ],
     differentiator:
-      "We took over a conversion already in flight and ran it to go-live under Transnet's programme governance.",
+      "We took over a conversion already in flight and ran it to go-live under the client's programme governance.",
     outcome:
-      "Conversion and production cutover completed, user acceptance signed off, and a stable production system, with port operations uninterrupted.",
+      "Conversion and production cutover completed, user acceptance signed off, and a stable production system, with operations uninterrupted.",
   },
   {
     // Named from the Case Study Library, Dec 2026 v10 (GOV-13).
     slug: "ceda-botswana",
     anonymous: {
       slug: "development-finance-agency-southern-africa",
-      client: "A government development-finance agency in Southern Africa",
+      client: "A development finance agency, Southern Africa",
       metaTitle: "SAP S/4HANA for a development-finance agency",
       scenario:
-        "A statutory government agency that finances and supports citizen-owned small and medium businesses. Its on-premise SAP ECC 6.0 was limiting scalability; S/4HANA readiness needed complex pre-projects (New General Ledger, Customer-Vendor Integration and Asset Accounting); the system had to stay stable through financial period closes; and the work had to meet strict governance and national data-protection requirements across three parties.",
+        "A government agency that finances small and medium businesses had to move its on-premise SAP ECC 6.0 to S/4HANA without disrupting lending. That needed pre-projects for the New General Ledger, Customer-Vendor Integration and Asset Accounting, and the work had to meet strict governance and national data-protection requirements.",
       summary:
         "A brownfield SAP ECC 6.0 to S/4HANA conversion for a development-finance agency, cut over in a single weekend with no business disruption.",
       region: "Southern Africa",
@@ -1061,6 +1065,8 @@ export const caseStudies: CaseStudy[] = [
     heroImage: "/hero/case-study-development-finance-agency-southern-africa.webp",
     client: "CEDA Botswana",
     named: true,
+    // Owner, 26 Dec 2026: do not name this client.
+    withhold: true,
     industry: "Government and public sector",
     timeline: "Ten months, plus two months of hypercare",
     sapPath: "S/4HANA",
@@ -1089,7 +1095,7 @@ export const caseStudies: CaseStudy[] = [
     differentiator:
       "We worked under a prime partner in a three-party programme. The conversion was rehearsed over several cycles so that production could be cut over in a single weekend.",
     outcome:
-      "CEDA moved to SAP S/4HANA across all landscapes without disrupting the business. The cutover finished in one weekend, the first two month-end closes ran with hypercare, and trained super users now handle much of the day-to-day support.",
+      "The agency moved to SAP S/4HANA across all landscapes without disrupting the business. The cutover finished in one weekend, the first two month-end closes ran with hypercare, and trained super users now handle much of the day-to-day support.",
   },
   {
     slug: "tredence",
@@ -1204,7 +1210,7 @@ export const caseStudies: CaseStudy[] = [
       "Finance with group ledgers for IFRS and US GAAP",
       "Lean Sales and Procurement for 46 legal entities, with third-party integration",
       "SAP SuccessFactors Recruiting",
-      "Nine months including two months of post-go-live support, onsite in Mohali and offshore",
+      "Nine months including two months of post-go-live support, onsite in India and offshore",
     ],
     solution: [
       "SAP S/4HANA Cloud",
@@ -1215,7 +1221,7 @@ export const caseStudies: CaseStudy[] = [
       "SAP SuccessFactors Recruiting",
     ],
     differentiator:
-      "A hybrid team, onsite in Mohali and offshore, brought forty-six legal entities onto one finance and operations platform in nine months, with IFRS and US GAAP group ledgers.",
+      "A hybrid team, onsite in India and offshore, brought forty-six legal entities onto one finance and operations platform in nine months, with IFRS and US GAAP group ledgers.",
     outcome:
       "One global finance and operations platform across 46 legal entities, with group reporting for IFRS and US GAAP, live within nine months.",
     withhold: true, // Library v10 PRO-08: name withheld, reference status to confirm

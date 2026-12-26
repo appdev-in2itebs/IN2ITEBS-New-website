@@ -26,7 +26,7 @@ export const erpAreaLinks: AreaLink[] = [
   {
     name: "Finance",
     scope: "Ledger, controlling, receivables, payables and group reporting",
-    client: "CEDA Botswana",
+    client: "A development finance agency, Southern Africa",
     href: `${E}finance/`,
   },
   {
@@ -50,7 +50,7 @@ export const erpAreaLinks: AreaLink[] = [
   {
     name: "Sales and distribution",
     scope: "Pricing, orders, billing, e-invoicing and sales channels",
-    client: "Physics Wallah",
+    client: "An education technology company, India",
     href: `${E}sales/`,
   },
   {
@@ -77,7 +77,7 @@ export const erpAreaLinks: AreaLink[] = [
 export const erpParentLink: AreaLink = {
   name: "ERP transformation",
   scope: "New implementations, moves from ECC and how a programme runs",
-  client: "Nippon Koei India",
+  client: "An engineering consultancy, India",
   href: E,
 };
 
@@ -118,8 +118,8 @@ export const erpAreaPages: AreaPage[] = [
       ],
     },
     story: {
-      client: "CEDA Botswana",
-      facts: ["Development finance", "Botswana", "Government agency"],
+      client: "A development finance agency, Southern Africa",
+      facts: ["Development finance", "Southern Africa", "Government agency"],
       results: [
         {
           figure: "1 weekend",
@@ -128,7 +128,7 @@ export const erpAreaPages: AreaPage[] = [
         { figure: "2 months", detail: "of hypercare after go-live, covering the first two month-end closes" },
       ],
       situation:
-        "The Citizen Entrepreneurial Development Agency is Botswana's development finance agency. Its SAP ECC 6.0 system had to move to S/4HANA without disrupting lending, and the work had to meet its IT security policy and the Botswana Data Protection Act.",
+        "A government agency that finances small and medium businesses had to move its SAP ECC 6.0 system to S/4HANA without disrupting lending. The work had to meet its IT security policy and national data-protection law.",
       whatWeDid: [
         {
           title: "Pre-projects",
@@ -143,7 +143,7 @@ export const erpAreaPages: AreaPage[] = [
           body: "A single-weekend cutover, then two months of hypercare and training for super users.",
         },
       ],
-      href: "/our-work/ceda-botswana/",
+      href: "/our-work/development-finance-agency-southern-africa/",
     },
     faqs: [
       {
@@ -152,7 +152,7 @@ export const erpAreaPages: AreaPage[] = [
       },
       {
         q: "What has to happen before a finance conversion to S/4HANA?",
-        a: "Usually the New General Ledger, Customer-Vendor Integration and Asset Accounting pre-projects. We finish them before the conversion starts, which keeps the cutover short. At CEDA Botswana it took one weekend.",
+        a: "Usually the New General Ledger, Customer-Vendor Integration and Asset Accounting pre-projects. We finish them before the conversion starts, which keeps the cutover short. For one development finance agency it took a single weekend.",
       },
     ],
     closing: {
@@ -427,8 +427,8 @@ export const erpAreaPages: AreaPage[] = [
       ],
     },
     story: {
-      client: "Physics Wallah",
-      facts: ["Education technology", "India", "Online, offline and hybrid"],
+      client: "An education technology company, India",
+      facts: ["Education technology", "India", "Online and in person"],
       results: [
         {
           figure: "300,000+",
@@ -437,7 +437,7 @@ export const erpAreaPages: AreaPage[] = [
         { figure: "100,000+", detail: "student transactions a day, the volume the platform was designed for" },
       ],
       situation:
-        "Physics Wallah teaches through online, offline and hybrid platforms. Its old system could not keep up with growth and transaction volumes, and it needed live integrations with sales channels, banks and TDS portals.",
+        "An education technology company sells courses online and in person. Its old system could not keep up with growth and transaction volumes, and it needed live integrations with sales channels, banks and TDS portals.",
       whatWeDid: [
         {
           title: "Receivables for EdTech",
@@ -452,7 +452,7 @@ export const erpAreaPages: AreaPage[] = [
           body: "Consolidated financial close and dashboards for e-invoice and e-way bill compliance.",
         },
       ],
-      href: "/our-work/physics-wallah/",
+      href: "/our-work/education-technology-company-india/",
     },
     faqs: [
       {

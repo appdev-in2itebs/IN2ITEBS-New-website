@@ -12,7 +12,8 @@ import path from "node:path";
 test("every source client has an asset and appears once in the homepage logo band", async ({ page }) => {
   test.setTimeout(120000);
   // 93 since 3 Dec 2026: one client may now appear only anonymised, so its logo came out of the band.
-  expect(clients).toHaveLength(93);
+  // 91 since 26 Dec 2026: the owner decided two more clients are not to be named.
+  expect(clients).toHaveLength(91);
   expect(new Set(clients.map((c) => c.logo)).size).toBe(clients.length);
   expect(clients.some((c) => c.slug === "airports-authority-of-india")).toBeTruthy();
   expect(new Set(clients.map((c) => c.slug)).size).toBe(clients.length);

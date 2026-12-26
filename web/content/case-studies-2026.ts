@@ -198,8 +198,20 @@ export const caseStudies2026: CaseStudy[] = [
   },
   {
     slug: "physics-wallah",
+    anonymous: {
+      slug: "education-technology-company-india",
+      client: "An education technology company, India",
+      metaTitle: "S/4HANA Cloud for an education company",
+      scenario:
+        "An education technology company sells courses online and in person. Its old system could not keep up with growth and transaction volumes, it needed live integrations with sales channels, banks and TDS portals, and month-end close needed support beyond normal hours.",
+      summary:
+        "SAP S/4HANA Cloud Public Edition for an education technology company, built for very high invoice volumes, with support since 2025.",
+      region: "India",
+    },
     client: "Physics Wallah",
     named: true,
+    // Owner, 26 Dec 2026: do not name this client.
+    withhold: true,
     industry: "Technology and digital natives",
     sapPath: "GROW",
     featuredSolution: "SAP S/4HANA Cloud Public Edition (GROW with SAP), then support",

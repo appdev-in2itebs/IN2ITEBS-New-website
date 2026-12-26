@@ -199,6 +199,32 @@ test("anonymised case studies leak no client name or identifying detail", async 
 });
 
 /**
+ * Clients the owner has said are not to be named (`withhold`). Their names stay in the source of
+ * the story, so they can come back, and must appear nowhere a visitor can read: not in the
+ * published stories, and not in copy written by hand on service, industry and country pages.
+ */
+test("withheld clients are named nowhere on the site", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const { publicCaseStudies } = await import("../content/case-studies");
+  // Names, and the details that lead to one company in a single search.
+  const tells =
+    /transnet|\bceda\b|citizen entrepreneurial|botswana|physics.?wallah|nippon|koei|avaso|mohali|freight rail|port operator|105 cities/i;
+  assert.deepEqual(
+    publicCaseStudies.filter((c) => tells.test(JSON.stringify(c))).map((c) => c.slug),
+    [],
+  );
+  // The story sources, the slug-to-sector table and the old addresses are never shown as they are.
+  const internal = new Set(["case-studies.ts", "case-studies-2026.ts", "our-work.ts", "redirects.mjs"]);
+  const files = (readdirSync("content", { recursive: true }) as string[]).filter(
+    (f) => /\.(ts|mjs)$/.test(f) && !internal.has(f),
+  );
+  assert.deepEqual(
+    files.filter((f) => tells.test(readFileSync(`content/${f}`, "utf8"))),
+    [],
+  );
+});
+
+/**
  * THE DELIVERY-CENTRE COUNT HAS ONE ANSWER.
  *
  * Three places state it — `deliveryCentres` in content/site.ts, the `delivery-centre` tag in

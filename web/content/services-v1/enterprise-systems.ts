@@ -186,7 +186,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
         },
         {
           title: "S/4HANA Cloud through GROW with SAP",
-          body: "Growing businesses can start on S/4HANA Cloud, public edition, on SAP's standard processes. Physics Wallah's system is built for more than 300,000 invoices a month per sales channel.",
+          body: "Growing businesses can start on S/4HANA Cloud, public edition, on SAP's standard processes. One education company's system is built for more than 300,000 invoices a month per sales channel.",
         },
         {
           title: "Groups and several countries",
@@ -194,7 +194,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
         },
         {
           title: "Moving from SAP ECC",
-          body: "By system conversion, selective data transition or a fresh start, with custom code and data checked first. Mainstream maintenance for ECC 6.0 ends on 31 December 2027. CEDA Botswana cut over in a single weekend.",
+          body: "By system conversion, selective data transition or a fresh start, with custom code and data checked first. Mainstream maintenance for ECC 6.0 ends on 31 December 2027. One development finance agency cut over in a single weekend.",
         },
       ],
     },
@@ -229,14 +229,14 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       ],
     },
     story: {
-      client: "Nippon Koei India",
-      facts: ["Infrastructure consulting", "Part of the Nippon Koei group", "1,000+ employees in India"],
+      client: "An engineering consultancy, India",
+      facts: ["Infrastructure consulting", "India", "Part of an international group"],
       results: [
         { figure: "4 areas", detail: "finance, sales, materials and projects, on S/4HANA Cloud" },
         { figure: "3 products", detail: "S/4HANA Cloud, SuccessFactors and Sales Cloud, live in 2023" },
       ],
       situation:
-        "Nippon Koei India plans, designs and supervises infrastructure projects as part of Japan's Nippon Koei group. Its legacy SAP ECC system could not keep up with a growing project portfolio. Finance and project progress were hard to see, and HR work was manual.",
+        "An engineering consultancy plans, designs and supervises infrastructure projects in India. Its legacy SAP ECC system could not keep up with a growing project portfolio. Finance and project progress were hard to see, and HR work was manual.",
       whatWeDid: [
         {
           title: "S/4HANA Cloud",
@@ -251,7 +251,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
           body: "The consultants who implemented all three products now run their support, with weekly, monthly and quarterly reviews.",
         },
       ],
-      href: "/our-work/nippon-koei-india/",
+      href: "/our-work/global-engineering-consultancy/",
     },
     faqs: [
       {
@@ -264,7 +264,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       },
       {
         q: "Can we start on S/4HANA Cloud?",
-        a: "Yes. Through GROW with SAP, growing businesses start on S/4HANA Cloud, public edition. Physics Wallah and VAHDAM India run on it, and we support both systems.",
+        a: "Yes. Through GROW with SAP, growing businesses start on S/4HANA Cloud, public edition. VAHDAM India and an education technology company run on it, and we support both systems.",
       },
       {
         q: "Do you have SAP-qualified packages?",

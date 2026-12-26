@@ -83,16 +83,16 @@ export const digitalDataAiPillar: PillarPage = {
       {
         figure: "100,000+",
         detail: "student transactions a day, with online and offline sales brought together for reporting",
-        client: "An Indian EdTech unicorn",
+        client: "An education technology company, India",
         service: "Data Engineering and Analytics",
-        href: "/our-work/physics-wallah/",
+        href: "/our-work/education-technology-company-india/",
       },
       {
         figure: "1 weekend",
         detail: "to cut over to S/4HANA, after the general ledger, customer-vendor and asset data were made ready",
-        client: "A development-finance agency, Southern Africa",
+        client: "A development finance agency, Southern Africa",
         service: "Enterprise Data Management",
-        href: "/our-work/ceda-botswana/",
+        href: "/our-work/development-finance-agency-southern-africa/",
       },
       {
         figure: "3 contracts",
@@ -313,17 +313,17 @@ export const digitalDataAiServices: ServicePageV1[] = [
       ],
     },
     story: {
-      client: "An Indian EdTech unicorn",
+      client: "An education technology company, India",
       facts: ["Education technology", "India", "1,000+ employees"],
       results: [
         { figure: "100,000+", detail: "student transactions a day, on infrastructure built to scale with growth" },
         {
-          figure: "105 cities",
-          detail: "served from one consolidated financial close and unified compliance dashboards",
+          figure: "1 close",
+          detail: "consolidated across the business, with unified compliance dashboards",
         },
       ],
       situation:
-        "A fast-growing EdTech company sells courses online, offline and in hybrid centres. It needed finance, procurement and sales on one SAP cloud platform, with reporting that kept pace with its growth.",
+        "A fast-growing education technology company sells courses online and in person. It needed finance, procurement and sales on one SAP cloud platform, with reporting that kept pace with its growth.",
       whatWeDid: [
         {
           title: "Online and offline sales together",
@@ -338,7 +338,7 @@ export const digitalDataAiServices: ServicePageV1[] = [
           body: "Unified IRN and e-way bill reporting, with custom upload programmes that remove repetitive manual entry.",
         },
       ],
-      href: "/our-work/physics-wallah/",
+      href: "/our-work/education-technology-company-india/",
     },
     faqs: [
       {
@@ -438,14 +438,14 @@ export const digitalDataAiServices: ServicePageV1[] = [
       ],
     },
     story: {
-      client: "A government development-finance agency in Southern Africa",
+      client: "A development finance agency, Southern Africa",
       facts: ["Development finance", "Southern Africa", "SAP ECC 6.0 to S/4HANA"],
       results: [
         { figure: "1 weekend", detail: "for the production cutover, with no business disruption" },
         { figure: "2 month-end closes", detail: "run with hypercare support after go-live" },
       ],
       situation:
-        "A statutory agency that finances citizen-owned small and medium businesses was moving from SAP ECC 6.0 to S/4HANA. Its finance data had to be ready first, under strict governance and national data-protection requirements.",
+        "A statutory agency that finances small and medium businesses was moving from SAP ECC 6.0 to S/4HANA. Its finance data had to be ready first, under strict governance and national data-protection requirements.",
       whatWeDid: [
         {
           title: "Pre-projects",
@@ -460,7 +460,7 @@ export const digitalDataAiServices: ServicePageV1[] = [
           body: "Two months of support covering two month-end closes, with training and documentation for super users.",
         },
       ],
-      href: "/our-work/ceda-botswana/",
+      href: "/our-work/development-finance-agency-southern-africa/",
     },
     faqs: [
       {
