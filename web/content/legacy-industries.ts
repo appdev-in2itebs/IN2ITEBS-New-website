@@ -180,7 +180,7 @@ export const legacyIndustries: LegacyIndustry[] = [
       },
       {
         title: "Transport and logistics",
-        body: "A greenfield SAP implementation inside an African state rail corporation, delivered in ten months across finance, procurement, sales, production, transport and human resources, with workflow-based approvals and reporting into the relevant ministries. And a brownfield conversion to S/4HANA on RISE inside a national freight rail, port and pipeline operator of more than fifty-five thousand people.",
+        body: "A greenfield SAP implementation inside an African state rail corporation, delivered in ten months across finance, procurement, sales, production, transport and human resources, with workflow-based approvals and reporting into the relevant ministries.",
       },
     ],
   },

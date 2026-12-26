@@ -194,10 +194,13 @@ export const redirects = [
   p("/case-studies/global-footwear-retailer", "/our-work/national-retail-chain-india/"),
   p("/case-studies/national-retail-chain-india", "/our-work/national-retail-chain-india/"),
   p("/case-studies/tgnpdcl", "/our-work/state-power-distribution-south-india/"),
-  p("/case-studies/edtech-unicorn", "/our-work/physics-wallah/"),
-  p("/case-studies/global-engineering-consultancy", "/our-work/nippon-koei-india/"),
-  p("/case-studies/state-port-operator-south-africa", "/our-work/transnet-port-terminals/"),
-  p("/case-studies/development-finance-agency-southern-africa", "/our-work/ceda-botswana/"),
+  p("/case-studies/edtech-unicorn", "/our-work/education-technology-company-india/"),
+  p("/case-studies/global-engineering-consultancy", "/our-work/global-engineering-consultancy/"),
+  p("/case-studies/state-port-operator-south-africa", "/our-work/public-sector-logistics-operator-southern-africa/"),
+  p(
+    "/case-studies/development-finance-agency-southern-africa",
+    "/our-work/development-finance-agency-southern-africa/",
+  ),
   p("/case-studies", "/our-work/"),
   p("/case-studies/:slug", "/our-work/:slug/"),
 

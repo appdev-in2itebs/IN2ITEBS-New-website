@@ -293,15 +293,15 @@ export const sectorPagesV1: SectorPageV1[] = [
         body: "A fresh SAP implementation for the national rail operator.",
       },
       {
-        slug: "transnet-port-terminals",
-        client: "Transnet Port Terminals",
-        place: "South Africa",
-        body: "ECC to S/4HANA, completed without disrupting port operations.",
+        slug: "public-sector-logistics-operator-southern-africa",
+        client: "A public sector logistics operator, Southern Africa",
+        place: "Southern Africa",
+        body: "ECC to S/4HANA, completed without disrupting operations.",
       },
       {
-        slug: "ceda-botswana",
-        client: "CEDA Botswana",
-        place: "Botswana",
+        slug: "development-finance-agency-southern-africa",
+        client: "A development finance agency, Southern Africa",
+        place: "Southern Africa",
         body: "ECC to S/4HANA, cut over in a single weekend.",
       },
       {
@@ -587,8 +587,8 @@ export const sectorPagesV1: SectorPageV1[] = [
         body: "SuccessFactors from hire to compensation, supported every year since 2020.",
       },
       {
-        slug: "physics-wallah",
-        client: "Physics Wallah",
+        slug: "education-technology-company-india",
+        client: "An education technology company, India",
         place: "India",
         body: "S/4HANA Cloud Public Edition built for very high invoice volumes.",
       },
@@ -663,8 +663,8 @@ export const sectorPagesV1: SectorPageV1[] = [
     },
     stories: [
       {
-        slug: "nippon-koei-india",
-        client: "Nippon Koei India",
+        slug: "global-engineering-consultancy",
+        client: "An engineering consultancy, India",
         place: "India",
         body: "S/4HANA Cloud, SuccessFactors and Sales Cloud, live in 2023 and supported since.",
       },

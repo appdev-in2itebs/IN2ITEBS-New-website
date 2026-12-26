@@ -19,7 +19,7 @@
  * studies"). Those two carry `caseStudies: false`: no case-study section, no "What we have
  * delivered" line and no client named in the text. Flip it to true once a region's studies are
  * approved and added to content/our-work.ts. Kenya and South Africa were confirmed the same day
- * (Kenya Railways and Devyani Food; the South African port operator).
+ * (Kenya Railways and Devyani Food; South Africa shows none).
  *
  * The Arabic UAE page is a DRAFT until a native speaker has checked it: while `arabicValidated` is
  * false it carries noindex, stays out of the sitemap and shows a "draft for review" note.
@@ -122,13 +122,14 @@ export const regionList: Region[] = [
     lead: "Our Gauteng office supports organisations in South Africa with enterprise platforms and technology services.",
     intro: [
       "IN2IT Enterprise Business Services (Pty) Ltd is our company in South Africa, with an office in Germiston, Gauteng. We work with organisations across South Africa, with delivery from our centres in India.",
-      "In South Africa we have delivered for a state-owned freight rail, port and pipeline operator of more than fifty-five thousand people.",
+      "Our services cover technology strategy and architecture, enterprise systems such as SAP, and applications, data and AI.",
     ],
     entity: "IN2IT Enterprise Business Services (Pty) Ltd",
     delivery: "Germiston (Johannesburg) office, with delivery from our centres in India",
     residency: "Aligned to the Protection of Personal Information Act (POPIA).",
-    proof: "A state-owned freight rail, port and pipeline operator of more than fifty-five thousand people.",
-    caseStudies: true,
+    proof: "",
+    // Owner, 26 Dec 2026: the client here is not to be named, and a story placed on this page would give it away.
+    caseStudies: false,
     caseMatch: /South Africa/i,
     jobMatch: /South Africa|Johannesburg|Germiston|Pretoria|Cape Town|Durban/i,
   },

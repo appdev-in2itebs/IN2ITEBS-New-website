@@ -154,12 +154,6 @@ export const clients: Client[] = [
     logo: "/logos/clients/sharechat.jpg",
   },
   {
-    slug: "avaso",
-    name: "AVASO Technology",
-    sectors: ["IT & Professional Services"],
-    logo: "/logos/deck-clients/p42-Image288.png",
-  },
-  {
     slug: "wissen",
     name: "Wissen Technology",
     sectors: ["IT & Professional Services"],
@@ -339,7 +333,6 @@ export const clients: Client[] = [
     logo: "/logos/deck-clients/p43-Image412.png",
   },
   { slug: "orient-cement", name: "Orient Cement", sectors: ["Others"], logo: "/logos/deck-clients/p43-Image327.png" },
-  { slug: "physics-wallah", name: "Physics Wallah", sectors: ["Others"], logo: "/logos/clients/physics-wallah.svg" },
   { slug: "jk-paper", name: "JK Paper", sectors: ["Others"], logo: "/logos/deck-clients/p43-Image329.png" },
   { slug: "bajaj-allianz", name: "Bajaj Allianz", sectors: ["Others"], logo: "/logos/clients/bajaj-allianz.svg" },
   { slug: "inlife", name: "InLife / Insular Life", sectors: ["Others"], logo: "/logos/clients/inlife.png" },

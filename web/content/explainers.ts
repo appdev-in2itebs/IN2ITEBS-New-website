@@ -925,7 +925,7 @@ export const EXPLAINERS = {
     title: "The reference book,",
     titleAccent: "by sector.",
     summary:
-      "Twenty-five clients by sector, twenty-one of them named: power, utilities and energy; metals, mining and heavy industry; consumer, retail and food; government, transport and logistics; technology, telecom and services. Each one has a written engagement behind it.",
+      "Twenty-five clients by sector, seventeen of them named: power, utilities and energy; metals, mining and heavy industry; consumer, retail and food; government, transport and logistics; technology, telecom and services. Each one has a written engagement behind it.",
     layers: [
       {
         label: "Power, utilities and energy",
@@ -994,9 +994,9 @@ export const EXPLAINERS = {
         tone: "plain",
         entries: [
           {
-            name: "Transnet Port Terminals",
-            text: "Ports · ECC 6.0 to S/4HANA conversion",
-            href: "/our-work/transnet-port-terminals/",
+            name: "A public sector logistics operator, Southern Africa",
+            text: "Logistics · ECC 6.0 to S/4HANA conversion",
+            href: "/our-work/public-sector-logistics-operator-southern-africa/",
           },
           {
             name: "Kenya Railways Corporation",
@@ -1004,9 +1004,9 @@ export const EXPLAINERS = {
             href: "/our-work/kenya-railways/",
           },
           {
-            name: "CEDA Botswana",
+            name: "A development finance agency, Southern Africa",
             text: "Development finance · ECC 6.0 to S/4HANA conversion",
-            href: "/our-work/ceda-botswana/",
+            href: "/our-work/development-finance-agency-southern-africa/",
           },
         ],
       },
@@ -1027,20 +1027,20 @@ export const EXPLAINERS = {
             href: "/our-work/global-it-infrastructure-provider/",
           },
           {
-            name: "Physics Wallah",
+            name: "An education technology company, India",
             text: "Education · S/4HANA Cloud Public Edition",
-            href: "/our-work/physics-wallah/",
+            href: "/our-work/education-technology-company-india/",
           },
           {
-            name: "Nippon Koei India",
+            name: "An engineering consultancy, India",
             text: "Engineering consultancy · S/4HANA Cloud, SuccessFactors, Sales Cloud",
-            href: "/our-work/nippon-koei-india/",
+            href: "/our-work/global-engineering-consultancy/",
           },
         ],
       },
     ],
     closing: {
-      title: "Twenty-one named clients. Not a logo wall.",
+      title: "Seventeen named clients. Not a logo wall.",
       body: "Each one has a written engagement behind it. Each one publishes only with that client's consent: name, figures and logo asked for separately.",
     },
   },

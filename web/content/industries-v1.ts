@@ -82,8 +82,8 @@ export const industriesV1 = {
         stories: 3,
         clients: [
           "Kenya Railways",
-          "A South African state-owned port operator",
-          "A Southern African development-finance agency",
+          "A public sector logistics operator, Southern Africa",
+          "A development finance agency, Southern Africa",
         ],
         art: sectorArt("government-public-sector"),
       },
@@ -116,7 +116,7 @@ export const industriesV1 = {
         name: "Technology and digital natives",
         line: "Cloud ERP and HR systems for fast-growing technology companies.",
         stories: 6,
-        clients: ["AVASO Technology Solutions", "Tredence", "Livspace", "Proximus NXT"],
+        clients: ["A global IT infrastructure and services provider", "Tredence", "Livspace", "Proximus NXT"],
         art: sectorArt("technology-digital-natives"),
       },
       {
@@ -208,10 +208,7 @@ export const industriesV1 = {
         country: "South Africa",
         cities: ["Germiston"],
         at: [-26.22, 28.17],
-        stories: [
-          { client: "Transnet Port Terminals", href: "/our-work/transnet-port-terminals/" },
-          { client: "CEDA Botswana", href: "/our-work/ceda-botswana/" },
-        ],
+        stories: [],
       },
       {
         country: "Singapore",
