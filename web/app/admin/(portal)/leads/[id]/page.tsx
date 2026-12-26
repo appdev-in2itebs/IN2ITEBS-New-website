@@ -11,7 +11,14 @@ import { AiDetails } from "@/components/admin/ai-details";
 import { DangerZone } from "@/components/admin/danger-zone";
 import { can } from "@/lib/admin/permissions";
 
-const regions: Record<string, string> = { IN: "India", KE: "Kenya", ZA: "South Africa", ME: "Middle East" };
+const regions: Record<string, string> = {
+  IN: "India",
+  KE: "Kenya",
+  ZA: "South Africa",
+  ME: "Middle East",
+  SG: "Singapore and South-East Asia",
+  OT: "Somewhere else",
+};
 
 export default async function LeadPage({
   params,

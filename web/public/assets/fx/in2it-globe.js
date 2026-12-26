@@ -245,10 +245,10 @@ function lattice(N, seed, land) {
 }
 
 // network nodes from the seed alone (never from the lattice): cities on the map, land points otherwise
-function pickHubs(prm, seed, land) {
+function pickHubs(prm, seed, land, cities) {
   const r = rng(`hubs:${seed}`);
   let pool;
-  if (prm.map >= 0.5 && earthSampler()) pool = CITIES.map(([lo, la]) => unit(lo, la));
+  if (prm.map >= 0.5 && earthSampler()) pool = (cities || CITIES).map(([lo, la]) => unit(lo, la));
   else {
     pool = [];
     for (let k = 0; k < 3000 && pool.length < 160; k++) {
@@ -277,6 +277,11 @@ function pickHubs(prm, seed, land) {
 // the short side), the halo fading out before the edge; with the text above it rises from the bottom
 // edge, cut on purpose with a third or more of it below the frame
 function place(W, H, prm, seed) {
+  // In2IT, the contact page's hub picker: bleed 0 and calm 0 put one whole globe in the centre
+  if (prm.bleed < 0.5 && prm.calm < 0.001) {
+    const S = Math.min(W, H);
+    return { gx: W / 2, gy: H / 2, R: S * prm.size * 0.5 };
+  }
   if (prm.bleed >= 0.5) {
     // In2IT: wide frames put a large globe at the right, its lower part below the frame; narrow
     // frames (a phone, the globe under the text) centre it and let the bottom third fall away.
@@ -465,7 +470,16 @@ function makeGL(canvas) {
 
 /* ------------------------------------------------------------------ the effect */
 
-function mountGlobe(el, { palette, params: given, seed }) {
+function mountGlobe(el, { palette, params: given, seed, cities, mark }) {
+  // In2IT: `cities` replaces the network ([lon, lat] pairs); `mark` colours the chosen hub (focus())
+  const markCol = mark || '#ECD6AA';
+  let offA = 0, offB = 0, offT0 = 0, selV = null;
+  const OFF_MS = 1150;
+  const offNow = () => {
+    if (!offT0) return offB;
+    const s = Math.min(1, (performance.now() - offT0) / OFF_MS);
+    return offA + (offB - offA) * easeInOut(s);
+  };
   let P = normalizePalette(palette);
   let prm = resolveParams(params, given);
   const sd = hashSeed(seed ?? 1);
@@ -664,7 +678,7 @@ function mountGlobe(el, { palette, params: given, seed }) {
     landKey = key;
     land = landFn(prm, sd);
     lattices.clear();
-    hubs = pickHubs(prm, sd, land);
+    hubs = pickHubs(prm, sd, land, cities);
     arcCache = new Map();
     stillSet = null;
     return true;
@@ -719,7 +733,7 @@ function mountGlobe(el, { palette, params: given, seed }) {
 
   /* ---- time ---- */
   const spin0 = () => (prm.map >= 0.5 ? -view * DEG - STILL_T * prm.speed * DEG : free0 * DEG);
-  const matAt = t => rotMat(spin0() + t * prm.speed * DEG, prm.tilt * DEG, roll);
+  const matAt = t => rotMat(spin0() + t * prm.speed * DEG + offNow(), prm.tilt * DEG, roll);
   const calmRadius = () => (0.35 + 0.4 * prm.calm) * H;
   const calmAt = (x, y) => prm.calm * (1 - sstep(calmRadius() * 0.35, calmRadius(), Math.hypot(x - prm.calmX * W, y - prm.calmY * H)));
   const screen = p => [pl.gx + p[0] * pl.R, pl.gy - p[1] * pl.R];
@@ -906,8 +920,14 @@ function mountGlobe(el, { palette, params: given, seed }) {
       // nodes near the rim fade out early, so none sits on the limb as a stray speck
       const fade = sstep(0.15, 0.5, p[2]) * (1 - 0.9 * calmAt(x, y));
       if (fade < 0.01) return;
-      dot(x, y, 1.6, T.arc, fade * 0.7);
-      ring(x, y, 4.2, T.arc, fade * 0.2);
+      if (selV && h[0] * selV[0] + h[1] * selV[1] + h[2] * selV[2] > 0.9999) {
+        dot(x, y, 3, markCol, fade);
+        ring(x, y, 8, markCol, fade * 0.55, 1.2);
+        ring(x, y, 14, markCol, fade * 0.18);
+      } else {
+        dot(x, y, 1.6, T.arc, fade * 0.7);
+        ring(x, y, 4.2, T.arc, fade * 0.2);
+      }
     });
     for (const a of live) {
       const age = t - a.born;
@@ -986,6 +1006,22 @@ function mountGlobe(el, { palette, params: given, seed }) {
   return {
     pause: () => lc.pause(),
     resume: () => lc.resume(),
+    // In2IT: turn the globe until city i (of `cities`, else the default network) faces the viewer,
+    // and mark it. Under reduced motion it jumps there.
+    focus(i) {
+      const c = (cities || CITIES)[i];
+      if (!c) return;
+      selV = unit(c[0], c[1]);
+      let target = (view - c[0]) * DEG;
+      const cur = offNow();
+      while (target - cur > Math.PI) target -= 2 * Math.PI;
+      while (target - cur < -Math.PI) target += 2 * Math.PI;
+      const still = !!(reducedQuery && reducedQuery.matches);
+      offA = still ? target : cur;
+      offB = target;
+      offT0 = still ? 0 : performance.now();
+      lc.redraw();
+    },
     redraw: () => lc.redraw(),
     set(next) {
       prm = resolveParams(params, { ...prm, ...next });
