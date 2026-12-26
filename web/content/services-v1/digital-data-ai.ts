@@ -191,7 +191,9 @@ export const digitalDataAiServices: ServicePageV1[] = [
           figure: "3 revenue authorities",
           detail: "connected through e-invoicing integrations in Zambia, Kenya and DR Congo",
         },
-        { figure: "28 purchase orders", detail: "over seven years, across implementations, enhancements and support" },
+        // from the published story. Not the purchase-order count: it may include the Ariba and Concur
+        // work the owner took off the site (16 Dec 2026)
+        { figure: "2 Fiori applications", detail: "built for approval workflows in India" },
       ],
       situation:
         "Varun Beverages runs bottling operations across the Indian subcontinent and Africa on one SAP people platform. On top of it, each country's revenue authority needed its own integration, each with a legal deadline.",
