@@ -286,7 +286,8 @@ function createFieldScene(sectors: Sector[], state: State, signals: boolean): Li
         const ys = face.map((v) => v.y);
         const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
         const bottom = Math.max(...ys);
-        const size = Math.max(10, Math.min(13.5, w / 44)) + t.on * 1.5;
+        // Owner, 26 Dec 2026: names a little larger (were 10 to 13.5px).
+        const size = Math.max(12, Math.min(16, w / 38)) + t.on * 1.5;
         labels.push({ text: t.label, x: cx, y: bottom + 8, size, bold: t.on > 0.5, alpha: 0.5 * fade + 0.5 * t.on });
         hits[n] = { x: cx, y: (Math.min(...ys) + bottom) / 2, r: (Math.max(...xs) - Math.min(...xs)) / 2 };
       }
