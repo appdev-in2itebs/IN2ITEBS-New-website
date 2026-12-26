@@ -54,7 +54,7 @@ export const servicesHub = {
     practice(
       digitalDataAiPillar,
       "neural",
-      "Our engineers build the applications, data platforms and AI tools that sit alongside your core business systems.",
+      "Our engineers build the AI tools, data platforms and applications that sit alongside your core business systems.",
     ),
   ],
   catalogue: {

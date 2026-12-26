@@ -32,7 +32,7 @@ export const digitalDataAiPillar: PillarPage = {
   heroVisual: "neural",
   h1: "Bring intelligence to every process.",
   accent: "intelligence",
-  sub: "We build business applications, data platforms and AI solutions that work with your enterprise systems and meet the demands of day-to-day operations.",
+  sub: "We build AI solutions, data platforms and business applications that work with your enterprise systems and meet the demands of day-to-day operations.",
   services: {
     heading: "Digital, Data & AI services",
     items: [

@@ -54,8 +54,8 @@ export const glance = {
     {
       slug: "digital-data-ai",
       name: "Digital, Data & AI",
-      /** Owner picked, 16 Dec 2026 (round 2). Also the services hub practice line. */
-      body: "Our engineers build the applications, data platforms and AI tools that sit alongside your core business systems.",
+      /** Owner picked, 16 Dec 2026 (round 2), with AI first since 26 Dec. Also the services hub practice line. */
+      body: "Our engineers build the AI tools, data platforms and applications that sit alongside your core business systems.",
       href: "/services/digital-data-ai/",
       links: [
         { label: "Applied AI", href: "/services/applied-ai/" },

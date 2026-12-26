@@ -13,7 +13,7 @@ const SHORT: Record<string, string> = {
   "data-protection-and-privacy": "Data protection",
   "data-engineering-analytics": "Data and analytics",
   "enterprise-data-management": "Data management",
-  "application-engineering": "Application engineering",
+  "application-engineering": "Applications",
   "erp-transformation": "ERP",
   "cloud-migration": "Cloud migration",
   "integration-and-automation": "Integration",
