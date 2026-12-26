@@ -60,7 +60,11 @@ export async function middleware(request: NextRequest) {
  * The Supabase session refresh only needs /admin, but the apex redirect above has to see every
  * request, so the matcher covers the whole site and skips static assets. `middleware()` returns
  * early for anything that is not /admin, so public pages stay static.
+ *
+ * /api/brief/ is left out as well: Next keeps only the first 10 MB of a request body that passes
+ * through middleware, and a brief can carry a 10 MB document plus the form, so the upload arrived
+ * cut short and was refused (26 Dec 2026). A brief is posted from the www page, never the apex.
  */
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4|woff2?)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/brief|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4|woff2?)$).*)"],
 };
