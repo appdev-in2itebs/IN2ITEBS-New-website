@@ -83,3 +83,36 @@ test("documents: the type comes from the bytes and the name together", () => {
   assert.equal(docType(ole, "board.xls")?.ext, "xls");
   assert.equal(docType(new Uint8Array([0x4d, 0x5a]), "setup.pdf"), null);
 });
+
+test("brief: Something else keeps the visitor's words and still names a practice from them", () => {
+  const a = cleanAnswers({ change: "other", other: "  An Ariba   rollout for procurement " });
+  assert.equal(a.other, "An Ariba rollout for procurement");
+  const b = buildBrief(a);
+  assert.deepEqual(b.change, ["An Ariba rollout for procurement"]);
+  assert.deepEqual(
+    b.practices.map((p) => p.id),
+    ["enterprise-systems"],
+  );
+  // words ignored unless "Something else" is picked
+  assert.equal(cleanAnswers({ change: "erp", other: "x" }).other, "");
+  assert.equal(buildBrief(cleanAnswers({ change: "other", other: "Opening a new office" })).interest, "Not sure");
+});
+
+test("client stories: matches need a specific reason, and withheld clients stay anonymous", async () => {
+  const { briefStories } = await import("../lib/brief-stories");
+  const { matchStories } = await import("../lib/brief");
+  const stories = briefStories();
+  assert.ok(stories.length > 10);
+  for (const name of ["Transnet", "CEDA", "Physics Wallah", "Nippon Koei", "AVASO"])
+    assert.ok(!stories.some((s) => `${s.client} ${s.what} ${s.line}`.includes(name)), name);
+  assert.ok(matchStories({ change: ["hr"] }, stories).length > 0);
+  assert.ok(matchStories({ change: ["hr"] }, stories).length <= 3);
+  assert.ok(
+    matchStories({ change: ["other"], other: "railway asset maintenance" }, stories).some((s) =>
+      /Railways/.test(s.client),
+    ),
+  );
+  // only a region or a practice in common: no stories
+  assert.deepEqual(matchStories({ change: ["unsure"], region: "ZA" }, stories), []);
+  assert.deepEqual(matchStories({ change: ["other"], other: "We are opening a new office in Lisbon" }, stories), []);
+});

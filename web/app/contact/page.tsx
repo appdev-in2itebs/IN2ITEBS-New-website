@@ -4,6 +4,7 @@ import { PlanPage } from "@/components/plan-v1/plan-page";
 import type { Hub } from "@/components/plan-v1/hub-picker";
 import { getCms } from "@/lib/cms/content";
 import { planHubList } from "@/content/plan-v1";
+import { briefStories } from "@/lib/brief-stories";
 
 export const metadata = pageMetadata("/contact/", {
   title: "Plan your next change",
@@ -39,7 +40,7 @@ export default async function ContactPage() {
   return (
     <>
       <BreadcrumbJsonLd path="/contact/" />
-      <PlanPage hubs={hubs} />
+      <PlanPage hubs={hubs} stories={briefStories()} />
     </>
   );
 }

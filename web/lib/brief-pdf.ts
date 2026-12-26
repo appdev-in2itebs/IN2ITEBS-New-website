@@ -76,7 +76,10 @@ function wrap(text: string, size: number, max: number, bold = false) {
   return lines;
 }
 
-export function briefPdf(b: Brief, extra: { company?: string; note?: string; document?: string; date?: Date }): Blob {
+export function briefPdf(
+  b: Brief,
+  extra: { company?: string; note?: string; document?: string; stories?: string[]; date?: Date },
+): Blob {
   const W = 595.28,
     H = 841.89,
     M = 56,
@@ -108,6 +111,7 @@ export function briefPdf(b: Brief, extra: { company?: string; note?: string; doc
     [planSheet.rows.practices, b.practices.map((p) => p.label).join("\u0000")],
     [planSheet.rows.starts, b.starts.map((s) => s.label).join("\u0000")],
     [planSheet.rows.tracks, b.tracks.map((k) => `${k.label} (${k.term})`).join("\u0000")],
+    [planSheet.rows.stories, (extra.stories ?? []).join("\u0000")],
     [planSheet.rows.document, extra.document ?? ""],
     [planSheet.rows.note, extra.note ?? ""],
   ];
@@ -117,9 +121,7 @@ export function briefPdf(b: Brief, extra: { company?: string; note?: string; doc
     const lines = wrap(value, 11, TEXT);
     const need = Math.max(1, lines.length) * 16 + 22;
     if (y - need < 90) break; // one page: a very long note is cut, the full text goes with the enquiry
-    ops.push(
-      `0.071 0.118 0.231 RG 0.4 w ${M} ${(y + 14).toFixed(2)} m ${(W - M).toFixed(2)} ${(y + 14).toFixed(2)} l S`,
-    );
+    ops.push(`0.85 0.87 0.9 RG 0.6 w ${M} ${(y + 14).toFixed(2)} m ${(W - M).toFixed(2)} ${(y + 14).toFixed(2)} l S`);
     t(M, y - 2, label.toUpperCase(), "F3", 7.5, "0.353 0.392 0.471");
     lines.forEach((l, i) => t(M + COL, y - 2 - i * 16, l, "F2", 11));
     y -= need;

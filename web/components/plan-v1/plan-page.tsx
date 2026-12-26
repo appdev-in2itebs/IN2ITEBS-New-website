@@ -6,7 +6,7 @@ import { SvMotion } from "@/components/services-v1/sv-motion";
 import { BriefBuilder } from "@/components/plan-v1/brief-builder";
 import { BriefSheet } from "@/components/plan-v1/brief-sheet";
 import { HubPicker, type Hub } from "@/components/plan-v1/hub-picker";
-import { briefDate, buildBrief } from "@/lib/brief";
+import { briefDate, buildBrief, type StoryLite } from "@/lib/brief";
 import { planBuilder, planHero, planHubs, planNext } from "@/content/plan-v1";
 import "@/components/services-v1/services-v1.css";
 import "@/components/plan-v1/plan-v1.css";
@@ -18,7 +18,7 @@ import "@/components/plan-v1/plan-v1.css";
  * band: the page is the close. Two authored moments: the brief sheet writing itself in as the
  * visitor answers, and the globe turning to the office they pick. The rest is the site's one soft rise.
  */
-export function PlanPage({ hubs }: { hubs: Hub[] }) {
+export function PlanPage({ hubs, stories }: { hubs: Hub[]; stories: StoryLite[] }) {
   const today = briefDate(new Date());
   const example = buildBrief({ change: ["erp", "data"], driver: "growth", start: "quarter", region: "IN" });
 
@@ -73,7 +73,7 @@ export function PlanPage({ hubs }: { hubs: Hub[] }) {
             </h2>
             <p className="sv-lede">{planBuilder.lede}</p>
           </div>
-          <BriefBuilder date={today} />
+          <BriefBuilder date={today} stories={stories} />
         </Container>
       </section>
 

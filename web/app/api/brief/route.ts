@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { handleLead } from "@/lib/lead-service";
-import { briefText, buildBrief, cleanAnswers, DOC_MAX_BYTES, docType } from "@/lib/brief";
+import { briefText, buildBrief, cleanAnswers, DOC_MAX_BYTES, docType, matchStories } from "@/lib/brief";
+import { briefStories } from "@/lib/brief-stories";
 import { supabaseAdmin, supabaseConfigured } from "@/lib/supabase";
 import { mailConfigured, sendMail } from "@/lib/mail/send";
 import { defaultSettings } from "@/lib/cms/settings";
@@ -58,12 +59,14 @@ export async function POST(request: Request) {
     start: field("start"),
     region: field("region"),
     industry: field("industry"),
+    other: field("other"),
   });
   if (!answers.change.length) return json(400, { ok: false, error: "Choose at least one thing you want to change." });
   const brief = buildBrief(answers);
   const company = field("company");
   const note = field("note").slice(0, 3000);
-  const message = briefText(brief, { company, note, document: doc?.name }).slice(0, 5000);
+  const stories = matchStories(answers, briefStories()).map((s) => s.client);
+  const message = briefText(brief, { company, note, document: doc?.name, stories }).slice(0, 5000);
 
   // hand the brief to the lead pipeline as the JSON lead it already accepts
   const headers = new Headers({ "content-type": "application/json" });

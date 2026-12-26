@@ -887,3 +887,121 @@ html.sv-motion .pn-hub-detail__in {
     transition-property: background-color, border-color, color;
   }
 }
+
+/* ---------------------------------------------------------------- Something else + client stories (26 Dec) */
+.pn-other {
+  max-width: 34rem;
+  margin-top: 1rem;
+}
+@media (min-width: 640px) {
+  .pn-other,
+  .pn-stories {
+    margin-left: 2.85rem;
+  }
+}
+html.sv-motion .pn-other {
+  animation: pn-rise 220ms var(--pn-ease) both;
+}
+
+.pn-stories {
+  margin-top: -0.5rem;
+  margin-bottom: 2.75rem;
+  padding: 1.5rem 1.5rem 0.5rem;
+  border-radius: 14px;
+  background: var(--sv-off);
+}
+.pn-stories__title {
+  margin-bottom: 0.5rem;
+  font-family: var(--sv-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.pn-stories__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pn-story + .pn-story {
+  border-top: 1px solid rgb(18 30 59 / 0.1);
+}
+.pn-story__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.85rem 0;
+  color: inherit;
+}
+.pn-story__client {
+  font-weight: 600;
+  font-size: 0.9875rem;
+  line-height: 1.35;
+}
+.pn-story__what {
+  grid-column: 1;
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--sv-grey);
+}
+.pn-story__arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid rgb(18 30 59 / 0.16);
+  transition:
+    transform 200ms var(--pn-ease),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.pn-story__arrow svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+.pn-story__link:focus-visible {
+  outline: 2px solid var(--sv-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pn-story__link:hover .pn-story__arrow {
+    transform: translateX(3px);
+    background: var(--sv-navy);
+    color: #fff;
+  }
+  .pn-story__link:hover .pn-story__client {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+.pn-stories__none {
+  padding-bottom: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--sv-grey);
+}
+html.sv-motion .pn-story {
+  animation: pn-rise 240ms var(--pn-ease) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+/* fit (from the 17 Dec round): the builder's sheet stays inside one screen while it is sticky */
+.pn-builder .pn-sheet__head {
+  padding: 1.1rem 1.5rem 1.05rem;
+}
+.pn-builder .pn-sheet__title {
+  margin-top: 0.85rem;
+  font-size: 1.875rem;
+}
+.pn-builder .pn-sheet__rows {
+  padding: 0.25rem 1.5rem 1.1rem;
+}
+.pn-builder .pn-sheet__row {
+  padding: 0.7rem 0;
+}

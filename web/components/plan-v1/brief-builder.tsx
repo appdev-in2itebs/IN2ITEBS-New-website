@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import Link from "next/link";
 import { BriefSheet } from "@/components/plan-v1/brief-sheet";
 import {
   briefDate,
@@ -11,7 +12,10 @@ import {
   DOC_MAX_BYTES,
   driverOptions,
   industryOptions,
+  matchStories,
   MAX_CHANGES,
+  OTHER,
+  OTHER_MAX,
   regionOptions,
   startOptions,
   type Answers,
@@ -20,19 +24,23 @@ import {
   type IndustryId,
   type RegionId,
   type StartId,
+  type StoryLite,
 } from "@/lib/brief";
 import { planBuilder as copy } from "@/content/plan-v1";
 
 /** The hubs section asks for a region with this event (hub-picker.tsx). */
 export const PLAN_REGION = "plan:region";
 
-type Errors = Partial<Record<"change" | "name" | "email" | "company" | "region" | "document" | "send", string>>;
+type Errors = Partial<
+  Record<"change" | "other" | "name" | "email" | "company" | "region" | "document" | "send", string>
+>;
 
-export function BriefBuilder({ date }: { date: string }) {
+export function BriefBuilder({ date, stories }: { date: string; stories: StoryLite[] }) {
   // the server's date paints first; the visitor's own date replaces it after hydration
   const [today, setToday] = useState(date);
   useEffect(() => setToday(briefDate(new Date())), []);
   const [change, setChange] = useState<ChangeId[]>([]);
+  const [other, setOther] = useState("");
   const [driver, setDriver] = useState<DriverId | "">("");
   const [start, setStart] = useState<StartId | "">("");
   const [region, setRegion] = useState<RegionId | "">("");
@@ -49,8 +57,22 @@ export function BriefBuilder({ date }: { date: string }) {
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
 
-  const answers: Answers = { change, driver, start, region, industry };
-  const brief = useMemo(() => buildBrief(answers), [change, driver, start, region, industry]); // eslint-disable-line react-hooks/exhaustive-deps
+  // the typed words settle for a moment before the sheet and the stories follow them, so the sheet
+  // row writes in once rather than on every key
+  const [otherSettled, setOtherSettled] = useState("");
+  useEffect(() => {
+    const t = window.setTimeout(() => setOtherSettled(other), 350);
+    return () => window.clearTimeout(t);
+  }, [other]);
+  const answers = useMemo<Answers>(
+    () => ({ change, other: otherSettled, driver, start, region, industry }),
+    [change, otherSettled, driver, start, region, industry],
+  );
+  const brief = useMemo(() => buildBrief(answers), [answers]);
+  const related = useMemo(() => matchStories(answers, stories), [answers, stories]);
+  const otherRef = useRef<HTMLInputElement>(null);
+  const otherOn = change.includes(OTHER);
+  const asked = change.length > 0 || Boolean(industry);
 
   // "Start a brief for this region" in the hubs section
   useEffect(() => {
@@ -94,7 +116,13 @@ export function BriefBuilder({ date }: { date: string }) {
 
   const download = async () => {
     const { briefPdf } = await import("@/lib/brief-pdf");
-    const blob = briefPdf(brief, { company, note, document: file?.name });
+    const now = { ...answers, other };
+    const blob = briefPdf(buildBrief(now), {
+      company,
+      note,
+      document: file?.name,
+      stories: matchStories(now, stories).map((r) => r.client),
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -109,6 +137,7 @@ export function BriefBuilder({ date }: { date: string }) {
     event.preventDefault();
     const next: Errors = {};
     if (!change.length) next.change = copy.errors.change;
+    else if (otherOn && !other.trim()) next.other = copy.errors.other;
     if (!region) next.region = copy.errors.region;
     if (name.trim().length < 2) next.name = copy.errors.name;
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) next.email = copy.errors.email;
@@ -123,6 +152,8 @@ export function BriefBuilder({ date }: { date: string }) {
     setState("sending");
     const data = new FormData(event.currentTarget);
     data.set("change", change.join(","));
+    if (otherOn) data.set("other", other.trim());
+    else data.delete("other");
     if (file) data.set("document", file);
     else data.delete("document");
     try {
@@ -146,6 +177,7 @@ export function BriefBuilder({ date }: { date: string }) {
 
   const reset = () => {
     setChange([]);
+    setOther("");
     setDriver("");
     setStart("");
     setIndustry("");
@@ -255,8 +287,61 @@ export function BriefBuilder({ date }: { date: string }) {
                 </label>
               );
             })}
+            <label
+              className="pn-chip"
+              data-on={otherOn || undefined}
+              data-full={(!otherOn && change.length >= MAX_CHANGES) || undefined}
+            >
+              <input
+                type="checkbox"
+                name="change-pick"
+                value={OTHER}
+                checked={otherOn}
+                disabled={!otherOn && change.length >= MAX_CHANGES}
+                aria-expanded={otherOn}
+                aria-controls="pn-other"
+                onChange={() => {
+                  toggleChange(OTHER);
+                  if (!otherOn) requestAnimationFrame(() => otherRef.current?.focus());
+                }}
+              />
+              <span className="pn-chip__tick" aria-hidden>
+                <svg
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M2.5 6.2 5 8.6l4.5-5" />
+                </svg>
+              </span>
+              {copy.steps.change.other}
+            </label>
           </div>
           {err("change")}
+          {otherOn ? (
+            <div className="pn-field pn-other" id="pn-other">
+              <label htmlFor="pn-other-text">{copy.steps.change.otherLabel}</label>
+              <input
+                ref={otherRef}
+                id="pn-other-text"
+                name="other"
+                value={other}
+                maxLength={OTHER_MAX}
+                autoComplete="off"
+                onChange={(e) => {
+                  setOther(e.target.value);
+                  if (errors.other) setErrors((x) => ({ ...x, other: undefined }));
+                }}
+                aria-invalid={!!errors.other || undefined}
+                aria-describedby={described("other")}
+                data-field="other"
+              />
+              {err("other")}
+            </div>
+          ) : null}
         </fieldset>
 
         {/* 2 What is driving it */}
@@ -354,6 +439,40 @@ export function BriefBuilder({ date }: { date: string }) {
             </select>
           </div>
         </fieldset>
+
+        {/* Client stories like the brief (owner, 26 Dec 2026) */}
+        {asked ? (
+          <section className="pn-stories" aria-labelledby="pn-stories-title" aria-live="polite">
+            <h3 id="pn-stories-title" className="pn-stories__title">
+              {copy.stories.heading}
+            </h3>
+            {related.length ? (
+              <ul className="pn-stories__list">
+                {related.map((r, i) => (
+                  <li key={r.key} className="pn-story" style={{ "--i": i } as CSSProperties}>
+                    <Link href={r.href} className="pn-story__link">
+                      <span className="pn-story__client">{r.client}</span>
+                      <span className="pn-story__what">{r.what}</span>
+                      <span className="pn-story__arrow" aria-hidden>
+                        <svg
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                        >
+                          <path d="M4 10h12M11 5l5 5-5 5" />
+                        </svg>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="pn-stories__none">{copy.stories.none}</p>
+            )}
+          </section>
+        ) : null}
       </div>
 
       {sheet}
