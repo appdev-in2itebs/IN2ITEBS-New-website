@@ -146,9 +146,9 @@ export const fastTracks = {
     term: "Fixed price",
     href: `${S}application-estate-review/`,
   },
-  pulse: { label: "Converged Pulse", term: "Live in 12 weeks", href: `${S}converged-pulse/` },
-  flow: { label: "Converged Flow", term: "Live in 16 weeks", href: `${S}converged-flow/` },
-  momentum: { label: "Converged Momentum", term: "Live in 16 weeks", href: `${S}converged-momentum/` },
+  pulse: { label: "Converged Pulse", term: "Live in about 12 weeks", href: `${S}converged-pulse/` },
+  flow: { label: "Converged Flow", term: "Live in about 16 weeks", href: `${S}converged-flow/` },
+  momentum: { label: "Converged Momentum", term: "Live in about 16 weeks", href: `${S}converged-momentum/` },
   "smart-meter": { label: "Smart Meter to Cash", term: "Starts with a pilot", href: `${S}smart-meter-to-cash/` },
 } as const;
 export type FastTrackId = keyof typeof fastTracks;

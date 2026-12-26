@@ -10,8 +10,9 @@ import type { PillarPage } from "./types";
  *
  * Fast tracks: the six named offers of the Services menu, in its order. Their lines and terms are
  * taken from each offer's own page (content/legacy-services.ts and content/ecc-prism-brief.ts):
- * Converged Pulse 12 weeks, Flow and Momentum 16 weeks, ECC Prism's first stage six weeks, the
- * Estate Review fixed scope, duration and price. No price is shown (MD Office, 4 Dec 2026).
+ * Converged Pulse about 12 weeks, Flow and Momentum about 16 weeks (planned, not promised: owner,
+ * 26 Dec 2026), ECC Prism's first stage six weeks, the Estate Review fixed scope, duration and
+ * price. No price is shown (MD Office, 4 Dec 2026).
  */
 
 export type HubPractice = {
@@ -83,19 +84,19 @@ export const servicesHub = {
       {
         name: "Converged Pulse",
         body: "SAP Cloud ERP for finance, sales, procurement and HR.",
-        term: "Live in 12 weeks",
+        term: "Live in about 12 weeks",
         href: "/services/converged-pulse/",
       },
       {
         name: "Converged Flow",
         body: "SAP Cloud ERP for mills, including batch traceability and quality.",
-        term: "Live in 16 weeks",
+        term: "Live in about 16 weeks",
         href: "/services/converged-flow/",
       },
       {
         name: "Converged Momentum",
         body: "SAP Cloud ERP for businesses that plan, staff and bill by project.",
-        term: "Live in 16 weeks",
+        term: "Live in about 16 weeks",
         href: "/services/converged-momentum/",
       },
       {

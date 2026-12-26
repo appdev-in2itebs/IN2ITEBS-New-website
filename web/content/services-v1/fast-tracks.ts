@@ -21,6 +21,13 @@ import { servicesHub } from "./hub";
  * client, and ordinary business words. Clipped fragments, asides and personified nouns stay out, on
  * top of the v2 house rules (project memory copy-rules-v2). ECC Prism's first stage is called an
  * assessment; "audit" is kept for the statutory and CAG audits a client has to pass.
+ *
+ * TIMELINES: the 12 and 16 weeks are planned, not promised (owner, 26 Dec 2026), so each line says
+ * "about" or "planned". The same terms are written in ./hub.ts, ./enterprise-systems.ts (Industry
+ * solutions), lib/brief.ts (Contact) and the GROW with SAP article (content/insight-bodies.ts).
+ *
+ * UTILITY BILLING is our own pre-configured package (owner, 26 Dec 2026). SAP has not qualified it,
+ * so it carries no SAP designation; the earlier name, Utility Billing QPPS, read as one.
  */
 
 export type FastTrackPage = ServicePageV1 & {
@@ -45,7 +52,7 @@ const convergedSteps = (weeks: number) => [
     body: "Fit-to-standard workshops compare your processes with SAP Best Practices. We agree how to handle each gap with your process owners.",
   },
   { title: "Realize", body: "We configure the system, load your data, run two test cycles and train your users." },
-  { title: "Deploy", body: `The cutover is rehearsed before the system goes live within the ${weeks}-week plan.` },
+  { title: "Deploy", body: `The cutover is rehearsed before go-live, which is planned for about week ${weeks}.` },
   {
     title: "Run",
     body: "We provide hypercare after go-live, then hand over to our managed service or to your own team.",
@@ -68,7 +75,7 @@ const convergedReceive = {
 
 const convergedBoundary = {
   heading: "Outside the fixed scope",
-  intro: "The fixed price and timeline apply to the published package scope. The following are not included.",
+  intro: "The fixed price and planned timeline apply to the published package scope. The following are not included.",
   items: [
     "Processes outside the published package scope",
     "Custom development beyond the stated extension allowance",
@@ -80,11 +87,11 @@ const convergedBoundary = {
 const convergedFaq = (weeks: number) => [
   {
     q: "What does the fixed price cover?",
-    a: `It covers the published package scope, the ${weeks}-week plan and the stated extension allowance. Additional work is priced as a change request and agreed in writing before it starts.`,
+    a: `It covers the published package scope, the planned ${weeks}-week implementation and the stated extension allowance. Additional work is priced as a change request and agreed in writing before it starts.`,
   },
   {
     q: "Why does the package use standard SAP processes?",
-    a: "Using standard processes allows us to fix the scope, timeline and price. We resolve any gaps found in the fit-to-standard workshops with your process owners.",
+    a: "Using standard processes allows us to fix the scope and price, and to plan the timeline before work starts. We resolve any gaps found in the fit-to-standard workshops with your process owners.",
   },
   {
     q: "Who supports the system after go-live?",
@@ -377,14 +384,14 @@ const fastTrackPages: FastTrackPage[] = [
     tile: "Converged Pulse",
     pillar: EP,
     name: "Converged Pulse",
-    metaTitle: "Converged Pulse: SAP Cloud ERP in 12 weeks | In2IT EBS",
+    metaTitle: "Converged Pulse: SAP Cloud ERP in about 12 weeks | In2IT EBS",
     metaDescription:
-      "In2IT Converged Pulse for SAP GROW Fast brings finance, sales, procurement and core HR onto SAP Cloud ERP in 12 weeks, at a price fixed before you sign.",
-    h1: "SAP Cloud ERP for growing businesses, live in 12 weeks.",
-    accent: "live in 12 weeks",
+      "In2IT Converged Pulse for SAP GROW Fast brings finance, sales, procurement and core HR onto SAP Cloud ERP in about 12 weeks, at a price fixed before you sign.",
+    h1: "SAP Cloud ERP for growing businesses, live in about 12 weeks.",
+    accent: "live in about 12 weeks",
     sub: "Converged Pulse is our SAP-qualified package for growing businesses. It brings finance, sales and procurement onto SAP Cloud ERP, with SuccessFactors Employee Central for HR.",
     terms: [
-      { label: "Timeline", value: "Live in 12 weeks" },
+      { label: "Timeline", value: "Live in about 12 weeks" },
       { label: "Scope", value: "Finance, sales, procurement and core HR" },
       { label: "Price", value: "Fixed before you sign" },
       { label: "Listed by SAP as", value: "In2IT Converged Pulse for SAP GROW Fast" },
@@ -432,12 +439,12 @@ const fastTrackPages: FastTrackPage[] = [
     name: "Converged Flow",
     metaTitle: "Converged Flow: SAP Cloud ERP for mills | In2IT EBS",
     metaDescription:
-      "In2IT Converged Flow for SAP GROW Fast supports planning, batch traceability and quality in sugar, rice, wheat, textile and metal mills. Live in 16 weeks.",
-    h1: "Cloud ERP for mills, with a 16-week implementation.",
-    accent: "16-week implementation",
+      "In2IT Converged Flow for SAP GROW Fast supports planning, batch traceability and quality in sugar, rice, wheat, textile and metal mills. Live in about 16 weeks.",
+    h1: "Cloud ERP for mills, live in about 16 weeks.",
+    accent: "live in about 16 weeks",
     sub: "Converged Flow is our SAP-qualified package for sugar, rice, wheat, textile and metal mills. It supports planning, batch traceability and quality processes on one cloud ERP.",
     terms: [
-      { label: "Timeline", value: "Live in 16 weeks" },
+      { label: "Timeline", value: "Live in about 16 weeks" },
       { label: "Designed for", value: "Sugar, rice, wheat, textile and metal mills" },
       { label: "Price", value: "Fixed before you sign" },
       { label: "Listed by SAP as", value: "In2IT Converged Flow for SAP GROW Fast" },
@@ -498,12 +505,12 @@ const fastTrackPages: FastTrackPage[] = [
     name: "Converged Momentum",
     metaTitle: "Converged Momentum: SAP ERP for services firms | In2IT EBS",
     metaDescription:
-      "In2IT Converged Momentum for SAP GROW Fast brings project profitability, resourcing and billing onto SAP Cloud ERP for services firms in 16 weeks.",
+      "In2IT Converged Momentum for SAP GROW Fast brings project profitability, resourcing and billing onto SAP Cloud ERP for services firms in about 16 weeks.",
     h1: "Manage project delivery, cost and billing in one system.",
     accent: "one system",
-    sub: "Converged Momentum is our SAP-qualified package for project-based businesses. It connects time, cost, resourcing and billing on SAP Cloud ERP, with a 16-week implementation timeline.",
+    sub: "Converged Momentum is our SAP-qualified package for project-based businesses. It connects time, cost, resourcing and billing on SAP Cloud ERP, with an implementation timeline of about 16 weeks.",
     terms: [
-      { label: "Timeline", value: "Live in 16 weeks" },
+      { label: "Timeline", value: "Live in about 16 weeks" },
       { label: "Designed for", value: "Project-based businesses" },
       { label: "Price", value: "Fixed before you sign" },
       { label: "Listed by SAP as", value: "In2IT Converged Momentum for SAP GROW Fast" },
@@ -567,7 +574,7 @@ const fastTrackPages: FastTrackPage[] = [
     terms: [
       { label: "Scope", value: "Meter integration, billing and collections" },
       { label: "First stage", value: "A pilot in one circle, zone or division" },
-      { label: "Billing", value: "Utility Billing QPPS, our pre-configured package" },
+      { label: "Billing", value: "Our own pre-configured utility billing package" },
       { label: "Tariffs", value: "Prepaid and postpaid on one platform" },
     ],
     overview: {
@@ -584,7 +591,7 @@ const fastTrackPages: FastTrackPage[] = [
         },
         {
           title: "Billing",
-          body: "Utility Billing QPPS covers prepaid and postpaid energy, water, sewerage and lifeline tariffs. Bills are checked for quality before release.",
+          body: "Our own pre-configured utility billing package covers prepaid and postpaid energy, water, sewerage and lifeline tariffs. Bills are checked for quality before release.",
         },
         {
           title: "Collections",

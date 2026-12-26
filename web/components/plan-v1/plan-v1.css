@@ -190,7 +190,9 @@
 .pn-sheet__link:hover {
   text-decoration-color: var(--sv-accent);
 }
+/* a term moves to the next line whole, so "Live in about 12 weeks" never leaves a word behind */
 .pn-sheet__term {
+  display: inline-block;
   font-size: 0.8125rem;
   color: var(--sv-grey);
 }

@@ -891,26 +891,26 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
     overview: {
       for: "Mill products manufacturers, professional services firms, and electricity and water utilities.",
       receive:
-        "A pre-configured starting point for your industry, with a set scope and, for the SAP packages, SAP's published time to go live.",
+        "A pre-configured starting point for your industry, with a set scope and, for the SAP packages, a planned go-live timeline.",
     },
     whatWeDo: {
       heading: "What the work covers",
       items: [
         {
           title: "Mill products",
-          body: "In2IT Converged Flow for SAP GROW Fast, for sugar, rice, wheat, textile and metal producers, with batch traceability. Live in 16 weeks.",
+          body: "In2IT Converged Flow for SAP GROW Fast, for sugar, rice, wheat, textile and metal producers, with batch traceability. Live in about 16 weeks.",
         },
         {
           title: "Professional services",
-          body: "In2IT Converged Momentum for SAP GROW Fast, for firms that bill against projects. Live in 16 weeks.",
+          body: "In2IT Converged Momentum for SAP GROW Fast, for firms that bill against projects. Live in about 16 weeks.",
         },
         {
           title: "Electricity and water utilities",
-          body: "Smart Meter to Cash covers meter integration, billing and collections, on our pre-configured Utility Billing package.",
+          body: "Smart Meter to Cash covers meter integration, billing and collections, on our own pre-configured utility billing package.",
         },
         {
           title: "A first ERP",
-          body: "In2IT Converged Pulse for SAP GROW Fast covers finance, sales and procurement for a growing business putting in its first ERP. Live in 12 weeks.",
+          body: "In2IT Converged Pulse for SAP GROW Fast covers finance, sales and procurement for a growing business putting in its first ERP. Live in about 12 weeks.",
         },
       ],
     },
@@ -942,7 +942,7 @@ export const enterpriseSystemsServices: ServicePageV1[] = [
       },
       {
         q: "How long do the packages take?",
-        a: "SAP lists Converged Flow and Converged Momentum as live in 16 weeks, and Converged Pulse as live in 12 weeks. Smart Meter to Cash starts with a pilot on one circle, zone or division.",
+        a: "Converged Flow and Converged Momentum go live in about 16 weeks, and Converged Pulse in about 12 weeks, in line with the timelines SAP lists for them. Smart Meter to Cash starts with a pilot on one circle, zone or division.",
       },
       {
         q: "Do utilities need to replace their meter data or billing systems?",

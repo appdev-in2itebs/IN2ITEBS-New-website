@@ -221,7 +221,7 @@ export const insightBodies: Record<
       { type: "heading", text: "Our own packaged version of this" },
       {
         type: "paragraph",
-        text: "In2IT Converged Pulse for SAP GROW Fast is our own packaged version of this, and one of three packages SAP has reviewed and published. Finance, Sales and Procurement on SAP Cloud ERP with Employee Central alongside, live in twelve weeks, with scope, duration and price all three stated before signature. It is not for everyone, and the conversation that decides whether it fits is deliberately the first one rather than the last.",
+        text: "In2IT Converged Pulse for SAP GROW Fast is our own packaged version of this, and one of three packages SAP has reviewed and published. Finance, Sales and Procurement on SAP Cloud ERP with Employee Central alongside, live in about twelve weeks, with scope, planned duration and price all three stated before signature. It is not for everyone, and the conversation that decides whether it fits is deliberately the first one rather than the last.",
       },
       { type: "link", text: "Converged Pulse", href: "/services/converged-pulse/" },
     ],
