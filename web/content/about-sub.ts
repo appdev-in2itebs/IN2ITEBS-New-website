@@ -242,7 +242,7 @@ export const marketsExplorer = {
  */
 export const residency = {
   heading: "Data residency, by market",
-  body: "We align our delivery in each market to its data protection law. Where you or your regulator require it, we keep both the data centre and the disaster recovery site in the same jurisdiction, on hosting that meets that market's compliance requirements.",
+  body: "We align our delivery in each market to its data protection law. Where you or your regulator requires it, we keep both the data centre and the disaster recovery site in the same jurisdiction, on hosting that meets that market's compliance requirements.",
 };
 
 export const addresses = {
