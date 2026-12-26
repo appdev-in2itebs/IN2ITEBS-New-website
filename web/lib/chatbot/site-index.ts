@@ -1,6 +1,7 @@
 import { servicePages, type ServicePage } from "@/content/legacy-services";
 import { enterpriseSystemsServices, retiredServiceSlugs } from "@/content/services-v1/enterprise-systems";
 import { erpAreaPages } from "@/content/services-v1/erp-areas";
+import { getFastTrack } from "@/content/services-v1/fast-tracks";
 import { getSectorPageV1 } from "@/content/industries-v1-pages";
 import { legacyIndustries, type LegacyIndustry } from "@/content/legacy-industries";
 import { partnerPages, type PartnerPage } from "@/content/partner-pages";
@@ -67,6 +68,26 @@ export function siteIndex(sources: Sources = shipped): SiteEntry[] {
   for (const page of services) {
     // The five product pages became Enterprise Systems capabilities (17 Dec 2026); see below.
     if (retiredServiceSlugs.includes(page.slug)) continue;
+    // The six Fast tracks render content/services-v1/fast-tracks.ts, so the assistant reads that too,
+    // with the terms (timeline, scope, price) a visitor is most likely to ask about.
+    const offer = getFastTrack(page.slug);
+    if (offer) {
+      entries.push({
+        title: offer.name,
+        summary: clip(offer.metaDescription),
+        url: `/services/${offer.slug}/`,
+        detail: clip(
+          [
+            offer.sub,
+            ...offer.terms.map((t) => `${t.label}: ${t.value}.`),
+            ...offer.whatWeDo.items.map((i) => `${i.title}. ${i.body}`),
+          ].join(" "),
+          900,
+        ),
+        keywords: [...tokens(offer.slug.replace(/-/g, " ")), ...offer.whatWeDo.items.flatMap((i) => tokens(i.title))],
+      });
+      continue;
+    }
     entries.push({
       title: page.name,
       summary: clip(page.metaDescription || page.intro[0] || ""),

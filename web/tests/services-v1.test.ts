@@ -6,9 +6,10 @@ import { glance } from "../content/home-v1";
 import { digitalDataAiChildren, servicesMenuPractices } from "../content/nav";
 import { PLATFORMS } from "../content/platforms";
 import { digitalDataAiPillar } from "../content/services-v1/digital-data-ai";
-import { getFastTrack } from "../content/services-v1/fast-tracks";
+import { fastTrackSlugs, getFastTrack } from "../content/services-v1/fast-tracks";
 import { servicesHub } from "../content/services-v1/hub";
 import { fastTracks } from "../lib/brief";
+import { siteIndex } from "../lib/chatbot/site-index";
 
 /** Owner, 26 Dec 2026: "Bring Applied AI to the top of Digital, Data and AI section everywhere." */
 test("Applied AI comes first wherever the Digital, Data & AI services are listed", () => {
@@ -43,5 +44,15 @@ test("the Converged timelines are worded as planned, and the same on every surfa
     assert.doesNotMatch(JSON.stringify(page), /\bin \d+ weeks/, slug);
     assert.equal(servicesHub.tracks.items.find((t) => t.href === href)?.term, term, `${slug}: Services list`);
     assert.equal(fastTracks[id].term, term, `${slug}: Contact brief`);
+  }
+});
+
+test("the website assistant answers from the Fast track pages' own text", () => {
+  const index = siteIndex();
+  for (const slug of fastTrackSlugs) {
+    const page = getFastTrack(slug)!;
+    const entry = index.find((e) => e.url === `/services/${slug}/`);
+    assert.equal(entry?.summary, page.metaDescription, slug);
+    assert.ok(entry?.detail?.startsWith(page.sub), slug);
   }
 });
