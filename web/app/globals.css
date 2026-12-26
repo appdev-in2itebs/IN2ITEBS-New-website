@@ -1946,7 +1946,12 @@ html:not([data-motion-ready]) .client-ribbon {
     background-color: #ffffff;
   }
 }
-/* The drawer's button sits on the canvas, never on navy. */
+/* The drawer's buttons sit on the canvas, never on navy, whatever the pill behind it is over. */
+.site-header dialog {
+  --pill-ink: #121e3b;
+  --pill-chip: rgb(18 30 59 / 0.06);
+  --pill-press: rgb(18 30 59 / 0.1);
+}
 .site-header dialog .pill-cta {
   background-color: #121e3b;
   color: #ffffff;
