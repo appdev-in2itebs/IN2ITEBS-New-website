@@ -19,30 +19,20 @@
 }
 
 /* ================================================================ header
- * A compact directory header: the headline and its line share one row on wide screens, and the
- * header ends cleanly above the tiles (owner, 20 Dec: no overlap between sections). It is short
- * enough that the portraits still sit on the first screen. */
+ * A compact directory header: the headline alone (owner, 26 Dec: no text beside it), set wide so
+ * it takes two lines and the portraits sit on the first screen. It ends cleanly above the tiles
+ * (owner, 20 Dec: no overlap between sections). */
 .as-hero.ld-hero {
   padding-block: clamp(7.5rem, 15svh, 9.5rem) clamp(2.75rem, 6svh, 4rem);
 }
 .as-hero.ld-hero .sv-hero__text {
   max-width: none;
 }
-@media (min-width: 1024px) {
-  .as-hero.ld-hero .sv-hero__text {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    column-gap: clamp(2rem, 5vw, 5rem);
-    align-items: end;
-  }
-  .as-hero.ld-hero .sv-hero__text > nav {
-    grid-column: 1 / -1;
-  }
-  .as-hero.ld-hero .sv-hero__sub {
-    max-width: 34ch;
-    margin-top: 0;
-    padding-bottom: 0.5rem;
-  }
+.as-hero.ld-hero .sv-h1 {
+  /* "Meet the leadership team" is 10.6em wide, so "at" starts the second line; balanced lines
+     would break inside "leadership team" */
+  max-width: 11em;
+  text-wrap: wrap;
 }
 
 /* ================================================================ grid
@@ -439,8 +429,7 @@ main .sv .ld-tile__name {
     transform: translate3d(calc((var(--i) + 0.5) * var(--give) * -100%), 0, 0) scale(calc(1 - var(--give)));
   }
   .ld-tile[data-dock="after"] .ld-card {
-    transform: translate3d(calc((var(--n) - var(--i) - 0.5) * var(--give) * 100%), 0, 0)
-      scale(calc(1 - var(--give)));
+    transform: translate3d(calc((var(--n) - var(--i) - 0.5) * var(--give) * 100%), 0, 0) scale(calc(1 - var(--give)));
   }
   .ld-tile[data-dock="on"] {
     z-index: 1;

@@ -29,7 +29,7 @@ export function SubHero({
   page: AboutPageKey;
   h1: string;
   accent?: string;
-  sub: string;
+  sub?: string;
   /** A decorative live visual: hidden from assistive technology. */
   visual?: ReactNode;
   /** Real content beside the headline (links, portraits): read by assistive technology. */
@@ -72,9 +72,11 @@ export function SubHero({
           <h1 id="sv-hero-title" className={h1Class(h1)} aria-label={h1}>
             <Words text={h1} accent={accent} />
           </h1>
-          <p className="sv-hero__sub sv-enter" style={{ "--d": `${400 + words * 55}ms` } as CSSProperties}>
-            {sub}
-          </p>
+          {sub ? (
+            <p className="sv-hero__sub sv-enter" style={{ "--d": `${400 + words * 55}ms` } as CSSProperties}>
+              {sub}
+            </p>
+          ) : null}
           {actions ? (
             <div className="sv-hero__actions sv-enter" style={{ "--d": `${520 + words * 55}ms` } as CSSProperties}>
               {actions}
@@ -122,29 +124,24 @@ export function AboutMore({ current }: { current: AboutPageKey }) {
   );
 }
 
-/** A section heading with its short introduction beside it on wide screens. */
+/** A section heading with its short introduction: beside it on wide screens, or `below` it. */
 export function SubHead({
   id,
   heading,
   body,
-  children,
+  below = false,
 }: {
   id: string;
   heading: string;
   body?: string;
-  children?: ReactNode;
+  below?: boolean;
 }) {
   return (
-    <div className="as-head" data-sv-reveal>
+    <div className={below ? "as-head as-head--below" : "as-head"} data-sv-reveal>
       <h2 id={id} className="sv-h2">
         {heading}
       </h2>
-      {body || children ? (
-        <div className="as-head__body">
-          {body ? <p className="sv-lede">{body}</p> : null}
-          {children}
-        </div>
-      ) : null}
+      {body ? <p className="sv-lede">{body}</p> : null}
     </div>
   );
 }

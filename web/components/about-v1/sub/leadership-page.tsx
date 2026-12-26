@@ -17,13 +17,7 @@ export function LeadershipPage({ leaders }: { leaders: Leader[] }) {
   return (
     <>
       <SvMotion />
-      <SubHero
-        page="leadership"
-        h1={leadershipHero.h1}
-        accent={leadershipHero.accent}
-        sub={leadershipHero.sub}
-        className="ld-hero"
-      />
+      <SubHero page="leadership" h1={leadershipHero.h1} accent={leadershipHero.accent} className="ld-hero" />
 
       <section aria-label="Our leaders" className="sv sv--off ld-section">
         <Container>

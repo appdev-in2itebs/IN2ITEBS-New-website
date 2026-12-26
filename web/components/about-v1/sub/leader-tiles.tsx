@@ -100,7 +100,10 @@ export function LeaderTiles({ leaders }: { leaders: Leader[] }) {
       const style = document.createElement("style");
       style.textContent = transitionCss(
         leaders.length,
-        Math.max(0, leaders.findIndex((l) => l.slug === focusSlug)),
+        Math.max(
+          0,
+          leaders.findIndex((l) => l.slug === focusSlug),
+        ),
         Boolean(next),
       );
       document.head.append(style);

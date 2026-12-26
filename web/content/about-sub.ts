@@ -65,7 +65,7 @@ export const aboutPages: { key: AboutPageKey; label: string; href: string; line:
   },
 ];
 
-export const aboutMoreHeading = "More about us.";
+export const aboutMoreHeading = "More about us";
 
 // ------------------------------------------------------------------ Who we are
 
@@ -143,10 +143,10 @@ export const whoClosing = {
 
 // ------------------------------------------------------------------ Leadership
 
+/** The headline alone: no line beside it (owner, 26 Dec 2026). */
 export const leadershipHero = {
   h1: "Meet the leadership team at In2IT EBS.",
   accent: "leadership team",
-  sub: "Our leadership team sets the firm's direction and is accountable for the quality and delivery of our client work.",
 };
 
 export const leadershipClosing = {
@@ -195,13 +195,12 @@ export const awardDetails: Record<string, { presented: string; by: string; year?
 };
 
 export const awardsBoard = {
-  heading: "Recognised by SAP.",
-  body: "A partner award says the vendor has looked at our work and formed a view. It is not the same as a client reference, and the client work is on its own page.",
+  heading: "Recognised by SAP",
   view: "See the award",
 };
 
 export const registrations = {
-  heading: "Registrations and memberships.",
+  heading: "Registrations and memberships",
   items: [
     {
       slug: "stpi",
@@ -236,17 +235,18 @@ export const marketsExplorer = {
   regionLink: (inName: string) => `In2IT EBS ${inName}`,
 };
 
+/**
+ * Rewritten in plain words on 26 Dec 2026 (owner), with the same commitments as before: alignment
+ * to each market's data protection law, and both sites in one jurisdiction, on compliant hosting,
+ * where it is required. Any change to what is promised here goes to Legal first.
+ */
 export const residency = {
-  heading: "Data residency, by market.",
-  body: [
-    "Where your data sits, and which law governs it, is a procurement question in every market we work in. We answer it here rather than in a clarification round.",
-    "Where a client or a regulator requires it, we deliver with both the data centre and the disaster recovery site inside the same jurisdiction, on hosting that meets that market's own compliance regime.",
-  ],
+  heading: "Data residency, by market",
+  body: "We align our delivery in each market to its data protection law. Where you or your regulator require it, we keep both the data centre and the disaster recovery site in the same jurisdiction, on hosting that meets that market's compliance requirements.",
 };
 
 export const addresses = {
-  heading: "Our offices.",
-  body: "Delivery centres are staffed and open to visit. The offices outside India hold the client relationship and the legal entity.",
+  heading: "Our offices",
 };
 
 export const marketsClosing = {

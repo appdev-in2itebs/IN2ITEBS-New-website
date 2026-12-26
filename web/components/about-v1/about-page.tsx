@@ -54,7 +54,7 @@ export function AboutPage({ leaders }: { leaders: Leader[] }) {
       {/* WHO WE ARE: the statement, the fact sheet, the three practices */}
       <section aria-labelledby="av-who" className="sv av-who">
         <Container>
-          <div className="av-split" data-sv-reveal>
+          <div className="av-lead" data-sv-reveal>
             <h2 id="av-who" className="sv-h2">
               {aboutWho.heading}
             </h2>
@@ -158,7 +158,7 @@ export function AboutPage({ leaders }: { leaders: Leader[] }) {
       {/* WHERE WE ARE */}
       <section aria-labelledby="av-where" className="sv sv--navy av-where" id="footprint" data-theme="dark">
         <Container>
-          <div className="av-split" data-sv-reveal>
+          <div className="av-lead" data-sv-reveal>
             <h2 id="av-where" className="sv-h2">
               {aboutWhere.heading}
             </h2>

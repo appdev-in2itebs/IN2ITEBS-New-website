@@ -16,8 +16,8 @@ export const aboutHero = {
 };
 
 export const aboutWho = {
-  heading: "One firm, three practices.",
-  body: "We advise on, implement and run the platforms, data and AI that organisations depend on. The work is organised in three practices.",
+  heading: "One firm, three practices",
+  body: "We advise on, implement and run the platforms, data and AI that organisations depend on. Our work is organised in three practices.",
   /** A fact sheet, read as a list: label then value. */
   facts: [
     { label: "Founded", value: String(incorporatedYear) },
@@ -47,21 +47,21 @@ export const aboutWho = {
 };
 
 export const aboutHow = {
-  heading: "How we work.",
+  heading: "How we work",
   items: [
     {
-      title: "One accountable team.",
+      title: "One accountable team",
       body: "Advisory, Enterprise Systems and Digital, Data & AI work under shared delivery and governance. One team owns your programme, whichever practices it draws on.",
     },
     {
-      title: "Certified ways of working.",
+      title: "Certified ways of working",
       body: "Our delivery runs to CMMI Level 3 processes. We are certified to ISO 9001 for quality management and ISO/IEC 27001 for information security, and we are an SAP Gold Partner.",
     },
   ],
 };
 
 export const aboutLeaders = {
-  heading: "Leadership.",
+  heading: "Leadership",
 };
 
 /**
@@ -83,7 +83,7 @@ export const aboutPlaces: Place[] = [
 ];
 
 export const aboutWhere = {
-  heading: "Where we are.",
+  heading: "Where we are",
   body: "Headquartered in Bengaluru, with four delivery centres in India and offices in Dubai, Nairobi, Johannesburg and Singapore.",
   centresLabel: "Delivery centres",
   officesLabel: "Offices",

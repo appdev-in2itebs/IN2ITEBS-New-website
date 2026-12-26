@@ -107,13 +107,7 @@ export function MarketsPage({ hero }: { hero: { h1: string; accent: string; sub:
       {/* DATA RESIDENCY, SIDE BY SIDE */}
       <section aria-labelledby="as-residency" className="sv sv--off as-residency">
         <Container>
-          <SubHead id="as-residency" heading={residency.heading}>
-            {residency.body.map((p) => (
-              <p key={p} className="sv-body">
-                {p}
-              </p>
-            ))}
-          </SubHead>
+          <SubHead id="as-residency" heading={residency.heading} body={residency.body} below />
           <table className="as-table as-table--residency">
             <thead>
               <tr>
@@ -138,7 +132,7 @@ export function MarketsPage({ hero }: { hero: { h1: string; accent: string; sub:
       {/* OUR OFFICES */}
       <section aria-labelledby="as-offices" className="sv as-offices">
         <Container>
-          <SubHead id="as-offices" heading={addresses.heading} body={addresses.body} />
+          <SubHead id="as-offices" heading={addresses.heading} />
           <ul className="as-offices__grid">
             {officeList.map((o, n) => {
               const centre = o.kind.includes("delivery-centre");

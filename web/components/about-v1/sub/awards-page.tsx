@@ -30,7 +30,7 @@ export function AwardsPage() {
       {/* THE HONOURS BOARD */}
       <section aria-labelledby="as-board" className="sv sv--navy as-board" data-theme="dark">
         <Container>
-          <SubHead id="as-board" heading={awardsBoard.heading} body={awardsBoard.body} />
+          <SubHead id="as-board" heading={awardsBoard.heading} />
           <ol className="as-board__list">
             {board.map((award, n) => (
               <li key={award.slug} className="as-award" data-sv-reveal style={{ "--i": n } as CSSProperties}>

@@ -5,7 +5,7 @@ import { MarketsPage } from "@/components/about-v1/sub/markets-page";
 export const metadata = pageMetadata("/about/markets/", {
   title: "Where we operate",
   description:
-    "Headquartered in Bengaluru, with four delivery centres and five legal entities — and the data residency position for every market we deliver in.",
+    "Headquartered in Bengaluru, with four delivery centres and five legal entities. See the data residency position for every market we deliver in.",
 });
 
 /**
